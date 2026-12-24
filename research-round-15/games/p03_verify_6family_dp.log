@@ -1,2 +1,0 @@
-Zeckendorf 4-branch partition verified for all c in [0, 20000]: 0 violations.
-Independent DP check (n<=150, r>=2, 8304 states): 0 errors, counts={'E1': 574, 'E2': 574, 'E3': 574, 'K': 22, 'V': 36, 'U': 573, 'B': 36, 'D': 22, 'main': 151}

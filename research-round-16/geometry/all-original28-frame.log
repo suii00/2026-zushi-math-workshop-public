@@ -1,8 +1,0 @@
-fixed 27-point obstruction ((-1, -1, 0), (21, -4, -8), (-1, 1, 0)) (17, 2, 25) (0, 0, -16)
-dropped 0 cells 5045 base-compatible pairs 0 pairs passing individual mixed-line signs 0
-dropped 1 cells 5600 base-compatible pairs 0 pairs passing individual mixed-line signs 0
-dropped 2 cells 4961 base-compatible pairs 0 pairs passing individual mixed-line signs 0
-dropped 3 cells 7424 base-compatible pairs 996 pairs passing individual mixed-line signs 40
-dropped 4 cells 7820 base-compatible pairs 1026 pairs passing individual mixed-line signs 40
-dropped 5 cells 7992 base-compatible pairs 996 pairs passing individual mixed-line signs 40
-successful repairs []

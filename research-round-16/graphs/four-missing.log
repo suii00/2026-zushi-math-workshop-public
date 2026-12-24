@@ -1,4 +1,0 @@
-n=5: 71 nonempty schedule states with length; minimum positive missing=3, edges at four missing=[5]
-n=6: 945 nonempty schedule states with length; minimum positive missing=4, edges at four missing=[7]
-n=7: 19961 nonempty schedule states with length; minimum positive missing=4, edges at four missing=[9]
-All odd orders 7..129: increasing-walk enumeration verified n²−4 pairs, 2n−5 calls; checked one- and two-vertex deletions down to five.

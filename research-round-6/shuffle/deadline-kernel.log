@@ -1,6 +1,0 @@
-'Shuffle.lookahead_necessary' depends on axioms: [propext, Quot.sound]
-'Shuffle.no_completion' does not depend on any axioms
-'Shuffle.CutCheck.drains_passes' depends on axioms: [propext, Quot.sound]
-'Shuffle.CutCheck.drains_window' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Shuffle.CutCheck.table_detects_drain' depends on axioms: [propext, Classical.choice, Quot.sound]
-replaying DeadlineCheck

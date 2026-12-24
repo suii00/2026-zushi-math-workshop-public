@@ -1,2 +1,0 @@
-legal moves, terminal independence, count, and tree DP verified on 6200 trees
-example d=(3,5,7), p=(2,1,3), L=6: terminal pegs, alpha = (12, 16)

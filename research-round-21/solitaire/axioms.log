@@ -1,4 +1,0 @@
-'EdgeLoss.local_jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.branch_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.trunk_terminal' depends on axioms: [propext, Quot.sound]
-'EdgeLoss.loss' depends on axioms: [propext, Quot.sound]

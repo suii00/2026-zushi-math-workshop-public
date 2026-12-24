@@ -1,5 +1,0 @@
-FastTile.lean
-FastTileCheck.lean
-'Gale.tile_with_flag_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
-OriginalTile.lean
-'Gale.original_tile_0_15' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,0 @@
-$ clang++ -O2 -std=c++20 test_4pocket_k33.cpp -o /tmp/bin && /tmp/bin
-[exit=0, elapsed=0.55s]
-
-4-pocket K33-e (n=26, cubic 2-conn bip): shw_fails=1/13

@@ -1,6 +1,0 @@
-original line sizes [(2, 135), (3, 15), (5, 3)]
-exterior rich crossings by degree [(2, 75), (3, 1)]
-one-original-old axes by other rich crossings and the origin [((0, True), 9), ((1, False), 1002), ((1, True), 3), ((2, False), 30)]
-hard old pivots over all five-deletions [(10, 5634), (12, 9399), (14, 4704), (16, 612)]
-second four-axis patterns by new-point overlap [(0, 1), (1, 16)]
-four exterior edges by degree sequence and possible axial coincidences [(((1, 2, 2, 3), 1), 12), (((2, 2, 2, 2), 2), 3)]

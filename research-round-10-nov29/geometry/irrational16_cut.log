@@ -1,6 +1,0 @@
-Rational slope 185/252 = 0.7341269841
-Exact equilateral slope = 0.7345751955 (diff = +0.0004482114)
-Shift in upper cap horizontal center = +0.0006723171 cube edges
-  rational_185_252: slope=0.7341269841, area=6.00000000, V,E,F=(4993,12242,7250), chi=1, face_comp=1, bdry_comp=1
-  exact_approx_1e-6: slope=0.7345750000, area=6.00000000, V,E,F=(4994,12243,7250), chi=1, face_comp=1, bdry_comp=1
-  exact_approx_1e-8: slope=0.7345752000, area=6.00000000, V,E,F=(4994,12243,7250), chi=1, face_comp=1, bdry_comp=1

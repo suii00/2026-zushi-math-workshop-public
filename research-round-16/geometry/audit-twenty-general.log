@@ -1,5 +1,0 @@
-labeled graph and rich-degree patterns [(3, 44), (4, 63), (5, 30), (6, 11)]
-candidate sets by number of thin edges [(3, 258), (4, 90), (5, 3), (6, 0)]
-old-line eliminations 351 placements across 21 deletions
-affine placement digest 31f7b8f08a7846905928a1b957a5e99e12a8358001bb847b59d9880c74e27e98
-nonrich collinear leaf triples with hub, origin 744 81 valid centres 0

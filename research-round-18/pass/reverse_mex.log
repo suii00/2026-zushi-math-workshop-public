@@ -1,6 +1,0 @@
-161700 triples, largest move ≤ 100, including 2450 additive triples
-158578 additive zero gaps of length >= 4 checked including odd gaps
-Conj 1, whole word: ((2, 4, 7), [0, 0, 1, 1, 2, 2, 0, 3], [1, 0, 2], [], [], [(3, 1, 0), (5, 2, 1), (7, 3, 2)])
-Conj 1, eventual word: no witness
-Conj 2: no witness
-whole vs eventual reverse-mex: ((2, 4, 7), [0, 0, 1, 1, 2, 2, 0, 3], [1, 0, 2], [], [], [(3, 1, 0), (5, 2, 1), (7, 3, 2)])

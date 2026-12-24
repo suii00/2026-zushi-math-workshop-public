@@ -1,8 +1,0 @@
-source Edges7A.lean SHA-256 2c1a2c07c1b7315c58d834279af5cba0cb15fee7574ebb7b32c90eff06a3ece0 all lengths 1–7
-'verified' does not depend on any axioms
-source Edges7B.lean SHA-256 a545cb768e4eb400b1f053bcc1fa529f8a39170e3585dd2edd94305d76d97bfa all lengths 1–7
-'verified' does not depend on any axioms
-source Edges31A.lean SHA-256 18def522e034072947b07082bd6e922777c5acbbe62edae727601b9043d8fea3 targets 0–4, source rows through 5
-'verified' does not depend on any axioms
-source Edges31B.lean SHA-256 1e83d51f15502c5605f97c4dc4260387134557ccf655afc753e4c90c4503cc0a targets 0–4, source rows through 5
-'verified' does not depend on any axioms

@@ -1,8 +1,0 @@
-rows 1080 bits 1558 undominated bits 823 forced 72
-rows 282 bits 703 undominated bits 448 forced 18
-rows 222 bits 427 undominated bits 343 forced 18
-rows 165 bits 325 undominated bits 253 forced 6
-rows 153 bits 247 undominated bits 247 forced 0
-forced so far 114 components [(247, 153)]
-k 74 timeout
-search bounds 61 88 plus 532

@@ -1,6 +1,0 @@
-deletions by hard-pivot count [(11, 2673), (13, 2574), (15, 693), (17, 45)]
-selected support lines 7
-covering choices by hard-pivot count [(11, 11943), (13, 1704)]
-placements by hard-pivot count and movable points [((11, 0), 39642), ((11, 1), 6318), ((13, 0), 3747), ((13, 1), 48)]
-placements passing old lines [((11, 0), 57), ((11, 1), 12), ((13, 0), 3)]
-placements passing all determined lines []

@@ -1,3 +1,0 @@
-21-point config: min_imb=2, #rich=18, Q-Jacobian=(24, rank=24).
-Verified all 18 rich lines (3 of len 5 with sides (7,9); 15 of len 3 with sides (8,10)):
-  ALL 18/18 single-point normal perturbations drop min_imbalance from 2 to <= 1.

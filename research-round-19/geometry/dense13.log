@@ -1,2 +1,0 @@
-all 1024 subsets of a 10-cycle removed from K_{5,5}; move-by-move checks passed
-1200 additional seeded dense bipartite cases, h=1..5, core path and all jumps passed

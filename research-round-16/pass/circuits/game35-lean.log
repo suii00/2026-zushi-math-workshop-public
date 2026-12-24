@@ -1,2 +1,0 @@
-'PassNim.Counting.game_mod9' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.game_mod45' depends on axioms: [propext, Classical.choice, Quot.sound]

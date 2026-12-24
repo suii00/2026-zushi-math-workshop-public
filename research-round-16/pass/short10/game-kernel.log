@@ -1,8 +1,0 @@
-4,096 by 4,096 table, 16,777,216 ordered pairs; pass and plain checked at every pair
-Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
-generator and imported inputs stamp SHA-256 269945bf10991e53765f9764bd06c12fc53fb42fc3727eb44354c649d56ebc09
-16-row data 256 source and kernel output receipts recomputed; manifest SHA-256 afd3227c97a8fda663d55945135648e402072c9f808d13fb4c4249eb5a5d56c7
-data aggregate 1 source and kernel output receipts recomputed; manifest SHA-256 70101fd1e9f32752660fb12db97e888b7379611a39cd83078efece7483a522c4
-4-row game checks 1024 source and kernel output receipts recomputed; manifest SHA-256 e16c3b6386c5b1f5430e9e3c62c875bacccc76575ca28645b9c943874dda955e
-game aggregate 1 source and kernel output receipts recomputed; manifest SHA-256 9fefbfce386a15a6580265d666314431c18ff2c28e21c977be85c21663b0a047
-WideBox 'PassNim.wideComplete' depends on axioms: [propext, Classical.choice, Quot.sound]

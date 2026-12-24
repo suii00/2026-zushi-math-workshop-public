@@ -1,9 +1,0 @@
-radius 1 generation 5 max period 35 cumulative directions 3
-radius 3 generation 6 max period 48 cumulative directions 6
-radius 4 generation 6 max period 55 cumulative directions 8
-radius 8 generation 6 max period 80 cumulative directions 10
-radius 16 generation 7 max period 128 cumulative directions 16
-radius 24 generation 7 max period 128 cumulative directions 24
-radius 36 generation 7 max period 180 cumulative directions 32
-radius 48 generation 7 max period 240 cumulative directions 40
-radius 64 generation 7 max period 280 cumulative directions 44

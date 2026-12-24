@@ -1,5 +1,0 @@
-Independent Python enumeration of {C3,K2,3}-free (9v,14e) graphs: EXACTLY 3 non-isomorphic graphs.
-  Graph #0: degs=(3, 3, 3, 3, 3, 3, 3, 3, 4), #(cycles<=5)=16, EXACT_BAD=True (orientation tree nodes=193), edges=[(0, 1), (0, 2), (0, 3), (0, 4), (5, 6), (7, 8), (1, 5), (2, 5), (3, 6), (4, 6), (1, 7), (3, 7), (2, 8), (4, 8)]
-  Graph #1: degs=(2, 3, 3, 3, 3, 3, 3, 4, 4), #(cycles<=5)=16, EXACT_BAD=True (orientation tree nodes=314), edges=[(0, 1), (0, 2), (0, 3), (0, 4), (5, 6), (5, 7), (6, 8), (1, 5), (2, 6), (3, 6), (2, 7), (4, 7), (1, 8), (4, 8)]
-  Graph #2: degs=(2, 3, 3, 3, 3, 3, 3, 4, 4), #(cycles<=5)=12, EXACT_BAD=True (orientation tree nodes=459), edges=[(0, 1), (0, 2), (0, 3), (0, 4), (5, 6), (5, 7), (5, 8), (1, 5), (2, 6), (3, 6), (2, 7), (4, 7), (3, 8), (4, 8)]
-Dual-verified G11 (11v, 18e, f(11)>=18>17=b(11)): 105 unique increasing simple paths, ALL 134 simple cycles have >=2 local minima.

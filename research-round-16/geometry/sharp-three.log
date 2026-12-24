@@ -1,4 +1,0 @@
-collinear case [(-33, -17, -16), (3, 5, 1), (21, -4, -8)] positive weighted sum (0, 0, -765)
-24-point lower witness 189 determined lines, minimum 1
-153 support lines, 27319 point or open segment/ray cells, 24 critical old-determined lines
-751 old sign profiles, 155913 compatible profile triples, 23701010 cell products, 0 without forced imbalance <=1

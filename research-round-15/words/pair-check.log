@@ -1,4 +1,0 @@
-verified start 2 edges 32 output length 49 code [('ab', 'a'), ('ac', 'bbb'), ('ad', 'b'), ('ba', 'a'), ('bc', 'ac'), ('bd', 'bb'), ('ca', 'a'), ('cb', 'cba'), ('cd', 'c'), ('da', 'bcc'), ('db', 'c'), ('dc', 'c')]
-verified start 3 edges 32 output length 49 code [('ab', 'b'), ('ac', 'a'), ('ad', 'ca'), ('ba', 'cc'), ('bc', 'ba'), ('bd', 'a'), ('ca', 'cc'), ('cb', 'c'), ('cd', 'b'), ('da', 'b'), ('db', 'aa'), ('dc', 'bb')]
-verified start 4 edges 32 output length 44 code [('ab', 'a'), ('ac', 'b'), ('ad', 'bbb'), ('ba', 'c'), ('bc', 'a'), ('bd', 'aa'), ('ca', 'ccc'), ('cb', 'b'), ('cd', 'a'), ('da', 'aba'), ('db', 'c'), ('dc', 'a')]
-verified start 5 edges 32 output length 46 code [('ab', 'c'), ('ac', 'a'), ('ad', 'ca'), ('ba', 'c'), ('bc', 'bb'), ('bd', 'bb'), ('ca', 'aa'), ('cb', 'a'), ('cd', 'b'), ('da', 'ab'), ('db', 'bc'), ('dc', 'a')]

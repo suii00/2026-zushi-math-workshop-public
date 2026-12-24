@@ -1,1 +1,0 @@
-1. OPEN [goal]: Ask whether three non-empty heaps that lose ordinary Nim (nim-sum zero) lose Nim with a held pass (one pass unusable when all heaps are empty), and settle the range of heap sizes covered; a sub-question of the open P-position classification of 3-heap Nim with a pass (GONC6 A13; arXiv:2605.14321 §3). — problem.md

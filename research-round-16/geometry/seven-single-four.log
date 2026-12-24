@@ -1,5 +1,0 @@
-cover choices by hard pivots, pair lines and rich axis [((11, 4, True), 804), ((11, 5, False), 39399), ((11, 5, True), 39180), ((11, 6, False), 416895), ((13, 5, True), 252), ((13, 6, False), 26352)]
-placements by hard pivots, pair lines, rich axis and free points [((11, 4, True, 1), 108), ((11, 4, True, 2), 2934), ((11, 5, False, 0), 70572), ((11, 5, False, 1), 6921), ((11, 5, True, 0), 12885), ((11, 5, True, 1), 2088), ((13, 5, True, 0), 189), ((13, 5, True, 1), 120)]
-placements passing pivot and separate fixed-line checks []
-placements passing joint fixed-line signs or exact one-variable checks []
-deletions remaining 0

@@ -1,9 +1,0 @@
-binary low-complexity windows checked 524
-block length 2 periodic word length 56 distinct squares 67
-block length 2 variable word length 56 distinct squares 277
-block length 3 periodic word length 108 distinct squares 181
-block length 3 variable word length 108 distinct squares 992
-block length 4 periodic word length 176 distinct squares 687
-block length 4 variable word length 176 distinct squares 2563
-block length 5 periodic word length 260 distinct squares 1938
-block length 5 variable word length 260 distinct squares 5106

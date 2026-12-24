@@ -1,9 +1,0 @@
-Checking T(0, m2, 0, L) capacity by exact BFS:
-  T(0, m2=2, 0, L=3): n=8, alpha=4, ceil(a/2)=2, max_root_occ=2, max_any=3
-  T(0, m2=2, 0, L=4): n=9, alpha=5, ceil(a/2)=3, max_root_occ=3, max_any=3
-  T(0, m2=3, 0, L=3): n=10, alpha=5, ceil(a/2)=3, max_root_occ=4, max_any=5
-  T(0, m2=3, 0, L=4): n=11, alpha=6, ceil(a/2)=3, max_root_occ=4, max_any=5
-  T(0, m2=4, 0, L=3): n=12, alpha=6, ceil(a/2)=3, max_root_occ=4, max_any=5
-  T(0, m2=4, 0, L=4): n=13, alpha=7, ceil(a/2)=4, max_root_occ=4, max_any=5
-  T(0, m2=5, 0, L=3): n=14, alpha=7, ceil(a/2)=4, max_root_occ=4, max_any=7
-  T(0, m2=5, 0, L=4): n=15, alpha=8, ceil(a/2)=4, max_root_occ=5, max_any=7

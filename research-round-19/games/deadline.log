@@ -1,8 +1,0 @@
-plateaus 41 optimal prefix-length ratio 743/335 forced at prefix 670 for value 53 first index 1485
-blocks 1 maximum successful q 256 unresolved 53 379 1673
-blocks 2 maximum successful q 256 unresolved
-blocks 4 maximum successful q 128 unresolved
-blocks 8 maximum successful q 128 unresolved
-blocks 16 maximum successful q 128 unresolved
-blocks 32 maximum successful q 64 unresolved
-blocks 64 maximum successful q 32 unresolved

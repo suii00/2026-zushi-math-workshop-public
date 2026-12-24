@@ -1,7 +1,0 @@
-Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
-packed archive SHA-256 7bde157984533cca1fe797ffaaf49e96e5bf76de2f363fec21a7966271c0ce81
-legal audit of all rows: last row 37 261199 230400 491638
-start, period, finite columns in rows 0..37 [(1, 2, 67), (3, 1, 68), (9, 4, 71), (10, 4, 72), (10, 8, 77), (20, 8, 78), (17, 8, 79), (20, 4, 80), (22, 8, 89), (20, 10, 154), (18, 160, 235), (336, 160, 508), (669, 160, 842), (703, 160, 877), (867, 160, 1042), (1024, 160, 1200), (1083, 160, 1260), (1204, 160, 1382), (1409, 160, 1588), (2195, 160, 2375), (2505, 320, 2846), (2653, 320, 2995), (2952, 320, 3295), (3288, 320, 3632), (3723, 320, 4068), (4338, 320, 4684), (4509, 640, 5176), (4849, 1920, 6797), (5222, 3840, 9091), (6081, 3840, 9951), (9448, 3840, 13319), (11306, 3840, 15178), (11409, 3840, 15282), (31512, 3840, 35386), (32247, 3840, 36122), (51320, 46080, 97436), (52519, 46080, 98636), (261199, 230400, 491637)]
-finite column checks 867675 complete source/kernel module receipts 1718 SHA-256 380ecac098af7811b34e8817eaf3c38d8345275c13b522f7e436aaa261614907
-BlockGame37 'PassNim.FixedRows.Blocks.game' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.game_mod225' depends on axioms: [propext, Classical.choice, Quot.sound]

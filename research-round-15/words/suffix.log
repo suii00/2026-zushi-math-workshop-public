@@ -1,8 +1,0 @@
-reverse 0 trim 128 problem 8 seed 3621 visited 2000000 budget 2000000 target 4096 reached 0 best 3749 independently_valid 1
-reverse 1 trim 128 problem 8 seed 3621 visited 2000000 budget 2000000 target 4096 reached 0 best 3749 independently_valid 1
-reverse 0 trim 512 problem 8 seed 3237 visited 2000000 budget 2000000 target 4096 reached 0 best 3482 independently_valid 1
-reverse 1 trim 512 problem 8 seed 3237 visited 2000000 budget 2000000 target 4096 reached 0 best 3636 independently_valid 1
-reverse 0 trim 1024 problem 8 seed 2725 visited 2000000 budget 2000000 target 4096 reached 0 best 2935 independently_valid 1
-reverse 1 trim 1024 problem 8 seed 2725 visited 2000000 budget 2000000 target 4096 reached 0 best 3445 independently_valid 1
-reverse 0 trim 1500 problem 8 seed 2249 visited 2000000 budget 2000000 target 4096 reached 0 best 2925 independently_valid 1
-reverse 1 trim 1500 problem 8 seed 2249 visited 2000000 budget 2000000 target 4096 reached 0 best 2640 independently_valid 1

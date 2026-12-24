@@ -1,6 +1,0 @@
-all 1330 deletions by hard count [(12, 867), (14, 417), (16, 45), (18, 1)]
-12 hard points: number of six-line covers, count [(0, 707), (2, 160)]
-six-point placement patterns before testing old lines [('all intersections', 532), ('one free', 168)]
-patterns allowing all old-line imbalances at least 3: 1
-unique survivor: deleted zero-based old indices (1, 6, 20) six new [['-209/160', '1'], ['407/700', '1'], ['293/1400', '-1921/1400'], ['-1107/1400', '521/1400'], ['49/320', '-787/320'], ['369/320', '467/320']]
-full-configuration minimum imbalance 0 witness coefficients 1 1693/879 65/879

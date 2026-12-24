@@ -1,7 +1,0 @@
-$ shasum -a 256 pass-nim-137116-certificate.zip
-e84350506f580e05ba93d31341709920b95eef125395a96587a3502e5abb81d3  pass-nim-137116-certificate.zip
-$ unzip -t pass-nim-137116-certificate.zip
-917 archive entries tested
-No errors detected in compressed data of pass-nim-137116-certificate.zip.
-exit 0
-Independent manifest re-read: all 916 member SHA-256 values matched.

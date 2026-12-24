@@ -1,7 +1,0 @@
-32,896 sorted pairs at cap 16,384; missing at 1,536: 39
-still missing: [(3, 4)]
-largest complement and pair: (2718, (160, 232))
-(3, 4) -1
-(97, 163) 1601
-(111, 112) 1615
-(160, 232) 2718

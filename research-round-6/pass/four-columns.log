@@ -1,8 +1,0 @@
-old 137116 refined classes 532 additional states 2704 combined 139820
-old all-zero class splits into 755 distinct four-column profiles
-zero-class four-column witness: 0 0 2 accepted suffixes 0 first set bit -1
-zero-class four-column witness: 3 10 13 accepted suffixes 1 first set bit 0
-zero-class four-column witness: 10 13 7 accepted suffixes 1 first set bit 16
-zero-class four-column witness: 5 33 37 accepted suffixes 2 first set bit 1
-zero-class four-column witness: 37 19 46 accepted suffixes 2 first set bit 3
-zero-class four-column witness: 53 9 49 accepted suffixes 1 first set bit 37

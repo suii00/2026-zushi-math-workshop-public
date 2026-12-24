@@ -1,6 +1,0 @@
-30 published integer upper 73 improved upper 72
-62 published integer upper 184 improved upper 183
-30 vertices at 73 calls: two independent scalar recurrences [((30, 26), (29, 4)), ((30, 28), (28, 2))] counts (12, 4950, 636)
-MMP greedy minimum at 30 vertices and 73 or 74 calls: [896, 928] capacity 900
-MMP greedy minimum at 62 vertices and 184 or 185 calls: [3840, 3904] capacity 3844
-30 vertices, 71 edges, all reachable ordered pairs unique: 832

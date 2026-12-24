@@ -1,7 +1,0 @@
-name = "workshop17"
-version = "0.1.0"
-defaultTargets = ["Workshop17"]
-
-[[lean_lib]]
-name = "Workshop17"
-globs = ["Workshop17.+"]

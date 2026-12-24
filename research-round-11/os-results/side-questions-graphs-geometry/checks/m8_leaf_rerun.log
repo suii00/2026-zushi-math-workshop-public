@@ -1,7 +1,0 @@
-4 spanning trees; 2 trees reachable from T_a
-T_b is not reachable: True
-Trees and leaf-exchange neighbours:
-0 ['au', 'av', 'bv', 'ux', 'vy'] [1]
-1 ['au', 'av', 'bu', 'ux', 'vy'] [0]
-2 ['au', 'bu', 'bv', 'ux', 'vy'] [3]
-3 ['av', 'bu', 'bv', 'ux', 'vy'] [2]

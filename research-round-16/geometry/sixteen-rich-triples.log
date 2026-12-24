@@ -1,2 +1,0 @@
-tested deletion and origin choices [(False, 19737), (True, 7809)]
-passing loose old/new counts by origin and selected triple count [((False, 0), 669), ((True, 1), 18)]

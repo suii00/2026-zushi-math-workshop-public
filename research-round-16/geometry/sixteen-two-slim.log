@@ -1,6 +1,0 @@
-mandatory shape counts {'disjoint': 36, 'shared degree 0': 30}
-incidence survivor counts [((10, (12,)), 1182)]
-support vectors {'all': 29736}
-fixed templates {'disjoint': 15, 'shared degree 0': 39}
-minimum imbalance {('disjoint', 0): 15, ('shared degree 0', 0): 39}
-deletions with nonsaturated possibilities 0 []

@@ -1,3 +1,0 @@
-'PassNim.Counting.Joint.digit_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Joint.lane_disjoint' depends on axioms: [propext, Classical.choice]
-'PassNim.Counting.Joint.game_joint225' depends on axioms: [propext, Classical.choice, Quot.sound]

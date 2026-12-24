@@ -1,9 +1,0 @@
-six-axis catalogue for bonus >= 9 has 1 sets
-rich incidence >= 9 [('after thin capacities', 1), ('axis sets', 1), ('qualified positive subsets', 1)]
-residual sizes [((3, 0), 1)]
-six-axis catalogue for bonus >= 8 has 40 sets
-rich incidence >= 8 [('after thin capacities', 43), ('axis sets', 40), ('qualified positive subsets', 43)]
-residual sizes [((2, 0), 39), ((3, 1), 1), ((4, 0), 3)]
-six-axis catalogue for bonus >= 7 has 613 sets
-rich incidence >= 7 [('after thin capacities', 688), ('axis sets', 613), ('qualified positive subsets', 856)]
-residual sizes [((2, 0), 12), ((2, 1), 39), ((3, 0), 582), ((3, 2), 1), ((4, 0), 48), ((4, 1), 3), ((5, 0), 3)]

@@ -1,3 +1,0 @@
-nonmarker maxima S,O,E [144, 233, 234]
-d failing in at least one row [1, 2, 3, 4, 5, 6, 10]
-last failure [((6, 6), [8, 16, 15], (68, -42), (13, -8))]

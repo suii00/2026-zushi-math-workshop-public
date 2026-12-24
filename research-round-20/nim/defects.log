@@ -1,3 +1,0 @@
-largest move <= 60: {'rules': 34220, 'pure': 22895, 'pure with defects': 3003, 'q divides b+c': 13586, 'defect sites for q dividing b+c': 12604, 'period mismatch for q dividing b+c': 0}
-abstract residues with b+c = 0 mod p, p <= 14: {'zero words': 9038, 'least-period words': 9988, 'period mismatch': 144, 'with zero-free orbit': 3472}
-sharp abstract family: 50 odd m through 99, periods 4 and 4m

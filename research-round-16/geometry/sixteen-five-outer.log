@@ -1,4 +1,0 @@
-Rotation orbit representatives by hard set size [(10, 1878), (12, 3133), (14, 1568), (16, 204)]
-hard size 10 [(('abstract covers', -1), 5244), (('axis insertion', 3), 347), (('fixed hub layouts', 3), 4341), (('fixed hub layouts', 4), 26), (('located covers', 3), 347)]
-hard size 12 [(('abstract covers', -1), 7502), (('fixed hub layouts', 1), 7592), (('fixed hub layouts', 2), 207), (('located covers', 1), 18), (('located covers', 2), 4)]
-hard size 14 [(('abstract covers', -1), 3549), (('fixed hub layouts', 0), 69)]

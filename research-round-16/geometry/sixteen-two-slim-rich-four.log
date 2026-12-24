@@ -1,9 +1,0 @@
-progress 1500 census 426 layouts 3
-progress 3000 census 666 layouts 3
-progress 4500 census 1167 layouts 3
-progress 6000 census 2073 layouts 3
-incidence census [((False, 10, 12), 1221), ((True, 10, 12), 96), ((True, 10, 13), 807)]
-pairs meeting old/new target coverage [((False, 10, 12), 6843), ((True, 10, 12), 1008), ((True, 10, 13), 1533)]
-support vectors [((False, 10, 12), 62451), ((True, 10, 12), 3078), ((True, 10, 13), 8673)]
-placement templates [(((False, 10, 12), 0), 3)]
-unresolved 0 []

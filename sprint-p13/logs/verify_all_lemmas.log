@@ -1,5 +1,0 @@
-$ clang++ -O2 -std=c++20 verify_all_lemmas.cpp -o /tmp/bin && /tmp/bin
-[exit=0, elapsed=1.03s]
-
-Exhaustive check n=2..12: P1_ce=0 P2_ce=0 P3_ce=0 D2_ce=0 D3_ce=0
-After random n=13..18: P1_ce=0 P2_ce=0 P3_ce=0 D2_ce=0 D3_ce=0

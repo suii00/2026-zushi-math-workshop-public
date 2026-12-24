@@ -1,6 +1,0 @@
-'EdgeLoss.ed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.main' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.connected_main' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.maximum_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.shape_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'EdgeLoss.shape' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,0 @@
-identified hexagon positions (0,) degree counts [(3, 118), (6, 1)] independent degree>=4 True coarse Euler lower bound 12 witness pentagons 22
-identified hexagon positions (0, 3) degree counts [(3, 116), (6, 2)] independent degree>=4 True coarse Euler lower bound 12 witness pentagons 20
-identified hexagon positions (0, 1) degree counts [(3, 116), (5, 2)] independent degree>=4 False coarse Euler lower bound 10 witness pentagons 20
-identified hexagon positions (0, 1, 2) degree counts [(3, 114), (4, 1), (5, 2)] independent degree>=4 False coarse Euler lower bound 8 witness pentagons 20

@@ -1,3 +1,0 @@
-'PassNim.Counting.Optimal.digit_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Optimal.all_positions' depends on axioms: [propext, Classical.choice]
-'PassNim.Counting.Optimal.game_optimal225' depends on axioms: [propext, Classical.choice, Quot.sound]

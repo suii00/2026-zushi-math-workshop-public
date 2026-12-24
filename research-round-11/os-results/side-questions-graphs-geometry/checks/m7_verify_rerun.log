@@ -1,2 +1,0 @@
-Rule-level dual certificates checked for all 1<=p,q<=7.
-For fixed n>=5, choices 1<=p<=q and p+q=n-3 number floor((n-3)/2).

@@ -1,5 +1,0 @@
-'PassNim.Counting.Five.parityQueries_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Five.queryCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Five.three_bit_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Five.row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PassNim.Counting.Five.row_one' depends on axioms: [propext, Classical.choice, Quot.sound]

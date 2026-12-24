@@ -1,5 +1,0 @@
-n 60 MMP floor 177 dyadic 705/4 upper 175
-greedy totals at 176,177 calls: 3584,3648; capacity 3600
-n 248 MMP floor 986 dyadic 3937/4 upper 983
-n 1008 MMP floor 5028 dyadic 20097/4 upper 5023
-60 vertices, 174 edges verified in both orders, reachable pairs 3456 missing 144 deficit 0

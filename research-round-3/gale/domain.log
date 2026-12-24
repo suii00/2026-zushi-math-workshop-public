@@ -1,9 +1,0 @@
-prefix=0 restricted_old_matches=1 restricted_new_matches=0
-prefix=1 restricted_old_matches=1 restricted_new_matches=0
-prefix=2 restricted_old_matches=1 restricted_new_matches=0
-prefix=3 restricted_old_matches=1 restricted_new_matches=0
-prefix=4 restricted_old_matches=1 restricted_new_matches=0
-prefix=5 restricted_old_matches=1 restricted_new_matches=0
-prefix=6 restricted_old_matches=1 restricted_new_matches=0
-prefix=7 restricted_old_matches=1 restricted_new_matches=0
-positive_P=38236185 old_five=1118480 old_four=558671 sampled_four=482090 added=417517 strict_lower_bound=1535997

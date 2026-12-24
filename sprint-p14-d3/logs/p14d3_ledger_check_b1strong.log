@@ -1,4 +1,0 @@
-$ clang++ -O2 -std=c++20 p14d3_ledger_check_b1strong.cpp -o /tmp/bin && /tmp/bin
-[exit=0, elapsed=4.88s]
-
-B1-strong pure 1-island [ALL CHORDS]: Chord sets=14 Total=380 L3=370 L3B=0 L3C=10 FAIL=0

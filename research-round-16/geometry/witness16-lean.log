@@ -1,2 +1,0 @@
-'SixNew.Incidence.witness16' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SixNew.Incidence.new16_general_position' depends on axioms: [propext, Classical.choice, Quot.sound]

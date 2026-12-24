@@ -1,9 +1,0 @@
-anchors [(1, 2), (0, 1)] block lengths [[0, 18, 15], [2, 17, 24]]
-(0, 0, 0) good
-(0, 0, 1) good
-(0, 1, 0) good
-(0, 1, 1) good
-(1, 0, 0) good
-(1, 0, 1) good
-(1, 1, 0) good
-(1, 1, 1) good

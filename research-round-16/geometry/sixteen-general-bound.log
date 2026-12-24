@@ -1,6 +1,0 @@
-all five-point deletions by hard pivot count [(10, 5634), (12, 9399), (14, 4704), (16, 612)]
-passing coarse combined incidence bound [(10, 3906), (12, 864)]
-passing per-line combined capacities [(10, 2004)]
-passing separate old/new capacities (hard, origin required) [((10, False), 669), ((10, True), 1335)]
-after fixing the origin (hard, without origin, with origin) [((10, False, False), 1335), ((10, True, False), 669)]
-old pivot identity covers without origin (possible special-line counts) [((), 468), ((2,), 195), ((3,), 6)]

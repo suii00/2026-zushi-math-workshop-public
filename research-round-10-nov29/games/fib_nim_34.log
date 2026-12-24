@@ -1,8 +1,0 @@
-Cross-check m<=60: P=477 direct_P=34593 requires_cap=4641 total=39711
-(3,4,c) for 0<=c<=1000: P=0 direct_P=7 requires_cap=994 max_min_take=3
-All direct_P c values (7): 0(k=1) 1(k=1) 2(k=2) 3(k=1) 4(k=3) 6(k=1) 7(k=2)
-  k*=1: 619 values
-  k*=2: 236 values
-  k*=3: 146 values
-First 20 requires_cap: 5(k=1) 8(k=1) 9(k=1) 10(k=2) 11(k=1) 12(k=3) 13(k=1) 14(k=1) 15(k=2) 16(k=1) 17(k=3) 18(k=1) 19(k=1) 20(k=2) 21(k=1) 22(k=1) 23(k=2) 24(k=1) 25(k=3) 26(k=1)
-Last 15 requires_cap: 986(k=2) 987(k=1) 988(k=1) 989(k=2) 990(k=1) 991(k=3) 992(k=1) 993(k=1) 994(k=2) 995(k=1) 996(k=1) 997(k=2) 998(k=1) 999(k=3) 1000(k=1)

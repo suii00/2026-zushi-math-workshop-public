@@ -1,2 +1,0 @@
-'SunRepair.blocked_through77' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SunRepair.blocked79' depends on axioms: [propext, Classical.choice, Quot.sound]

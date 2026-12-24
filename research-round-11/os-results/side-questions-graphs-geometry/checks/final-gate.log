@@ -1,3 +1,0 @@
-REFUTED #4. The argument was checked by: model.
-  compute: PASS: independent recomputation of both dual constructions, the complete-join small example, and the non-isomorphism count; all-parameter proof remains analytic.
-  model: PASS: independent logic review covered both dual constructions, independence/connectivity, exact drop, and the non-isomorphism count; citation review matched BR/LW/BFT/MMP; no gap on goal #4.
