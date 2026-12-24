@@ -1,5 +1,8 @@
 # Complete Proof of Edge-Sum Conjecture $(\star)$ and $\mathrm{Fs}(T) \ge \frac{\alpha(T)+1}{2}$ for All Trees
 
+> **Correction, 2026-12-25.** Part 3, Case 1 with a leaf at $v$ formerly jumped over the hole $v$. The replacement uses two legal plays on smaller trees. See also [the independent Lean proof](../lean/problem13-all-trees/AllTrees.lean#L6422) and the [finite check](../review/tree_moves.py). The move counts in the titles of G7 and G8 have been corrected.
+
+
 **Result.** For every tree $T$ on $n \ge 2$ vertices:
 1. **(Conjecture $(\star)$)** $\mathrm{Fs}(T, u) + \mathrm{Fs}(T, v) \ge \alpha(T)$ for every edge $uv \in E(T)$.
 2. **(Strengthened Neighbor Bound $(\star\star)$)** For every vertex $r \in V(T)$, there exists $w \in N_T(r)$ such that $\mathrm{Fs}(T, r) + \mathrm{Fs}(T, w) \ge \alpha(T) + 1$.
@@ -73,7 +76,7 @@ We list the local move sequences used throughout the proof. In every gadget, all
    *Moves:* $a_1 \to u \to v$, then $a_2' \to a_2 \to u$, then $v \to u \to a_2$.
    *Effect:* **Both $u$ and $v$ become holes**; $A_1$ has hole $a_1$; $A_2$ has hole $a_2'$; all other components and leaves at $u$ and $v$ are untouched (including any filled leaves or components at $v$). (Swapping $A_1 \leftrightarrow A_2$ gives $a_1'$ and $a_2$.)
 
-7. **Gadget G7 (5-Move $(C_1, C_2, C_3)$-Splitting at hole $r$, for $t_r \ge 3$ odd).**
+7. **Gadget G7 (4 moves plus 2 per further pair, $(C_1, C_2, C_3)$-Splitting at hole $r$, for $t_r \ge 3$ odd).**
    *Precondition:* $r$ is a hole; $C_1, C_2, C_3$ (and any further pairs $C_4, \dots, C_{t_r}$) are full nontrivial components of $T - r$, with $c_1' \in N_{C_1}(c_1)$ and $c_3' \in N_{C_3}(c_3)$.
    *Moves:*
    1. Apply G1 to $(C_1, C_2)$ at $r$: $c_1' \to c_1 \to r$, then $c_2 \to r \to c_1$. ($r$ is a hole; $C_1$ has hole $c_1'$ with $c_1$ filled; $C_2$ has hole $c_2$.)
@@ -81,7 +84,7 @@ We list the local move sequences used throughout the proof. In every gadget, all
    3. $c_3' \to c_3 \to r$, then $c_1 \to r \to c_3$.
    *Effect:* $r$ is a hole; $C_1$ has **two adjacent holes $\{c_1, c_1'\}$**; $C_2$ has a single hole at $c_2$; $C_3$ has a single hole at $c_3'$; $C_4, \dots, C_{t_r}$ each have a single hole; all $s_r$ leaves at $r$ are untouched.
 
-8. **Gadget G8 (6-Move $(D_1, D_2, D_3; \ell_1)$-Splitting from hole $r$, for $t_r = 1, s_r \ge 1, s_1 = 0, t_1 \ge 3$ odd).**
+8. **Gadget G8 (5 moves plus 2 per further pair, $(D_1, D_2, D_3; \ell_1)$-Splitting from hole $r$, for $t_r = 1, s_r \ge 1, s_1 = 0, t_1 \ge 3$ odd).**
    *Precondition:* $r$ is a hole; $\ell_1$ is a filled leaf at $r$; $c_1$ is the unique non-leaf neighbor of $r$; $D_1, D_2, D_3, \dots, D_{t_1}$ are full nontrivial components of $C_1 - c_1$, with $d_3' \in N_{D_3}(d_3)$.
    *Moves:*
    1. $d_1 \to c_1 \to r$, then $\ell_1 \to r \to c_1$, then $d_2 \to c_1 \to r$. ($c_1$ is a hole; $r$ is filled; $\ell_1$ is a hole; $D_1$ has hole $d_1$; $D_2$ has hole $d_2$.)
@@ -204,9 +207,15 @@ Let $(u, v)$ be an ordered edge of $T$. Note that $2(\mathrm{Fs}(T, v) + \mathrm
 
 1. **$t_v$ odd:**
    - *If $|V(T_u)| \ge 2$:* Since $t_v + 1$ is even, pairing $B_1, \dots, B_{t_v}$ and $T_u$ at $v$ via G1 using $(P_2)$ gives $2\,\mathrm{Fs}(T, v) \ge 2s_v + \sum_{j=1}^{t_v}(\alpha(B_j)+1) + (\alpha(T_u)+1) \ge \alpha(T) + s_v + t_v \ge \alpha(T) + 1$. Combining with $(\diamond_2)$ ($2\,\mathrm{Fs}(T, \{u, v\}) \ge \alpha(T) - 1$) gives $2(\mathrm{Fs}(T, v) + \mathrm{Fs}(T, \{u, v\})) \ge 2\alpha(T)$.
-   - *If $|V(T_u)| = 1$ ($s_u = t_u = 0$, $u$ is a leaf at $v$):* From holes $\{u, v\}$, jump $b_1 \to v \to u$ and pair $B_2, \dots, B_{t_v}$ at hole $v$ via G1. Then $v$ ends as a hole outside $B_1, \dots, B_{t_v}$, keeping $u$ (whose only neighbor is $v$) and all $s_v$ leaves at $v$ isolated, while $B_1$ gets hole $b_1$. Using $(P_3)$ on $B_1$ and $(P_2)$ on $B_2, \dots, B_{t_v}$ (and $\alpha(T) = 1 + s_v + \sum_{j=1}^{t_v}\alpha(B_j)$):
-     $$2\,\mathrm{Fs}(T, \{u, v\}) \ge 2(1 + s_v) + (\alpha(B_1)-1) + \sum_{j=2}^{t_v}(\alpha(B_j)+1) = \alpha(T) + s_v + t_v - 1 \ge \alpha(T).$$
-     Combining with $(P_3)$ at $v$ ($2\,\mathrm{Fs}(T, v) \ge \alpha(T) - 1$) gives $2(\mathrm{Fs}(T, v) + \mathrm{Fs}(T, \{u, v\})) \ge 2\alpha(T) - 1$, hence $\ge 2\alpha(T)$.
+   - *If $u$ is a leaf at $v$:* Put $X=\mathrm{Fs}(T,v)$ and $Y=\mathrm{Fs}(T,\{u,v\})$. Parts 1 and 2 give $2X,2Y\ge\alpha(T)-1$. Therefore it suffices to show $2Y\ge\alpha(T)$ or to prove the sum directly. We cannot jump over $v$ while both $u,v$ are holes.
+     - If $t_v\ge3$, Part 1, Case 2 already gives $2Y\ge\alpha(T)$.
+     - Let $t_v=1$, $B=B_1$, $b=b_1$ and $b'\in N_B(b)$. If $s_v\ge1$, start both plays with $b'\to b\to v$. For $X$, continue with $u\to v\to b$. For $Y$, use $\ell_v\to v\to u$ with a leaf $\ell_v\ne u$. Both leave $v$ empty and $s_v$ isolated pegs outside $B$. By $(\diamond_3)$ on $B$,
+       $$X+Y\ge 2s_v+\mathrm{Fs}(B,b')+\mathrm{Fs}(B,\{b,b'\})\ge 2s_v+\alpha(B)\ge\alpha(T).$$
+     - Suppose $t_v=1$ and $s_v=0$. In Part 1, Case 2, the bounds with $t_u=s_u=0$ already give $2Y\ge\alpha(T)$ unless $B-b$ consists of just one nontrivial component $C$ and no isolated vertices. In this last case write $c$ for the unique neighbor of $b$ in $C$. We have $\alpha(T)=1+\alpha(B)\le 2+\alpha(C)$. For $Y$, the jump $c\to b\to v$ isolates $v$ and leaves $C$ with hole $c$. Thus $Y\ge1+\mathrm{Fs}(C,c)$. Part 2, Cases 1–3 on the smaller tree $C$ (or direct inspection for $|C|=2,3$) gives $2\mathrm{Fs}(C,c)\ge\alpha(C)$ unless $C-c$ has $p\ge1$ leaves at $c$ and one nontrivial component $E$. Here $\alpha(C)=p+\alpha(E)$. Take $e\in N_T(c)\cap V(E)$, $e'\in N_E(e)$ and a leaf $z$ at $c$.
+       - For $Y$, after $c\to b\to v$, play $e'\to e\to c$, $z\to c\to e$. There are $p$ isolated pegs outside $E$, and $e'$ is its only hole.
+       - For $X$, play $c\to b\to v$, $u\to v\to b$, $e'\to e\to c$, $c\to b\to v$. There are $p+1$ isolated pegs outside $E$, and its holes are $e,e'$.
+
+       Applying $(\diamond_3)$ to $E$ gives $X+Y\ge 2p+1+\alpha(E)\ge 2+\alpha(C)\ge\alpha(T)$.
 
 2. **$t_v$ even, $t_u$ even:**
    - *If $t_u = t_v = 0$:* For $K_2$, $1+0=1$; for star with leaf $v$ ($s_u \ge 1, s_v = 0$), $\mathrm{Fs}(T,v)=s_u, \mathrm{Fs}(T,\{u,v\})=s_u$, sum $2s_u \ge s_u+1 = \alpha(T)$; for star with center $v$ ($s_u = 0, s_v \ge 1$), $\mathrm{Fs}(T,v)=s_v+1=\alpha(T)$; for double star ($s_u, s_v \ge 1$), $\mathrm{Fs}(T, \{u, v\}) = s_u + s_v = \alpha(T)$.
