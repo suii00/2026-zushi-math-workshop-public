@@ -2,14 +2,15 @@ module
 
 public import EdgeLoss.Dense
 public import EdgeLoss.Window
+public import EdgeLoss.Paired
 
 @[expose] public section
 
 /-!
 # A geometric upper bound sensitive to the size of the loss
 
-For a loss of k, protect all but k−1 sites. The resulting bound on
-the size s of the deep part retains the integer rounding of s.
+The comparison index k determines the window. The actual loss j may
+be smaller than k because we now make two plays on the same board.
 -/
 
 namespace EdgeLoss
@@ -82,15 +83,16 @@ private theorem one_shallow {n s u : ℕ} {T : Finset (Fin n)} {H : SimpleGraph 
   have := card_filter_add_card_filter_not (s := T) (fun x => 2 ≤ depth H T x)
   omega
 
-theorem loss_window :
+theorem loss_window_at :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
-      ∀ G : SimpleGraph (Fin n), Loss k G → EmptyCut G ∨ Thin (ceilingOffset k n) G := by
+      ∀ j : ℕ, 0 < j → 2*(k-1) < 3*j + 2*(buffer k/2) →
+      ∀ G : SimpleGraph (Fin n), Loss j G → EmptyCut G ∨ Thin (ceilingOffset k n) G := by
   have hl : Tendsto L atTop atTop :=
     (tendsto_logb_atTop one_lt_goldenRatio).comp tendsto_natCast_atTop_atTop
   filter_upwards [Cost.deep_bound, Cost.deep_weight_tight, exterior_small, defect_cost,
     eventually_ge_atTop 60000, hl.eventually (eventually_ge_atTop (2 * offset))]
     with n hdeep hw hs hcost hn hL
-  intro k hk hkl G h
+  intro k hk hkl j hj hscale G h
   by_cases hbad : EmptyCut G
   · exact Or.inl hbad
   right
@@ -135,12 +137,20 @@ theorem loss_window :
   have hn' : (n:ℝ) ≤ 51000 * ((((k-1-buffer k:ℕ):ℝ)+φ^2)*φ^(d+buffer k)) := by
     apply hw s u _ hsu
     by_contra! hsmall
-    have := freeze (by omega) ht hc (dense_degree hn e hb) (dense_cut hn hbad e)
-      (by unfold d; omega) hkb hh (buffer_bound hk).1 (by linarith)
+    have := paired_freeze (by omega) ht hc (dense_degree hn e hb) (dense_cut hn hbad e)
+      (by unfold d; omega) hkb hh (buffer_bound hk).1 (by linarith) hj hi
     omega
   have ht' := Nat.ceil_le.mpr (offset_le (by omega) (by omega) hn')
   exact ⟨s,u,hsu,by unfold ceilingOffset; linarith [Nat.cast_le (α := ℝ) |>.mpr ht',(show (1:ℝ) ≤ u by exact_mod_cast hup)],hex⟩
 
+theorem loss_window :
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
+      ∀ G : SimpleGraph (Fin n), Loss k G → EmptyCut G ∨ Thin (ceilingOffset k n) G := by
+  filter_upwards [loss_window_at] with n h
+  intro k hk hl
+  exact h k hk hl k hk (by omega)
+
+#print axioms loss_window_at
 #print axioms loss_window
 end
 end EdgeLoss

@@ -18,20 +18,22 @@ namespace EdgeLoss
 open Real Filter Counting
 open scoped goldenRatio Topology
 
-theorem uniform_bounds :
-    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
+theorem uniform_bounds_at :
+    ∀ᶠ n : ℕ in atTop, ∀ w k : ℕ, 0 < w → (w:ℝ) ≤ L n / 2 →
+      0 < k → k ≤ w → 2*(w-1) < 3*k + 2*(buffer w/2) →
       0 < ED k n ∧
       -(9*(k:ℝ)+13) - (1 + 10*D n^2)/n ≤ remainder k n ∧
-      remainder k n ≤ ceilingOffset k n + 48*D n^2/n := by
-  filter_upwards [uniform_lower, loss_window, thin_explicit, class_bits, eventually_gt_atTop 0]
+      remainder k n ≤ ceilingOffset w n + 48*D n^2/n := by
+  filter_upwards [uniform_lower, loss_window_at, thin_explicit, class_bits, eventually_gt_atTop 0]
     with n hl hw hc hi hn
-  intro k hk hkl
+  intro w k hw₁ hwl hk hkw hscale
+  have hkl : (k:ℝ) ≤ L n / 2 := (Nat.cast_le.mpr hkw).trans hwl
   obtain ⟨hp,hr⟩ := hl k hk (by linarith [Nat.cast_nonneg (α := ℝ) k])
-  have ha : -L n ≤ ceilingOffset k n := by
-    linarith [(ceiling_bounds hk hkl).1,Nat.cast_nonneg (α := ℝ) k]
-  have he := hc (ceilingOffset k n) ha (exceptions k n) (by
+  have ha : -L n ≤ ceilingOffset w n := by
+    linarith [(ceiling_bounds hw₁ hwl).1,Nat.cast_nonneg (α := ℝ) k]
+  have he := hc (ceilingOffset w n) ha (exceptions k n) (by
     rintro c ⟨G,hG,h⟩
-    exact ⟨G,hG,hw k hk hkl G h⟩)
+    exact ⟨G,hG,hw w hw₁ hwl k hk hscale G h⟩)
   have hbits := (logb_le_iff_le_rpow (by norm_num : (1:ℝ)<2)
     (Nat.cast_pos.mpr hp)).mpr he
   have h₀ := hi.1
@@ -40,6 +42,15 @@ theorem uniform_bounds :
   rw [logb_div (by positivity) (by positivity)]
   field_simp
   linarith only [hbits]
+
+theorem uniform_bounds :
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
+      0 < ED k n ∧
+      -(9*(k:ℝ)+13) - (1 + 10*D n^2)/n ≤ remainder k n ∧
+      remainder k n ≤ ceilingOffset k n + 48*D n^2/n := by
+  filter_upwards [uniform_bounds_at] with n h
+  intro k hk hl
+  exact h k k hk hl hk le_rfl (by omega)
 
 theorem upper_error : Tendsto (fun n : ℕ => 48*D n^2/n) atTop (𝓝 0) := by
   apply squeeze_zero' (Eventually.of_forall (by intro; positivity)) _ (show
@@ -111,6 +122,7 @@ theorem smooth_bound {k : ℕ} (hk : 0 < k) :
   push_cast at h
   linarith
 
+#print axioms uniform_bounds_at
 #print axioms uniform_bounds
 #print axioms upper_limits
 #print axioms smooth_bound

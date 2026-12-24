@@ -14,7 +14,7 @@ public import EdgeLoss.Main
 
 Given that some edge causes a loss, the base-two logarithm of the
 reciprocal probability of a loss of at least k is Θ(kn), uniformly
-for all attainable thresholds k ≥ 63. Neither constant is optimized.
+for all attainable thresholds k ≥ 39. Neither constant is optimized.
 -/
 
 namespace EdgeLoss
@@ -62,19 +62,19 @@ private theorem high_tail :
 
 /-- No assumption of attainability is needed for the upper estimate. -/
 theorem tail_upper_all :
-    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 63 ≤ k →
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 39 ≤ k →
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
   filter_upwards [mid_tail,high_tail] with n h₁ h₂
   intro k hk
   exact (le_total (k:ℝ) (10^14 * L n)).elim (h₁ k hk) (h₂ k)
 
-/-- All nonempty tails from 63 to the extreme value. The quantifier
+/-- All nonempty tails from 39 to the extreme value. The quantifier
 on n is outside the one on k. -/
 theorem full_tail :
-    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧ ∀ k : ℕ, 63 ≤ k → k ≤ maxLoss n →
+    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧ ∀ k : ℕ, 39 ≤ k → k ≤ maxLoss n →
       (2:ℝ)^(-10*(k:ℝ)*n) ≤ (ED k n : ℝ) / ED 1 n ∧
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
-  filter_upwards [conditional_tail,tail_lower_all,tail_upper_all] with n h h₁ h₂
+  filter_upwards [conditional_paired,tail_lower_all,tail_upper_all] with n h h₁ h₂
   exact ⟨h.1,fun k hk ha => ⟨h₁ k hk ha,h₂ k hk⟩⟩
 
 /-- Losing at least a tenth of the board, rounded down, is possible

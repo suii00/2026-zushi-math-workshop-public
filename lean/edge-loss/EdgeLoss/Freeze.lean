@@ -17,19 +17,17 @@ namespace EdgeLoss
 open SimpleGraph Finset Relation
 open scoped Classical goldenRatio
 
-/-- Reach a protected shallow part of a maximum independent set together
-with all vertices beyond the cleared strip. The use of the resulting
-position is independent of how it was reached. -/
-theorem reach_slice {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+/-- Specify the maximum independent set, so the same set can be
+used with two different choices of the depth parameters. -/
+theorem reach_slice_fixed {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+    {M : Finset (Fin n)} (hi : H.IsIndepSet (M : Set (Fin n))) (hm : M.card = H.indepNum)
     (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
     (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
     (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
     (hd : 1 ≤ d) (hkb : k ≤ b) (hhigh : (T.filter (fun x => d < depth H T x)).card ≤ k)
     (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b) :
-    ∃ I J : Finset (Fin n), H.IsIndepSet (I : Set (Fin n)) ∧ H.indepNum ≤ I.card + k ∧
-      (∀ x ∈ I, depth H T x ≤ d) ∧ (∀ x ∈ J, d + g < depth H T x) ∧ J.card ≤ k ∧
-      ∃ x, ReflTransGen (Jump H) ({x} : Finset (Fin n))ᶜ (I ∪ J) := by
-  obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
+    ∃ x, ReflTransGen (Jump H) ({x} : Finset (Fin n))ᶜ
+      (M.filter (fun v => depth H T v ≤ d) ∪ T.filter (fun v => d+g < depth H T v)) := by
   have hmax : Maximal (fun J : Finset (Fin n) => H.IsIndepSet (J : Set (Fin n))) M := by
     refine ⟨hi,fun J hJ hsub => ?_⟩
     exact (eq_of_subset_of_card_le hsub (hJ.card_le_indepNum.trans_eq hm.symm)).ge
@@ -41,14 +39,6 @@ theorem reach_slice {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin
   have small : J.card ≤ k := by
     refine (card_le_card ?_).trans hhigh
     exact fun x hx => high (lt_of_le_of_lt (Nat.le_add_right _ _) (mem_filter.mp hx).2)
-  have retained : H.indepNum ≤ I.card + k := by
-    have sub : M ⊆ I ∪ T.filter (fun x => d < depth H T x) := by
-      intro x hx
-      rcases le_or_gt (depth H T x) d with h | h
-      · exact mem_union_left _ (mem_filter.mpr ⟨hx,h⟩)
-      · exact mem_union_right _ (high h)
-    rw [← hm]
-    exact ((card_le_card sub).trans (card_union_le _ _)).trans (Nat.add_le_add_left hhigh _)
   have few : (I ∪ J).card < 2*b := by
     have hM : M.card < b := by
       by_contra! h
@@ -83,10 +73,40 @@ theorem reach_slice {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin
   obtain ⟨v,hv⟩ := endgame hb ht hdeg hcut empty (by omega) ⟨x,mem_compl.mp hxt,hxq⟩
   have back := reverse_play ((hp.trans hq).trans hv)
   rw [compl_compl] at back
+  exact ⟨v,back⟩
+
+/-- Reach a protected shallow part of a maximum independent set together
+with all vertices beyond the cleared strip. The use of the resulting
+position is independent of how it was reached. -/
+theorem reach_slice {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+    (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
+    (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
+    (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
+    (hd : 1 ≤ d) (hkb : k ≤ b) (hhigh : (T.filter (fun x => d < depth H T x)).card ≤ k)
+    (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b) :
+    ∃ I J : Finset (Fin n), H.IsIndepSet (I : Set (Fin n)) ∧ H.indepNum ≤ I.card + k ∧
+      (∀ x ∈ I, depth H T x ≤ d) ∧ (∀ x ∈ J, d + g < depth H T x) ∧ J.card ≤ k ∧
+      ∃ x, ReflTransGen (Jump H) ({x} : Finset (Fin n))ᶜ (I ∪ J) := by
+  obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
+  let I := M.filter (fun x => depth H T x ≤ d)
+  let J := T.filter (fun x => d+g < depth H T x)
+  have high {x} (hx : d < depth H T x) : x ∈ T.filter (fun y => d < depth H T y) :=
+    mem_filter.mpr ⟨(depth_pos_iff hc ht).mp (by omega),hx⟩
+  have small : J.card ≤ k := by
+    refine (card_le_card ?_).trans hhigh
+    exact fun x hx => high (lt_of_le_of_lt (Nat.le_add_right _ _) (mem_filter.mp hx).2)
+  have retained : H.indepNum ≤ I.card + k := by
+    have sub : M ⊆ I ∪ T.filter (fun x => d < depth H T x) := by
+      intro x hx
+      rcases le_or_gt (depth H T x) d with h | h
+      · exact mem_union_left _ (mem_filter.mpr ⟨hx,h⟩)
+      · exact mem_union_right _ (high h)
+    rw [← hm]
+    exact ((card_le_card sub).trans (card_union_le _ _)).trans (Nat.add_le_add_left hhigh _)
   have independent : H.IsIndepSet (I : Set (Fin n)) :=
     fun _ hx _ hy => hi (mem_filter.mp hx).1 (mem_filter.mp hy).1
   exact ⟨I, J, independent, retained, fun _ hx => (mem_filter.mp hx).2,
-    fun _ hx => (mem_filter.mp hx).2, small, v, back⟩
+    fun _ hx => (mem_filter.mp hx).2, small, reach_slice_fixed hi hm hb ht hc hdeg hcut hd hkb hhigh hcost⟩
 
 /-- Clearing the first d+g levels suffices for a deficit of at most k
 if at most k vertices lie beyond level d and the gap has width g. -/

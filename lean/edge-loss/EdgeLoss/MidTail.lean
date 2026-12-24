@@ -57,9 +57,9 @@ private lemma large_offset (j : ℕ) (hj : 1000 ≤ j) :
   linarith [log_linear j (by omega),smooth_bound (k := j) (by omega)]
 
 theorem mid_tail :
-    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 63 ≤ k → (k:ℝ) ≤ 10^14 * L n →
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 39 ≤ k → (k:ℝ) ≤ 10^14 * L n →
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
-  filter_upwards [conditional_tail,tail_bits, eventually_gt_atTop 0,
+  filter_upwards [conditional_paired,tail_bits, eventually_gt_atTop 0,
     (sharp_error.add upper_error).eventually (gt_mem_nhds (by norm_num : (0:ℝ)+0 < 1))]
     with n h ht hn he
   intro k hk hkl

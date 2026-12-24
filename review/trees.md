@@ -31,6 +31,10 @@ $r$ が穴で二つの木が満杯のとき、$y_i\to x_i\to r$、$x_j\to r\to x
 
 単閉路グラフで閉路外に頂点があれば、枝の付いた閉路頂点がこの $r$ になる。閉路単独は[原論文の定理3.5](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=6)に従う。これで[従来の定理1](../sprint-p13/proof_unicyclic_cactus.md)の自由穴版が得られる。従来の議論が狙う特定の閉路頂点を穴にした保証はこの短証明からは出ない。[半径3の証明](../problems/13-fools-solitaire/radius-three.md)で使われた組み方を、全木の P2・P3 で再利用した。
 
+## A　最小頂点被覆と半分下界
+
+[独立な駒を三手以内の応答で守る](../lean/edge-loss/Cover.md)と、$n\ge2$ の全連結グラフで $\alpha-F\le\max(0,2(n-\alpha)-3)$。従って $4n\le5\alpha+6$ で半分下界が従う。閉路の多い盤でも使え、さらに辺削除の頻度で同じ最大独立集合を二通りの終局で比較する根拠になる。途中局面の係数 2 は初期穴を指定した六頂点の木で鋭い。自由穴での係数の最適性は分からない。[Lean 検証](../lean/edge-loss/EdgeLoss/Close.lean)がある。照合範囲で同じ既報は未発見。
+
 ## 他の成果の位置付け
 
 - **A　初期穴別のバナナ木。** [de Wiljes–Kreh の定理4.5と §5、pp.83–85](https://www.the-ica.org/Volumes/90/Reprints/BICA2019-23-Reprint.pdf#page=22)は等しい葉数・自由穴の厳密値を与え、葉数の一般化と穴指定を今後の方向に挙げる。[全枝に外葉がある場合](../problems/13-fools-solitaire/notes.md)は葉数の合計 $K$、枝数 $d\ge3$ に対して根・外葉で $K+\lfloor d/2\rfloor$、途中で $K+\lfloor(d-1)/2\rfloor$。[短枝も混ぜた公式](../problems/13-fools-solitaire/mixed-branches.md)では、奇数本で穴の違いが現れる条件まで特定した。重みの上界と達成手順が対応する。[Lean](../lean/problem13-banana-local/README.md) は圧縮した局面上の重み、偶奇と強制手を検証する。全体の最適性は手証明と有限手順の検査による。
@@ -48,7 +52,7 @@ $r$ が穴で二つの木が満杯のとき、$y_i\to x_i\to r$、$x_j\to r\to x
 
 ### 続編の評価
 
-**S　損失の大きさと珍しさ。** [頻度の続編](../lean/edge-loss/Next.md)では、正の損失を生む辺がある同型類のうち、$k$ 駒以上失える割合を調べた。十分大きな n で、63 から実際の最大損失まで、割合の逆数の二進対数は一様に $\Theta(kn)$。[主張と量化](../lean/edge-loss/EdgeLoss/FullTail.lean)は Lean で検証した。ここを推す理由は、極端な構成が存在することと、普通は小さな損失で済むことを一つの評価でつないだからである。特に[跳び返しの補題](../lean/edge-loss/EdgeLoss/Parry.lean)は盤の形を問わず、近くの駒を一つ使って遠方の脅威を一つ減らす。係数の差は大きく、63 の最適性と固定 k の剰余の収束は分からない。
+**S　損失の大きさと珍しさ。** [頻度の続編](../lean/edge-loss/Next.md)では、正の損失を生む辺がある同型類のうち、$k$ 駒以上失える割合を調べた。十分大きな n で、39 から実際の最大損失まで、割合の逆数の二進対数は一様に $\Theta(kn)$。[主張と量化](../lean/edge-loss/EdgeLoss/FullTail.lean)は Lean で検証した。ここを推す理由は、極端な構成が存在することと、普通は小さな損失で済むことを一つの評価でつないだからである。特に[跳び返しの補題](../lean/edge-loss/EdgeLoss/Parry.lean)は盤の形を問わず、近くの駒を一つ使って遠方の脅威を一つ減らす。係数の差は大きく、39 の最適性と固定 k の剰余の収束は分からない。
 
 最大損失の係数 $1/9$ は第13・15巡に先例がある。今回の[道と遠端を持つ構成](../lean/edge-loss/EdgeLoss/Tight.lean)で新たに比較できるのは、削除前の厳密値と、指定した辺の削除後に失う数の上下界である。全グラフの最大値の係数を決定したという読み方はできない。
 

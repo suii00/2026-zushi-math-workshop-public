@@ -40,20 +40,21 @@ theorem compare_roundings {n k j : ℕ} (hl : 0 ≤ L n)
   unfold rounding ceilingOffset
   linarith
 
-theorem tail_bits :
-    ∀ᶠ n : ℕ in atTop, ∀ k j : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
-      depthOffset k ≤ -20 - (j:ℝ) →
+theorem tail_bits_at :
+    ∀ᶠ n : ℕ in atTop, ∀ w k j : ℕ, 0 < w → (w:ℝ) ≤ L n / 2 →
+      0 < k → k ≤ w → 2*(w-1) < 3*k + 2*(buffer w/2) →
+      depthOffset w ≤ -20 - (j:ℝ) →
       0 < ED 1 n ∧ 0 < ED k n ∧
       logb 2 ((ED k n : ℝ) / ED 1 n) ≤ (1/4 - (j:ℝ))*n + (1 + 58*D n^2) := by
-  filter_upwards [uniform_phase,uniform_bounds,class_bits,scales,eventually_ge_atTop 100]
+  filter_upwards [uniform_phase,uniform_bounds_at,class_bits,scales,eventually_ge_atTop 100]
     with n hp hu hi hs hn
-  intro k j hk hl ha
+  intro w k j hw hl hk hkw hscale ha
   have hn' : (100:ℝ) ≤ n := by exact_mod_cast hn
   obtain ⟨h₁,h⟩ := hp 1 one_pos (by
     push_cast
     nlinarith [hs.2.2.2.1,sq_nonneg (L n-2)])
   norm_num [parityShift,parityCost] at h
-  obtain ⟨h₂,_,h'⟩ := hu k hk hl
+  obtain ⟨h₂,_,h'⟩ := hu w k hw hl hk hkw hscale
   have hh := compare_roundings hs.2.1 ha
   refine ⟨h₁,h₂,?_⟩
   have hb := hi.1
@@ -63,7 +64,17 @@ theorem tail_bits :
   field_simp at h h' hh
   linarith only [h,h',mul_le_mul_of_nonneg_right hh hn₀.le]
 
-private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) : depthOffset k ≤ 42 - (k:ℝ) := by
+theorem tail_bits :
+    ∀ᶠ n : ℕ in atTop, ∀ k j : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
+      depthOffset k ≤ -20 - (j:ℝ) →
+      0 < ED 1 n ∧ 0 < ED k n ∧
+      logb 2 ((ED k n : ℝ) / ED 1 n) ≤ (1/4 - (j:ℝ))*n + (1 + 58*D n^2) := by
+  filter_upwards [tail_bits_at] with n h
+  intro k j hk hl
+  exact h k k j hk hl hk le_rfl (by omega)
+
+private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) :
+    depthOffset k ≤ 42 - (k:ℝ) ∧ 4 ≤ buffer k/2 := by
   have hv : (1618:ℝ)/1000 ≤ φ := by nlinarith [one_lt_goldenRatio,goldenRatio_sq]
   have hk : (0:ℝ) < k := by exact_mod_cast (by omega : 0 < k)
   have hb : buffer k ≤ 9 := by
@@ -91,23 +102,46 @@ private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) : depthOffse
     exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hv _)
   have hu := Nat.cast_le (α := ℝ) |>.mpr hb
   push_cast at hu
+  refine ⟨?_,by omega⟩
   unfold depthOffset
   linarith
 
-theorem tail_rate {k j : ℕ} (hk : 0 < k) (ha : depthOffset k ≤ -20 - (j:ℝ))
+theorem tail_rate_at {w k j : ℕ} (hw : 0 < w) (hkw : k ≤ w)
+    (hscale : 2*(w-1) < 3*k + 2*(buffer w/2)) (hk : 0 < k) (ha : depthOffset w ≤ -20 - (j:ℝ))
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ ((1/4 - (j:ℝ) + ε) * n) := by
   have hl : Tendsto L atTop atTop :=
     (tendsto_logb_atTop one_lt_goldenRatio).comp tendsto_natCast_atTop_atTop
-  filter_upwards [tail_bits,hl.eventually (eventually_ge_atTop (2*(k:ℝ))),
+  filter_upwards [tail_bits_at,hl.eventually (eventually_ge_atTop (2*(w:ℝ))),
     (sharp_error.add upper_error).eventually (gt_mem_nhds (by simpa using hε : (0:ℝ)+0 < ε)),
     eventually_gt_atTop 0] with n h hn he hp
-  obtain ⟨h₁,h₂,h₃⟩ := h k j hk (by linarith) ha
+  obtain ⟨h₁,h₂,h₃⟩ := h w k j hw (by linarith) hk hkw hscale ha
   refine ⟨h₁,(logb_le_iff_le_rpow (by norm_num) (by positivity)).mp ?_⟩
   change (1 + 10*D n^2)/n + 48*D n^2/n < ε at he
   field_simp at he
   linarith
+
+theorem tail_rate {k j : ℕ} (hk : 0 < k) (ha : depthOffset k ≤ -20 - (j:ℝ))
+    {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧
+      (ED k n : ℝ) / ED 1 n ≤ 2 ^ ((1/4 - (j:ℝ) + ε) * n) :=
+  tail_rate_at hk le_rfl (by omega) hk ha hε
+
+/-- Using both plays and four disjoint pairs of layers, the same
+exponents hold already at 39 and 40. -/
+theorem conditional_paired :
+    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧
+      (ED 39 n : ℝ) / ED 1 n ≤ 2 ^ (-(n:ℝ)/2) ∧
+      (ED 40 n : ℝ) / ED 1 n ≤ 2 ^ (-3*(n:ℝ)/2) := by
+  obtain ⟨h₁,g₁⟩ := small_offset 63 le_rfl (by decide)
+  obtain ⟨h₂,g₂⟩ := small_offset 64 (by decide) le_rfl
+  have a := tail_rate_at (w := 63) (k := 39) (j := 1) (by decide) (by decide)
+    (by omega) (by decide) (by norm_num at h₁ ⊢; exact h₁) (show (0:ℝ) < 1/4 by norm_num)
+  have b := tail_rate_at (w := 64) (k := 40) (j := 2) (by decide) (by decide)
+    (by omega) (by decide) (by norm_num at h₂ ⊢; exact h₂) (show (0:ℝ) < 1/4 by norm_num)
+  filter_upwards [a,b] with n ha hb
+  refine ⟨ha.1,ha.2.trans_eq ?_,hb.2.trans_eq ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
 /-- Among classes with at least one losing deletion, all but an
 exponentially small fraction lose at most 62 pegs on *every*
@@ -117,12 +151,13 @@ theorem conditional_tail :
       (ED 63 n : ℝ) / ED 1 n ≤ 2 ^ (-(n:ℝ)/2) ∧
       (ED 64 n : ℝ) / ED 1 n ≤ 2 ^ (-3*(n:ℝ)/2) := by
   have a := tail_rate (k := 63) (j := 1) (by decide)
-    (by have h := small_offset 63 le_rfl (by decide); norm_num at h ⊢; exact h) (show (0:ℝ) < 1/4 by norm_num)
+    (by have h := (small_offset 63 le_rfl (by decide)).1; norm_num at h ⊢; exact h) (show (0:ℝ) < 1/4 by norm_num)
   have b := tail_rate (k := 64) (j := 2) (by decide)
-    (by have h := small_offset 64 (by decide) le_rfl; norm_num at h ⊢; exact h) (show (0:ℝ) < 1/4 by norm_num)
+    (by have h := (small_offset 64 (by decide) le_rfl).1; norm_num at h ⊢; exact h) (show (0:ℝ) < 1/4 by norm_num)
   filter_upwards [a,b] with n ha hb
   refine ⟨ha.1,ha.2.trans_eq ?_,hb.2.trans_eq ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
+#print axioms conditional_paired
 #print axioms tail_bits
 #print axioms conditional_tail
 end EdgeLoss
