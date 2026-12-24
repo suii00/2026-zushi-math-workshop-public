@@ -20,6 +20,15 @@ lake env lean Audit.lean
 lake env leanchecker --verbose Workshop17
 ```
 
+GitHub Actions の Linux 環境では、大きな証明項の検査時にスタックを広く取るため、最後のコマンドを次のように実行する。Lean 4.36.0 に同梱された同じ検査器を使い、全モジュールを対象とする。
+
+```sh
+(
+  ulimit -s 65536
+  LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose Workshop17
+)
+```
+
 [Audit.lean](Audit.lean) で主要52定理の依存公理を表示する。[記録](audit.log)の公理は `propext`、`Classical.choice`、`Quot.sound` の部分集合。独自公理や未証明項は使っていない。最後のコマンドはビルド済みの各モジュールの宣言を、インポート後の環境に対して Lean カーネルで再検査する。同じカーネルを使うので、別実装による独立検証とは区別する。
 
 ## 03　Global Fibonacci Nim

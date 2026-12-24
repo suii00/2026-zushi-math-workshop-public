@@ -56,11 +56,17 @@ jobs:
           lint: 'false'
           use-github-cache: 'false'
           use-mathlib-cache: 'false'
-      - name: Check the axiom report and replay round 17 proofs
+      - name: Check the round 17 axiom report
         working-directory: lean/round17
+        run: lake env lean -s65536 Audit.lean | diff -u audit.log -
+      - name: Replay all round 17 proofs
+        working-directory: lean/round17
+        env:
+          LEAN_NUM_THREADS: '2'
         run: |
-          lake env lean Audit.lean | diff -u audit.log -
-          lake env leanchecker --verbose Workshop17
+          # Give both the main thread and Lean workers room for large proof terms.
+          ulimit -s 65536
+          lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose Workshop17
       - name: Verify problem 10 and compare the report without the platform header
         run: |
           cd output/open-math-os/problem10
