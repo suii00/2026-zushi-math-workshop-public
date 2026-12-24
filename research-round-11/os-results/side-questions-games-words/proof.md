@@ -58,7 +58,7 @@ $$
 
 Equivalently, start with $K_{2,3}$, with parts $\{0,1\}$ and $\{3,4,5\}$, add edge $35$, and attach leaf $2$ to $4$. The graph is connected.
 
-Let $\Delta=\Delta(G)$ be Horrocks's **graph complex** (Definition 13, p. 7): its maximal faces are the eight edges. Thus a legal move removes a positive total number of tokens either from one vertex or from the two endpoints of one edge, with arbitrary amounts removed from those one or two heaps. This is exactly Ehrenborg–Steingrímsson's simplicial Nim on a finite complex; it is not the clique complex, so the graph triangles $035$ and $135$ are not playable faces.
+Let $\Delta=\Delta(G)$ be Horrocks's **graph complex** (Definition 13, p. 6): its maximal faces are the eight edges. Thus a legal move removes a positive total number of tokens either from one vertex or from the two endpoints of one edge, with arbitrary amounts removed from those one or two heaps. This is exactly Ehrenborg–Steingrímsson's simplicial Nim on a finite complex; it is not the clique complex, so the graph triangles $035$ and $135$ are not playable faces.
 
 Write $\mathbf1=(1,1,1,1,1,1)$ and $r=(1,1,1,1,0,1)$.
 
