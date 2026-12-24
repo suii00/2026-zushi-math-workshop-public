@@ -36,10 +36,10 @@ $$
 
 Q の最適手順の最初の跳躍で使う二駒を考える。二つは隣接しているので、終局で少なくとも一方の場所が空く。そこを接続点に選び、最初の着地先を道の最後の穴に変更する。Q の中には元の手順と同じ二つの穴が生じ、以降の手順を再現できる。接続点は最後に空くため、道に一つ余分に残せる。Q には一手以上指せる最適手順が必要で、用いる密な盤では `core_first` がこれを保証する。
 
-[SharpOdd.lean](EdgeLoss/SharpOdd.lean) は、辺を消した後の重みの見積もりも改善する。最初の穴が枝の根だと初期値が大きくなるが、そこへの最初の着地で増加分を失う。道に半数の駒が残れば隣接する二点ずつの各組に一駒残り、失う道の重みは $\varphi$ 未満。半数より少なければ、一駒の不足で道の重みの全額を補える。これで $n=N+6m+3+\ell$ のとき
+[SharpOdd.lean](EdgeLoss/SharpOdd.lean) は、辺を消した後の重みの見積もりも改善する。最初の穴が枝の根なら重みが 1 増えるが、そこへの最初の着地で少なくとも 2 減る。穴が道や Q にある場合も、二つの分岐点と中央と枝が全て占有されたままでは終局になれない。そこを初めて崩す手で少なくとも 1 減る。残りの穴の位置では初期値自体が少なくとも 1 小さい。このため手順全体で使える定数を 7 から 6 に下げられる。道に半数の駒が残れば隣接する二点ずつの各組に一駒残り、失う道の重みは $\varphi$ 未満。半数より少なければ、一駒の不足で道の重みの全額を補える。これで $n=N+6m+3+\ell$ のとき
 
 $$
-2m\ge 3k+3,\qquad N\varphi^{-\ell}+\varphi+1+3k\le 2m
+2m\ge 3k+2,\qquad N\varphi^{-\ell}+\varphi+3k\le 2m
 $$
 
 が損失 k 以上を保証する十分条件になる。元の構成の条件 $2m\ge3k+8$、$\ell+1\ge L+4$ を同じ盤についての必要条件と解釈してはいけない。
@@ -60,7 +60,7 @@ $\binom N2+N=\binom{N+1}2$ なので、接続の自由度だけでほぼ一頂�
 
 ## 実際の頻度に対する下界
 
-[Phase.lean](EdgeLoss/Phase.lean) の `phase_lower` では $2m\ge3k+3$ を固定し、$\varphi^{-a}+\varphi+1+3k\le2m$ となる実数 a を選ぶ。$\ell=2\lceil(L+a)/2\rceil$、$\rho_a(n)=\ell-L-a$ とすると十分大きい n で
+[Phase.lean](EdgeLoss/Phase.lean) の `phase_lower` では $2m\ge3k+2$ を固定し、$\varphi^{-a}+\varphi+3k\le2m$ となる実数 a を選ぶ。$\ell=2\lceil(L+a)/2\rceil$、$\rho_a(n)=\ell-L-a$ とすると十分大きい n で
 
 $$
 R_k(n)\ge -(6m+2)-a-\rho_a(n)-\frac{1+10(\log_2 n)^2}{n}.
@@ -68,31 +68,31 @@ $$
 
 $0\le \rho_a(n)<2$ であり、`rounding_jump` は任意の $\varepsilon>0$ に対して $\rho_a(n)\le\varepsilon$ かつ $\rho_a(n+1)\ge2-\varepsilon$ が無限回起きると示す。$n=\lfloor\varphi^{2j-a}\rfloor$ で偶数への切り上げの境目を挟むからである。
 
-最小の $m=\lceil(3k+3)/2\rceil$ を使うと、`phase_limits` から次を得る。$C_k$ を k が奇数なら $13$、偶数なら $14-\log_\varphi(3-\varphi)$ とする。
+最小の $m=\lceil(3k+2)/2\rceil$ を使うと、`phase_limits` から次を得る。$C_k$ を k が偶数なら $10$、奇数なら $11-\log_\varphi(3-\varphi)$ とする。
 
 $$
 \liminf R_k\ge -9k-C_k-2,\qquad \limsup R_k\ge -9k-C_k.
 $$
 
-例えば $k=1$ なら下極限は $-24$ 以上、上極限は $-22$ 以上（`phase_one`）。**どちらも下界である。** これだけでは上下の極限に差があるとはいえない。異なる盤の族を合わせたときに落差が埋まる可能性が残る。
+例えば $k=1$ なら$h=\log_\varphi(3-\varphi)\simeq0.672$ として下極限は $h-22$ 以上、上極限は $h-20$ 以上（`phase_one`）。**どちらも下界である。** これだけでは上下の極限に差があるとはいえない。異なる盤の族を合わせたときに落差が埋まる可能性が残る。
 
 `lake --fail-level=warning build EdgeLoss.Phase` で前節を含めて検証できる。
 
 ## 最大損失と、損失のある盤での典型的な上限
 
-大きい盤には、**一辺の削除で少なくとも頂点数の約 1/9 を失う例がある。それでも、損失のある盤の中で 67 駒以上を失えるものの割合は指数的に 0 へ行く。**
+**一辺の削除で頂点数の約 1/9 もの駒を失う例を作れる。一方、損失のある盤の中で 63 駒以上の損失が起きうるものの割合は指数的に 0 へ行く。**
 
 $M_n$ を n 頂点で可能な最大損失とする。全て十分大きな n で
 
 $$
 M_n\ge\left\lfloor\frac{n-2L}{9}\right\rfloor,\qquad
-\frac{\mathrm{ED}_{67}(n)}{\mathrm{ED}_1(n)}\le 2^{-n/2},\qquad
-\frac{\mathrm{ED}_{68}(n)}{\mathrm{ED}_1(n)}\le 2^{-3n/2}.
+\frac{\mathrm{ED}_{63}(n)}{\mathrm{ED}_1(n)}\le 2^{-n/2},\qquad
+\frac{\mathrm{ED}_{64}(n)}{\mathrm{ED}_1(n)}\le 2^{-3n/2}.
 $$
 
 最初の式は [UniformLower.lean](EdgeLoss/UniformLower.lean) の `maxLoss_floor`。実際、先ほどの下界は $9k+2L\le n$ を満たす全ての正整数 k で同時に成立し、分子は正である（`uniform_phase`）。二つの偶奇だけに場合分けしてから盤の大きさを選べる。従って $\liminf M_n/n\ge1/9$。以前の $M_n\ge\lfloor n/100\rfloor$ を強める。
 
-後の二式は [LossTail.lean](EdgeLoss/LossTail.lean) の `conditional_tail`。一駒でも損失が起きうる同型類を一つ等確率で選ぶ。そのうち少なくとも $1-2^{-n/2}$ の割合では、**連結性を保つどの辺を消しても**損失は 66 以下になる。削除する辺を無作為に選ぶ必要はない。66 は証明できた上限で、最適値や典型値の予想ではない。十分大きい n の開始点も評価していない。
+後の二式は [LossTail.lean](EdgeLoss/LossTail.lean) の `conditional_tail`。一駒でも損失が起きうる同型類から一様に一つ選ぶ。そのうち少なくとも $1-2^{-n/2}$ の割合では、**連結性を保つどの辺を消しても**損失は 62 以下になる。削除する辺を無作為に選ぶ必要はない。62 は証明できた上限で、最適値や典型値の予想ではない。十分大きい n の開始点も評価していない。
 
 ## 上界で k が効く理由
 
@@ -101,15 +101,15 @@ $$
 1. **少し諦めて浅い部分を守る。** $q=k-1$、$g=\lceil\log_\varphi k\rceil$、$d=s+1-q$ とする。$s\ge k$ なら、深さ d を超える頂点は高々 q 個。超える点があれば深さ 2 から d まで一つずつ頂点を使うからである。最大独立集合の深さ d 以下の部分 I を守れば $F(H)\ge\alpha(H)-q$ で、削除前にも $F(G)\le\alpha(H)$ だから損失 k は起こらない。
 2. **空白を作る。** I に加えて深さ $d+g$ を超える全ての点 J を占めた状態を作る。駒と穴を交換して逆再生の準備をすると、J は初めから穴である。準備の跳躍は深さ 1 より先を変えず、深さ $d+g$ までを消す手順もこの穴を保つ。必要な予算は $6+5\sum_{x\in T,\,D(x)\le d+g}\varphi^{D(x)}$ で済む。ここで $D(x)$ は深さ。[Freeze.lean](EdgeLoss/Freeze.lean) の `freeze` は中心の次数と集合間の辺、空きと手数の条件を明示する。
 3. **終局まで守れる。** J の初期重みは高々 $q\varphi^{-(d+g+1)}$ で、$\varphi^{-(d+1)}$ 未満である。手を進めても増えず、深さ $d+1$ にも入れない。I は独立であり、この側の駒を使う最初の一手が存在しない。[Gap.lean](EdgeLoss/Gap.lean) の `gap_weight` が、I に触れず合法手が尽きるまで続けられることを示す。
-4. **深さを数える。** [Window.lean](EdgeLoss/Window.lean) の `window` は、予算中の和を $u\varphi+(q+\varphi^2)\varphi^{d+g}$ で抑える。深さを昇順に並べると第 i 項は $i+2$ 以下（0 始まり）で、さらに $d+g$ を超えない。幾何級数の後に残る同じ深さの点は q 個以下として評価する。
+4. **深さを数える。** [Window.lean](EdgeLoss/Window.lean) の `window` は、予算中の和を $u\varphi+((q-g)_++\varphi^2)\varphi^{d+g}$ で抑える。深さを昇順に並べると第 i 項は $i+2$ 以下（0 始まり）で、さらに $d+g$ を超えない。深さ $d+g$ までの幾何級数の後に残る項数は $(q-g)_+=\max(q-g,0)$ 以下。
 
 この議論は、二つの大集合間に辺がなくなる例外を除き、$s+u\le 2L$ のときに使う。元の全域消去の議論から $s\ge L-\log_\varphi 100000-3$ なので、$k\le L/2$ なら十分大きな n で $s\ge k$。予算を超えるためには
 
 $$
-n\le 100000(q+\varphi^2)\varphi^{s+2-k+g}
+n\le 51000((q-g)_++\varphi^2)\varphi^{s+2-k+g}
 $$
 
-が必要となる。$A_k=\log_\varphi 100000+\log_\varphi(q+\varphi^2)+2+g-k$ と置くと、$s\ge\lceil L-A_k\rceil$ である。$u\ge1$ も使える。
+が必要となる。ここで [Cost.lean](EdgeLoss/Cost.lean) の `deep_weight_tight` は、予算 $\lfloor n/10000\rfloor$ と係数 5 に由来する 50000 に、深さ 1 と丸めの費用を吸収する余裕を持たせた。$A_k=\log_\varphi 51000+\log_\varphi((q-g)_++\varphi^2)+2+g-k$ と置くと、$s\ge\lceil L-A_k\rceil$ である。$u\ge1$ も使える。
 
 [Offset.lean](EdgeLoss/Offset.lean) の `loss_window` は、外側が多い場合も含めて $s+3u/4\ge\lceil L-A_k\rceil+3/4$ に相当する記述を得る。$|T|>2L$ なら低次数点 $\lfloor2L\rfloor$ 個を選ぶだけで足りる。[ThinCount.lean](EdgeLoss/ThinCount.lean) の `thin_explicit` は、例外も含むこの同型類の数え上げで分母との階乗の比を残す。誤差は $48(\log_2 n)^2$ ビット以内で済む。
 
@@ -118,7 +118,7 @@ $$
 [Uniform.lean](EdgeLoss/Uniform.lean) の `uniform_bounds` は、十分大きい n、全ての整数 $1\le k\le L/2$ で同時に
 
 $$
--9k-16-\frac{1+10(\log_2 n)^2}{n}\le
+-9k-13-\frac{1+10(\log_2 n)^2}{n}\le
 R_k(n)\le L-\lceil L-A_k\rceil-\frac34+\frac{48(\log_2 n)^2}{n}
 $$
 
@@ -128,14 +128,14 @@ $$
 \liminf R_k\le A_k-7/4,\qquad \limsup R_k\le A_k-3/4.
 $$
 
-下極限では $L-A_k$ が整数をわずかに超える n を選んだ。下界の偶数への丸めとこの整数への丸めは同じ L を含む。$v=2\lceil(L+2)/2\rceil$ とすると $L>v-4$。整数 $j\ge0$ に対し $A_k\le-22-j$ なら $\lceil L-A_k\rceil\ge v+19+j$ となる。一方で $k=1$ の下界は誤差を除いて $-22-\rho_2=L-v-20$。二つを引くと
+下極限では $L-A_k$ が整数をわずかに超える n を選んだ。下界の偶数への丸めとこの整数への丸めは同じ L を含む。$h=\log_\varphi(3-\varphi)$、$v=2\lceil(L-h)/2\rceil$ とすると $L>v-2$。整数 $j\ge0$ に対し $A_k\le-20-j$ なら $\lceil L-A_k\rceil\ge v+19+j$ となる。一方で $k=1$ の下界は誤差を除いて $h-20-\rho_{-h}=L-v-20$。二つを引くと
 
 $$
 \log_2\frac{\mathrm{ED}_k(n)}{\mathrm{ED}_1(n)}
 \le (1/4-j)n+1+58(\log_2 n)^2.
 $$
 
-$k=67,68$ では $\varphi^{24}\ge100000$、$\varphi^9\ge70$ から $A_k\le44-k$。順に $j=1,2$ を代入し、誤差を $n/4$ で吸収すれば冒頭の割合が出る。丸めを別々に評価すると、この比較の精度は落ちる。
+$k=63,64$ では $8\le g\le9$、$(q-g)_++\varphi^2\le58$、$51000\cdot58\le\varphi^{31}$ から $A_k\le42-k$。順に $j=1,2$ を代入し、誤差を $n/4$ で吸収すれば冒頭の割合が出る。丸めを別々に評価すると、この比較の精度は落ちる。
 
 `lake --fail-level=warning build EdgeLoss.LossTail` で以上の結果をまとめて検証できる。先行研究は[第21巡の比較](../../research-round-21/solitaire/literature.md)に続き、2026年12月25日に `fool's solitaire` と `edge deletion`、`maximum loss`、`density` を組み合わせて再検索した。今回の条件付き頻度、係数の一致する結果は照合範囲で未発見。初出の判定は保留する。
 

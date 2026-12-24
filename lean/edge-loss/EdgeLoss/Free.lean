@@ -126,14 +126,14 @@ private theorem classify {x y z : Node l m Q}
 variable [Fintype Q]
 
 private theorem projected_step (h : Jump (extended l m G A false) p q) :
-    potential (project q) ≤ potential (project p) ∧
+    Progress (project p) (project q) ∧
     (OneHole (project p) → 0 < score (project p).2 →
-      potential (project q) + 1 ≤ potential (project p)) := by
+      potential (project q) + 2 ≤ potential (project p)) := by
   obtain ⟨x,y,z,e,f,hx,hy,hz,hq⟩ := h
   rcases classify e f with ⟨a,_,ha,ha'⟩ | ⟨a,b,i,rfl,rfl,rfl⟩
   · have hj := project_jump (G := G) (c := a) (p := p) (q := q)
       ⟨x,y,z,ha,ha',hx,hy,hz,hq⟩
-    exact ⟨move_nonincrease hj,fun h₀ hs => first_drop h₀ hs hj⟩
+    exact ⟨move_progress hj,fun h₀ hs => first_drop h₀ hs hj⟩
   constructor
   · let s := (p.erase (sp (core a))).erase (sp (path i))
     have hxy := e.ne
@@ -146,8 +146,12 @@ private theorem projected_step (h : Jump (extended l m G A false) p q) :
     have hi : path i ∉ (project s).1 := by simp [project,s]
     have hb : core b ∉ (project s).1 := by simp [project,s,hz]
     rw [hp,hq']
-    simp only [project_sp,potential,sum_insert hn,sum_insert hi,sum_insert hb,weight_core,weight_path]
-    linarith [pow_pos inv_pos_phi i.val]
+    constructor
+    · simp only [project_sp,potential,sum_insert hn,sum_insert hi,sum_insert hb,weight_core,weight_path]
+      linarith [pow_pos inv_pos_phi i.val]
+    intro h
+    left
+    simpa [project_sp,IntactGadget,path,core] using h
   · intro h₀ hs
     have := score_le_holes (project p).2
     unfold OneHole at h₀
@@ -157,14 +161,14 @@ private theorem projected_step (h : Jump (extended l m G A false) p q) :
     exact (hz (mem_filter.mp hb).2).elim
 
 private theorem projected_play (h : ReflTransGen (Jump (extended l m G A false)) p q) :
-    potential (project q) ≤ potential (project p) := by
+    Progress (project p) (project q) := by
   induction h with
-  | refl => exact le_rfl
-  | tail _ step ih => exact (projected_step step).1.trans ih
+  | refl => exact ⟨le_rfl,Or.inl⟩
+  | tail _ step ih => exact ih.trans (projected_step step).1
 
 theorem after_extended {k : ℕ}
-    (hm : 3*k+3 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l) (hc : G.Connected)
-    (hln : Fintype.card Q * (φ⁻¹)^l + φ + 1 + 3*k ≤ (2:ℝ)*m) (hA : A.Nonempty) :
+    (hm : 3*k+2 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l) (hc : G.Connected)
+    (hln : Fintype.card Q * (φ⁻¹)^l + φ + 3*k ≤ (2:ℝ)*m) (hA : A.Nonempty) :
     F (extended l m G A false) + k ≤ 4*m + l/2 + 1 + G.indepNum := by
   have hk : k ≤ 4*m + l/2 + 1 + G.indepNum := by omega
   rw [← Nat.le_sub_iff_add_le hk]
@@ -186,7 +190,7 @@ theorem after_extended {k : ℕ}
   intro hs
   rcases play.cases_head with eq | ⟨U,hjump,hrest⟩
   · exact Or.inl (congrArg project eq)
-  exact Or.inr ((add_le_add_left (projected_play hrest) 1).trans
+  exact Or.inr ((add_le_add_left (projected_play hrest).1 2).trans
     ((projected_step hjump).2 (project_start x) hs))
 
 omit [Fintype Q] in
@@ -219,8 +223,8 @@ end Gadget
 /-- The distinguished point c and the independent set I are chosen once
 for G. Every subset of the remaining vertices may also be attached. -/
 theorem free_loss {Q : Type} [Fintype Q] {G : SimpleGraph Q} {k m l : ℕ}
-    (_hk : 0 < k) (hm : 3*k+3 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l)
-    (hln : Fintype.card Q * (φ⁻¹)^l + φ + 1 + 3*k ≤ (2:ℝ)*m)
+    (_hk : 0 < k) (hm : 3*k+2 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l)
+    (hln : Fintype.card Q * (φ⁻¹)^l + φ + 3*k ≤ (2:ℝ)*m)
     (hc : G.Connected) (hG : F G = G.indepNum)
     (h₀ : ∀ y : Q, ¬ G.IsIndepSet (↑(univ.erase y) : Set Q)) :
     ∃ (c : Q) (I : Finset Q), I.card = G.indepNum ∧ G.IsIndepSet ↑I ∧ c ∉ I ∧

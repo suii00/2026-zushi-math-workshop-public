@@ -9,7 +9,7 @@ public import EdgeLoss.FreeCount
 ## 問題13　頂点数に応じて奇数長の道を選んだときの下界
 
 `L n + a` を直上の偶数（すでに偶数ならそのまま）に丸める。
-係数 a は `φ^(-a) + φ + 1 + 3*k ≤ 2*m` を満たす任意の実数。
+係数 a は `φ^(-a) + φ + 3*k ≤ 2*m` を満たす任意の実数。
 下界に現れる二進対数の正規化後の丸め誤差は、隣り合う盤の大きさで
 ほぼ 0 からほぼ 2 まで跳ぶ。このことだけでは実際の割合の振動は言えない。
 -/
@@ -135,15 +135,15 @@ theorem remainder_free : ∀ᶠ n : ℕ in atTop, ∀ (k N : ℕ), 1 ≤ N → N
   nlinarith only [h, hr, hN', sq_nonneg ((n:ℝ) - ((N+1:ℕ):ℝ))]
 
 variable {k m : ℕ} {a : ℝ}
-  (hk : 0 < k) (hm : 3*k+3 ≤ 2*m)
-  (ha : φ^(-a) + φ + 1 + 3*k ≤ (2:ℝ)*m)
+  (hk : 0 < k) (hm : 3*k+2 ≤ 2*m)
+  (ha : φ^(-a) + φ + 3*k ≤ (2:ℝ)*m)
 
 /-- A fixed shift works simultaneously for every admissible pair
 of branch count and loss. The margin of 12 accommodates the rounding
-of 3k+3 to an even number when 9k+2L ≤ n. -/
+of 3k+2 to an even number when 9k+2L ≤ n. -/
 theorem phase_range (a : ℝ) :
-    ∀ᶠ n : ℕ in atTop, ∀ k m : ℕ, 0 < k → 3*k+3 ≤ 2*m →
-      φ^(-a) + φ + 1 + 3*k ≤ (2:ℝ)*m → 6*(m:ℝ) + 2*L n ≤ n+12 →
+    ∀ᶠ n : ℕ in atTop, ∀ k m : ℕ, 0 < k → 3*k+2 ≤ 2*m →
+      φ^(-a) + φ + 3*k ≤ (2:ℝ)*m → 6*(m:ℝ) + 2*L n ≤ n+12 →
       0 < ED k n ∧
       -(6*(m:ℝ)+2) - a - rounding a n - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
   obtain ⟨N₀,hN₀⟩ := eventually_atTop.mp (many_good.and typical_core)
@@ -248,9 +248,9 @@ theorem phase_frequently {ε : ℝ} (hε : 0 < ε) :
 
 /-- Cost beyond 9k for the rounded construction at a favorable phase. -/
 def parityCost (k : ℕ) : ℝ :=
-  if Odd k then 13 else 14 - logb φ (3 - φ)
+  if Even k then 10 else 11 - logb φ (3 - φ)
 
-private lemma odd_slack : φ ^ (-(2:ℝ)) = 2 - φ := by
+private lemma even_slack : φ ^ (-(2:ℝ)) = 2 - φ := by
   rw [rpow_neg goldenRatio_pos.le, rpow_two, goldenRatio_sq]
   have hp : 0 < φ + 1 := by linarith [goldenRatio_pos]
   rw [inv_eq_one_div, div_eq_iff hp.ne']
@@ -258,23 +258,23 @@ private lemma odd_slack : φ ^ (-(2:ℝ)) = 2 - φ := by
 
 /-- The shift realizing equality in the slack constraint. -/
 def parityShift (k : ℕ) : ℝ :=
-  if Odd k then 2 else -logb φ (3-φ)
+  if Even k then 2 else -logb φ (3-φ)
 
 theorem parity_parameters (k : ℕ) :
-    let b := (3*k+4)/2
-    φ^(-parityShift k) + φ + 1 + 3*k ≤ (2:ℝ)*b ∧
+    let b := (3*k+3)/2
+    φ^(-parityShift k) + φ + 3*k ≤ (2:ℝ)*b ∧
       6*(b:ℝ) + 2 + parityShift k = 9*(k:ℝ) + parityCost k := by
-  let b := (3*k+4)/2
-  by_cases h : Odd k
-  · have ho := Nat.odd_iff.mp h
+  let b := (3*k+3)/2
+  by_cases h : Even k
+  · have ho := Nat.even_iff.mp h
+    have he : (2:ℝ)*b = 3*(k:ℝ)+2 := by
+      exact_mod_cast (show 2*b = 3*k+2 by unfold b; omega)
+    change _ ≤ (2:ℝ)*b ∧ 6*(b:ℝ) + 2 + _ = _
+    rw [parityShift, parityCost, ite_eq_left h, ite_eq_left h, even_slack]
+    constructor <;> linarith
+  · have ho := mt Nat.even_iff.mpr h
     have he : (2:ℝ)*b = 3*(k:ℝ)+3 := by
       exact_mod_cast (show 2*b = 3*k+3 by unfold b; omega)
-    change _ ≤ (2:ℝ)*b ∧ 6*(b:ℝ) + 2 + _ = _
-    rw [parityShift, parityCost, ite_eq_left h, ite_eq_left h, odd_slack]
-    constructor <;> linarith
-  · have ho := mt Nat.odd_iff.mpr h
-    have he : (2:ℝ)*b = 3*(k:ℝ)+4 := by
-      exact_mod_cast (show 2*b = 3*k+4 by unfold b; omega)
     change _ ≤ (2:ℝ)*b ∧ 6*(b:ℝ) + 2 + _ = _
     rw [parityShift, parityCost, ite_eq_right h, ite_eq_right h, neg_neg,
       rpow_logb goldenRatio_pos one_lt_goldenRatio.ne' (by linarith [goldenRatio_lt_two])]
@@ -286,8 +286,8 @@ bound, then take equality in the slack constraint. -/
 theorem phase_parity {ε : ℝ} (hε : 0 < ε) :
     (∀ᶠ n : ℕ in atTop, -(9*(k:ℝ) + parityCost k) - 2 - ε ≤ remainder k n) ∧
     (∃ᶠ n : ℕ in atTop, -(9*(k:ℝ) + parityCost k) - ε ≤ remainder k n) := by
-  let b := (3*k+4)/2
-  have hb : 3*k+3 ≤ 2*b := by unfold b; omega
+  let b := (3*k+3)/2
+  have hb : 3*k+2 ≤ 2*b := by unfold b; omega
   obtain ⟨ht, he⟩ := parity_parameters k
   rw [← he]
   constructor
@@ -321,9 +321,10 @@ theorem phase_limits :
     exact sub_le_iff_le_add.mp (le_limsup_of_frequently_le (phase_parity hk hε).2 hb)
 
 theorem phase_one :
-    -24 ≤ liminf (remainder 1) atTop ∧ -22 ≤ limsup (remainder 1) atTop := by
+    logb φ (3-φ) - 22 ≤ liminf (remainder 1) atTop ∧
+    logb φ (3-φ) - 20 ≤ limsup (remainder 1) atTop := by
   have h := phase_limits (k := 1) one_pos
-  norm_num [parityCost, odd_one] at h
+  norm_num [parityCost] at h
   constructor <;> linarith
 
 #print axioms phase_limits

@@ -21,7 +21,7 @@ open scoped goldenRatio Topology
 theorem uniform_bounds :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
       0 < ED k n ∧
-      -(9*(k:ℝ)+16) - (1 + 10*D n^2)/n ≤ remainder k n ∧
+      -(9*(k:ℝ)+13) - (1 + 10*D n^2)/n ≤ remainder k n ∧
       remainder k n ≤ ceilingOffset k n + 48*D n^2/n := by
   filter_upwards [uniform_lower, loss_window, thin_explicit, class_bits, eventually_gt_atTop 0]
     with n hl hw hc hi hn
@@ -95,12 +95,14 @@ theorem upper_limits {k : ℕ} (hk : 0 < k) :
 
 /-- The additive term beyond −k grows at most logarithmically. -/
 theorem smooth_bound {k : ℕ} (hk : 0 < k) :
-    depthOffset k - 3/4 ≤ logb φ 100000 + 17/4 + 2*L k - k := by
+    depthOffset k - 3/4 ≤ logb φ 51000 + 17/4 + 2*L k - k := by
   have hp : (1:ℝ) ≤ k := by exact_mod_cast hk
   have hk' : (((k-1:ℕ):ℝ) + φ^2) ≤ (k:ℝ)*φ^2 := by
     rw [Nat.cast_sub hk,Nat.cast_one,goldenRatio_sq]
     nlinarith [goldenRatio_pos]
-  have h := logb_le_logb_of_le one_lt_goldenRatio (by positivity) hk'
+  have h' : ((k-1-buffer k:ℕ):ℝ) + φ^2 ≤ (k:ℝ)*φ^2 :=
+    (add_le_add_left (Nat.cast_le.mpr (Nat.sub_le (k-1) (buffer k))) _).trans hk'
+  have h := logb_le_logb_of_le one_lt_goldenRatio (by positivity) h'
   rw [logb_mul (by positivity) (by positivity),logb_pow,
     logb_self_eq_one one_lt_goldenRatio] at h
   have hb := (buffer_bound hk).2

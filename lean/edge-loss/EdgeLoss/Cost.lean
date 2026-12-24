@@ -61,22 +61,31 @@ theorem depth_sum_bound {s : ℕ} {d : ℕ → ℕ} (hd : ∀ i < s, d i ≤ i +
     linarith [goldenRatio_pow_sub_goldenRatio_pow (s + 2)]
 
 /-- 予算 `b = ⌊⌊n/100⌋/100⌋` の丸めと深さ1の全費用を吸収する。 -/
-theorem deep_weight :
+theorem deep_weight_tight :
     ∀ᶠ n : ℕ in atTop, ∀ (s u : ℕ) (w : ℝ),
       (s : ℝ) + u ≤ 2 * logb φ n →
       ((n / 100 / 100 : ℕ) : ℝ) < 6 + 5 * ((u : ℝ) * φ + w) →
-      (n : ℝ) ≤ 100000 * w := by
+      (n : ℝ) ≤ 51000 * w := by
   have small := (isLittleO_logb_id_atTop (b := φ)).def
-    (show (0 : ℝ) < 1 / 800000 by norm_num)
+    (show (0 : ℝ) < 1 / 80000000 by norm_num)
   filter_upwards [tendsto_natCast_atTop_atTop.eventually small,
-    eventually_ge_atTop 280000] with n hlog hn
+    eventually_ge_atTop 28000000] with n hlog hn
   rw [id_eq, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)] at hlog
-  have hsize : (280000 : ℝ) ≤ n := by exact_mod_cast hn
+  have hsize : (28000000 : ℝ) ≤ n := by exact_mod_cast hn
   have hfloor : (n : ℝ) ≤ 10000 * ((n / 100 / 100 : ℕ) : ℝ) + 10000 := by
     exact_mod_cast (show n ≤ 10000 * (n / 100 / 100) + 10000 by omega)
   intro s u w ht hfail
   have hu := mul_le_mul_of_nonneg_left goldenRatio_lt_two.le (Nat.cast_nonneg (α := ℝ) u)
   linarith [le_abs_self (logb φ n), Nat.cast_nonneg (α := ℝ) s]
+
+theorem deep_weight :
+    ∀ᶠ n : ℕ in atTop, ∀ (s u : ℕ) (w : ℝ),
+      (s : ℝ) + u ≤ 2 * logb φ n →
+      ((n / 100 / 100 : ℕ) : ℝ) < 6 + 5 * ((u : ℝ) * φ + w) →
+      (n : ℝ) ≤ 100000 * w := by
+  filter_upwards [deep_weight_tight, eventually_gt_atTop 0] with n h hn
+  intro s u w ht hf
+  linarith [h s u w ht hf,Nat.cast_pos (α := ℝ) |>.mpr hn]
 
 theorem deep_bound :
     ∀ᶠ n : ℕ in atTop, ∀ (s u : ℕ) (d : ℕ → ℕ),

@@ -23,7 +23,7 @@ private lemma shallow_estimate (D : Fin n → ℕ) (S : Finset (Fin n))
     (hd : 1 ≤ d) (hs : S.card + 1 = d+k) :
     (S.filter (fun x => d < D x)).card ≤ k ∧
     ∑ x ∈ S.filter (fun x => D x ≤ d+g), φ ^ D x ≤
-      ((k:ℝ) + φ^2) * φ ^ (d+g) := by
+      (((k-g:ℕ):ℝ) + φ^2) * φ ^ (d+g) := by
   let A := S.filter (fun x => D x ≤ d)
   let B := S.filter (fun x => d < D x)
   have he : A.card + B.card = S.card := by
@@ -61,8 +61,8 @@ private lemma shallow_estimate (D : Fin n → ℕ) (S : Finset (Fin n))
   rw [hf']
   by_cases hz : d+g ≤ C.card+1
   · refine (Cost.depth_sum_max_bound hf hmax (by omega) hz).trans ?_
-    gcongr
-    omega
+    have hu : C.card + 1 - (d+g) ≤ k-g := by omega
+    exact mul_le_mul_of_nonneg_right (add_le_add_left (Nat.cast_le.mpr hu) _) (by positivity)
   apply (Cost.depth_sum_bound hf).trans
   have hl : φ ^ (C.card+3) ≤ φ ^ (2+(d+g)) :=
     pow_le_pow_right₀ one_lt_goldenRatio.le (by omega)
@@ -74,7 +74,7 @@ theorem window (hc : H.Connected) (ht : T.card < n) (hd : 1 ≤ d)
     (hu : s+u = T.card) (hk : s+1 = d+k) :
     (T.filter (fun x => d < depth H T x)).card ≤ k ∧
     ∑ x ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T x ≤
-      (u:ℝ)*φ + ((k:ℝ) + φ^2) * φ ^ (d+g) := by
+      (u:ℝ)*φ + (((k-g:ℕ):ℝ) + φ^2) * φ ^ (d+g) := by
   let D := depth H T
   let S := T.filter (fun x => 2 ≤ D x)
   let U := T.filter (fun x => ¬ 2 ≤ D x)

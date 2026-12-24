@@ -51,8 +51,8 @@ private theorem attachment_choices {N b : ℕ} {I : Finset (Fin N)} {c : Fin N}
 
 /-- Varying the attachment set recovers all but logarithmically many
 bits of an entire row of potential edges. -/
-theorem lower_free (k n m l N : ℕ) (hk : 0 < k) (hm : 3*k+3 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l)
-    (hln : (N:ℝ) * (φ⁻¹)^l + φ + 1 + 3*k ≤ (2:ℝ)*m) (he : n = 6*m + 3 + l + N) (hN : 3 ≤ N)
+theorem lower_free (k n m l N : ℕ) (hk : 0 < k) (hm : 3*k+2 ≤ 2*m) (hl : Even l) (hp : 2 ≤ l)
+    (hln : (N:ℝ) * (φ⁻¹)^l + φ + 3*k ≤ (2:ℝ)*m) (he : n = 6*m + 3 + l + N) (hN : 3 ≤ N)
     (hcore : ∀ q : Core N, q.val.Connected ∧ F q.val = q.val.indepNum) :
     Nat.card (Good N) * 2^(N - (⌊5*D N⌋₊+1)) ≤ ED k n * n.factorial := by
   let b := N - (⌊5*D N⌋₊+1)

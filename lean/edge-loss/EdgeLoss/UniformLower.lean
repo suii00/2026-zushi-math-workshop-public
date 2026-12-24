@@ -24,14 +24,14 @@ theorem uniform_phase :
         (1 + 10*D n^2)/n ≤ remainder k n := by
   filter_upwards [phase_range 2, phase_range (-logb φ (3-φ))] with n ho he
   intro k hk hr
-  let b := (3*k+4)/2
-  have hb : 3*k+3 ≤ 2*b := by unfold b; omega
+  let b := (3*k+3)/2
+  have hb : 3*k+2 ≤ 2*b := by unfold b; omega
   have hb' : 6*(b:ℝ) ≤ 9*(k:ℝ)+12 := by
     exact_mod_cast (show 6*b ≤ 9*k+12 by unfold b; omega)
   have room : 6*(b:ℝ)+2*L n ≤ n+12 := by linarith
   obtain ⟨ha,hcost⟩ := parity_parameters k
   rw [← hcost,neg_add,← sub_eq_add_neg]
-  by_cases h : Odd k
+  by_cases h : Even k
   · rw [parityShift, ite_eq_left h] at ha ⊢
     exact ho k b hk hb ha room
   · rw [parityShift, ite_eq_right h] at ha ⊢
@@ -57,13 +57,13 @@ theorem uniform_parity :
 /-- A simpler bound for all positive thresholds up to the golden logarithm. -/
 theorem uniform_lower :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n →
-      0 < ED k n ∧ -(9*(k:ℝ)+16) - (1+10*D n^2)/n ≤ remainder k n := by
+      0 < ED k n ∧ -(9*(k:ℝ)+13) - (1+10*D n^2)/n ≤ remainder k n := by
   filter_upwards [uniform_parity, scales, eventually_ge_atTop 121] with n h hs hn
   intro k hk hl
   have hn' : (121:ℝ) ≤ n := by exact_mod_cast hn
   have hr : 9*(k:ℝ)+2*L n ≤ n := by
     nlinarith [hs.2.2.2.1, sq_nonneg (L n - 11)]
-  have hc : parityCost k ≤ 14 := by
+  have hc : parityCost k ≤ 11 := by
     unfold parityCost
     split
     · norm_num

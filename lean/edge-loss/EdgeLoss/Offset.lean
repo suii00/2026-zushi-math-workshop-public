@@ -21,7 +21,7 @@ noncomputable section
 def buffer (k : ℕ) := ⌈L k⌉₊
 
 def depthOffset (k : ℕ) : ℝ :=
-  logb φ 100000 + logb φ (((k-1:ℕ):ℝ) + φ^2) + 2 + buffer k - k
+  logb φ 51000 + logb φ (((k-1-buffer k:ℕ):ℝ) + φ^2) + 2 + buffer k - k
 
 /-- The shallow part contains at least one vertex, costing another
 3/4 bit per core vertex in the exterior code. -/
@@ -40,9 +40,9 @@ theorem buffer_bound {k : ℕ} (hk : 0 < k) :
 
 theorem ceiling_bounds {k n : ℕ} (hk : 0 < k) (hl : (k:ℝ) ≤ L n / 2) :
     -L n / 2 ≤ ceilingOffset k n ∧ ceilingOffset k n ≤ depthOffset k - 3/4 := by
-  have ha : 0 ≤ logb φ (((k-1:ℕ):ℝ) + φ^2) :=
-    logb_nonneg one_lt_goldenRatio (by rw [goldenRatio_sq]; linarith [goldenRatio_pos,Nat.cast_nonneg (α := ℝ) (k-1)])
-  have hb : 0 ≤ logb φ 100000 := logb_nonneg one_lt_goldenRatio (by norm_num)
+  have ha : 0 ≤ logb φ (((k-1-buffer k:ℕ):ℝ) + φ^2) :=
+    logb_nonneg one_lt_goldenRatio (by rw [goldenRatio_sq]; linarith [goldenRatio_pos,Nat.cast_nonneg (α := ℝ) (k-1-buffer k)])
+  have hb : 0 ≤ logb φ 51000 := logb_nonneg one_lt_goldenRatio (by norm_num)
   have hp : (1:ℝ) ≤ k := by exact_mod_cast hk
   unfold ceilingOffset
   refine ⟨?_,by linarith [Nat.le_ceil (L n - depthOffset k)]⟩
@@ -57,7 +57,7 @@ theorem ceiling_bounds {k n : ℕ} (hk : 0 < k) (hl : (k:ℝ) ≤ L n / 2) :
 /-- The exponential price of setting the protected part forces extra
 depth when k is large. -/
 private lemma offset_le {k s n : ℕ} (hn : 0 < n) (hs : k ≤ s+1)
-    (hc : (n:ℝ) ≤ 100000 * ((((k-1:ℕ):ℝ)+φ^2)*φ^((s+2-k)+buffer k))) :
+    (hc : (n:ℝ) ≤ 51000 * ((((k-1-buffer k:ℕ):ℝ)+φ^2)*φ^((s+2-k)+buffer k))) :
     L n - depthOffset k ≤ s := by
   have hp := goldenRatio_pos
   have hh := logb_le_logb_of_le one_lt_goldenRatio (Nat.cast_pos.mpr hn) hc
@@ -87,7 +87,7 @@ theorem loss_window :
       ∀ G : SimpleGraph (Fin n), Loss k G → EmptyCut G ∨ Thin (ceilingOffset k n) G := by
   have hl : Tendsto L atTop atTop :=
     (tendsto_logb_atTop one_lt_goldenRatio).comp tendsto_natCast_atTop_atTop
-  filter_upwards [Cost.deep_bound, Cost.deep_weight, exterior_small, defect_cost,
+  filter_upwards [Cost.deep_bound, Cost.deep_weight_tight, exterior_small, defect_cost,
     eventually_ge_atTop 60000, hl.eventually (eventually_ge_atTop (2 * offset))]
     with n hdeep hw hs hcost hn hL
   intro k hk hkl G h
@@ -103,12 +103,12 @@ theorem loss_window :
     have hu' : 2 * L n < (u : ℝ) + 1 := Nat.lt_floor_add_one _
     by_cases hc : 0 ≤ L n - depthOffset k
     · have ha := Nat.ceil_lt_add_one hc
-      have hb := logb_nonneg one_lt_goldenRatio (show (1:ℝ) ≤ 100000 by norm_num)
-      have hd : 0 ≤ logb φ (((k-1:ℕ):ℝ) + φ^2) :=
-        logb_nonneg one_lt_goldenRatio (by rw [goldenRatio_sq]; linarith [goldenRatio_pos,Nat.cast_nonneg (α := ℝ) (k-1)])
+      have hb := logb_nonneg one_lt_goldenRatio (show (1:ℝ) ≤ 51000 by norm_num)
+      have hd : 0 ≤ logb φ (((k-1-buffer k:ℕ):ℝ) + φ^2) :=
+        logb_nonneg one_lt_goldenRatio (by rw [goldenRatio_sq]; linarith [goldenRatio_pos,Nat.cast_nonneg (α := ℝ) (k-1-buffer k)])
       unfold ceilingOffset
       unfold depthOffset at ha ⊢
-      have hb1 : 1 ≤ logb φ 100000 := by
+      have hb1 : 1 ≤ logb φ 51000 := by
         rw [← logb_self_eq_one one_lt_goldenRatio]
         exact logb_le_logb_of_le one_lt_goldenRatio goldenRatio_pos (by linarith [goldenRatio_lt_two])
       push_cast
@@ -132,7 +132,7 @@ theorem loss_window :
   let d := s+2-k
   obtain ⟨hh,hpay⟩ := window (k := k-1) (d := d) (g := buffer k) hc ht
     (by unfold d; omega) hsize.symm hu (by unfold d; omega)
-  have hn' : (n:ℝ) ≤ 100000 * ((((k-1:ℕ):ℝ)+φ^2)*φ^(d+buffer k)) := by
+  have hn' : (n:ℝ) ≤ 51000 * ((((k-1-buffer k:ℕ):ℝ)+φ^2)*φ^(d+buffer k)) := by
     apply hw s u _ hsu
     by_contra! hsmall
     have := freeze (by omega) ht hc (dense_degree hn e hb) (dense_cut hn hbad e)
