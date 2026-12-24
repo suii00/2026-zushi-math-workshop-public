@@ -1,5 +1,14 @@
 # 研究の再開記録
 
+## 2026-12-25　第21巡　全16問の再評価と三つの集中研究
+
+[全体評価・出典・訂正・掲載条件](RESEARCH_REVIEW.md)に問題10、Open Math OS、集中研究を含めた。[評価基準](QUALITY.md)の S は、独立して発表する数学的価値についての編集判断。原問の完答、人による査読、優先権の認定とは区別する。
+
+- **13**　[辺削除による損失の頻度と典型形](research-round-21/solitaire/README.md)に黄金比が現れる。固定した損失幅に対する対数の主項を証明。原問でも[一頂点を削除すると森になる場合](review/apex.md)まで下界を拡張し、[全木の旧稿](sprint-p13/proof_edge_sum_trees.md)の違法手を修正した。
+- **01**　[倍加の逆への反例](research-round-21/simplicial/README.md)は最小4頂点、連結なら5頂点。全ての山が正の六山でも二つの無限族を得た。[奇数総数の必要十分条件](review/games.md)は19以上。
+- **14**　[良い辺ラベルの最大辺数](research-round-21/labeling/gossip.md)は既知の上界 $U$ から $3\sqrt n$ 以内で、$2U$ が整数なら床に達する。13頂点の別検算と切断補題の訂正は[評価稿](review/labeling.md)に記した。
+- **再開点**　[第21巡の検算](scripts/check_review.py)を `python3.12 -B scripts/check_review.py` で再生。次は[問題13の道の長さと補給量](RESEARCH_PRIORITIES.md)を優先する。
+
 ## 2026-12-24　第20巡　15問の検証
 
 問題01〜09・11〜16を1巡した。各問の検証範囲、証明、実行手順と再開点は[第20巡の一覧](research-round-20/README.md)にまとめた。

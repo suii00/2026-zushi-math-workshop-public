@@ -4,12 +4,14 @@
 
 [主催者の問題一覧](https://zushi-math-workshop.hora-algebra.chatgpt.site/#problems) · [公開論文と参加者の報告](https://zushi-math-workshop.hora-algebra.chatgpt.site/outcomes/) · [研究の始め方](https://zushi-math-workshop.hora-algebra.chatgpt.site/start/)
 
-[**主な結果8件と検証範囲**](RESULTS.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
+[**厳選した3件と具体例**](RESULTS.md) · [全16問の再評価](RESEARCH_REVIEW.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
 
 ## 読み始めるには
 
-- **一つの証明を読む**　[第17巡の草稿](research-round-17/README.md)に、[Global Fibonacci Nim](output/pdf/fibonacci.pdf)、[素数円](output/pdf/prime-circle.pdf)、[Fool’s Solitaire](output/pdf/solitaire.pdf) の PDF と[二進語の証明ノート](research-round-17/07-abelian/unimodal.md)があります。[Lean で確認した範囲](lean/round17/README.md)も問題ごとに示しています。
-- **どこまで分かったかを調べる**　[第20巡の一覧](research-round-20/README.md)では、問題10を除く15問について2026年12月24日時点の結果と残る問いを対にしています。問題10は[周期性の研究ノート](output/open-math-os/problem10/README.md)と[奇素数への帰着](research-round-11/gpf-tribonacci/parity.md)を参照してください。
+- **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。
+- **第21巡**　[六山を半分にしたときの勝敗の逆転](research-round-21/simplicial/README.md)、[重複のない伝言と良い辺ラベルの最大辺数](review/labeling.md)も独立した原稿にまとめました。[品質基準](QUALITY.md)と[今後の研究課題](RESEARCH_PRIORITIES.md)を併せてご覧ください。
+- **以前の証明を読む**　[第17巡の草稿](research-round-17/README.md)に、[Global Fibonacci Nim](output/pdf/fibonacci.pdf)、[素数円](output/pdf/prime-circle.pdf)、[Fool’s Solitaire](output/pdf/solitaire.pdf) の PDF と[二進語の証明ノート](research-round-17/07-abelian/unimodal.md)があります。[Lean で確認した範囲](lean/round17/README.md)も問題ごとに示しています。
+- **過去の進展を調べる**　[第20巡の一覧](research-round-20/README.md)では、問題10を除く15問について2026年12月24日時点の結果と残る問いを対にしています。問題10は[周期性の研究ノート](output/open-math-os/problem10/README.md)と[奇素数への帰着](research-round-11/gpf-tribonacci/parity.md)を参照してください。
 - **数列を動かしてみる**　問題10の [example.html](output/open-math-os/problem10/example.html) をダウンロードしてブラウザで開くと、初期値 $(149,4549,883)$ から出発し、76回後と288回後に同じ三つ組が現れる様子をたどれます。
 - **途中の試行をたどる**　[研究記録](NOTES.md)から各巡の報告、証拠、行き詰まった点に進めます。[初期の記録](RESEARCH_HISTORY.md)には、11月から12月上旬の計算と集中研究の要約を残しています。
 
@@ -29,11 +31,13 @@ python3.12 -B research-round-20/geometry/bound14.py
 | 09 | 指定した奇素数が各辺の値を割らない円を構成して検算 | `Verified 733 constructed circles.` |
 | 14 | 60頂点での辺数の上界計算と174辺の構成を検算 | `upper 175` と `174 edges verified`（[出力全文](research-round-20/geometry/bound14.log)） |
 
+第21巡の[有限検査15件](scripts/check_review.py)は `python3.12 -B scripts/check_review.py` でまとめて実行できます。最後の表示は `15 finite checks passed` です。有限計算が各定理のどの範囲を支えるかは[研究評価](RESEARCH_REVIEW.md)を参照してください。
+
 Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の再現手順](lean/round17/README.md)では Lean 4.36.0 だけを使います。C++ のコンパイル方法は [問題02・04](sprint-p04-p02/REPRODUCE.md)、[問題13](sprint-p13/REPRODUCE.md)、[問題14](sprint-p14/REPRODUCE.md)と[最小次数3以上の場合](sprint-p14-d3/REPRODUCE.md)を参照してください。過去の巡のデータを読む検算もあるため、ディレクトリ構成は保ってください。
 
 [![検証状況](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml)
 
-[GitHub Actions](.github/workflows/verify.yml) では、上の3例と[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。全資料の再現や新規性の確認は対象外です。
+[GitHub Actions](.github/workflows/verify.yml) では、上の3例、第21巡の有限検査と[枝の重みの Lean 検証](research-round-21/solitaire/Branch.lean)、[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。全資料の再現や新規性の確認は対象外です。
 
 ## 問題一覧
 
@@ -41,7 +45,7 @@ Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の
 
 | 番号 | 原問 | 研究ノートと検証範囲 |
 |---|---|---|
-| 01 | [Circular Nim (6,2) の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/circular-nim/) | 奇数個の石で生じる[必敗局面の無限族](research-round-3/games/01/proof.md)と、[三山部分ゲームの周期96](research-round-1/01-proof/README.md)。 |
+| 01 | [Circular Nim (6,2) の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/circular-nim/) | [奇数総数は19以上が必要十分](review/games.md)。[全山が正でも半減が勝敗を変える無限族](research-round-21/simplicial/README.md)と[三山部分ゲームの周期96](research-round-1/01-proof/README.md)。 |
 | 02 | [Gale’s Nim の4山分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/gales-nim/) | [小さい二山を固定した勝敗の分類](research-round-16/gale/README.md)と、[決定性有限オートマトンの状態数の計算下界](research-round-16/gale/affine-periods.md)。 |
 | 03 | [3山 Global Fibonacci Nim の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/global-fibonacci-nim/) | [固定二山が6以下の全28通り](research-round-17/03-global-fibonacci/manuscript.md)を分類。[複数の勝ち手がある条件](research-round-20/games/handoff-03.md)も検討。 |
 | 04 | [3山 Nim with a Pass の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/nim-with-pass/) | 三山を固定順で上位桁から同時に読み、先頭の零を許す決定性有限オートマトンには[Lean で2,216,447状態以上](research-round-16/pass/README.md)、[別の計算で144,252,265状態以上](research-round-16/pass/expanded/README.md)が必要。存在自体は未解決。 |
@@ -53,14 +57,14 @@ Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の
 | 10 | [GPF-Tribonacci の最終周期性問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/gpf-tribonacci/) | [2の出現が有限回であることの Lean 証明](lean/workshop-api/README.md)、[素数和が連続する回数の上界](research-round-11/gpf-tribonacci/prime-sum-runs.md)、[最小前周期76・最小周期212の例](output/open-math-os/problem10/README.md)。一般の最終周期性は未解決。 |
 | 11 | [Stanley数列 S(0,4) の増大度問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/stanley-sequence/) | [初期の計算例](research-round-4/games/stanley-next-check.log)と[既出の対が排除する整数の割合](research-round-20/games/README.md)の有限検査。 |
 | 12 | [Van Eck 数列の全整数出現問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/van-eck/) | [成長に関する既知結果の整理](research-round-1/04-09-11-12/van-eck-limsup-idea.md)と[初出時刻に関する有限検査](research-round-20/games/README.md)。 |
-| 13 | [Fool’s Solitaire の独立数下界問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/) | [木の下界の Lean 証明](lean/problem13-all-trees/AllTrees.lean)、[一回細分とハミルトン路](research-round-17/13-solitaire/subdivision.md)、[辺の削除による変化](research-round-13/edge-deletion.md)。 |
-| 14 | [平面グラフの girth 5 と good edge-labeling 存在問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/good-edge-labeling/) | [平面グラフでのカットによる還元と残る場合](sprint-p14-d3/sprint_report.md)。別の問いとして[一般の単純グラフの60頂点での最大辺数](research-round-20/geometry/bound14.md)を174か175に限定。 |
+| 13 | [Fool’s Solitaire の独立数下界問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/) | [木の Lean 証明](lean/problem13-all-trees/AllTrees.lean)と[一頂点を除くと森になる場合の下界](review/apex.md)。[一回細分とハミルトン路](research-round-17/13-solitaire/subdivision.md)、[辺の削除で損失が起こる頻度](research-round-21/solitaire/README.md)。 |
+| 14 | [平面グラフの girth 5 と good edge-labeling 存在問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/good-edge-labeling/) | [平面グラフでのカットによる還元と残る場合](sprint-p14-d3/sprint_report.md)。別の問いとして[全頂点数での最大辺数の第2項](research-round-21/labeling/gossip.md)を決定。[60頂点では174か175](research-round-20/geometry/bound14.md)。 |
 | 15 | [Kupitz–Perles 型の平衡直線問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/balanced-lines/) | [Lim による一般予想の反証の報告](https://hexagonmath.org/2612.02568v1)がある。ここでは公表例の21点から[16点以上を残す24点配置](research-round-16/geometry/README.md)と、[15点を残し追加点に制限を置く場合](research-round-20/geometry/six15.md)。 |
 | 16 | [立方体と正四面体の1段階 refolding 問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/cube-tetrahedron/) | [凸な共通展開図に関する形式化](lean/problem16-convex-unfolding/README.md)と[正四面体の展開図が満たす必要条件](research-round-20/geometry/area16.md)。 |
 
 ## 証明と検算の読み方
 
-- **草稿**には証明の試みや未解決の箇所も含まれます。新規性や先行研究との関係は確認中です。研究記録の「等級A・B」は[個人の研究計画](RESEARCH_PLAN.md)で使う分類です。
+- **草稿**には証明の試みや未解決の箇所も含まれます。新規性や先行研究との関係は確認中です。研究記録の「等級A・B」は[個人の研究計画](RESEARCH_PLAN.md)で使う分類です。[編集上の評価](QUALITY.md)とは区別してください。
 - **計算による確認**の範囲は各プログラムの入力条件に従います。有限の検査から一般の結論を導く場合には、有限範囲に帰着する論証も併せて読んでください。
 - **Lean での検証**は記述した定義と定理が対象です。例えば第17巡の問題07と09では、主定理の証明に使う一部の補題を形式化しています。
 - **AI の利用**　探索、執筆、コード作成、検算、論証の点検に Codex、Open Math OS、Claude などを使っています。記録中の「査読」「独立査読」には AI による再検討が含まれます。学術誌の査読を受けたことを意味しません。
