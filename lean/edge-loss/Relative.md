@@ -187,3 +187,44 @@ $$
 [検査器](check_relative.py)を Python 3.12 標準ライブラリで `python3.12 -B check_relative.py` として実行する。3〜6 点の全標識付きグラフをビット集合で表し、固定した接続先の各大きさについて、候補の順序に沿う 1,023 回の条件付き確率の上下を有理数で確認した。ここでは (*) の $\delta$ に先行候補との重なりの条件付き期待個数そのものを使う。
 
 また $M=64,127,512,2048$ で二通りの和の計算を 19,264 件照合し、$M=2^x$、$x=24,40,64,96$ で重なる候補の期待個数を直接計算した。$\lambda_{w+1}\le x^4$ を満たす最初の $w\ge x$ は順に 40、70、117、180。これらは証明中の順序と数式の検算であり、(3) が小さい盤でも良い近似になることは保証しない。証明の一般部は AI による手証明で、前提の [形の定理](Rigidity.md)には有限証明が含まれる。
+
+## 条件付き確率の有限不等式を Lean で確かめる
+
+[条件付き確率の証明](EdgeLoss/SupplyHarris.lean)の名前空間は `EdgeLoss.FairBits`。各ビットが独立で、0 と 1 を等確率で取る有限の積空間を、有限集合 $U$ の全ての部分集合 $X$ に同じ重みを置いて表す。$X$ は値が 1 のビットの集合である。$E_S$ を $S\subseteq X$ とし、$p_S=2^{-|S|}$ とする。
+
+有限の添字集合 $F$ と各添字の空でないビット集合 $B_t$ を取る。$L_F$ は全ての $t\in F$ で $E_{B_t}$ が起こらない事象。$X=\varnothing$ が $L_F$ に属するので、条件付き確率の分母は正である。`conditional_bounds` は
+$$
+ \delta(S,F)=\sum_{t\in F,\ B_t\cap S\ne\varnothing}2^{-|B_t\setminus S|},
+ \qquad (1-\delta(S,F))p_S\le\Pr(E_S\mid L_F)\le p_S
+$$
+を示した。$S$ は任意であり、先行する集合の間の独立性、重複の禁止、大小順の仮定はない。
+
+証明では $D=\{t\in F:B_t\cap S=\varnothing\}$ を取る。$E_S$ は上に閉じ、$L_F$ と $L_D$ は下に閉じる。Mathlib の Harris–Kleitman 不等式 `IsLowerSet.card_inter_le_finset` から右側が従う。$D$ に対して等号となることは、$L_D$ の各 $X$ を $(X\cup S,X\cap S)$ で符号化する単射による。`count_cover` の和集合評価ともう一度同じ不等式を使うと
+$$
+ \Pr(L_D)p_S
+ \le \Pr(L_F\cap E_S)+\sum_{t\in F\setminus D}\Pr(L_D\cap E_{S\cup B_t})
+ \le \Pr(L_F\cap E_S)+\Pr(L_D)p_S\delta(S,F).
+$$
+$\delta(S,F)\le1$ なら $\Pr(L_D)\ge\Pr(L_F)$ を使い、$\delta(S,F)>1$ なら確率の非負性だけで左側が従う。
+
+`independent_set_bounds` では $U$ を頂点の二点集合全体とし、$X$ は辺がない二点集合全体とする。頂点集合 $S$ が独立である事象には、$S$ の全ての二点集合をビット集合として用いる。先行する各候補 $T$ は二点以上とする。ビットが重なるのは $|S\cap T|\ge2$ の場合に限り、和の各項は
+$$
+ 2^{-\left(\binom{|T|}{2}-\binom{|S\cap T|}{2}\right)}
+$$
+となる。これが 上の (*) の有限部分である。
+
+`survival_bounds` は添字に全順序を入れ、$F$ が全て不成立の下で追加の有限な群 $G$ も全て不成立となる確率を評価する。先行添字を $F_t=F\cup\{s\in G:s<t\}$ とすると
+$$
+ \prod_{t\in G}(1-p_{B_t})
+ \le \Pr(L_G\mid L_F)
+ \le \prod_{t\in G}(1-(1-\delta(B_t,F_t))p_{B_t}).
+$$
+各 $B_t$ は $F\cup G$ 全体で空でないとする。条件付き確率の積を大きい添字から帰納的に分けた。$F$ を空にすれば無条件の評価にもなる。
+
+以上は有限集合上の証明。重なりの和の漸近評価、指数関数による積の近似、盤の形の判定はここでは形式化していない。指定のツールチェーンで次を実行する。
+
+~~~sh
+lake env lean -DwarningAsError=true EdgeLoss/SupplyHarris.lean
+~~~
+
+三定理の依存公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
