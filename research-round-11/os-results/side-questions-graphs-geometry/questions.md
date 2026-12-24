@@ -1,5 +1,7 @@
 # 問題13–16 原典・後続文献の脇の問い一覧（第1・2段）
 
+> 2026年12月25日追記。以下は第11巡時点の調査。13-04〜06 の[減少幅と頻度](../../../review/trees.md)、14 の[極値と先行例](../../../review/labeling.md)、15-00・06・10 の整数座標での否定解の報告と16の二重被覆三角形の進展は[幾何の再評価](../../../review/geometry.md)を参照。
+
 ## 読み方・分類・範囲
 
 - **量化**列には、全称/存在・有限/無限・一様性・対象族の制限を書く。「未見」は、本表末に列挙した本文と検索語の照合範囲で未見という意味。新規性を断定しない。
@@ -80,7 +82,7 @@
 | 15-05 | **派生（格子点・≤1版）**: 15-01 の $X$ を $\mathbb Z^2$ に制限 | 15-01 または SMQH §6.3 から一段階 | **偽**: SMQH Table 3 の21点を $T(x,y)=5720(x/\sqrt3,y)$ で整数点に変換。minimbalance=2。既存21点の特殊化で新配置ではない。 | c | **done** |
 | 15-06 | **派生（格子点・100版）**: 本体を $X\subset\mathbb Z^2$ に制限 | 15-00 から一段階 | 未解決として照合範囲では見つかっていない。Pinchasiの上界と15-05の下界2が残り、格子固有の短い補題なし。 | a | mid |
 | 15-07 | PP / Baloglou: “at least $n$ balanced lines” | PP Thm 1.3, p.611 | $n$ 黒・$n$ 白、一般位置で、各側の黒数=白数となる決定直線が少なくとも $n$。**PROVED**（同論文）。一般位置の平衡線評価に利用可能、単色近似でない。 | c | — |
-| 15-08 | Pinchasi Conjecture 7.1: “$f(k,k)\le2k+C$” | Pinchasi §7, p.435 | 各側少なくとも $k$ 点を持つ線がない非共線集合の最大点数が線形+絶対定数。本体と同等。現状は Thm 1.2 の $2k+O(\log\log k)$。 | d | low |
+| 15-08 | Pinchasi Conjecture 7.1: “$f(k,k)\le2k+C$” | Pinchasi §7, p.435 | 各側少なくとも $k$ 点を持つ線がない非共線集合の最大点数が線形+絶対定数。両側の開半平面に下限を課すと差だけでなく直線上の点数も制限する。本体との同値性は未確認。第11巡の照合では Thm 1.2 の $2k+O(\log\log k)$。 | d | low |
 | 15-09 | Pinchasi §7, Eq. (8): “$f(k,l)=O(\log(|k-l|+\log(k+l)))$” | Pinchasi §7 | 非対称版の remark、新規の問いではないが方法の射程を区別するため記録。小 $l$ では Kupitz–Perles により漸近最適と述べる。 | c | — |
 | 15-10 | CL Conjecture 5.1: “There exists an unbounded function $f:\mathbb N\to\mathbb N$” | CL §5, p.27 | 各 $n$ に普通直線の点集合で全決定直線の imbalance が $f(n)$ 以上という下界無限族。$c\log\log n$ を提案、本体を否定的に解く側。 | d | low |
 | 15-11 | CL Theorem 1.2: “each pseudoline differ by at least $c\log\log n$” | CL p.3 | **Pseudoline generalized configuration** については証明済み。通常の直線の下界には流用不可。 | c | — |
