@@ -1,6 +1,4 @@
-import EdgeLoss.Terminal
-import EdgeLoss.Cost
-import EdgeLoss.Probability
+import EdgeLoss.Dense
 import EdgeLoss.Construction
 
 #print axioms EdgeLoss.thin_upper
