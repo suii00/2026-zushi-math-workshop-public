@@ -1,7 +1,7 @@
 # Complete Proof & Discharging Ledger for Planar Graphs of Girth $\ge 5$ and $\delta(G) \ge 3$
 
 > **Status Summary (Verified Audit — Problem Remains OPEN)**: *"Every planar graph of girth $\ge 5$ and $\delta(G) \ge 3$ admits a good edge-labeling"* is **NOT yet a theorem**: a discharging proof yields no result until the final case closes, and **3 well-isolated residual case families remain open** (despite closing `Gap 4` across neutral `(4,4,3,3,3)` and `(4,4,3,3,3,3)` `(4,4)`-neighbors and shared `deg(14)=4` in `4c-iii/iv`, clean rings and `1d` neutral 5-faces in `Gap 1`, `(4,3^5)`-6-face cases in `Gap 3`, non-T1–T2 mixed surrounds in `Gap 2`, `C1`, `R16b` Embedding A, `(3^8)`–`(3^{11})`, and the $7^+$-face $+1/2$ refinement).  
-> Crucially, on all 3 remaining residual case families, every planar neighborhood forces adjacent **Type-1** ($\deg_{V_1}=1$) and **Type-2** ($\deg_{V_1}=2$) boundary vertices—precisely the regime where our **Black-Box No-Go Theorem** (Section 2) proves that the current unmodified-$G_1$ local cut approach **cannot reach**.
+> **Correction, 2026-12-25.** Sections 2.1 and 2.3 below give the exact reachability hypothesis and a counterexample to universal order-preserving extension. The three residual families still require a case analysis. See the [review](../review/labeling.md).
 
 *(Verification Scope Note: The general cut theorems Lemma 3, Leaf-Boundary Island Lemma, Lemma 3B, Lemma 3C, Type-2 Absorption, and Candidate A are formally verified in Lean 4.36 in `lean/problem14-cut-reductions/`. Per-configuration reducibility checks below are C++ enumerations over all planar girth-$\ge 5$ chord sets on the listed outer vertices and all non-crossing partitions of $W$ [using `check_homomorphic_ids` for single-vertex pinching only]; random outer-graph tests `AdvG1` / `500/500` / `900/900` are **non-exhaustive random sanity checks** on the C++ checker and are NOT exhaustive proofs.)*
 
@@ -49,7 +49,7 @@ All four baseline cut theorems are formally verified in Lean 4 in [`lean/problem
 
 1. **Lemma 3 (1-Island Cut, [`Lemma3.lean`](../lean/problem14-cut-reductions/Lemma3.lean)):**
    - Predicates: `IsOneIsland` (L15), `IsStarSeparated` (L22), `IsBoundaryV2` (L32).
-   - `lemma3_star_separated_cut` (L352): If $V_2 = \emptyset$ and every block $B_a$ of $V_1$ is star-separated in $H$ (no block $B_a$ has two vertices joined by a strictly monotone path in a good ordering of $H$, or equivalently putting $F_1 < E(H) < E(G_1)$ or $E(G_1) < E(H) < F_1$ with no $H$-increasing path inside any block), then any good labeling of $G_1$ extends to a good labeling of $G$.
+   - `lemma3_star_separated_cut` (L352). Suppose $V_2=\emptyset$ in the notation of this report. In the chosen good order of $H$, **no single starting vertex of $H$ reaches two distinct members of the same block by increasing paths**. Zero-edge paths count. Under this hypothesis any good order of $G_1$ combines with the internal order by putting all cut edges last. In Lean the Boolean predicate `inV2` marks the whole island $H$. The former summary only ruled out monotone paths joining two members. For example take a path labelled $2,1,3$ and join its endpoints to one external vertex with labels $4,5$. Two increasing paths run from the second path vertex to that external vertex.
    - `leaf_boundary_island_lemma` (L941): Formalizes the boundary-leaf special case under `hgirth : GirthGe5 G`.
 
 2. **Lemma 3B (Edge-Split 1-Island Cut, [`Lemma3BC.lean`](../lean/problem14-cut-reductions/Lemma3BC.lean)):**
@@ -169,27 +169,21 @@ Let $M = S_1 \cdots S_q$ ($q \ge 1$) be any maximal contiguous $H$-subpath of $C
 ### 2.3 Black-Box No-Go Theorem (The Type-1–Type-2 Barrier)
 
 **Theorem (Black-Box No-Go Theorem).** *Let $H \subseteq G$ be a subgraph with $G_1 = G - (V_0 \cup V_1)$, and suppose $H$ contains an edge $e = w v \in E(H)$ between a Type-1 vertex $w \in V_1$ (with external edge $f_w = \{w, a_w\} \in F_1$, $a_w \in V(G)\setminus V(H)$) and a Type-2 vertex $v \in V_2$.*
-1. **Part (i) (Unmodified-$G_1$ Impossibility):** *No black-box extension scheme—one that accepts an arbitrary good edge-labeling $\lambda_1$ of an arbitrary planar girth-$\ge 5$ graph $G_1$ containing $a_w, v$, preserves the relative order of $\lambda_1$ on $E(G_1)$, and extends it to $E(G)$ using finitely many fixed insertion slots for $E(H) \cup F_1$ independent of the edges inside $G_1 \setminus \{a_w, v\}$—can guarantee goodness whenever $a_w$ and $v$ can be joined by a length-$3$ path in $G_1$ (which is planar and preserves girth $\ge 5$).*
+1. **Part (i).** There is no universal rule for inserting the path $a_w,w,v$ while preserving an arbitrary good order on an arbitrary planar exterior $G_1$ of girth at least five, even if the enlarged graph stays planar of girth at least five and $\mathrm{dist}_{G_1}(a_w,v)=3$. This is a statement over all exteriors. It leaves open the possibility of an extension for a specified exterior, a restricted class of orders, or an additional structural hypothesis.
 2. **Part (ii) ($G_1$-Modification Obstruction):** *Any cut scheme that first inserts replacement edges $E_{\mathrm{rep}}$ on $V(G_1)$ to form $G'_1 = G_1 \cup E_{\mathrm{rep}}$ and inducts on $G'_1$ must ensure planarity of $G'_1$, girth $g(G'_1) \ge 5$ (forcing $\mathrm{dist}_{G_1}(u, x) \ge 4$ for every $\{u,x\} \in E_{\mathrm{rep}}$; in particular, adding the direct shortcut $a_w v$ creates a $C_4$ whenever $\mathrm{dist}_{G_1}(a_w, v) = 3$), and—if inducting strictly inside the $\delta \ge 3$ class—must also repair every vertex of $V_2$ whose degree dropped below $3$ in $G_1$.*
 
 #### Complete Proof
 
-**Proof of Part (i).** Suppose $G_1$ contains a path $P_1 = (a_w, x, y, v)$ of length $3$ with edges $g_1 = a_w x$, $g_2 = xy$, $g_3 = yv \in E(G_1)$. Because $w \notin V(G_1)$ and $\mathrm{dist}_{G_1}(a_w, v) = 3$ (the minimum legal distance between $a_w$ and $v$ in a girth-$\ge 5$ graph, since distances $1$ or $2$ create $C_3$ or $C_4$ with $a_w-w-v$), adding $P_1$ on the boundary of $G_1$ creates a legal planar girth-$\ge 5$ 5-cycle
-$$C_5 = (f_w, wv, g_3, g_2, g_1).$$
-Given any black-box scheme inserting $|E(H) \cup F_1|$ slots among the ranks of $E(G_1)$, pad $G_1$ with a large disjoint planar girth-$\ge 5$ component so $|E(G_1)|$ exceeds $3(|E(H) \cup F_1| + 1)$. By the Pigeonhole Principle, there exist three ranks $r_1 < r_2 < r_3$ of $\lambda_1$ lying in the **same** gap between consecutive slots of $E(H) \cup F_1$; hence in the extended global order $\lambda$, every edge of $E(H) \cup F_1$—and in particular both $f_w$ and $wv$—is either strictly below all three (`LOW`) or strictly above all three (`HIGH`) of $\{g_1, g_2, g_3\}$. (For any band-based scheme where $E(G_1)$ is a single contiguous interval, this holds immediately without padding.) Because $P_1$ is a path of length $3$, every permutation of $\{r_1, r_2, r_3\}$ on $(g_1, g_2, g_3)$ extends to a valid good labeling $\lambda_1$ of $G_1$. Choose the relative order of $(g_1, g_2, g_3)$ adversarially according to the signs of $(\lambda(f_w), \lambda(wv))$:
-- **Case (`LOW`, `LOW`):** Set $g_1 < g_2 > g_3$ ($\Lambda$-shaped). Then $g_2 > g_1, g_3 > f_w, wv$, so none of $g_1, g_2, g_3$ is a local minimum of $C_5$, and $\max(f_w, wv)$ lies between $\min(f_w, wv)$ and $\{g_1, g_3\}$. Hence $\min(f_w, wv)$ is the **unique** local minimum of $C_5$.
-- **Case (`LOW`, `HIGH`):** Set $g_1 < g_2 < g_3$ (strictly increasing). Then $f_w < g_1 < g_2 < g_3 < wv$, so $f_w$ is the **unique** local minimum of $C_5$.
-- **Case (`HIGH`, `LOW`):** Set $g_1 > g_2 > g_3$ (strictly decreasing). Symmetrically, $wv < g_3 < g_2 < g_1 < f_w$, so $wv$ is the **unique** local minimum of $C_5$.
-- **Case (`HIGH`, `HIGH`):** Set $g_1 > g_2 < g_3$ (V-shaped). Then $f_w, wv > g_1, g_3 > g_2$, so $g_2$ is the **unique** local minimum of $C_5$.
+**Proof of Part (i).** Take the six-cycle $0,1,2,3,4,5,0$ with successive ranks $1,3,5,2,4,6$. It is good, since two increasing paths in the same direction between any pair would force a unique cyclic local minimum, whereas this cycle has two. There is an increasing path from $0$ to $3$ and another from $3$ to $0$. Add $0,6,3$ as a path, with $a_w=0$, $w=6$ and $v=3$. The result is planar with girth five. Either ordering of the added edges creates a second increasing path in one of these directions. This proof also allows the insertion slots to depend on the whole exterior order.
 
-In all 4 cases, $C_5$ has exactly $1$ local minimum, contradicting goodness.
+Reordering the exterior can work. Assign ranks $1,2,4,6,5,7$ around the cycle and $8,3$ to the new path. The [direct check](../research-round-21/labeling/check_cuts.py) tests this order and all 56 insertions in the fixed order. The previous argument assumed arbitrary ranks on a three-edge subpath could be extended to a good order of a given exterior. That step was unjustified.
 
 **Proof of Part (ii).** If $\{u, x\} \in E_{\mathrm{rep}}$ is added to $G_1$ and $\mathrm{dist}_{G_1}(u,x) \le 3$, then $G'_1 = G_1 \cup E_{\mathrm{rep}}$ contains a cycle of length $\le 4$, violating $g(G'_1) \ge 5$; thus $\mathrm{dist}_{G_1}(u,x) \ge 4$ is forced for every replacement edge. Specifically, inserting $\{a_w, v\}$ fails whenever $\mathrm{dist}_{G_1}(a_w, v) = 3$, precisely the configuration triggering Part (i). Moreover, $G'_1$ must remain planar, and any $v \in V_2$ with $\deg_G(v) \ge 3$ may have $\deg_{G_1}(v) \in \{1,2\}$ after removing $V_0 \cup V_1$, requiring degree repair if staying within $\delta \ge 3$. $\square$
 
 **Empirical Confirmation (`sprint-p14-d3/`):**
-- Unmodified-$G_1$ failures predicted by the No-Go Theorem:
+- Recorded tests for particular unmodified exteriors:
   - [`p14d3_cut_test_candA.cpp`](p14d3_cut_test_candA.cpp): `C1 + {a(0,10)}` (#1, #2) FAIL; `Placement 2b` (`8v`, Type-1–Type-2 adjacent) FAIL.
-  - [`p14d3_cut_verify_c1_r16b.cpp`](p14d3_cut_verify_c1_r16b.cpp): `C1` Fail #1 (`{0,10},{2,7}`) and Fail #2 (`{0,10},{2,7},{4,9}`) pass `500/500` **if and only if** regions $R_1, R_3$ are disconnected in $G_1$ (blocking $P_1$).
+  - [`p14d3_cut_verify_c1_r16b.cpp`](p14d3_cut_verify_c1_r16b.cpp): `C1` Fail #1 (`{0,10},{2,7}`) and Fail #2 (`{0,10},{2,7},{4,9}`) pass `500/500` in tests where regions $R_1, R_3$ are disconnected in $G_1$ (blocking $P_1$).
   - [`p14d3_gap24_4e_sep.cpp`](p14d3_gap24_4e_sep.cpp): all 8 failed chords of `4e-sub1` pass `500/500` when $R_3$ disconnects, and fail when $R_3$ connects (`allow_r3_conn=1`).
 - $G_1 + E_{\mathrm{rep}}$ tests ([`p14d3_gap13_g1mod_test.cpp`](p14d3_gap13_g1mod_test.cpp), [`p14d3_gap13_extra.cpp`](p14d3_gap13_extra.cpp), [`p14d3_gap13_diag2.cpp`](p14d3_gap13_diag2.cpp), [`p14d3_gap13_g3_diag.cpp`](p14d3_gap13_g3_diag.cpp)):
   - Under **5-band** + $E_{\mathrm{rep}}$, all 7 tested dirty Gap 1 / Gap 3 configurations FAIL.
@@ -402,7 +396,7 @@ Every needy $(4,3^4)$-5-face $F = (v_0, v_1, v_2, v_3, v_4)$ with $\deg(v_0)=4, 
 
 ## 4. Exact Remaining Irreducible Residual Core (Honest Boundary)
 
-Under unmodified-$G_1$ black-box cuts (`L3`, `L3B`, `L3C`, `Type2Absorption`, `Candidate A`), **exactly 3 small residual subcases** remain open. Every single remaining subcase forces adjacent Type-1 and Type-2 boundary vertices, placing it directly behind the **Black-Box No-Go Theorem** (Section 2.3):
+Under unmodified-$G_1$ black-box cuts (`L3`, `L3B`, `L3C`, `Type2Absorption`, `Candidate A`), **exactly 3 small residual subcases** remain open. Every single remaining subcase forces adjacent Type-1 and Type-2 boundary vertices, a situation in which Section 2.3 rules out an unrestricted extension rule:
 
 1. **Residual Subcase 1 — Gap 1: Dirty Orientations of $(3,3)$-Adjacent Needy $(4,3^4)$-5-Faces (`1a`, `1b`, `1c`, `1d`) & Consecutive $7^+$-Face Boundary:**
    - **Verified exact counts** ([`p14d3_gap13_complete_audit.cpp`](p14d3_gap13_complete_audit.cpp), [`p14d3_gap13_ring_allchords.cpp`](p14d3_gap13_ring_allchords.cpp), [`p14d3_gap13_verify_clean.cpp`](p14d3_gap13_verify_clean.cpp)):
@@ -424,7 +418,7 @@ Under unmodified-$G_1$ black-box cuts (`L3`, `L3B`, `L3C`, `Type2Absorption`, `C
 3. **Residual Subcase 3 — Gap 2 / Gap 4 Outer-Face T1–T2 Boundary (Outer `(4,4,3,3,3)` / `(4,4,3^4)`-6-Face & Positive `(4,4)`-Neighbor Branch):**
    - **Verified exact boundary** ([`p14d3_gap24_gap2.cpp`](p14d3_gap24_gap2.cpp), [`p14d3_gap24_gap4.cpp`](p14d3_gap24_gap4.cpp), [`routes_and_lit.md`](routes_and_lit.md)):
      - All 12 non-T1–T2 mixed surrounds `G2-1a..h`, `G2-2a..b`, `G2-3a..b` are `100%` closed (`0 FAIL`, up to `10867/10867 L3`).
-     - Remaining boundary in **Gap 2**: when a neutral `(4,4,3,3,3)`-5-face or `(4,4,3^4)`-6-face sits on the surrounding ring so that its outer degree-4 vertex becomes a Type-2 boundary vertex adjacent in $H$ to a Type-1 boundary vertex (on $E_1/E_2$ or $E_3/E_5$), preventing an unmodified-$G_1$ black-box cut by the Black-Box No-Go Theorem.
+     - Remaining boundary in **Gap 2**: when a neutral `(4,4,3,3,3)`-5-face or `(4,4,3^4)`-6-face sits on the surrounding ring so that its outer degree-4 vertex becomes a Type-2 boundary vertex adjacent in $H$ to a Type-1 boundary vertex (on $E_1/E_2$ or $E_3/E_5$), so a cut argument may need additional restrictions on the exterior.
      - Remaining unverified branch in **Gap 4**: when the `(4,4)`-neighbor of `4a, 4b, 4d-i, 4d-ii, 4e-sub1, 4e-relay01` is a **positive 5-face** (`(4,4,4,3,3)`, `(4,4,3,4,3)`, `(5^+,4,...)`) introducing Type-1–Type-2 adjacency (or `deg(15)>=4` on $F_6$ / `deg(16)>=4` / 6-face on $F_5$ in `4c`).
 
 ---
@@ -435,7 +429,7 @@ Under unmodified-$G_1$ black-box cuts (`L3`, `L3B`, `L3C`, `Type2Absorption`, `C
 |---|---|---|
 | General Cut Theorems (`L3`, `L3B`, `L3C`, `Type2Absorption`) | **100% Proved** | Lean 4 formalized in [`lean/problem14-cut-reductions/`](../lean/problem14-cut-reductions/) |
 | Candidate A (`5-Band Edge-Split Type-2 Absorption`) | **100% Proved** | Full cycle proof (Section 2.2); verified `900/900`, `500/500`, `2900/2900`, `5900/5900` adv-$G_1$ |
-| Black-Box No-Go Theorem (Parts (i) & (ii)) | **100% Proved** | Full $C_5$ + girth-$\ge 5$ proof (Section 2.3); confirmed across `g1mod_test` & `4e_sep` |
+| Black-Box No-Go Theorem (Parts (i) & (ii)) | **Universal scope only** | Six-cycle obstruction and necessary conditions for replacement (Section 2.3) |
 | Phase 1 & $7^+$-Face $+1/2$ Refinement | **100% Proved** | [`p14d3_ledger_audit.py`](p14d3_ledger_audit.py) + `gaps3` (`77/77`, `331/331`) + `(3^8)`–`(3^{11})` |
 | `Gap 4 (4a–4e, neutral (4,4)-neighbors)`, `Gap 2` (12 families), `C1`, `R16b` Emb A | **100% Closed** | Exhaustive chord + single-vertex homomorphic audits (`FAIL=0`) |
-| **Residual Core (Subcases 1, 2, 3)** | **Open (No-Go Barrier)** | Requires $G_1$-modifying reduction preserving planarity, girth $\ge 5$, and $\delta \ge 3$ (or 2-island cut) |
+| **Residual Core (Subcases 1, 2, 3)** | **Open** | Possible route via a $G_1$-modifying reduction preserving planarity, girth $\ge 5$, and $\delta \ge 3$ (or 2-island cut) |

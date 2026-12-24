@@ -1,0 +1,9 @@
+n = 1..65536: divisibility tests and squared error bound passed
+520 schedules verified in both orders
+n = 28 U = 133/2 edges = 66
+n = 40 U = 105 edges = 105
+n = 56 U = 161 edges = 161
+n = 72 U = 441/2 edges = 220
+n = 88 U = 561/2 edges = 280
+n = 144 U = 513 edges = 513
+n = 176 U = 649 edges = 649
