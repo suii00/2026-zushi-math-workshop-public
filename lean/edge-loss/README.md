@@ -13,3 +13,4 @@ lake env lean EdgeLoss.lean
 - [Counting](EdgeLoss/Counting.lean) は同型類の数を上下から挟む。上界では、固定した頂点への近傍で残る頂点を整列する。近傍の多重集合を数えることで、原稿の Burnside による漸近同値を使わずに主項に必要な精度を確保する。[Entropy](EdgeLoss/Entropy.lean) と [Probability](EdgeLoss/Probability.lean) は疎な外部を持つ盤の数を評価する。空のカットを持つ例外も含む。
 
 この段階の補題だけではゲームについての漸近式全体は出ない。特に、費用の範囲で実際に跳べることと、損失を起こす盤の構成が必要である。AI による形式化であり、人による専門査読は未実施。
+- [Gadget](EdgeLoss/Gadget.lean) は道と二組の枝の付いた盤を定義する。[Before](EdgeLoss/Before.lean) で削除前の手順を実行し、[After](EdgeLoss/After.lean) で削除後の全合法手を重みの計算に結び付ける。[Construction](EdgeLoss/Construction.lean) はこの差から、独立数を実現する連結な盤を遠端に付けると指定の損失が生じることを導く。`bridge` は削除する辺の変数名であり、グラフ論でいう橋ではない。
