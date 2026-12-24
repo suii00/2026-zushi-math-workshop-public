@@ -12,6 +12,7 @@ CHECKS = (
     "review/block_squares.py",
     "review/tree_moves.py",
     "review/unicyclic.py",
+    "review/apex.py",
     "review/tilted_strip.py",
     "research-round-21/solitaire/count_6.py",
     "research-round-21/solitaire/referee.py",

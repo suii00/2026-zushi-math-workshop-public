@@ -10,7 +10,15 @@
 
 [Lean の定義](../lean/problem13-all-trees/Graph.lean) は到達可能な独立集合の最大サイズである。穴のある連結盤なら、隣接駒を含む占有成分の境界から穴へ跳べるので、独立と終局が同値になる。[AllTrees.lean](../lean/problem13-all-trees/AllTrees.lean) の `main_induction` は上の二命題 P1・P2、指定穴の $2F(T,v)\ge\alpha(T)-1$（P3）、隣接二穴の下界 D2、指定一穴と隣接二穴の和の下界 D3 を同時に扱う。`all_trees_strict_bound` と `corollary_L1` を含めて依存公理は `propext`、`Classical.choice`、`Quot.sound`。任意の二穴に対する[別の定理2](../sprint-p13/proof_unicyclic_cactus.md)や辺和の等号例の完全分類は、この Lean 定理の範囲外である。
 
-## 切断点を消すと森になるグラフへの短い証明
+## A　一頂点を消すと森になる全ての盤
+
+**第21巡の定理。** 2頂点以上の連結グラフ $G$ で、ある頂点 $r$ を消すと森になるなら、$2F(G)\ge\alpha(G)$。その頂点が切断点かどうかは問わない。[英語での証明](apex.md)・[検算器](apex.py)。一般化した部分は手証明で、優先権は未確認。
+
+一番難しいのは $G-r$ に木 $T$ が一つだけ残る場合。$r$ の隣点が二つ以上なら、どの隣点 $x$ を選んでも、別の隣点を初期穴にし、$x$ から $r$ を越える一手で $T$ にその穴を作れる。もしどの $x$ も得点が足りなければ、[木の証明 Part 2](../sprint-p13/proof_edge_sum_trees.md) の等号条件により、各 $x$ は葉を束ねてほかの部分と一本でつながる頂点か、次数2の頂点に隣接する葉に限られる。前者が離れて二か所あれば、三手で両方の葉を全て救い、間の木に一つの穴を渡せる。後者でも葉とその隣点を除くと、前者が二か所見つかり、四手で処理できる。隣り合う場合と小さい木は英文中で別に扱った。
+
+9頂点までの木への追加7,448通りを調べると、一手で指定穴の木に移る方法だけでは足りないものが7通りある。全手順で下界を割るものは0、等号は4閉路の1通り。同じグラフが複数の追加方法で現れ得る。$r$ の隣点が一つなら $G$ 自体が木である。
+
+### 切断点のときの短い証明
 
 **今回の補足。** 連結グラフ $G$ に切断点 $r$ があり、$G-r$ が森なら $2F(G)\ge\alpha(G)$。閉路が複数あってもよい。
 
@@ -54,6 +62,7 @@ Python 3.12 の標準ライブラリで以下を実行できる。[木の独立�
 ```sh
 python3.12 -B review/tree_moves.py
 python3.12 -B review/unicyclic.py
+python3.12 -B review/apex.py
 python3.12 -B problems/13-fools-solitaire/verify_banana.py
 python3.12 -B problems/13-fools-solitaire/verify_mixed.py
 python3.12 -B problems/13-fools-solitaire/verify_radius_three.py
