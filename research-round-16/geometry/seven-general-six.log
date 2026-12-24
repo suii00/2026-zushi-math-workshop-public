@@ -1,0 +1,7 @@
+deletions by hard-pivot count [(11, 2673), (13, 2574), (15, 693), (17, 45)]
+selected support lines 6
+covering choices by hard-pivot count [(11, 2889)]
+placements by hard-pivot count and movable points [((11, 1), 3780), ((11, 2), 60906), ((11, 3), 2484)]
+placements passing pivot bounds, separate fixed-line checks and one-dimensional checks [((11, 3), 1956)]
+placements passing joint sign constraints on fixed lines []
+deletions not eliminated in six-support case 0

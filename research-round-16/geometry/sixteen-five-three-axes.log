@@ -1,0 +1,3 @@
+all deletion orbit representatives 6783
+supported L using (phase, arms, free axial, free exterior) [(('layouts', 3, 2, 0), 16624), (('layouts', 3, 2, 1), 138), (('layouts', 3, 3, 0), 116), (('layouts', 4, 1, 0), 1361), (('located', 3, 2, 0), 118), (('located', 3, 2, 1), 12), (('located', 3, 3, 0), 16), (('located', 4, 1, 0), 8)]
+sparse L using (arms, fixed exterior, minimum uncovered) [((4, 3, 0), 20), ((4, 3, 1), 379)]

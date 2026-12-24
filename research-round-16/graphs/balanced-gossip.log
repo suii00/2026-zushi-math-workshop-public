@@ -1,0 +1,11 @@
+groups=3 width=4 n=12 edges=21 unique ordered paths=144
+groups=5 width=8 n=40 edges=105 unique ordered paths=1600
+groups=7 width=8 n=56 edges=161 unique ordered paths=3136
+groups=9 width=16 n=144 edges=513 unique ordered paths=20736
+groups=11 width=16 n=176 edges=649 unique ordered paths=30976
+groups=13 width=16 n=208 edges=793 unique ordered paths=43264
+groups=15 width=16 n=240 edges=945 unique ordered paths=57600
+groups=17 width=32 n=544 edges=2465 unique ordered paths=295936
+schedules checked with increasing-path DFS, both conditional depth distributions, and MMP 18
+exact recurrence through n=128; integrality and 12 sqrt(n) estimates through n=20000
+maximum observed additive gap of the constructed lower bound 15612417/32768 17151

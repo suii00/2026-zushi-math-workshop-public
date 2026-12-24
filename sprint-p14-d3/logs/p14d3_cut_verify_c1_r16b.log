@@ -1,0 +1,6 @@
+$ clang++ -O2 -std=c++20 p14d3_cut_verify_c1_r16b.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=0.72s]
+
+=== 1. C1 FAIL #2 ({0,10},{2,7},{4,9}) WITH R1/R3 SEPARATED (500/500 TEST) ===
+  C1 Fail #2 ({0,10},{2,7},{4,9}) with R1/R3 separated: 500/500 PASS!
+  C1 Fail #1 ({0,10},{2,7}) with R1/R3 separated: 500/500 PASS!

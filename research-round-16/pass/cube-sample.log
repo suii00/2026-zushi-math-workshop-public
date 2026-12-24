@@ -1,0 +1,12 @@
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+18f3254ea04e8ac1655c625c366412739f6c0f6d06c896edf67c2f589cea12ef  research-round-10/pass/cube-witnesses.tsv.gz
+
+$ python3 -B research-round-16/pass/verify_cube.py "$CUBE_BUILD" --base "$BASE_BUILD" --wide "$WIDE_BUILD" --owner 3 --jobs 1
+14270 rows, 1963 owners, 595 shards; selected [4056, 4064)
+CubeShard04056: kernel exit 0 (1.7s)
+verified 24 witness rows in 1 shards
+
+# The selected group includes the prefix (100, 64, 127).
+# The width-four replies used the full 2048-square WideData definitions.
+# This replay checked the witness arithmetic; it did not check the game-table obligations.
+'PassNim.Large.cubeChunk4056' depends on axioms: [propext, Classical.choice, Quot.sound]

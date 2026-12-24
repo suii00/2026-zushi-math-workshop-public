@@ -1,0 +1,19 @@
+z=0 natural masks: ['0410008250248048303', '0410008250248048303', '0410008250248048303']
+z=1 natural masks: ['0900020110842048100', '0830100840048102100', '0500904200240800500']
+z=2 natural masks: ['0002490010842048120', '0090010842048402108', '0480084200250010504']
+arm 0: natural 0000090010842048120, archive row 953821, layers (0, 0, 71, 1), contribution 71
+arm 1: natural 0090010840048002108, archive row 551879, layers (0, 0, 71, 1), contribution 71
+arm 2: natural 0480084200240000504, archive row 266463, layers (0, 0, 71, 1), contribution 71
+arm 3: natural 0420000200000200008, archive row 631349, layers (0, 0, 36, 1), contribution 36
+arm 4: natural 0010800040000001004, archive row 66379, layers (0, 0, 36, 1), contribution 36
+arm 5: natural 0400220000200000020, archive row 125466, layers (0, 0, 36, 1), contribution 36
+arm 6: natural 0010200100008000020, archive row 526608, layers (0, 0, 36, 1), contribution 36
+arm 7: natural 0000000010000841004, archive row 985603, layers (0, 0, 36, 1), contribution 36
+arm 8: natural 0000000010000308008, archive row 640763, layers (0, 0, 36, 1), contribution 36
+arm 9: natural 0420000200000200009, archive row 631350, layers (0, 0, 35, 1), contribution 35
+arm 10: natural 0010800040000001005, archive row 66381, layers (0, 0, 35, 1), contribution 35
+arm 11: natural 0400220000200000021, archive row 125467, layers (0, 0, 35, 1), contribution 35
+arm 12: natural 0010200100008000021, archive row 526609, layers (0, 0, 35, 1), contribution 35
+arm 13: natural 0000000010000841005, archive row 985606, layers (0, 0, 35, 1), contribution 35
+arm 14: natural 0000000010000308009, archive row 640770, layers (0, 0, 35, 1), contribution 35
+remove 639, add 4250097; new 4096-based bound 6465905

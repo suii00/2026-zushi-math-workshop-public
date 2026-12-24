@@ -1,0 +1,52 @@
+direct m=1 n=2 edge_ab=1 N=9 F=5 states=258
+m=1 n=2 edge_ab=1  F=5  alpha=5  states=138
+direct m=1 n=2 edge_ab=0 N=9 F=5 states=71
+m=1 n=2 edge_ab=0  F=5  alpha=6  states=47
+direct m=2 n=2 edge_ab=1 N=15 F=9 states=15944
+m=2 n=2 edge_ab=1  F=9  alpha=9  states=1465
+direct m=2 n=2 edge_ab=0 N=15 F=8 states=5227
+m=2 n=2 edge_ab=0  F=8  alpha=10  states=535
+direct m=3 n=2 edge_ab=1 N=21 F=13 states=946662
+m=3 n=2 edge_ab=1  F=13  alpha=13  states=9181
+direct m=3 n=2 edge_ab=0 N=21 F=11 states=288735
+m=3 n=2 edge_ab=0  F=11  alpha=14  states=3448
+direct m=4 n=2 edge_ab=1 N=27 F=17 states=55743318
+m=4 n=2 edge_ab=1  F=17  alpha=17  states=41585
+direct m=4 n=2 edge_ab=0 N=27 F=15 states=13006921
+m=4 n=2 edge_ab=0  F=15  alpha=18  states=14303
+direct m=2 n=1 edge_ab=1 N=11 F=5 states=1343
+m=2 n=1 edge_ab=1  F=5  alpha=5  states=496
+direct m=2 n=1 edge_ab=0 N=11 F=5 states=752
+m=2 n=1 edge_ab=0  F=5  alpha=6  states=271
+direct m=3 n=1 edge_ab=1 N=15 F=7 states=22943
+m=3 n=1 edge_ab=1  F=7  alpha=7  states=2000
+direct m=3 n=1 edge_ab=0 N=15 F=7 states=14751
+m=3 n=1 edge_ab=0  F=7  alpha=8  states=1240
+direct m=5 n=1 edge_ab=1 N=23 F=11 states=6395727
+m=5 n=1 edge_ab=1  F=11  alpha=11  states=15515
+direct m=5 n=1 edge_ab=0 N=23 F=11 states=4294249
+m=5 n=1 edge_ab=0  F=11  alpha=12  states=9654
+direct m=2 n=3 edge_ab=1 N=19 F=13 states=139981
+direct m=2 n=3 edge_ab=0 N=19 F=12 states=21177
+direct m=3 n=3 edge_ab=1 N=27 F=19 states=24502061
+direct m=3 n=3 edge_ab=0 N=27 F=17 states=2337964
+m=9 n=2 edge_ab=0  F=31  alpha=38  states=1889895
+m=10 n=2 edge_ab=0  F=35  alpha=42  states=3914574
+m=11 n=2 edge_ab=0  F=38  alpha=46  states=7699250
+m=12 n=2 edge_ab=0  F=41  alpha=50  states=14485448
+m=1 n=2 edge_ab=1  F=5  alpha=5  states=138
+m=1 n=2 edge_ab=0  F=5  alpha=6  states=47
+m=2 n=2 edge_ab=1  F=9  alpha=9  states=1465
+m=2 n=2 edge_ab=0  F=8  alpha=10  states=535
+m=3 n=2 edge_ab=1  F=13  alpha=13  states=9181
+m=3 n=2 edge_ab=0  F=11  alpha=14  states=3448
+m=4 n=2 edge_ab=1  F=17  alpha=17  states=41585
+m=4 n=2 edge_ab=0  F=15  alpha=18  states=14303
+m=5 n=2 edge_ab=1  F=21  alpha=21  states=151234
+m=5 n=2 edge_ab=0  F=18  alpha=22  states=48156
+m=6 n=2 edge_ab=1  F=25  alpha=25  states=468603
+m=6 n=2 edge_ab=0  F=21  alpha=26  states=139856
+m=7 n=2 edge_ab=1  F=29  alpha=29  states=1283985
+m=7 n=2 edge_ab=0  F=25  alpha=30  states=362404
+m=8 n=2 edge_ab=1  F=33  alpha=33  states=3190902
+m=8 n=2 edge_ab=0  F=28  alpha=34  states=857888

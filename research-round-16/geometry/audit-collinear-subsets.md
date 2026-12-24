@@ -1,0 +1,35 @@
+# Independent audit of one-carrier additions to Table 3 subsets
+
+For any subset of the Table 3 points and any number of additions on a single real line, the resulting set has a determined line with absolute open-half-plane difference at most one for even cardinality and at most two for odd cardinality, provided the set has at least two points. The calculation below verifies the carrier catalogue and subset accounting, then independently repeats the central-rank and final placement tests. [Main proof and full replay](collinear-subsets.md) · [Independent replay output](audit-collinear-subsets.log)
+
+## Truncating a hypothetical counterexample
+
+Write $B$ for all points of the configuration that are in Table 3, including any that were initially designated additions. The other $m$ points lie on their carrier $L$. Let $b=|B|$ and let the hypothetical minimum difference be at least $2+\epsilon$, where $\epsilon$ is the parity of $b+m$. Delete the first and last additions along $L$ while $m\ge b+2+\epsilon$.
+
+The line $L$ keeps its difference. Any other line determined by the reduced set that meets the open interval between the two removed points loses one point from each side. For a line outside those cases, all the remaining additions lie strictly on the same side. Such a determined line must contain at least two retained old points. Even if every other retained old point lies on the opposing side, the reduced difference is at least $(m-2)-(b-2)=m-b\ge2+\epsilon$. The signs are strict on the remaining additions if the line goes through a removed point. Thus a counterexample can be reduced to $m\le b+\epsilon$. If the original configuration had at most one addition, choose a determined carrier, through that addition if present. The reduced configuration still determines its carrier when the deletion step is needed for a hypothetical counterexample: a set with zero retained points has difference zero, a set with one has difference at most one, and for $b\ge2$ the final deletion leaves at least two additions.
+
+## Carrier and old-pivot checks
+
+For each old or new pivot, rotating the line once through a half-turn must cross a determined line with ray difference greater than its off-line difference for even total size, or at least its off-line difference for odd total size. In the odd case a generic sector can have zero difference. If every generic sector through the pivot does, the two sectors adjacent to any determined line through the pivot have zero differences, so that determined line has zero difference too. At a crossing from a positive sector to a nonpositive one, the open rays contribute opposite quantities to the two sector counts, giving the asserted weak inequality.
+
+The original lines contain at most five points. Only endpoints of currently retained lines of size at least four can satisfy the pivot condition on a line with zero additions. For any other old pivot off the carrier, a witness uses one addition and at least three retained points. If a rich witness has $s$ retained old points, its base difference is bounded by $b-s$ and its final difference by $s$ in absolute value, so the signed addition rank $u=2k+1-m$ is bounded by $b$. The input's old-pivot filter searches the correct parity of $u$ and places strictly increasing ranks at distinct rich-line crossings. It may skip a crossing and may combine all witnesses with the same rank at one crossing. The optional forced-pivot filter chooses carriers containing every pivot that is unsupported by any such rank. Every truly feasible carrier obeys that restriction.
+
+The separate rational slope/intercept sweep uses all old points, all finite rich-rich intersections, and all rich directions. For nonvertical carriers their sign regions are intersections of affine half-planes and equalities in slope/intercept coordinates, so they are connected. The event order along the carrier and the insertion rank among the old points of a rich line can change only at events in this arrangement. Vertical carriers have the corresponding one-dimensional arrangement. The sweep found 19,938 distinct sign classes, all present among the 34,560 encoded carriers. Every encoded old-point side mask, rich-line direction, crossing group and insertion rank was independently validated. [Carrier and subset verifier](audit_collinear_subset_geometry15.py)
+
+The independent affine rotation permutes the 21 old points in seven cycles of size three. For $b$ retained points, the orbit count is $\bigl(\binom{21}{b}+2[3\mid b]\binom7{b/3}\bigr)/3$. The verifier computes its own canonical orbit key for each supplied subset. All 699,135 nonempty orbits appeared exactly once. Each of the 1,398,270 orbit-parity rows accounted for every encoded carrier. Each recorded surviving carrier was in the catalogue, was unique for its orbit and parity, and matched the respective old-rank tally. There were 93,373 even and 14,467 odd surviving carriers counted with their subsets.
+
+## Independent central and placement checks
+
+For each surviving carrier and allowed $m$, the central rank is measured by the number $k$ of previous additions. If $|2k+1-m|$ plus the count of old points on the carrier is too small for the carrier itself to witness that pivot, the addition needs a noncarrier witness. Alongside the hard old pivots, these specified new pivot ranks are covered by an independent prefix dynamic program. For a fixed mask of covered pivots, the smallest last occupied rank dominates larger last ranks, since the only future rank restriction is strict increase. This left 1,323 even and 467 odd cases. [Independent central-rank checker](audit_collinear_subset_central15.cpp)
+
+A second rational program reconstructs the geometry of each surviving carrier directly from the old points and its equation. Between consecutive event points, any addition must use the carrier as its pivot witness, so every allowed number of additions can be tried in order. An event point can hold one addition unless it is one of the originals. The dynamic program tracks the placed count and old pivot mask. It calculates every signed difference using the number placed before the event, checks the pivot role of an occupied event, and accounts separately for parallel rich lines. The sweep checks every old and new pivot. Ordinary old lines may be omitted because these tests are necessary conditions for the hypothetical minimum. The resulting survivor count is zero out of 1,790 cases. [Independent affine placement checker](audit_collinear_subset_final15.py)
+
+After producing `geometry`, `retained-*`, `ranks-*` and `survivors-*` in `scratch` using the main proof's replay, run the independent checks from the repository root.
+
+```sh
+python3 -B research-round-16/geometry/audit_collinear_subset_geometry15.py "$scratch"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror \
+  research-round-16/geometry/audit_collinear_subset_central15.cpp -o "$scratch/audit-central"
+"$scratch/audit-central" "$scratch/geometry" "$scratch/central-cases" "$scratch"/survivors-*
+python3 -B research-round-16/geometry/audit_collinear_subset_final15.py "$scratch/central-cases"
+```

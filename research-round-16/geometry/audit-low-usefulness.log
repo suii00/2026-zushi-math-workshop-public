@@ -1,0 +1,3 @@
+independent integer support counts [((12, 5), 3765), ((12, 6), 55403), ((14, 6), 306)]
+independent intersection patterns [((12, 5), 477), ((12, 6), 71341), ((14, 6), 384)]
+remaining by (hard, pairs, free, witness upper bound) [((12, 6, 0, 0), 7), ((12, 6, 1, 2), 48)]

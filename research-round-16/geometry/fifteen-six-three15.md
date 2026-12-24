@@ -1,0 +1,33 @@
+# Six additions on one line and the three exterior additions collinear
+
+Retain any fifteen original Table 3 points and add nine distinct new points. Suppose six lie on L and the three exterior points lie on M. Then some determined line of the resulting twenty-four points has absolute open-half-plane difference at most two. The conclusion includes real lines of arbitrary directions, with or without a fresh point at their intersection. The case in which M is an original secant was proved by locating the axial and exterior intersections, then testing the remaining rotations and real motions. [Original exterior secant](fifteen-six-collinear-exteriors15.md)
+
+Assume now that M contains at most one original point and all determined lines have difference at least three. Choose a rotation witness for every point. A hard old pivot cannot be served with zero or one addition. Any hard witness other than L or M joins one exterior point to one axial addition, contains at least three retained old points, and is called an arm below. At most two hard pivots can be served per arm and at most three on L. A fresh point at the intersection of at least two rich original lines will be called a hub. Only the origin lies on three rich lines. [Hard pivots and original incidences](fifteen-many-collinear15.md)
+
+## M is unselected
+
+Every exterior needs a rich witness and none can be the origin: on its central rich lines the origin cannot rotate with at most two additions. A rich line meets M at just one point, so rich incidences for different exteriors use distinct lines. At least three arms are needed for the nine or more hard old pivots.
+
+With no exterior hub there are three rich lines in all at the exterior points. Each must serve two hard pivots and its one exterior. A line with two additions and at most four retained old points can serve at most two total pivots, because under the prescribed minimum imbalance only its two endpoints can rotate. Hence the three arms would have to be the three fully retained five-original lines. Among the 30 rotation representatives with nine hard pivots and all three five-original lines retained, none has all three arms able to serve two hard points and one new point.
+
+With exactly one exterior hub B, enumerate its two rich lines and one further rich line for each of the other two exteriors. Three or four of these four lines must be hard-pivot arms. On each such arm insert the exterior and one axial point into the retained order, using the actual rank of B when it is on the line and its actual side otherwise. On the other lines allow the axial point to be absent. Require each singleton exterior to rotate on its sole rich line and B on at least one of its two. The preliminary old test permits 299,865 three-arm and 105,283 four-arm deletion/templates. Among their permitted local orders, 247,030 combinations allow all exterior rotations. Every one leaves at least four hard pivots outside the arms, too many for L. This count also excludes an arbitrary real L which contains no original pair.
+
+With two or three exterior hubs, two hubs determine M. The third exterior is one of its intersections with the rich lines. There are 30,903 exterior triples on nonoriginal M. For each choose the hard arms and bound their possible old masks. The uncovered mask gives all possible original secants L. Every arm then fixes its axial hit. A located hard-pivot check leaves 34, 3,413 and 5,398 deletion/layouts with respectively one, two and three free axial points. All fail fixed secant or exact single-carrier insertion tests. For a nonoriginal L the 37,364 remaining mask cases leave at most one old pivot for L. Its at most seven points allow it to serve at most four original and new pivots combined. The joint old, exterior and axial rotation calculation from the original-M proof excludes every case. [Unselected-M verifier](fifteen_six_unselected_exteriors15.py) · [Replay](fifteen-six-unselected-exteriors.log)
+
+## M is selected
+
+A selected M needs at least five points. Consequently M contains exactly one retained original Q and four additions: the three exterior points and X, its intersection with L. Only the two endpoints on M can rotate. If Q is hard, only M can serve it: L intersects M at the fresh X, and each arm intersects M at a fresh exterior point.
+
+Suppose none of the exterior points is a hub. Their rich degrees total at most three. There must be three arms, since L plus Q plus two arms can cover at most eight hard points. There are exactly nine hard points and L must cover at least two, so it is an original secant. Choose the three arms and interleave their two fresh points with the retained originals, recording hard masks and whether one new point can rotate. Each exterior which cannot rotate on its arm needs one of the two endpoint slots on M. Allow Q to cover one more hard old point when an endpoint remains. No original L and three transversals satisfy these bounds and the necessary fresh axial intersections.
+
+If an exterior is a hub, it and Q fix M. Enumerate the one-original lines through a hub, requiring Q to be retained. Choose at least three hard arms. Their intersections with M and the designated hub fix one to three exterior points. For an original L, every transversal fixes its axial intersection, and X is also fixed. Recompute hard pivot masks and reject Q when it is hard and already between known points of M. Six families containing 5,478 deletion/layouts in total survive the located hard tests. Each fails a base secant, a single-line insertion, or a simultaneous two-carrier sign test.
+
+For a nonoriginal L at most one hard old pivot besides Q can be uncovered. This leaves 23,733 fixed-exterior and 468 one-free templates. The latter yield 123,148 cells on M, including each cut. In each cell locate the exterior signs and orders on the rich lines, insert X into the order on M, and use the joint original/exterior/axial pivot count with M's actual endpoints. Only 98 samples pass. Every one forces L through an uncovered hard pivot which already lies on a mandatory transversal. The intersection of that transversal with L would be the old pivot, whereas the transversal requires a fresh axial addition there. This excludes all remaining cells. [Selected-M verifier](fifteen_six_selected_exteriors15.py) · [Replay](fifteen-six-selected-exteriors.log)
+
+Run from the repository root
+
+```sh
+python3.12 -B research-round-16/geometry/fifteen_six_collinear_exteriors15.py
+python3.12 -B research-round-16/geometry/fifteen_six_unselected_exteriors15.py
+python3.12 -B research-round-16/geometry/fifteen_six_selected_exteriors15.py
+```

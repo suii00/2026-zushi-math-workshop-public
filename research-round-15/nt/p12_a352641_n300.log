@@ -1,0 +1,4 @@
+n=1: NONTRIVIAL CYCLE FOUND! period=1 !!!
+n=3: NONTRIVIAL CYCLE FOUND! period=21 !!!
+n=4: NONTRIVIAL CYCLE FOUND! period=28 !!!
+Done n=1..300. Total >5M: 3

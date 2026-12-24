@@ -1,0 +1,9 @@
+r=4, t 4 all cases up to right permutations 16
+r=4, t 5 all cases up to right permutations 66
+r=4, t 6 all cases up to right permutations 150
+r=4, t 7 all cases up to right permutations 190
+r=4, t 8 all cases up to right permutations 221
+r=4, t 9 all cases up to right permutations 241
+r=4, t 10 all cases up to right permutations 251
+balanced single-bridge cases h=3,4,5 passed
+seeded trials satisfying the hypotheses 2226 including cases with sum of part minima below t 97

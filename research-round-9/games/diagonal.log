@@ -1,0 +1,2 @@
+bmax 6 box 220 tail start 60 slice periods {1: 24, 2: 10, 4: 27, 8: 45, 16: 6} lcm 16 onset 34 width 8
+all boundary equations 108528 passed onset 34 period 16 width 8

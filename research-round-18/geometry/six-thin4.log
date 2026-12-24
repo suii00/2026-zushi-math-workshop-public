@@ -1,0 +1,21 @@
+1000 profiles 11 unresolved 0
+2000 profiles 11 unresolved 0
+3000 profiles 12 unresolved 0
+4000 profiles 12 unresolved 0
+5000 profiles 12 unresolved 0
+6000 profiles 12 unresolved 0
+7000 profiles 12 unresolved 0
+8000 profiles 12 unresolved 0
+9000 profiles 12 unresolved 0
+10000 profiles 12 unresolved 0
+11000 profiles 12 unresolved 0
+12000 profiles 12 unresolved 0
+13000 profiles 12 unresolved 0
+14000 profiles 16 unresolved 0
+15000 profiles 16 unresolved 0
+16000 profiles 16 unresolved 0
+17000 profiles 16 unresolved 0
+18000 profiles 16 unresolved 0
+three-triple incidence profiles [((False, 9, 0, 10), 1138), ((False, 9, 0, 11), 1138), ((False, 9, 1, 10), 1260), ((False, 9, 1, 11), 1260), ((False, 9, 2, 10), 378), ((False, 9, 2, 11), 378), ((False, 9, 3, 10), 30), ((False, 9, 3, 11), 30), ((True, 9, 0, 11), 80), ((True, 9, 0, 12), 340), ((True, 9, 1, 11), 290), ((True, 9, 1, 12), 420), ((True, 9, 2, 11), 56), ((True, 9, 2, 12), 56), ((True, 11, 1, 12), 260), ((True, 11, 2, 12), 160)]
+tested []
+unresolved 0

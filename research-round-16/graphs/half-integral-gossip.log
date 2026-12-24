@@ -1,0 +1,16 @@
+m=3 n=6 edges=7 missing ordered pairs=4
+m=5 n=20 edges=42 missing ordered pairs=16
+m=7 n=28 edges=66 missing ordered pairs=16
+m=9 n=72 edges=220 missing ordered pairs=64
+m=11 n=88 edges=280 missing ordered pairs=64
+m=13 n=104 edges=344 missing ordered pairs=64
+m=15 n=120 edges=412 missing ordered pairs=64
+m=17 n=272 edges=1096 missing ordered pairs=256
+m=19 n=304 edges=1244 missing ordered pairs=256
+m=21 n=336 edges=1396 missing ordered pairs=256
+m=23 n=368 edges=1552 missing ordered pairs=256
+m=25 n=400 edges=1712 missing ordered pairs=256
+m=27 n=432 edges=1876 missing ordered pairs=256
+m=29 n=464 edges=2044 missing ordered pairs=256
+m=31 n=496 edges=2216 missing ordered pairs=256
+15 exact schedules and half-integral characterization through n=5000

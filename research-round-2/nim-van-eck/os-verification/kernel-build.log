@@ -1,0 +1,30 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+$ sha256sum GaleLowerBound.lean GaleFive.lean GaleFiveKernel.lean
+d820e94a81614796c8043269d2d9e51c83f3e1a5c9629dd84db51c00cf8e5504  GaleLowerBound.lean
+2f7b0e4f5ffde99e6332a23939f08f18450e2723059ad1a48e4d4d44b04bc71c  GaleFive.lean
+139961eaffc6e8b4585a01133f4dc5a4b9354f53d835080e42f3ce5a48716de0  GaleFiveKernel.lean
+
+$ lean -o .build-kernel/GaleLowerBound.olean GaleLowerBound.lean
+Gale.DFA.card_le_of_residual_ne.{u, w, u_1} {α : Type u} (M : DFA α) {ι : Type w} [Fintype ι] [Fintype M.State]
+  (pre : ι → List α) (S : List (List α))
+  (h : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(M.Accepts (pre i ++ s) ↔ M.Accepts (pre j ++ s))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.card_le_of_gale_residual_ne.{w, u_1} {ι : Type w} [Fintype ι] {M : DFA Column} [Fintype M.State] (hM : Correct M)
+  (pre : ι → Word) (S : List Word) (hnormal : ∀ (i : ι), ∀ s ∈ S, NormalWord (pre i ++ s))
+  (hresidual : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(Losing (decode (pre i ++ s)) ↔ Losing (decode (pre j ++ s)))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.value_correct_of_follows {value : Pos → Bool} {B : ℕ} (hrec : FollowsRecurrence value B) (n : ℕ) (x : Pos) :
+  mass x = n → InBox B x → (value x = true ↔ Losing x)
+Gale.followsRecurrence_of_validTable {value : Pos → Bool} {B : ℕ} (h : validTable value B = true) :
+  FollowsRecurrence value B
+exit_code=0
+
+$ lean -o .build-kernel/GaleFiveKernel.olean GaleFiveKernel.lean
+Gale.five_states.{u_1} {M : DFA Column} [Fintype M.State] (hM : Correct M) : 5 ≤ Fintype.card M.State
+'Gale.DFA.card_le_of_residual_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.value_correct_of_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.certificate_valid' depends on axioms: [propext]
+'Gale.five_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0

@@ -1,0 +1,7 @@
+m=4..15, all j, a,b=1..6, s,t in (1, 2, 4, 7): 51840 interior and 13824 endpoint tuples checked; minimum witness count minus floor(n/4) = 1
+m=4..8, all j, a,b=1..3, s,t in (1, 3): all intervals independently tested on 1080 tuples
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CentralDefect.mixed_bound' depends on axioms: [propext, Quot.sound]
+'CentralDefect.all_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDefect.crossing_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker CentralDefect passed

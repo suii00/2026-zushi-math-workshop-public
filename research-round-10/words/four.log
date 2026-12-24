@@ -1,0 +1,4 @@
+Trial: four four 0 35 1 (all 120 nonempty ternary images of length at most 4 for all twelve pairs).
+Last process sample: elapsed 09:21, CPU 09:19.19; no survivor or exhaustive result had been printed.
+The unrestricted depth-first search was stopped. No checkpoint was written by this implementation.
+The edit-limited search is separate and completed for at most 5 changed pairs; see edits.log.

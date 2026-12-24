@@ -1,0 +1,5 @@
+max_N 1000000 record intervals 43 last (8756, 841338, 1271260)
+fail intervals
+(53, 670, 742, 1485)
+(127, 3735, 3786, 7573)
+fail prefix count 125

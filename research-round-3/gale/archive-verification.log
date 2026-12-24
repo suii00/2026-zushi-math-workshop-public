@@ -1,0 +1,16 @@
+# Original Open Math OS ZIP before repackaging. See README.md for the public ZIP.
+gale-round3-final.zip 3801590 bytes
+SHA-256 8f836a2c27fb7a459d997069e120e8ec3cdcd177c820924bcf11157d858f014c
+unzip -tq: exit 0
+zipfile.testzip(): all member CRCs matched
+185 members; 10414519 uncompressed bytes
+ZIP-MANIFEST.sha256 lists all 185 members. 184/184 other members match their SHA-256.
+Manifest self-entry mismatch (self-referential):
+  listed: 224a97913d7ea1153d9c4a8e7f82d4ab9cda8d1a1a6b75bb6a79084c0faccfbc
+  actual: cb00ce8fa9060e94375979eaa20c3a451b5cf20ce5074e108fbd7ea23e0a6974
+Archived final proof build (Open Math OS):
+Gale.twentythree_states.{u_1} {M : DFA Column} [Fintype M.State] (hM : Correct M) : 23 ≤ Fintype.card M.State
+'Gale.certificate_valid16' depends on axioms: [propext, Quot.sound]
+'Gale.twentythree_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit_code=0
+elapsed=11.56 maxrss_kb=7853140

@@ -1,0 +1,12 @@
+missed by first moment 22 two-moment lower 1 with third 1
+missed by first moment 41 two-moment lower 0 with third 0
+integer certificate 41 letter 6 count 6 maximum 6 moments [16, 66, 316] positive-only alternatives 0
+missed by first moment 53 two-moment lower 0 with third 0
+integer certificate 53 letter 6 count 7 maximum 6 moments [17, 63, 287] positive-only alternatives 0
+missed by first moment 161 two-moment lower 0 with third 0
+indistinguishable histograms 161 letter 4 replace (0, 5, 5, 10) by (1, 2, 8, 9)
+missed by first moment 379 two-moment lower 1 with third 1
+missed by first moment 1673 two-moment lower 0 with third 0
+indistinguishable histograms 1673 letter 12 replace (0, 7, 9, 16) by (1, 4, 12, 15)
+positive old 36 two-moment 38 with third 38 uncertified [41, 53, 161, 1673]
+integer certificate or bound 40 same three moments may lack a zero [161, 1673]

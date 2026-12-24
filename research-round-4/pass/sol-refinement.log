@@ -1,0 +1,6 @@
+old signatures=107644; split old signatures=4361; extra states=29472; numerical lower bound=137116
+Exact byte-for-byte match: 7296768 bytes; SHA-256 f070d9b20fbeb450435f9b761bc0bab2a775a8c3f065fa28f2462afd50f49ae8
+old-zero split: (0,0,2), (1,2,2); suffix (1,0,5); reject (1,0,21), accept (9,16,21)
+old signatures=107644; split old signatures=4361; extra states=29472
+numerical lower bound=137116; exact profile sets agree for both algorithms
+small old=30718; small joint=60190; 3-column marginal=53968; refinements of the old zero mask=5258

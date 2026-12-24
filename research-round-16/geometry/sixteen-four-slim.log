@@ -1,0 +1,4 @@
+axis quadruples 180 raw layouts by cap [(8, 495), (9, 6)]
+deletion counts [((False, 10, ((8, 0), (9, 0), (9, 1))), 1251), ((False, 10, ((8, 0), (9, 1))), 9), ((False, 10, ((9, 0), (9, 1))), 2631), ((False, 10, ((9, 1),)), 15), ((True, 10, ((10, 1),)), 405)]
+support vectors [((False, 8, 0), 66)]
+placement templates []

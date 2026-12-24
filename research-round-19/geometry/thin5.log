@@ -1,0 +1,10 @@
+12000 profiles 27 unresolved 0
+13000 profiles 27 unresolved 0
+14000 profiles 34 unresolved 0
+15000 profiles 34 unresolved 0
+16000 profiles 34 unresolved 0
+17000 profiles 34 unresolved 0
+18000 profiles 34 unresolved 0
+three-triple incidence profiles [((False, 9, 0, 8), 535), ((False, 9, 0, 9), 537), ((False, 9, 0, 10), 535), ((False, 9, 1, 7), 662), ((False, 9, 1, 8), 662), ((False, 9, 1, 9), 662), ((False, 9, 1, 10), 659), ((False, 9, 2, 7), 254), ((False, 9, 2, 8), 254), ((False, 9, 2, 9), 254), ((False, 9, 2, 10), 253), ((False, 9, 3, 7), 30), ((False, 9, 3, 8), 30), ((False, 9, 3, 9), 30), ((False, 9, 3, 10), 29), ((False, 11, 0, 10), 1493), ((False, 11, 1, 9), 1085), ((False, 11, 1, 10), 1085), ((False, 11, 2, 9), 132), ((False, 11, 2, 10), 132), ((True, 9, 0, 9), 25), ((True, 9, 0, 10), 142), ((True, 9, 0, 11), 262), ((True, 9, 1, 9), 187), ((True, 9, 1, 10), 290), ((True, 9, 1, 11), 290), ((True, 9, 2, 9), 56), ((True, 9, 2, 10), 56), ((True, 9, 2, 11), 56), ((True, 11, 0, 11), 28), ((True, 11, 1, 10), 47), ((True, 11, 1, 11), 420), ((True, 11, 2, 10), 57), ((True, 11, 2, 11), 72)]
+tested [(('supports', False), 3402)]
+unresolved 0

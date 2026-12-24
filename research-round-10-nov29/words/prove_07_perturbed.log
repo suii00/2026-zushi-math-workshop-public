@@ -1,0 +1,1 @@
+Tested 2000 Family A tuples: min(ab_squares - (floor(n/4)+1)) = 0 at (1, 1, 1, 1, 1, 7, 2, 2)

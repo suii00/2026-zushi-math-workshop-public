@@ -1,0 +1,11 @@
+width-6 representatives: local=417517, OS=417517, identical prefixes=80574
+progress a=128 P3=174763 P4=15826632
+progress a=256 P3=174763 P4=25204240
+progress a=384 P3=174763 P4=30529191
+progress a=512 P3=174763 P4=34131992
+progress a=640 P3=174763 P4=36497798
+progress a=768 P3=174763 P4=37707746
+progress a=896 P3=174763 P4=38167037
+{"max_heap":1023,"P1":1023,"P2":0,"P3":174763,"P4":38236185,"candidate3":25739874,"candidate4":6926252591,"dp_seconds":21.099864667,"method":"sorted legal-move DP; no XOR; full vector equality"}
+position checkpoint: 613876156 bytes, SHA-256 a6f3cf82ddc0467b6f1c58aceb785189248b7229b2f37061bbab19f3e6bd1f1d
+{"P3":174763,"P4":38236185,"selected_w1_h5":6240,"selected_w2_h5":49632,"selected_w3_h5":400847,"selected_w4_h5":3215987,"selected_w5_h5":25471269,"selected_w1_h4":564,"selected_w2_h4":4493,"selected_w3_h4":36365,"selected_w4_h4":298759,"selected_w5_h4":2391745,"old_total":1118480,"old_Q5_distinct":1118480,"old_Q4_distinct":558671,"selected_w6_h4":18806199,"target_entries":417517,"target_old_Q4_collisions":0,"target_pairwise_Q4_duplicate_classes":0,"candidate_total":1535997,"exact_vector_equality":true,"xor_used":false}

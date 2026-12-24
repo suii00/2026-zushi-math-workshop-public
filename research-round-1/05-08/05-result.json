@@ -1,0 +1,50 @@
+[
+  {
+    "substitution": "g1",
+    "published_checker_adapted": {
+      "K": 31,
+      "contexts": 1059,
+      "factor_edges": 1065,
+      "states": 142306503,
+      "processed": 142306503,
+      "pruned_calls": 58559447,
+      "translation_quotient": true,
+      "lookahead_pruning": true,
+      "state_budget_hit": false,
+      "completion": false,
+      "fixedpoint_complete": true
+    },
+    "independent_checker": {
+      "width": 31,
+      "states": 142306503,
+      "processed": 142306503,
+      "pruned": 58559447,
+      "completion": false,
+      "fixedpoint_complete": true
+    }
+  },
+  {
+    "substitution": "g2",
+    "published_checker_adapted": {
+      "K": 31,
+      "contexts": 1383,
+      "factor_edges": 1391,
+      "states": 147699581,
+      "processed": 147699581,
+      "pruned_calls": 57920845,
+      "translation_quotient": true,
+      "lookahead_pruning": true,
+      "state_budget_hit": false,
+      "completion": false,
+      "fixedpoint_complete": true
+    },
+    "independent_checker": {
+      "width": 31,
+      "states": 147699581,
+      "processed": 147699581,
+      "pruned": 57920845,
+      "completion": false,
+      "fixedpoint_complete": true
+    }
+  }
+]

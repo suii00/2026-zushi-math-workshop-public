@@ -1,0 +1,2 @@
+binary balanced words checked 9178 tight actual counts 110 outside unimodal example 0010100
+ternary balanced in a,b, half-length >= 2 avoided: max length 15 terminal layer 6 witness aaabaaacaaabaaa

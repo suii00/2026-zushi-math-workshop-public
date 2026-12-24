@@ -1,0 +1,2 @@
+tested by origin and selected slim triple count [((False, 1), 19737), ((False, 2), 19737), ((False, 3), 19737), ((True, 1), 7809), ((True, 2), 7809), ((True, 3), 7809)]
+passing loose rotation target counts [((True, 3, 1, 10), 45)]

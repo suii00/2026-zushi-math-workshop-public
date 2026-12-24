@@ -1,0 +1,5 @@
+terms=20000000, distinct_values=2441344
+mex N=100..1000000: max_ratio=297/134 at N=670, mex=53, first=1485
+mex deadline t(mex)<3N failures=0, first=[], no_first_within_prefix=0
+first occurrence d=13..5000: unseen=0, first_unseen=[], t(d)>d^2 failures=0, first=[]
+maximum zero gap=23 between indices 10537337 and 10537360

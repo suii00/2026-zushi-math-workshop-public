@@ -1,0 +1,17 @@
+progress 500 incidence groups 843 templates 0
+progress 1000 incidence groups 1692 templates 0
+progress 1500 incidence groups 1716 templates 0
+progress 2000 incidence groups 2160 templates 18
+progress 2500 incidence groups 2496 templates 18
+progress 3000 incidence groups 2946 templates 18
+progress 3500 incidence groups 3504 templates 18
+progress 4000 incidence groups 3945 templates 18
+progress 4500 incidence groups 5022 templates 18
+progress 5000 incidence groups 6489 templates 18
+progress 5500 incidence groups 7563 templates 18
+progress 6000 incidence groups 8076 templates 18
+progress 6500 incidence groups 8235 templates 18
+incidence census [((False, 10, 12), 1173), ((False, 10, 13), 3741), ((True, 10, 12), 96), ((True, 10, 13), 804), ((True, 10, 14), 2538), ((True, 12, 14), 57)]
+axis pairs [((False, 10, 12), 54096), ((False, 10, 13), 0), ((True, 10, 12), 2961), ((True, 10, 13), 3435), ((True, 10, 14), 0), ((True, 12, 14), 0)]
+placement templates [(((False, 10, 12), 0, False), 18)]
+unresolved 0 []

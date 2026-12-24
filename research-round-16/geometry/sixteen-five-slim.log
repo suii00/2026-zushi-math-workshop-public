@@ -1,0 +1,4 @@
+axis quintuples 531 raw layouts [((6, 0), 969), ((6, 1), 27), ((7, 0), 48), ((7, 1), 6), ((8, 0), 3)]
+deletion choices [((False, 10, ((6, 0), (7, 0), (7, 1), (8, 0), (8, 1), (8, 2))), 1260), ((False, 10, ((7, 0), (7, 1), (8, 0), (8, 1), (8, 2))), 2646), ((False, 10, ((8, 0), (8, 1), (8, 2))), 1728), ((False, 12, ((8, 0),)), 864), ((True, 10, ((9, 1),)), 1140)]
+anchored layouts passing slim margins []
+also meeting exact old/new target requirements []

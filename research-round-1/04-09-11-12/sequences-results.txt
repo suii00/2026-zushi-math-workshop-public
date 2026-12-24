@@ -1,0 +1,20 @@
+11: k interval, minimizing k, next term, mu (exact), mu/log k, outside pairs
+[16,31] 25 131 166/103 0.5006873745 134
+[32,63] 35 227 332/189 0.4940764522 263
+[64,127] 72 655 699/290 0.5636036951 1158
+[128,255] 138 1910 5106/1769 0.5857982293 4347
+[256,511] 384 11973 13915/3862 0.6054901433 31791
+[512,1023] 664 30562 39818/9965 0.6148987004 100662
+[1024,2047] 1102 75183 162304/37039 0.6255602538 282043
+[2048,4095] 3108 467158 2462053/464047 0.6597595513 2366225
+[4096,8191] 5210 1200948 6967964/1195735 0.6808973873 6601481
+[8192,8192] 8192 2664273 8460704/1328039 0.7070121205 16628928
+Open: prove a positive uniform lower bound for mu/log k, or obtain the conjectured growth bound by another argument. The last one-point interval is a checkpoint.
+12: prefix length, smallest missing, first hit, predecessor value, consecutive positions (zero-based)
+1000 53 1485 6 1431 1484
+10000 251 13190 18 12938 13189
+100000 1594 102839 610 101244 102838
+1000000 8756 1271260 20082 1262503 1271259
+10000000 53791 10674153 20657 10620361 10674152
+final length, smallest missing, zeros, gap-2: 20000000 77443 2441345 3
+Open: force a pair of consecutive occurrences separated by each prescribed positive k. Five first-hit witnesses give finite examples only; OEIS A181391 already reports 10^12 terms.

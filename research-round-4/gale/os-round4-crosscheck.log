@@ -1,0 +1,1 @@
+'Gale.OSComparison.independent_row15' depends on axioms: [propext, Classical.choice, Quot.sound]

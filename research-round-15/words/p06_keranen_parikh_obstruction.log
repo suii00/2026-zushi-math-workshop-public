@@ -1,0 +1,3 @@
+Keranen 85-letter seed Parikh obstruction: 7 canonical survivors, 112 orderings tested, 0 survive intra-block cuts.
+Rao alphabet [0, 1, 2]: verified additive-cube-free word of length 600 (steps=1970), prefix=0010010020010011200102001101201011210110
+Rao alphabet [0, 1, 3]: verified additive-cube-free word of length 600 (steps=1344), prefix=0010010030010010030010011300100103100100

@@ -1,0 +1,7 @@
+new points on the two axes 4 3
+geometric templates with four transversals 12321
+geometric templates with three transversals after axis-capacity filter 4107
+templates covering the hard pivots [((11, 3, 1), 1371), ((11, 3, 2), 3), ((11, 4, 0), 1227), ((13, 4, 0), 12)]
+passing pivot and separate fixed-line bounds []
+passing joint fixed-line signs or full checks with at most one mover []
+deletions not eliminated by this branch 0

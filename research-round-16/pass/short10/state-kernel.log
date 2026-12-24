@@ -1,0 +1,13 @@
+Lean 4.37.0-rc1, local Mathlib environment
+All four wrappers link PassNim.wideComplete : Valid wideData 4096.
+The witness intervals use the genuine 4096 table via ProjectionBridge.
+Base packed threshold: 311296. Three-column threshold: 16384. Four-column threshold: 0.
+
+State1125517: Lean exit 0 (1.3s)
+'PassNim.Large.bound1125517' depends on axioms: [propext, Classical.choice, Quot.sound]
+State1740270: Lean exit 0 (1.1s)
+'PassNim.Large.bound1740270' depends on axioms: [propext, Classical.choice, Quot.sound]
+State1833381: Lean exit 0 (1.1s)
+'PassNim.Large.bound1833381' depends on axioms: [propext, Classical.choice, Quot.sound]
+State2216447: Lean exit 0 (1.3s)
+'PassNim.Large.bound2216447' depends on axioms: [propext, Classical.choice, Quot.sound]

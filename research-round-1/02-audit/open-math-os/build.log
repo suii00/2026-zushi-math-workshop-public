@@ -1,0 +1,52 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+$ python3 verify_small.py
+box: 0..11, labeled positions: 20736
+cached labeled entries: 20736
+w=1 prefixes: 16, suffixes: 5, distinct residuals: 5
+  r=(0, 0, 1, 1): 00000
+  r=(0, 0, 0, 0): 00001
+  r=(0, 0, 0, 1): 00100
+  r=(0, 0, 1, 0): 01000
+  r=(1, 0, 0, 1): 10000
+q order: [(1, 2, 3, 4), (1, 2, 3, 5), (1, 2, 4, 5), (1, 3, 4, 5), (2, 3, 4, 5)]
+certificate byte digest: 5ba72b0763b0780e7235d79144c7d1c9776f57e2a68018958b8061cfeb36008e
+kernel three-state representatives, signatures: ['PP', 'NN', 'NP']
+  positions: [(4, 4, 6, 6), (2, 2, 6, 6)]
+  positions: [(4, 4, 6, 7), (2, 2, 6, 7)]
+  positions: [(4, 5, 6, 7), (2, 3, 6, 7)]
+Lean certificateBits: exact match
+GaleThree certificateBits7: exact match
+
+$ lean -o .build/GaleLowerBound.olean GaleLowerBound.lean
+Gale.DFA.card_le_of_residual_ne.{u, w, u_1} {α : Type u} (M : DFA α) {ι : Type w} [Fintype ι] [Fintype M.State]
+  (pre : ι → List α) (S : List (List α))
+  (h : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(M.Accepts (pre i ++ s) ↔ M.Accepts (pre j ++ s))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.card_le_of_gale_residual_ne.{w, u_1} {ι : Type w} [Fintype ι] {M : DFA Column} [Fintype M.State] (hM : Correct M)
+  (pre : ι → Word) (S : List Word) (hnormal : ∀ (i : ι), ∀ s ∈ S, NormalWord (pre i ++ s))
+  (hresidual : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(Losing (decode (pre i ++ s)) ↔ Losing (decode (pre j ++ s)))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.value_correct_of_follows {value : Pos → Bool} {B : ℕ} (hrec : FollowsRecurrence value B) (n : ℕ) (x : Pos) :
+  mass x = n → InBox B x → (value x = true ↔ Losing x)
+Gale.followsRecurrence_of_validTable {value : Pos → Bool} {B : ℕ} (h : validTable value B = true) :
+  FollowsRecurrence value B
+elapsed=2.37 maxrss=6970364KB
+
+$ lean -o .build/GaleThree.olean GaleThree.lean
+Gale.three_states.{u_1} {M : DFA Column} [Fintype M.State] (hM : Correct M) : 3 ≤ Fintype.card M.State
+'Gale.certificate_valid7' depends on axioms: [propext]
+'Gale.three_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=14.70 maxrss=8646932KB
+
+$ lean -o .build/GaleFive.olean GaleFive.lean
+Gale.five_states.{u_1} {M : DFA Column} [Fintype M.State] (hM : Correct M) : 5 ≤ Fintype.card M.State
+'Gale.DFA.card_le_of_residual_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.value_correct_of_follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.certificate_valid' depends on axioms: [propext, certificate_valid._native.native_decide.ax_1_1]
+'Gale.five_states' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ certificate_valid._native.native_decide.ax_1_1]
+elapsed=2.31 maxrss=6945628KB

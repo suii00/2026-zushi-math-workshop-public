@@ -1,0 +1,2 @@
+Exact check (1125 cases): LB <= exact ALWAYS (min slack 0), min(LB - (floor(n/4)+1)) = 0
+Wide check (15000 cases): fails=0, min(LB - goal)=1

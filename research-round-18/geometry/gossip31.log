@@ -1,0 +1,8 @@
+published integer upper bound 76 certified by 2^152 <= 31^31 < 2^154
+31 vertices, 76 calls; terminal multisets (size, multiplicity) [((31, 30), (20, 1)), ((31, 30), (22, 1))]
+batch DP: terminals / states / cache hits: 1210 78520 5568
+one-pair DP agrees; reverse schedule gives at most one deficient source
+MMP greedy minimum at 75 calls: 912 of 961
+MMP greedy minimum at 76 calls: 945 of 961
+MMP greedy minimum at 77 calls: 983 of 961
+Q5 minus vertex 31: 75 edges; 912 reachable ordered pairs, each once

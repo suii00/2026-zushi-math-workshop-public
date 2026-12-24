@@ -1,0 +1,5 @@
+n 8 {'forced': 8, 'absent': 3} first forced (1, 4) first absent (1, 6)
+n 10 {'forced': 8, 'absent': 4, 'free': 4} first forced (1, 4) first absent (1, 6)
+n 14 {'free': 26, 'forced': 2} first forced (13, 8) first absent None
+n 16 {'free': 34, 'forced': 2} first forced (13, 8) first absent None
+n with restricted prime edges [8, 10, 14, 16] total edge decisions 754993

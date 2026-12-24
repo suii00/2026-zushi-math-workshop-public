@@ -1,0 +1,1 @@
+'OffCenter.bound' depends on axioms: [propext, Quot.sound]

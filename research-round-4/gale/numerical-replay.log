@@ -1,0 +1,90 @@
+# Original Open Math OS ZIP before repackaging. See README.md for the public ZIP.
+2026-11-26 macOS arm64; Apple clang 21.0.0 (clang-2100.4.1.1), C++17.
+Published note and public verifier (source/SHA256SUMS): both passed.
+Round-3 public PDF and the PDF bundled in Round 4: cmp exit 0.
+Published note SHA-256: a815469aed82a1264e079475cb4dfaf0c16a6f2a7aca8334ef50e9e1afd02c70.
+$ ./public-verifier 1024 5
+{"limit":1024,"low_bits":5,"positive_P":38236185,"prefixes":1048576,"distinct_exact_residuals":1048576,"selected_P":25471269,"examined_fourth_heaps":6977558087,"seconds":18.1017,"literal_recursion_comparisons":0,"comparison":"complete sorted integer vectors; no hash equivalence"}
+$ python3 numerical/validate_sort_dp.py p31-fresh.galpos --labeled-bound 31
+$ python3 numerical/validate_residuals.py p31-fresh.galpos p31-fresh.json 1:4 2:3
+checkpoint_sha256=0b6ae7ecd7879f119c11c7b67d4fb9d61f729eafb685605c65f34da3c68eef67
+max_heap=31 P3=171 P4=1391
+literal recursion: exact match on all 1048576 labeled quadruples in [0,31]^4
+moves: every lower value of each coordinate; terminal <=1 nonzero; no XOR
+group 1:4: selected_P=564, distinct=16, empty=0: direct match
+group 2:3: selected_P=242, distinct=81, empty=99: direct match
+$ ./domain-all-width6  # minimum heap 3, see numerical-replay.md for two replacements
+prefix=0 restricted_old_matches=1 restricted_new_matches=0
+prefix=1 restricted_old_matches=1 restricted_new_matches=0
+prefix=2 restricted_old_matches=1 restricted_new_matches=0
+prefix=3 restricted_old_matches=1 restricted_new_matches=0
+prefix=4 restricted_old_matches=1 restricted_new_matches=0
+prefix=5 restricted_old_matches=1 restricted_new_matches=0
+prefix=6 restricted_old_matches=1 restricted_new_matches=0
+prefix=7 restricted_old_matches=1 restricted_new_matches=0
+positive_P=38236185 old_five=1118480 old_four=558671 sampled_four=1725734 added=1599992 strict_lower_bound=2718472
+$ python3 replay_numerical.py
+Archive SHA-256: 4eb53ba428a1c0333051c33d2d80627b038a6ad9103476b7e169a5d6e3f7357a
+a6f3cf82ddc0467b6f1c58aceb785189248b7229b2f37061bbab19f3e6bd1f1d  p1023.galpos
+SOURCE=p1023.galpos
+TARGET=numerical/target417517.u32le.bin
+ALL_TARGET=numerical/width6-selected-u32le.bin
+WORK=<work>/row-work
+SHA OK a6f3cf82ddc0467b6f1c58aceb785189248b7229b2f37061bbab19f3e6bd1f1d  p1023.galpos
+SHA OK f6fecbc1f56ba0aaf771416d9bcaed017cc4e58e56b12092443ff2f6a6fd0e21  numerical/target417517.u32le.bin
+SHA OK 6259c01eaaee12053bf7450ae582247b1c91a5040521ef94056e3f001b5a528c  numerical/width6-selected-u32le.bin
++ g++ + -O2 + -std=c++17 + -Wall + -Wextra + -Wconversion + -pedantic galerow.cpp
++ g++ + -O2 + -std=c++17 + -Wall + -Wextra + -Wconversion + -pedantic galerow_residual.cpp
+{"format":"GALEROW1","converted":true,"max_heap":1023,"P3":174763,"P4":38236185,"bytes":358961208,"seconds":1.46057975}
+{"format":"GALEROW1","verified":true,"max_heap":1023,"P3":174763,"P4":38236185,"candidate3":25739874,"candidate4":6926252591,"pair_rows":523776,"triple_rows":178956800,"seconds":11.35598575}
+SHA OK 6fe51b0d7b304161172dbdaf81e34478bf8be4250665fff3c6a55f57940ac9c7  <work>/row-work/p1023.galerow
+{"format":"GALEPOS1","restored":true,"max_heap":1023,"P3":174763,"P4":38236185,"bytes":613876156,"seconds":1.029005125}
+ROUNDTRIP cmp: BYTE IDENTICAL
+{"source_format":"GALEROW1","P3":174763,"P4":38236185,"selected_w1_h5":6240,"selected_w2_h5":49632,"selected_w3_h5":400847,"selected_w4_h5":3215987,"selected_w5_h5":25471269,"selected_w1_h4":564,"selected_w2_h4":4493,"selected_w3_h4":36365,"selected_w4_h4":298759,"selected_w5_h4":2391745,"old_total":1118480,"old_Q5_distinct":1118480,"old_Q4_distinct":558671,"selected_w6_h4":18806199,"target_entries":417517,"target_old_Q4_collisions":0,"target_pairwise_Q4_duplicate_classes":0,"candidate_total":1535997,"exact_vector_equality":true,"xor_used":false,"seconds":9.156710792}
+{"source_format":"GALEROW1","P3":174763,"P4":38236185,"selected_w1_h5":6240,"selected_w2_h5":49632,"selected_w3_h5":400847,"selected_w4_h5":3215987,"selected_w5_h5":25471269,"selected_w1_h4":564,"selected_w2_h4":4493,"selected_w3_h4":36365,"selected_w4_h4":298759,"selected_w5_h4":2391745,"old_total":1118480,"old_Q5_distinct":1118480,"old_Q4_distinct":558671,"selected_w6_h4":18806199,"target_entries":1599992,"target_old_Q4_collisions":0,"target_pairwise_Q4_duplicate_classes":0,"candidate_total":2718472,"exact_vector_equality":true,"xor_used":false,"seconds":9.204966834}
+ALL EXPECTED COUNTS AND RESIDUAL CONDITIONS: PASS
+
+RESOURCE SUMMARY
+rebuild-convert1023.time
+Elapsed seconds: 1.486
+Maximum resident KiB: 4896
+Exit status: 0
+rebuild-verify1023.time
+Elapsed seconds: 11.360
+Maximum resident KiB: 25680
+Exit status: 0
+rebuild-restore1023.time
+Elapsed seconds: 1.033
+Maximum resident KiB: 3856
+Exit status: 0
+rebuild-residual1023.time
+Elapsed seconds: 9.291
+Maximum resident KiB: 664736
+Exit status: 0
+rebuild-residual-all1023.time
+Elapsed seconds: 9.398
+Maximum resident KiB: 575040
+Exit status: 0
+REPRODUCTION COMPLETE (external finite computation; not a Lean theorem)
+Elapsed seconds: 0.960
+Maximum resident KiB: 125936
+Exit status: 0
+Elapsed seconds: 0.389
+Maximum resident KiB: 107856
+Exit status: 0
+{"P3":174763,"P4":38236185,"Q5_dictionary":30100,"Q4_dictionary":1330,"old_prefixes":1118480,"old_Q5_three_moment_collisions":0,"old_Q4_three_moment_classes":558650,"fresh_prefixes":417517,"fresh_Q4_three_moment_collisions":0,"old_fresh_Q4_cross_collisions":0,"witness_total":1535997,"last_selected_prefix":3797389,"selected_w6_h4":18806199,"selected_w1_h5":6240,"selected_w1_h4":564,"selected_w2_h5":49632,"selected_w2_h4":4493,"selected_w3_h5":400847,"selected_w3_h4":36365,"selected_w4_h5":3215987,"selected_w4_h4":298759,"selected_w5_h5":25471269,"selected_w5_h4":2391745,"certificate_bytes":84943296,"all_moments_three":true}
+Elapsed seconds: 5.159
+Maximum resident KiB: 531328
+Exit status: 0
+Moment certificate raw SHA-256: a679f7880d6b1bc8ae31e09e6cc1e3937227e43ab2b91f17c2feef395cb86148
+Only old Q4 equal-key records changed places: 559706
+Archive ordering SHA-256: 6a0b036609638f054b904cc2df7c75405b65c433573a3d3d52710e80322ba520
+{"format":"GALE3M01","all_moments_three":true,"Q5_dictionary":30100,"Q4_dictionary":1330,"old_Q5_strict":1118480,"old_Q4_records":1118480,"fresh_Q4_strict":417517,"cross_Q4_collisions":0,"state_witness_total":1535997,"bytes":84943296,"empty_old_Q4":111977,"empty_fresh_Q4":0,"prefix_coverage":true,"selected_file_matched":true}
+{"Q4":{"direct_count":1330,"closed_form_count":1330,"first":[1,2,3,8],"last":[12,13,14,15],"max_qcode_plus_one":65245,"conservative_z_bound":65536,"conservative_sum2_bound":5712306503680,"sum2_bound_below_2_to_64":true},"Q5":{"direct_count":30100,"closed_form_count":30100,"first":[1,2,3,16],"last":[28,29,30,31],"max_qcode_plus_one":1047485,"conservative_z_bound":1048576,"conservative_sum2_bound":33095299996057600,"sum2_bound_below_2_to_64":true}}
+Fresh B=1023 sorted DP: {"max_heap":1023,"P1":1023,"P2":0,"P3":174763,"P4":38236185,"candidate3":25739874,"candidate4":6926252591,"dp_seconds":29.909821584,"method":"sorted legal-move DP; no XOR; full vector equality"}
+Full numerical replay: PASS
+numerical/target417517.u32le.bin, u32le count=417517, min=2, max=3795579, SHA256=f6fecbc1f56ba0aaf771416d9bcaed017cc4e58e56b12092443ff2f6a6fd0e21
+numerical/width6-selected-u32le.bin, u32le count=1599992, min=2, max=16777213, SHA256=6259c01eaaee12053bf7450ae582247b1c91a5040521ef94056e3f001b5a528c
+external/m2/selected-three-moments.u32le, u32le count=417517, min=2, max=3797389, SHA256=7c73b14f3b4e8dc4fac44de2abcfe363075c663f2c6ae5cae54c7b586a7974ff
+Exact target is the initial byte segment of all 1599992 representatives: PASS.
+Three-moment target is a subset of all 1599992, intersection with the 417517 exact target = 417365, 152 differing in each direction.

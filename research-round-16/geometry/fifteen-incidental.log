@@ -1,0 +1,4 @@
+deletion classes by hard old pivots and fully retained five-old lines [((9, 0), 1140), ((9, 1), 1260), ((9, 2), 378), ((9, 3), 30), ((11, 0), 4050), ((11, 1), 3060), ((11, 2), 462), ((13, 0), 4380), ((13, 1), 1924), ((15, 0), 1418)]
+admissible incidence counts [((9, 0, 18), 116), ((9, 1, 17), 47), ((9, 1, 18), 47), ((9, 2, 16), 8), ((11, 2, 18), 13)]
+tested [(('geometric layouts', 0), 63418), (('geometric layouts', 1), 2581), (('geometric layouts', 2), 92), (('old determinant survivors', 0), 395), (('old determinant survivors', 1), 23), (('old determinant survivors', 2), 3), (('support vectors', 16), 8), (('support vectors', 17), 142), (('support vectors', 18), 1565)]
+unresolved 0

@@ -1,0 +1,14 @@
+suffix width 0: 133450 outlying completions, 400350 nonzero heads so far
+suffix width 1: 533800 outlying completions, 1414770 nonzero heads so far
+suffix width 2: 2135176 outlying completions, 2565342 nonzero heads so far
+disjoint novel keys: 383066, by large coordinate [124019, 129174, 129873]
+combined with the archived bound: 2216447
+real 41.06
+user 15.85
+sys 0.36
+Direct legal-move DP verified on all 160^3 = 4,096,000 triples.
+Independent legal-move DP and cell-by-cell reply check matched 1125517 archived keys and 383066 disjoint new keys. State bound 2216447.
+real 34.12
+user 13.20
+sys 0.14
+f6dd876d88e5af8f8e723db191b988683cc26f406d2ebb76fc312ee955a9861e  arms.tsv

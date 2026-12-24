@@ -1,0 +1,12 @@
+Direct table: 28 rows, 0 <= n <= 1355
+PS: 6524 cells checked, including 27 peaks
+SO: 10556 cells checked, including 27 peaks
+OS: 6524 cells checked, including 27 peaks
+OE: 10556 cells checked, including 27 peaks
+ES: 6524 cells checked, including 27 peaks
+All 40684 local checks passed.
+Full-take-only positions for 6 < n < 369: [12, 20, 33, 54, 88, 136, 228]
+Compact equal-six table checked.
+Equal heaps <= 5 and the (3,4) rule checked.
+Extra direct comparison: 840028 entries agree.
+Minimum winning limit: 369

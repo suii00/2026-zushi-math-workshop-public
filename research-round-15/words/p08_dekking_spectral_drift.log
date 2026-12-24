@@ -1,0 +1,4 @@
+Dekking matrix M spectrum: rho=1.324717957245, lam1=3.324717957245, |lam_2,3|=1.451014042578 (> 1, NON-PISOT)
+Algebraic 1-step drift law verified for all (d,e) in [-10..10]^2: dL'=alpha*e, dpi'=alpha*(d^2-de+e^2) > 0.
+  Actual Dekking gen 9->10 (8,3): alpha=(1,0), dL'=(3,0), dpi'=(49,0) [EXACT MATCH]
+  Actual Dekking gen 9->10 (1,-7): alpha=(0,1), dL'=(0,-7), dpi'=(0,57) [EXACT MATCH]

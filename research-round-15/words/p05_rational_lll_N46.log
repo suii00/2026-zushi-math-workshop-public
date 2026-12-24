@@ -1,0 +1,10 @@
+EXACT RATIONAL PROOF (ZERO FLOATS): Theorem D05 holds for N(4) = 46 (c=1/20, theta=451/500, table 46..138, pure rational tail q=4353/5000 for n>138, S0=0.004439, S1=0.485618, r=0.894011 > q=0.870600).
+Exact |S_3(n)| for n=1..5:
+  |S_3(1)| = 3 (density 0.333333)
+  |S_3(2)| = 15 (density 0.185185)
+  |S_3(3)| = 93 (density 0.127572)
+  |S_3(4)| = 621 (density 0.094650)
+  |S_3(5)| = 4425 (density 0.074938)
+Ternary k=3 long-factor avoidance probes:
+  k=3 avoid semi-length >= 2: reached len=60 in 120 steps, prefix=0001000200010021101200010002000102110200
+  k=3 avoid semi-length >= 3: reached len=60 in 96 steps, prefix=0000010000020000010000211000100200000100

@@ -1,0 +1,9 @@
+Baseline: rich_lines=18, external_intersections=76, |U|=15
+All 27 configs with min_imbalance=2:
+  (imb, len(rich), len(ext_intersections), |U|) counts: [((2, 18, 76, 15), 27)]
+  ((Fraction(-1, 2), Fraction(-3, 2), Fraction(-3, 2)), 2, 18, 76, 15)
+  ((Fraction(-1, 2), Fraction(-3, 2), Fraction(-1, 2)), 2, 18, 76, 15)
+  ((Fraction(-1, 2), Fraction(-3, 2), Fraction(1, 2)), 2, 18, 76, 15)
+  ((Fraction(-1, 2), Fraction(-1, 2), Fraction(-3, 2)), 2, 18, 76, 15)
+  ((Fraction(-1, 2), Fraction(-1, 2), Fraction(-1, 2)), 2, 18, 76, 15)
+  ((Fraction(-1, 2), Fraction(-1, 2), Fraction(1, 2)), 2, 18, 76, 15)

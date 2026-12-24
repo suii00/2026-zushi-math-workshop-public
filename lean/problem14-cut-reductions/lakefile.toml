@@ -1,0 +1,17 @@
+name = "problem14CutReductions"
+defaultTargets = ["GoodLabeling", "Lemma3", "Lemma3BC", "Type2Absorption", "EdgeSplitType2"]
+
+[[lean_lib]]
+name = "GoodLabeling"
+
+[[lean_lib]]
+name = "Lemma3"
+
+[[lean_lib]]
+name = "Lemma3BC"
+
+[[lean_lib]]
+name = "Type2Absorption"
+
+[[lean_lib]]
+name = "EdgeSplitType2"

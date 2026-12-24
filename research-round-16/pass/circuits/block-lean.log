@@ -1,0 +1,3 @@
+'PassNim.Counting.projection5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Counting.projection15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Counting.projection225' depends on axioms: [propext, Classical.choice, Quot.sound]

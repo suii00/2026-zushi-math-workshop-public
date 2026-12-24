@@ -1,0 +1,2 @@
+'SixNew.Incidence.witness18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixNew.Incidence.witness17' depends on axioms: [propext, Classical.choice, Quot.sound]

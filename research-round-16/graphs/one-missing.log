@@ -1,0 +1,7 @@
+24-vertex construction reduced at degree 4 to 50 edges, reached pairs 504
+if 51 edges at n=23: at most 1 missing ordered pair
+n 2 reachable knowledge states 2 smallest positive deficiency 2
+n 3 reachable knowledge states 10 smallest positive deficiency 1
+n 4 reachable knowledge states 107 smallest positive deficiency 3
+n 5 reachable knowledge states 2111 smallest positive deficiency 3
+n 6 reachable knowledge states 70096 smallest positive deficiency 4

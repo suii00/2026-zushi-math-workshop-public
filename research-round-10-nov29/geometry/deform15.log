@@ -1,0 +1,27 @@
+21-point configuration: 21 points, 18 rich lines (>=3 pts)
+Jacobian equations=24, exact Q-rank=24, total DOF=18, non-projective DOF (dof - 8)=10
+Baseline: min_imbalance=2, forced_pivots(U)=15
+Off-line generic perturbation per point (id, deg_rich, min_imb, |U|):
+  (0, 1, 1, 15)
+  (1, 2, 1, 15)
+  (2, 2, 1, 15)
+  (3, 2, 1, 15)
+  (4, 4, 1, 15)
+  (5, 5, 1, 15)
+  (6, 2, 1, 15)
+  (7, 4, 1, 15)
+  (8, 2, 1, 15)
+  (9, 4, 1, 15)
+  (10, 4, 1, 15)
+  (11, 5, 1, 15)
+  (12, 2, 1, 15)
+  (13, 4, 1, 15)
+  (14, 5, 1, 15)
+  (15, 1, 1, 15)
+  (16, 4, 1, 15)
+  (17, 2, 1, 15)
+  (18, 2, 1, 15)
+  (19, 1, 1, 15)
+  (20, 2, 1, 15)
+Off-line (min_imb, |U|) counts: [((1, 15), 21)]
+Slide-along-rich-line (min_imb, |U|) counts: [((1, 15), 57), ((2, 15), 3)]

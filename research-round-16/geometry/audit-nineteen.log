@@ -1,0 +1,6 @@
+independent witness lines and minimum-one lines (187, 8)
+old hard sizes and three-new capacities ([(13, 180), (15, 30)], [(2, 2), (3, 4), (5, 5)])
+zero-recorded-triple graph and profile counts (34, 477)
+recorded-triple profiles [(('R', 5), 7), (('RR', 5), 1), (('RS', 3), 6), (('RS', 4), 19), (('RS', 5), 8), (('S', 2), 7), (('S', 3), 58), (('S', 4), 167), (('S', 5), 116), (('SS', 1), 2), (('SS', 2), 45), (('SS', 3), 89), (('SS', 4), 71), (('SS', 5), 16), (('ST', 3), 5), (('ST', 4), 38), (('ST', 5), 46), (('T', 5), 16)]
+seven low-anchor profiles by anchored places on S [(0, 1), (1, 4), (2, 2)]
+two-carrier independent global dual checks, infeasible and feasible (16, 8)

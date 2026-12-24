@@ -1,0 +1,37 @@
+z=0 natural masks: ['0410008250248048303', '0410008250248048303', '0410008250248048303']
+z=1 natural masks: ['0900020110842048100', '0830100840048102100', '0500904200240800500']
+z=2 natural masks: ['0002490010842048120', '0090010842048402108', '0480084200250010504']
+arm 0: natural 0000090010842048120, archive row 953821, layers (0, 0, 71, 1), contribution 71, replacement 508918
+arm 1: natural 0090010840048002108, archive row 551879, layers (0, 0, 71, 1), contribution 71, replacement 508918
+arm 2: natural 0480084200240000504, archive row 266463, layers (0, 0, 71, 1), contribution 71, replacement 508918
+arm 3: natural 0420000200000200008, archive row 631349, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 4: natural 0010800040000001004, archive row 66379, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 5: natural 0400220000200000020, archive row 125466, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 6: natural 0010200100008000020, archive row 526608, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 7: natural 0000000010000841004, archive row 985603, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 8: natural 0000000010000308008, archive row 640763, layers (0, 0, 36, 1), contribution 36, replacement 254427
+arm 9: natural 0420000200000200009, archive row 631350, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 10: natural 0010800040000001005, archive row 66381, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 11: natural 0400220000200000021, archive row 125467, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 12: natural 0010200100008000021, archive row 526609, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 13: natural 0000000010000841005, archive row 985606, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 14: natural 0000000010000308009, archive row 640770, layers (0, 0, 35, 1), contribution 35, replacement 254425
+arm 15: natural 0430800002010002401, archive row 600987, layers (45, 1, 96, 16), contribution 125, replacement 499400
+arm 16: natural 0402020010002810401, archive row 758123, layers (45, 1, 96, 16), contribution 125, replacement 499400
+arm 17: natural 0010400110002502001, archive row 718243, layers (45, 1, 96, 16), contribution 125, replacement 499400
+arm 18: natural 043080000002420100d, archive row 676404, layers (44, 1, 97, 15), contribution 126, replacement 499370
+arm 19: natural 0400220010020805025, archive row 747686, layers (44, 1, 97, 15), contribution 126, replacement 499370
+arm 20: natural 0010200110004304029, archive row 675840, layers (44, 1, 97, 15), contribution 126, replacement 499370
+arm 21: natural 0000108000000840000, archive row 982127, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 22: natural 0000108000000108000, archive row 30159, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 23: natural 0100808040000000000, archive row 68259, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 24: natural 0820008200000000000, archive row 39213, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 25: natural 0100008100008000000, archive row 527325, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 26: natural 0800028000200000000, archive row 129861, layers (73, 1, 64, 10), contribution 127, replacement 508917
+arm 27: natural 0000000428400000120, archive row 168436, layers (71, 1, 65, 10), contribution 126, replacement 508916
+arm 28: natural 0000000421080000120, archive row 312600, layers (71, 1, 65, 10), contribution 126, replacement 508916
+arm 29: natural 0008000400400020108, archive row 818354, layers (71, 1, 65, 10), contribution 126, replacement 508916
+arm 30: natural 0040000400080000904, archive row 289316, layers (71, 1, 65, 10), contribution 126, replacement 508916
+arm 31: natural 0000001000480020108, archive row 839872, layers (71, 1, 65, 10), contribution 126, replacement 508916
+arm 32: natural 0000040000480000904, archive row 305332, layers (71, 1, 65, 10), contribution 126, replacement 508916
+remove 2910, add 13683174; new 4096-based bound 15896711

@@ -1,0 +1,3 @@
+$ python3.12 -B research-round-16/geometry/fifteen_seven_thin15.py
+tested [(('axis sets', 3), 3072), (('axis sets', 4), 6), (('layout', 0), 2499), (('layout', 1), 3)]
+unresolved 0

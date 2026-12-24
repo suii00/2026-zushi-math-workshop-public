@@ -1,0 +1,17 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Checking Table
+Checking Game
+Checking Finite
+Checking Period
+Checking Counterexample
+'CircularNim.infinite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.boros_period_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactPeriod
+'CircularNim.additive_period_from_410' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.additive_period_fails_at_409' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.eventual_additive_period_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullGame
+'CircularNim.FullGame.sg_isSG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.FullGame.signed_witness_for_every_sg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.FullGame.boros_full_game_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircularNim.FullGame.exact_signed_period' depends on axioms: [propext, Classical.choice, Quot.sound]

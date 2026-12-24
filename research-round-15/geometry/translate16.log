@@ -1,0 +1,6 @@
+upper cover 1764 x 4 = 7056 triangles
+half-turn x shift in 1/84 units [10] seam edges 292 self-paired edge midpoints (1/168) [] fixed vertices (1/84) [(5, 21), (47, 21)]
+vertical slice min/max 1/4 167/4 at 1/4 and 3/4 column probes
+half-grid translation residues passing necessary slice equations ['0', '32']
+shift 0 covered triangles 7056 positive coverage multiplicities [(1, 7056)]
+shift 32 covered triangles 7056 positive coverage multiplicities [(1, 7056)]

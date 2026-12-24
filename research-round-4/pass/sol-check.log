@@ -1,0 +1,5 @@
+Appendix A: 34038 nonempty prefixes, 14172 masks; swap overlap 2127, swap union 26217, with zero 26218
+H=82: 13953 profiles; 2 columns only 10815
+H=83: 14286 profiles; 2 columns only 11085
+a1f5c93d2c9e4b2eb2abc26c71d7243849d66582e751a8486401ac6aaa57dd34  /tmp/sol-pass-reps.bin
+Exact byte-for-byte match to Lean generator: 14286 records, 185718 bytes

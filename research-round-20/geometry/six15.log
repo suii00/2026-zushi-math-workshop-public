@@ -1,0 +1,7 @@
+orbit census 18102 {5: 1668, 4: 408}
+cost 5 orbits 1668 rich options 118912
+six-axis catalogue for bonus >= 5 has 124902 sets
+completed cost 5 [('eligible', 448859), ('endpoint_tests', 1582722), ('groups', 17503), ('supports', 0)]
+cost 4 orbits 408 rich options 1872
+six-axis catalogue for bonus >= 4 has 2672487 sets
+completed cost 4 [('eligible', 4379706), ('endpoint_tests', 703888), ('groups', 488877), ('supports', 0)]

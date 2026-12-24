@@ -1,0 +1,51 @@
+row 0 period 2 one-query moduli [1]
+row 1 period 1 one-query moduli [1]
+row 2 period 4 one-query moduli [1]
+row 3 period 4 one-query moduli [1]
+row 4 period 8 one-query moduli [1]
+row 5 period 8 one-query moduli [1]
+row 6 period 8 one-query moduli [1]
+row 7 period 4 one-query moduli [1]
+row 8 period 8 one-query moduli [1]
+row 9 period 10 one-query moduli [1]
+row 10 period 160 one-query moduli [1, 5]
+row 11 period 160 one-query moduli [1, 5]
+row 12 period 160 one-query moduli [1, 5]
+row 13 period 160 one-query moduli [1, 5]
+row 14 period 160 one-query moduli [1, 5]
+row 15 period 160 one-query moduli [1, 5]
+row 16 period 160 one-query moduli [1, 5]
+row 17 period 160 one-query moduli [1, 5]
+row 18 period 160 one-query moduli [1, 5]
+row 19 period 160 one-query moduli [1, 5]
+row 20 period 320 one-query moduli [1, 5]
+row 21 period 320 one-query moduli [1, 5]
+row 22 period 320 one-query moduli [1, 5]
+row 23 period 320 one-query moduli [1, 5]
+row 24 period 320 one-query moduli [1, 5]
+row 25 period 320 one-query moduli [1, 5]
+row 26 period 640 one-query moduli [1, 5]
+row 27 period 1920 one-query moduli [1, 3, 5, 15]
+row 28 period 3840 one-query moduli [1, 3, 5, 15]
+row 29 period 3840 one-query moduli [1, 3, 5, 15]
+row 30 period 3840 one-query moduli [1, 3, 5, 15]
+row 31 period 3840 one-query moduli [1, 3, 5, 15]
+row 32 period 3840 one-query moduli [1, 3, 5, 15]
+row 33 period 3840 one-query moduli [1, 3, 5, 15]
+row 34 period 3840 one-query moduli [1, 3, 5, 15]
+row 35 period 46080 one-query moduli [1, 3, 5, 9, 15, 45]
+row 36 period 46080 one-query moduli [1, 3, 5, 9, 15, 45]
+row 37 period 230400 one-query moduli [1, 3, 5, 9, 15, 25, 45, 75, 225]
+modulus; first row bound for finitely many queries; first row for one query; (start,step,offset)
+1 0 (0, 0, 2, -1)
+3 27 (27, 644, 640, -14)
+5 9 (10, 0, 32, 5)
+9 35 (35, 20481, 5120, 18)
+15 27 (27, 645, 128, 13)
+25 37 (37, 165898, 9216, 19)
+45 35 (35, 38915, 1024, -17)
+75 37 (37, 6155, 3072, 18)
+225 37 (37, 6155, 1024, 18)
+row 9 absolute even/odd fibres
+0 [-5, 5, 5, 5, -5]
+1 [-5, 5, 5, -5, -5]

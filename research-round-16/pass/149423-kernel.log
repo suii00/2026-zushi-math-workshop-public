@@ -1,0 +1,10 @@
+512 consecutive 4-row kernel receipts, rows [0,2048), columns [0,2048)
+ordered source/binary receipt digest: f2a56751b6991f4728e09f982d084b50a1f7fbd40fed19c6a3b392fec8287f73
+4194304 ordered coordinate pairs; checked both pass flags
+Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release); table side 2048; build /private/tmp/zushi-r16-wide
+WideBox 'PassNim.wideComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubeSemantics 
+CubeBound 
+CubeRecords 
+State149423 'PassNim.Large.bound149423' depends on axioms: [propext, Classical.choice, Quot.sound]
+

@@ -1,0 +1,30 @@
+Problem 13
+bare branches: all 81 explicit graphs give the same seven quotient states
+extra leaf at the stem: 342 direct simulations, 6 moves, p+q-1 isolated pegs
+
+Problem 14
+Three-terminal joins by (girth,number of edges): [((3, 35), 528), ((3, 36), 1232), ((4, 35), 416), ((4, 36), 88), ((5, 34), 72), ((5, 35), 64)]
+136 girth-5 joins verified by simple-path enumeration
+
+Problem 15
+initial points 12 initial minimum 2 lines with imbalance 2 12
+  heavy halfplane coefficients: 1 -9 4 weight 21/10
+  heavy halfplane coefficients: -1 3/2 0 weight 48/5
+  heavy halfplane coefficients: 1 3/5 -8/5 weight 15/2
+  weighted constant: -18/5
+minimum after arbitrary single deletion: 1 for all 12 deletions
+arrangement sign patterns 193 triples passing the old minimum lines 356 distinct rational trial configurations by minimum: [(0, 9), (1, 323)]
+initial points 21 initial minimum 2 lines with imbalance 2 18
+  heavy halfplane coefficients: -1 -17/33 -16/33 weight 13/7
+  heavy halfplane coefficients: 1 5/3 1/3 weight 163/231
+  heavy halfplane coefficients: 1 -4/21 -8/21 weight 38/33
+  weighted constant: -85/77
+minimum after arbitrary single deletion: 1 for all 21 deletions
+arrangement sign patterns 457 triples passing the old minimum lines 10827 distinct rational trial configurations by minimum: [(0, 10827)]
+
+Problem 16
+all 3528 labels match the brightest of the three corresponding PDF samples
+upper cover 1764 x 4 = 7056 triangles
+half-turn x shift in 1/84 units [10] seam edges 292 self-paired edge midpoints (1/168) [] fixed vertices (1/84) [(5, 21), (47, 21)]
+upper cut disconnected faces across endpoints and open intervals: [(0, 51)]
+nonzero cut results: []

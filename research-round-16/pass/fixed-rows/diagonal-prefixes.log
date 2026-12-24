@@ -1,0 +1,5 @@
+head 63, block width 64, valid tail 145487 57600, 145167 block colors
+203087/203087 pairwise distinct signatures on all 63 suffixes of lengths 0 through 5
+real 0.53
+user 0.14
+sys 0.00

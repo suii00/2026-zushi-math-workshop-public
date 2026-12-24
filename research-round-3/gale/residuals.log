@@ -1,0 +1,8 @@
+width=5 selected=25471269 cumulative_distinct=1048576
+width=4 selected=3215987 cumulative_distinct=1114112
+width=3 selected=400847 cumulative_distinct=1118208
+width=2 selected=49632 cumulative_distinct=1118464
+width=1 selected=6240 cumulative_distinct=1118480
+four_digit_old=558671 six_bit_sample=482090 new_on_four_digit_suffixes=417517 certified_total=1535997
+independent_completion_mex_triples=178956800
+positive_losing=38236185 direct_comparisons=3060

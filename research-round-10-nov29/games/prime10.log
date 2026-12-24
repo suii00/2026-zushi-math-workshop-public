@@ -1,0 +1,2 @@
+start_n=1001 reached_n=2001 steps=500 decoupled_possible_steps=0 min_compatible_edges=10 (at n=1281) avg_compatible_ratio=0.0199156
+start_n=1000 reached_n=2000 steps=500 decoupled_possible_steps=0 min_compatible_edges=13 (at n=1122) avg_compatible_ratio=0.0198461

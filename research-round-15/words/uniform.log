@@ -1,0 +1,10 @@
+width 1 offset 0 best_symbols 12 prefixes 26 images a b c c
+width 2 offset 0 best_symbols 7 prefixes 149 images ab bb cc ca
+width 3 offset 0 best_symbols 9 prefixes 875 images aaa bbb ccc bca
+width 4 offset 0 best_symbols 8 prefixes 4865 images aaab aaac cbbb abcc
+width 5 offset 0 best_symbols 8 prefixes 24197 images abbba acbac cbbaa cccab
+width 6 offset 0 best_symbols 7 prefixes 110073 images aaabaa acbcac ccbbbc aabbba
+width 7 offset 0 best_symbols 8 prefixes 440638 images abcccbb bccaabb baaaccc bbbcabb
+width 8 offset 0 best_symbols 10 prefixes 1607110 images aabbcbbb accbccca aacccbba aacaaaba
+width 9 offset 0 best_symbols 7 prefixes 5616775 images aaabaaccb abbbcbacc bbaaabccc bbbabbbcb
+width 10 offset 0 best_symbols 7 prefixes 18648938 images aaabaaacaa bbbacbbbcc abbbaaaccc abcccbbbcc

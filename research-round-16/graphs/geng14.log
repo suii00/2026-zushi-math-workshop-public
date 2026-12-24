@@ -1,0 +1,8 @@
+geng -t 9 14:14
+>A /private/tmp/zushi-r16-nauty-src/nauty2_9_3/geng -td0D8 n=9 e=14
+>Z 118 graphs generated in 0.00 sec
+graph6 output SHA-256 ddfdac6deadee9a320c2b66dfc0a4b2a604f5e702dced2fb37bafe043f608723
+H?bBV_{: graph 1, old->geng vertex bijection (7, 0, 2, 3, 1, 4, 8, 6, 5)
+H?qbF_]: graph 2, old->geng vertex bijection (7, 3, 0, 1, 2, 8, 4, 5, 6)
+H?q`qjo: graph 0, old->geng vertex bijection (8, 0, 1, 2, 3, 4, 6, 5, 7)
+118 triangle-free classes; 115 contain K2,3; 3 remaining classes

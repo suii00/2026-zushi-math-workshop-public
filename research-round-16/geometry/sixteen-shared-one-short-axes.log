@@ -1,0 +1,10 @@
+rich shard 0 of 2 [(('carriers', 1), 1016), (('layouts', 0), 203381), (('layouts', 1), 432), (('pass old lines', 0), 3351), (('pass old lines', 1), 358)] feasible 0
+rich shard 1 of 2 [(('carriers', 1), 1480), (('layouts', 0), 321934), (('layouts', 1), 750), (('pass old lines', 0), 7207), (('pass old lines', 1), 427)] feasible 0
+rich totals [(('carriers', 1), 2496), (('layouts', 0), 525315), (('layouts', 1), 1182), (('pass old lines', 0), 10558), (('pass old lines', 1), 785)]
+thin shard 0 of 6 [(('carriers', 0), 470), (('carriers', 1), 5715), (('layouts', 0), 4947130), (('layouts', 1), 9526), (('pass old lines', 0), 317), (('pass old lines', 1), 13)] feasible 0
+thin shard 1 of 6 [(('carriers', 0), 448), (('carriers', 1), 5801), (('layouts', 0), 4986105), (('layouts', 1), 9526), (('pass old lines', 0), 307), (('pass old lines', 1), 15)] feasible 0
+thin shard 2 of 6 [(('carriers', 0), 466), (('carriers', 1), 8217), (('layouts', 0), 1850692), (('layouts', 1), 7530), (('layouts', 2), 32)] feasible 0
+thin shard 3 of 6 [(('carriers', 0), 1474), (('carriers', 1), 13046), (('layouts', 0), 5359068), (('layouts', 1), 9699)] feasible 0
+thin shard 4 of 6 [(('carriers', 0), 987), (('carriers', 1), 14182), (('layouts', 0), 3423377), (('layouts', 1), 15046), (('layouts', 2), 64), (('pass old lines', 0), 75)] feasible 0
+thin shard 5 of 6 [(('carriers', 0), 523), (('carriers', 1), 5569), (('layouts', 0), 431393), (('layouts', 1), 222), (('pass old lines', 0), 51), (('pass old lines', 1), 2)] feasible 0
+thin totals [(('carriers', 0), 4368), (('carriers', 1), 52530), (('layouts', 0), 20997765), (('layouts', 1), 51549), (('layouts', 2), 96), (('pass old lines', 0), 750), (('pass old lines', 1), 30)]

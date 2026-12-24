@@ -1,0 +1,14 @@
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 1 --total 4
+three-triple incidence profiles [((True, 9, 0, 17), 72), ((True, 9, 1, 17), 212), ((True, 9, 2, 17), 48)]
+tested [(('supports', True), 59)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 1 --total 5 --census
+three-triple incidence profiles []
+tested []
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 1 --total 6 --census
+three-triple incidence profiles []
+tested []
+unresolved 0

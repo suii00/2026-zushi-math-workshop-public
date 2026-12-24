@@ -1,0 +1,4 @@
+Cubic replacement: no 3- or 4-cycles; all three terminal pairs verified.
+Constructive lower bound, all connected labeled H on 2..6 vertices: 27475
+Exact game test vs Hamiltonian path, minimum degree 3, 4..5 vertices: 27
+Random constructions, 7..106 vertices: 2000

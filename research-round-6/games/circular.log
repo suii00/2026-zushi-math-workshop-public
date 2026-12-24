@@ -1,0 +1,8 @@
+independent full-board comparison 50784 positions
+onset/period/width 7 8 6 box 30 bad equations 746 first ((0, 5, 1, 0, 0, 7), 127, 48)
+onset/period/width 7 8 7 box 31 bad equations 8 first ((0, 5, 1, 15, 0, 18), 3, 15)
+onset/period/width 7 8 8 box 32 bad equations 8 first ((0, 5, 1, 15, 0, 18), 3, 15)
+onset/period/width 7 16 6 box 46 bad equations 1954 first ((0, 5, 1, 0, 0, 7), 127, 48)
+onset/period/width 15 8 6 box 38 bad equations 1284 first ((0, 5, 1, 0, 0, 7), 127, 48)
+onset/period/width 8 8 7 box 32 bad equations 8 first ((0, 5, 1, 16, 0, 18), 3, 15)
+onset/period/width 9 8 7 box 33 bad equations 8 first ((0, 5, 1, 17, 0, 18), 3, 15)

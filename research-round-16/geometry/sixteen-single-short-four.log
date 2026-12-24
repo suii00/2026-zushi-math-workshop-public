@@ -1,0 +1,5 @@
+census states [((False, 0, 1, 0, 14), 762), ((True, 0, 1, 0, 14), 57), ((True, 0, 1, 0, 15), 516)]
+short axes with exact pivot capacity [((False, 0, 1, 0, 14), 6219), ((True, 0, 1, 0, 14), 165), ((True, 0, 1, 0, 15), 444)]
+support vectors [((False, 0, 1, 0, 14), 18528), ((True, 0, 1, 0, 14), 315), ((True, 0, 1, 0, 15), 951)]
+placement templates [(((False, 0, 1, 0, 14), 0), 141), (((True, 0, 1, 0, 15), 0), 15)]
+unresolved 0 []

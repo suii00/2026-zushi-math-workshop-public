@@ -1,0 +1,3 @@
+width=33 vertices=1059 cuts=5 acyclic_vertices=1054 cut_words=18409720 initial_edges=1065 invariant_states=1378942744 checked_moves=2035936044 missing_cut_infeasible=7213320 completion=false
+'verified' does not depend on any axioms
+Arc33A Lean source SHA-256 35aa6288fa39ef06918e550d89af4f81f5c7b5f1cb5b409b9efecb1f3f611d5e

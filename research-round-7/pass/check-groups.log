@@ -1,0 +1,4 @@
+ordered prefixes 262144 old groups present 14811
+split size / number of groups [(2, 336), (3, 63), (4, 30), (5, 24), (6, 9), (7, 1), (8, 18), (9, 6), (10, 3), (11, 3), (13, 1), (14, 6), (15, 3), (18, 3), (23, 6), (30, 6), (31, 6), (40, 3), (55, 1), (61, 3), (755, 1)]
+all supplied (old key, four-column profile) pairs verified 3236
+strictly split groups 532 new states 2704 total 139820

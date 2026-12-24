@@ -1,0 +1,95 @@
+Local Codex, 2026-11-26 JST. Working directory: repository root.
+05. Conservative FIFO abstraction, W=31. Prefix caps in ascending order.
+graph|K|shortest abstract completion|peak|first invalid exact pop|states reached
+1|1|4|2|4|4544
+1|2|6|3|6|11301
+1|3|8|4|8|22850
+1|4|12|6|11|120853
+2|1|4|2|4|5450
+2|2|6|3|6|13735
+2|3|8|4|8|27617
+2|4|16|6|14|985109
+
+05. Exact hash-consed trie quotient, no completion in every row
+graph|width|states (trie)|states (independent flat)|final DAG nodes|intermediate nodes
+1|7|21416|21416|2872|11842
+2|7|12062|12062|1073|6261
+1|12|137691|137691|39656|184758
+2|12|62322|62322|18732|75188
+1|17|597038|597038|262822|1357229
+2|17|980345|980345|487305|2200507
+A 2000000-node budget was exhausted on graph 2, width 17.
+A fresh 4500000-node run completed. Width 31 trie certificate remains open.
+
+06. Join with replacement. mt19937 seed = 20261126, length of input = 25379
+tested 500000 joins; all lengths > 25379; no survivor
+clear through half 4: 169263
+clear through half 8: 36118
+clear through half 16: 6391
+clear through half 32: 773
+clear through half 64: 80
+clear through half 128: 6
+largest first obstruction: half=183 i=15864 j=8082 variant=1
+06. Exhaustive two-output-letter code on twelve distinct source pairs
+assignments=282429536481 rejected=282429536481 escaped=0 prefix_leaves=233169 latest=30 latest_example=aaabcacccbbaacabcbbacaaabacbca
+
+07. python3 seven_runs.py prove --smt2 seven_runs.smt2
+Z3 5.4.1
+unsat
+Input SHA-256: 5c8952752ffac961892b48c11c27d5eeb5add26e2ca680b6947847cea157f384
+The encoded negation includes S <= floor(n/4) (strict improved lower bound).
+07. python3 seven_runs.py check --grid 4
+literal words checked: 16384
+(25, 3, 31, 1, 2, 2, 28) original target 23 strong target 24 short / certified / actual (21, 167, 398)
+07. lean Midpoint.lean; exit 0, Lean 4.35.0.
+'SevenRuns.split_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.factor_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.unique_cut' depends on axioms: [propext, Quot.sound]
+
+07. Lean 4.35.0. Commands as in README, modules WindowCounts, RunFactors, LiteralSquares all exit 0.
+six_even, six_odd, seven_odd, seven_even: [propext, Classical.choice, Quot.sound]
+diagonal_indices, parity_indices: [propext, Classical.choice, Quot.sound]
+diagonal_injective, parity_injective: [propext, Quot.sound]
+first_symbol, descriptor_injective, endpoint_factor: [propext, Quot.sound]
+mem_squareFactors, squareFactors_sound, oneTwoGrid: [propext, Classical.choice, Quot.sound]
+oneTwoGrid uses decide +kernel, covers 2^7=128 literal-word counts for the strong bound.
+
+07. SRI Yices 2.8.0 (revision 1fbee54ad4620893f40836a50d74f91d4bf58bb4)
+yices-smt2 seven_runs.smt2
+unsat (exit 0). The input is byte-identical to the Z3 strong-bound query above.
+07. cvc5 1.4.2 with produce-proofs=true and check-proofs=true also returned unsat
+for the weaker negation S < floor(n/4). It was given the earlier weak query, not
+the strong-bound input listed above.
+07. CountFactors.lean and RepeatedRuns.lean, Lean 4.35.0 exit 0.
+mem_of_factor, family_bound, equal_color_runs, strict_equal_color_runs:
+[propext, Classical.choice, Quot.sound]. The two-variable family has no run-length cap.
+07. Direct attempt to expand the integer formula and discharge it in one
+Lean grind call hit 500000 heartbeats at isDefEq. No global Lean claim.
+
+05. Exact closure after collection of shared-trie nodes, flat check independently repeated.
+graph 1: width=20 states=2471606 final_trie_nodes=947322 intermediate_nodes=1769168 collections=4 completion=false
+graph 2: width=20 states=3124829 final_trie_nodes=1283259 intermediate_nodes=1847697 collections=6 completion=false
+Flat implementation: 2471606 / 3124829, no completion.
+Python inductive-certificate checks on the saved gzip files:
+verified width=7 contexts=1059 states=21416 checked_moves=29851
+verified width=7 contexts=1383 states=12062 checked_moves=15935
+Corruption check: remove all length-one roots in graph 1, verifier rejects: initial state missing.
+
+06. Complete cuts, including optional one-letter bridge; data by variant: all-joins-results.txt
+none: 3864714120 eligible / 562063 needing individual checks past half 64 / no survivor
+a:    3865018680 eligible / 243242 needing individual checks past half 64 / no survivor
+b:    3865018680 eligible / 246191 needing individual checks past half 64 / no survivor
+c:    3865018680 eligible / 236831 needing individual checks past half 64 / no survivor
+All 15459770160 parameter choices are covered; the largest first violation half was 1999.
+
+06. all_joins06 reference --self-check
+full-block sorting agrees on 10836 eligible 20-letter cuts
+07. cvc5 1.4.2 on the saved strong query seven_runs.smt2
+produce-proofs=true, check-proofs=true: unsat. Exit 0.
+07. StepBounds.lean and PatternBounds.lean, Lean 4.35.0 exit 0
+certify, prefix_decomposition, checked_patterns, all_generated: [propext, Quot.sound]
+representative_count: no axioms
+64 order branches, 1944 parity-minimal representatives, and arbitrarily many
+allowed increments from each root are covered by the arithmetic proof.
+audit_patterns.py: 64 order branches covered; selected count bounded by the 1/3/4-run
+families; strict inequality checked on all branches (128 symbolic UNSAT checks).

@@ -1,0 +1,3 @@
+heads (2,5); first equal states (14, 22); least start 14; least period 8
+initial completion values: [6, 7, 5, 8, 9, 2, 0, 1, 3, 4, 12, 13, 10, 11]
+repeating offsets: [3, 3, 3, -3, -3, -3, 1, -1]

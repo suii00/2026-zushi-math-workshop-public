@@ -1,0 +1,83 @@
+B=23 sorted input prefixes=30243; distinct profiles=241; maximal profiles=154; search nodes=185; clique=75; pairs=2775
+53 distinct common suffixes, matrix index width 6 bits
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lean -j1 -o GaleLowerBound.olean GaleLowerBound.lean
+Gale.DFA.card_le_of_residual_ne.{u, w, u_1} {α : Type u} (M : DFA α) {ι : Type w} [Fintype ι] [Fintype M.State]
+  (pre : ι → List α) (S : List (List α))
+  (h : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(M.Accepts (pre i ++ s) ↔ M.Accepts (pre j ++ s))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.card_le_of_gale_residual_ne.{w, u_1} {ι : Type w} [Fintype ι] {M : DFA Column} [Fintype M.State] (hM : Correct M)
+  (pre : ι → Word) (S : List Word) (hnormal : ∀ (i : ι), ∀ s ∈ S, NormalWord (pre i ++ s))
+  (hresidual : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(Losing (decode (pre i ++ s)) ↔ Losing (decode (pre j ++ s)))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.value_correct_of_follows {value : Pos → Bool} {B : ℕ} (hrec : FollowsRecurrence value B) (n : ℕ) (x : Pos) :
+  mass x = n → InBox B x → (value x = true ↔ Losing x)
+Gale.followsRecurrence_of_validTable {value : Pos → Bool} {B : ℕ} (h : validTable value B = true) :
+  FollowsRecurrence value B
+exit 0
+$ lean -j1 -o MaskCheck.olean MaskCheck.lean
+exit 0
+$ lean -j1 -o CliqueData.olean CliqueData.lean
+exit 0
+$ lean -j1 -o BoxMasks.olean BoxMasks.lean
+exit 0
+$ lean -j1 -o CliquePairs.olean CliquePairs.lean
+exit 0
+$ lean -j1 -o Slice00.olean Slice00.lean
+exit 0
+$ lean -j1 -o Slice01.olean Slice01.lean
+exit 0
+$ lean -j1 -o Slice02.olean Slice02.lean
+exit 0
+$ lean -j1 -o Slice03.olean Slice03.lean
+exit 0
+$ lean -j1 -o Slice04.olean Slice04.lean
+exit 0
+$ lean -j1 -o Slice05.olean Slice05.lean
+exit 0
+$ lean -j1 -o Slice06.olean Slice06.lean
+exit 0
+$ lean -j1 -o Slice07.olean Slice07.lean
+exit 0
+$ lean -j1 -o Slice08.olean Slice08.lean
+exit 0
+$ lean -j1 -o Slice09.olean Slice09.lean
+exit 0
+$ lean -j1 -o Slice10.olean Slice10.lean
+exit 0
+$ lean -j1 -o Slice11.olean Slice11.lean
+exit 0
+$ lean -j1 -o Slice12.olean Slice12.lean
+exit 0
+$ lean -j1 -o Slice13.olean Slice13.lean
+exit 0
+$ lean -j1 -o Slice14.olean Slice14.lean
+exit 0
+$ lean -j1 -o Slice15.olean Slice15.lean
+exit 0
+$ lean -j1 -o Slice16.olean Slice16.lean
+exit 0
+$ lean -j1 -o Slice17.olean Slice17.lean
+exit 0
+$ lean -j1 -o Slice18.olean Slice18.lean
+exit 0
+$ lean -j1 -o Slice19.olean Slice19.lean
+exit 0
+$ lean -j1 -o Slice20.olean Slice20.lean
+exit 0
+$ lean -j1 -o Slice21.olean Slice21.lean
+exit 0
+$ lean -j1 -o Slice22.olean Slice22.lean
+exit 0
+$ lean -j1 -o Slice23.olean Slice23.lean
+exit 0
+$ lean -j1 -o PairRow00.olean PairRow00.lean
+exit 0
+$ lean -j1 -o PairRow25.olean PairRow25.lean
+exit 0
+$ lean -j1 -o PairRow50.olean PairRow50.lean
+exit 0
+$ lean -j1 -o CliqueBound.olean CliqueBound.lean
+Gale.Clique75.state_bound.{u_1} {M : DFA Column} [Fintype M.State] (hM : Correct M) : 75 ≤ Fintype.card M.State
+'Gale.Clique75.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

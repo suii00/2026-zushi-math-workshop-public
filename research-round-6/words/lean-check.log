@@ -1,0 +1,20 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'SevenRuns.split_run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.factor_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.unique_cut' depends on axioms: [propext, Quot.sound]
+'SevenRuns.first_symbol' depends on axioms: [propext, Quot.sound]
+'SevenRuns.descriptor_injective' depends on axioms: [propext, Quot.sound]
+'SevenRuns.endpoint_factor' depends on axioms: [propext, Quot.sound]
+'SevenRuns.mem_squareFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.squareFactors_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.oneTwoGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.mem_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.equal_color_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.strict_equal_color_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.key_injective' depends on axioms: [propext, Quot.sound]
+'SevenRuns.descriptor_family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DescriptorCount verified
+'SevenRuns.square_factor_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SevenRuns.padded_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaddedRuns verified

@@ -1,0 +1,16 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+archive SHA-256 d820e94a81614796c8043269d2d9e51c83f3e1a5c9629dd84db51c00cf8e5504
+source mode: archived game declarations + Std
+lean -j1 -o GaleLowerBound.olean GaleLowerBound.lean
+lean -j1 -o SparseCompletion.olean SparseCompletion.lean
+'Gale.SparseCompletion.losing_iff_mex' depends on axioms: [propext, Quot.sound]
+'Gale.SparseCompletion.checkBox_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j1 -o ExampleRows.olean ExampleRows.lean
+lean -j1 -o Slice0.olean Slice0.lean
+lean -j1 -o Slice1.olean Slice1.lean
+lean -j1 -o Slice2.olean Slice2.lean
+lean -j1 -o Slice3.olean Slice3.lean
+lean -j1 -o Example.olean Example.lean
+'Gale.SparseCompletion.Example.good' depends on axioms: [propext]
+'Gale.SparseCompletion.Example.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+B=3: 64 completion rows certify 256 labelled positions; altered row rejected.

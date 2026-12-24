@@ -1,0 +1,4 @@
+reachable states by exact cost [1, 40, 642, 4362, 12404]
+per-period cost, face sum, tag modulo 15 106 0 1
+cost-four coefficient-one face sums [0, 1, 2, 3]
+zero-face coefficient-one tags modulo 15 [0]

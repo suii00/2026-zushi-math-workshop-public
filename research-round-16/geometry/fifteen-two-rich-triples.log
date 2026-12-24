@@ -1,0 +1,40 @@
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 1 2500
+two-rich incidence profiles [((False, 9, 0, 18), 13), ((False, 9, 1, 18), 161), ((False, 9, 2, 18), 52), ((True, 9, 0, 19), 2), ((True, 9, 1, 18), 1), ((True, 9, 1, 19), 8)]
+tested [(('layouts', False, False, 0), 4100), (('layouts', False, True, 0), 7977), (('layouts', True, False, 0), 18), (('old determinant survivors', False, False, 0), 3), (('old determinant survivors', False, True, 0), 7), (('supports', False), 10964), (('supports', True), 57)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 2501 5000
+two-rich incidence profiles [((False, 9, 0, 18), 62), ((False, 9, 1, 18), 84), ((False, 9, 2, 18), 14), ((True, 9, 0, 19), 9), ((True, 9, 1, 18), 1), ((True, 9, 1, 19), 7)]
+tested [(('layouts', False, False, 0), 2551), (('layouts', False, True, 0), 3727), (('layouts', True, False, 0), 286), (('layouts', True, True, 0), 6), (('supports', False), 5874), (('supports', True), 102)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 5001 7500
+two-rich incidence profiles [((False, 9, 0, 18), 31), ((False, 9, 1, 18), 74), ((False, 9, 2, 18), 22), ((True, 9, 1, 19), 2)]
+tested [(('layouts', False, False, 0), 1775), (('layouts', False, True, 0), 3018), (('supports', False), 5583), (('supports', True), 6)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 7501 10000
+two-rich incidence profiles [((False, 9, 0, 18), 42), ((False, 9, 1, 18), 73), ((False, 9, 2, 18), 16), ((True, 9, 0, 19), 2), ((True, 9, 1, 18), 2), ((True, 9, 1, 19), 4)]
+tested [(('layouts', False, False, 0), 894), (('layouts', False, True, 0), 1648), (('old determinant survivors', False, False, 0), 1), (('old determinant survivors', False, True, 0), 3), (('supports', False), 3384), (('supports', True), 38)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 10001 12500
+two-rich incidence profiles [((False, 9, 0, 18), 24), ((False, 9, 1, 18), 108), ((False, 9, 2, 18), 38), ((True, 9, 0, 19), 1)]
+tested [(('layouts', False, False, 0), 1438), (('layouts', False, True, 0), 1992), (('supports', False), 5256), (('supports', True), 6)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 12501 15000
+two-rich incidence profiles [((False, 9, 0, 18), 31), ((False, 9, 1, 18), 171), ((False, 9, 2, 18), 120), ((False, 9, 3, 18), 17), ((True, 9, 0, 19), 4), ((True, 9, 1, 18), 1), ((True, 9, 1, 19), 15), ((True, 9, 2, 18), 1), ((True, 9, 2, 19), 7)]
+tested [(('layouts', False, False, 0), 2117), (('layouts', False, True, 0), 2754), (('layouts', True, False, 0), 76), (('supports', False), 7831), (('supports', True), 115)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_two_rich_triples15.py --deletions 15001 18102
+two-rich incidence profiles [((False, 9, 0, 18), 22), ((False, 9, 1, 18), 50), ((False, 9, 2, 18), 25), ((False, 9, 3, 18), 1), ((True, 9, 1, 18), 2), ((True, 9, 1, 19), 7), ((True, 9, 2, 18), 2), ((True, 9, 2, 19), 3)]
+tested [(('layouts', False, False, 0), 100), (('layouts', False, True, 0), 173), (('supports', False), 1206), (('supports', True), 34)]
+unresolved 0
+
+Combined incidence profiles
+[((False, 9, 0, 18), 225), ((False, 9, 1, 18), 721), ((False, 9, 2, 18), 287), ((False, 9, 3, 18), 18), ((True, 9, 0, 19), 18), ((True, 9, 1, 18), 7), ((True, 9, 1, 19), 43), ((True, 9, 2, 18), 3), ((True, 9, 2, 19), 10)]
+Combined tests
+[(('layouts', False, False, 0), 12975), (('layouts', False, True, 0), 21289), (('layouts', True, False, 0), 380), (('layouts', True, True, 0), 6), (('old determinant survivors', False, False, 0), 4), (('old determinant survivors', False, True, 0), 10), (('supports', False), 40098), (('supports', True), 358)]
+unresolved 0

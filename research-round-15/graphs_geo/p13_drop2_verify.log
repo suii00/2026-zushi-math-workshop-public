@@ -1,0 +1,11 @@
+  Exact DP (p,q,r)=(2,2,2) n=10: F(T)=5, F(G)=7, DROP=2
+  Exact DP (p,q,r)=(2,2,3) n=11: F(T)=6, F(G)=8, DROP=2
+  Exact DP (p,q,r)=(2,2,4) n=12: F(T)=7, F(G)=9, DROP=2
+  Exact DP (p,q,r)=(2,3,3) n=12: F(T)=7, F(G)=9, DROP=2
+  Exact DP (p,q,r)=(2,3,4) n=13: F(T)=8, F(G)=10, DROP=2
+  Exact DP (p,q,r)=(2,4,4) n=14: F(T)=9, F(G)=11, DROP=2
+  Exact DP (p,q,r)=(3,3,3) n=13: F(T)=8, F(G)=10, DROP=2
+  Exact DP (p,q,r)=(3,3,4) n=14: F(T)=9, F(G)=11, DROP=2
+Explicit 4-jump (T) and 2-jump (G) terminal plays verified for all 125 tuples 2<=p,q,r<=6.
+Exact non-isomorphic family count floor((n-8)^2/4) verified for n=10..40.
+Loeb-Wise K_{2,b}+e (b=3..7): F(K_{2,b})=b-1, F(K_{2,b}+e)=b (DROP=1) verified.

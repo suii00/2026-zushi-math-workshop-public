@@ -1,0 +1,13 @@
+Lean 4.37.0-rc1; actual 4096 completion projection
+All four-column records use the packed lookup proof.
+[0,16384): verified 16384 four rows in 128 projected shards; real 155.71 s
+[16384,49152): verified 32768 four rows in 256 projected shards; real 436.37 s
+[49152,81920): verified 32768 four rows in 256 projected shards; real 598.69 s
+[81920,105231): verified 23311 four rows in 183 projected shards; real 435.05 s
+Active batch wall time: 1625.82 s
+Total: 105,231 rows across 823 shards.
+'PassNim.Large.ownerFacts4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Large.fourFacts4096' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.52
+user 0.50
+sys 0.59

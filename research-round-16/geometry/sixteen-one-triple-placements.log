@@ -1,0 +1,5 @@
+deletion choices {False: 903, True: 3}
+support vectors {False: 54657, True: 3}
+fixed templates {False: 636}
+minimum imbalance {(False, 0): 636}
+survivors []

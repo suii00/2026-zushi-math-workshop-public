@@ -1,0 +1,15 @@
+$ clang++ -O2 -std=c++20 verify_b1_strong.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=1.26s]
+
+B1-strong (5-vtx with 3 (5,3^4)-faces: f1,f2,f4): 14 chord sets.
+  [SA-FAIL] ci=0 (+chords=0) blocks: {5,9,} {3,11,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,10,} {4,6,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,10,} {4,6,} {3,7,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {5,6,9,} {3,11,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,10,} {4,6,9,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {5,7,9,} {3,11,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,10,} {4,6,} {7,9,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,8,} {5,9,} {3,11,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {6,8,} {5,9,} {3,11,}
+  [SA-FAIL] ci=0 (+chords=0) blocks: {1,10,} {4,6,8,}
+DONE in 0.383659s! Total=380 SAT=370 SA-FAIL=10

@@ -1,0 +1,417 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,fontspec,xeCJK,geometry,xcolor,hyperref}
+\geometry{left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm}
+\IfFontExistsTF{Hiragino Mincho ProN}{%
+ \setCJKmainfont[BoldFont=Hiragino Sans W6]{Hiragino Mincho ProN}
+ \setCJKsansfont{Hiragino Sans W6}}{%
+ \setCJKmainfont{Noto Serif CJK JP}\setCJKsansfont{Noto Sans CJK JP}}
+\definecolor{ink}{HTML}{153857}
+\definecolor{accent}{HTML}{00706B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=accent,
+ pdftitle={Sun の円順列予想の概素数版},pdfauthor={研究草稿}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.13}
+\pagestyle{myheadings}
+\markright{\small\textsf{\textcolor{ink}{ずしフェス数学 Workshop\quad / \quad 問題 09}}\hfill
+\textcolor{accent}{\textsf{Sun の円順列予想の概素数版}}\quad}
+\newcommand{\parthead}[2]{\par\bigskip\noindent{\large\sffamily\color{ink}\textbf{#1\quad #2}}\par\medskip}
+\newcommand{\tagline}[1]{\par\medskip\noindent\textbf{\color{accent}#1}\quad}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\sqfree}{\sideset{}{^{\flat}}\sum}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\ol}{\overline}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\res}{\mathcal R}
+\newcommand{\mc}{\mathcal}
+\newcommand{\HH}{\mathcal H}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} ずしフェス数学 Workshop\quad 問題 09
+\hfill 研究草稿\quad 2026 年 12 月 14 日}
+\par\medskip
+\noindent{\color{ink}\rule{\linewidth}{1.1pt}}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sun の円順列予想の概素数版}\\[9pt]
+{\large 隣接積から 1 を引いた各数を、異なる素数 3 個以下の積にする}
+\end{center}
+\noindent\textbf{要旨}\quad
+十分大きい任意の $n$ について、$1,\ldots,n$ を円に一度ずつ並べ、隣り合う二数 $a,b$ ごとに
+$ab-1$ を平方因子のない概素数 $P_3$ にできることを示す。奇数長で必要な値 $2$ を除き、
+全素因数に同時に $n^{1/2-\ep}$ という下限を課せる。証明の鍵は、二つの剰余類から
+任意に抜き出した部分集合の間で、積に対する合同条件を加法的大篩で制御することにある。
+重み付き篩で辺を作り、両端指定のハミルトン路を連結する。同じ方法で $2ab-1$ と $2ab+1$ も扱う。
+
+\parthead{1}{問題と主結果}
+Sun \cite[Conjecture 3.16]{sun} は $n>5,\ n\ne13$ なら、円周上の全辺で $ab-1$ が
+素数になる並べ方があると予想した。ずしフェス数学 Workshop の問題 09 \cite{work} はこの問いである。
+奇数長では奇数同士が隣り合うため、その辺の値が素数になるのは $\{1,3\}$ のときに限る。
+以下、円の最後と最初も隣接させる。$P_3$ は重複度込みで素因数が 1 個以上 3 個以下の整数とする。
+
+\tagline{定理 1}
+$0<\ep<1/2$ を固定する。十分大きいすべての $n$ について、次の各式 $F$ に対して
+それぞれ $1,\ldots,n$ の円順列があり、全辺で $F(a,b)$ は平方因子のない $P_3$ となる。
+\[
+              F(a,b)=ab-1,\qquad 2ab-1,\qquad 2ab+1 .
+\]
+$ab-1$ の場合、偶数長では奇偶が交互に現れ、奇数長では $\{1,3\}$ だけが同じ奇偶の辺である。
+この値 $2$ の辺を除き、いずれの式でも全素因数が $n^{1/2-\ep}$ より大きい。
+さらに、各式について条件を満たす円の数 $C_F(n,\ep)$ は、回転と反転を同一視しても
+\[
+                    \log C_F(n,\ep)=(1+o(1))\,n\log n .
+\]
+
+\tagline{意味と限界}
+例えば $\ep=0.01$ とすると、$ab-1$ で $a\le n^{0.47}$ の頂点に接する辺には
+素因数が高々 2 個しかない。3 個あれば積が $n^{1.47}$ を超えるからである。
+定理は個々の頂点での候補の存在に加えて、それらを一つの円で同時に実現する。
+全辺の素数性、あるいは全辺での $P_2$ 性は導いていない。三つの式で円を共通にする主張でもない。
+
+\tagline{小さい例}
+素数版の例外 $n=13$ でも、次の円は緩めた条件を満たす。
+\[
+ (1,3,2,7,6,5,4,9,10,11,12,13,8).
+\]
+$ab-1$ は順に $2,5,13,41,29,19,35,89,109,131,155,103,7$ である。
+合成数は $35=5\cdot7$ と $155=5\cdot31$ の二つで、最初の辺以外の全素因数が
+$\sqrt{13}$ より大きい。以下の証明はこの例にも有限探索にも依存しない。
+\newpage
+\parthead{2}{任意の部分集合に対する合同条件の評価}
+$L=\log n,\ \ell=\log L$ とし、小さな定数 $\eta>0$ を
+$0<\eta<\min(1/100,\ep/6)$ の範囲で選ぶ。以下の記号を使う。
+\[
+ w=\eta L,\quad M=\prod_{3\le p\le w}p,\quad
+ N=\frac{n}{2M},\quad D=n^{1-2\eta},\quad Y=L^{10},\quad
+ h=\left\lceil N\sqrt{\ell}/L\right\rceil .
+\]
+$p$ は素数を表す。素数定理から $M=n^{\eta+o(1)}$、従って $D/N=n^{-\eta+o(1)}$ である。
+
+長さ高々 $2N$ の整数区間二つに任意の集合 $A,B$ をとり、
+$X=|A||B|,\ U=\sqrt X$ と書く。各 $p>w$ に対し $\ZZ/p\ZZ$ の置換 $\pi_p$ を一つ定め、
+$E_p$ を $j\equiv\pi_p(i)\pmod p$ となる対 $(i,j)\in A\times B$ の集合とする。
+平方自由な $d$ の素因数がすべて $w$ を超えるとき、$C_d=|\bigcap_{p\mid d} E_p|$ とし、
+$C_1=X$ とする。以下の $\sqfree$ は平方自由な数だけを走る。
+\tagline{補題 2}
+$P^-(q)$ は最小素因数とし $P^-(1)=\infty$ とする。$P^-(d)>w$ に対して
+\[
+ C_d=\frac1d\sum_{q\mid d} T_q,\qquad T_1=X,\qquad
+ \sqfree_{\substack{R<q\le Q\\P^-(q)>w}}\frac{|T_q|}{q}
+ \ll (N/R+Q)U \qquad(1\le R<Q).
+ \tag{1}
+\]
+$T_q$ は $d$ に依存しない。定数は置換の選び方によらない。
+
+\tagline{証明}
+$e(t)=\exp(2\pi \mathrm{i}t)$ とする。局所的な等式
+\[
+ p\,\ind_{j=\pi_p(i)}=1+\sum_{r=1}^{p-1} e\big(r(j-\pi_p(i))/p\big)
+\]
+を $p\mid d$ について掛け合わせる。非定数項を取った素数の積を $q$ とすると、
+中国剰余定理により、その項の総和は
+\[
+ T_q=\sum_{\substack{r\bmod q\\(r,q)=1}}
+       \left(\sum_{i\in A} e(-r\pi_q(i)/q)\right)
+       \left(\sum_{j\in B} e(rj/q)\right),
+\]
+ここで $\pi_q$ は各 $\pi_p$ の直積である。法 $q$ の関数空間で、各素数座標について平均が
+ゼロとなる部分空間は、$(r,q)=1$ の指標が張る空間である。各座標の置換はこの空間を
+ユニタリに保つ。従って最初の括弧の絶対値二乗を既約な $r$ について足すと、
+$\pi_q(i)$ を $i$ に置き換えた場合と等しい。
+加法的大篩 \cite{mv} を $T<q\le 2T$ の既約分数に適用すれば
+\[
+ \sum_{T<q\le 2T}\ \sum_{\substack{r\bmod q\\(r,q)=1}}
+       \left|\sum_{i\in A}e(ri/q)\right|^2\ll (N+T^2)|A|
+\]
+であり、$B$ にも同じ上界がある。Cauchy--Schwarz から
+$\sum |T_q|\ll (N+T^2)U$。$T$ で割り、二倍区間で足すと (1) を得る。\hfill$\square$
+
+\tagline{置換を使う理由}
+逆数写像の定義域に $0$ を加え $0\mapsto0$ としておくと、上の平均ゼロ空間が保たれる。
+このとき余分に除いた辺は、後で戻す必要がない。
+\newpage
+\parthead{3}{小さい法を先に除く}
+(1) で全範囲の誤差をそのまま足すと、小さな $q$ の寄与が残る。まず $w<p\le Y$ の
+条件を処理し、それより大きな素数に対して線形篩を用いる。
+$E_p$ を $w<p\le Y$ についてすべて避けた対のうち、さらに $p\mid d$ について
+$E_p$ に属するものの個数を $S_d$ とする。ここで $P^-(d)>Y$、$d$ は平方自由とする。
+
+\tagline{補題 3}
+$|A|,|B|\ge h$ なら、一様に
+\[
+ S_1=\left(\prod_{w<p\le Y}(1-1/p)+o(1)\right)X\asymp X,\qquad
+ \sqfree_{\substack{d\le D\\P^-(d)>Y}} |S_d-S_1/d|\ll X L^{-6}.
+ \tag{2}
+\]
+一方が 1 点、他方が長さ $N+O(1)$ の整数区間のときも (2) が成り立つ。
+
+\tagline{証明}
+$\mc K$ を $w<p\le Y$ の平方自由な積の全体とする。$J=\lceil\ell\rceil$、
+$K=Y^J=n^{o(1)}$ とおく。Mertens の定理から
+\[
+ \sum_{k\in\mc K}\frac1k=O(1),\qquad
+ \sum_{\substack{k\in\mc K\\\omega(k)=J}}\frac1k
+ \le \frac{(\sum_{w<p\le Y}1/p)^J}{J!}\ll L^{-12}.
+\]
+$\omega(k)$ は相異なる素因数の個数である。包除を $\omega(k)<J$ で打ち切ると
+\[
+ \left|S_d-\sum_{\substack{k\in\mc K\\\omega(k)<J}}\mu(k)C_{kd}\right|
+ \le \sum_{\substack{k\in\mc K\\\omega(k)=J}} C_{kd}.
+ \tag{3}
+\]
+各 $i$ に対して $j$ は法 $kd$ で一つの類に入るから $C_{kd}\le |A|(2N/(kd)+1)$。
+よって (3) の右辺を $d\le D$ で足した値は
+$\ll |A|(N L^{-11}+KD)\ll X L^{-9}$。また $d=1$ の誤差を
+$\sum_{d\le D}1/d$ 倍しても同じ評価を得る。一点の場合は $A$ を一点側とする。
+
+$|A|,|B|\ge h$ とする。$S_1$ の打切り和に (1) を使う。
+$q=1$ の項は積の主項を $O(XL^{-12})$ の誤差で与え、$q>1$ の項の絶対値の和は
+\[
+ \sum_{\substack{q\in\mc K\\1<q\le K}}\frac{|T_q|}{q}
+       \sum_{k'\in\mc K} \frac1{k'}
+ \ll (N/w+K)U=o(X).
+\]
+次に $C_{kd}-C_k/d$ では、$q\mid k$ の項が正確に消える。残る $q$ は $d$ の素因数を
+少なくとも一つ含むので $q>Y$。$k,d$ の素因数の範囲が分かれており $kd$ から両者が
+一意に決まるため、残りの絶対値の総和は
+\[
+ \le\sqfree_{\substack{Y<q\le KD\\P^-(q)>w}}\frac{|T_q|}{q}
+       \sum_{r\le KD/q}\frac1r
+ \ll L(N/Y+KD)U\ll XL^{-8}.
+\]
+これで (2) を得る。一点と区間の場合は $C_{kd}=X/(kd)+O(1)$ を直接 (3) に使えばよい。
+誤差 $O(KD+K L)$ は $o(XL^{-9})$ である。\hfill$\square$
+
+\newpage
+\parthead{4}{重み付き線形篩で素因数を 3 個に抑える}
+$F(a,b)=cab+\sigma$ と書き、$(c,\sigma)=(1,-1),(2,-1),(2,1)$ を扱う。
+二つの等差数列 $a=a_0+u i,\ b=b_0+v j$ は $[1,n]$ にあり、$u,v$ は $M$ または $2M$ とする。
+小素数 $p\le w$ では全対について $p\nmid F(a,b)$ を仮定する。
+$p>w$ では、$a\not\equiv 0$ なら $b\equiv-\sigma/(ca)$、
+$a\equiv 0$ なら $b\equiv0$ という合同条件を $E_p$ とする。
+公差が可逆だからこれは添字間の置換であり、$p\mid F$ なら必ず $E_p$ が起こる。
+
+\tagline{補題 4}
+補題 3 のどちらの場合でも、少なくとも $\gg_\eta X\ell/L$ 個の対で $F$ は
+平方因子のない $P_3$ となり、その全素因数が $n^{1/2-\ep}$ より大きい。
+
+\tagline{証明}
+$\al=1/2-4\eta,\ z=D^\al$ とおく。すると $z>n^{1/2-\ep}$ である。
+$\al<\be<1-\al$ とし、$y=D^\be$ とする。$\be$ は後で選ぶ。
+$w<p<z$ で $E_p$ をすべて避けた対の数を $S$、そのうち $E_p$ を満たす対の数を
+$S(p)$（$z\le p<y$）とする。$V=\prod_{Y<p<z}(1-1/p)\asymp\ell/L$ である。
+線形篩 \cite[Theorem 11.12]{fi} を (2) に適用すると
+\begin{align*}
+ S &\ge S_1 V\{2\ee^\gamma\al\log((1-\al)/\al)+o(1)\},\\
+ \sum_{z\le p<y}\left(1-\frac{\log p}{\log y}\right)S(p)
+ &\le S_1 V\left\{2\ee^\gamma\al
+ \int_{\al}^{\be}\frac{1-t/\be}{t(1-t)}\,dt+o(1)\right\}. \tag{4}
+\end{align*}
+実際、下側は水準 $D$、$s=1/\al\in(2,4)$ で $f(s)=2\ee^\gamma\log(s-1)/s$。
+上側は水準 $D/p$、$t=\log p/\log D$、$s=(1-t)/\al\in(1,3)$ で
+$F_{\rm lin}(s)=2\ee^\gamma/s$ を使う。$S(p)$ の主項の係数は $S_1/p$ であり、
+$d$ が $Y<q<z$ の素数 $q$ だけからなるため、誤差に使う $pd$ は重複しない。
+Mertens の定理と部分和で素数和は (4) の積分となる。$s$ の範囲は開区間内のコンパクト集合に収まり、
+固定 $s$ の評価からも有限分割と水準の切下げで同じ上界が出る。
+
+\tagline{適用条件の補足}
+使用するのは次元 1 の Rosser--Iwaniec 篩 \cite{iw} である。局所密度 $1/p$、
+水準 $D'$、$s=\log D'/\log z$ のとき、上側と下側の主項はそれぞれ
+\[
+ X_0\prod_{p<z}(1-1/p)\,\big\{F_{\rm lin}(s)+o(1)\big\},\qquad
+ X_0\prod_{p<z}(1-1/p)\,\big\{f(s)+o(1)\big\}
+\]
+であり、加わる誤差は $d\mid\prod_{p<z}p,\ d\le D'$ の剰余項の絶対値の和で抑えられる。
+ここで $X_0$ はそれぞれの母数を表す。篩関数の明示式は \cite[(10), (11)]{tao} も参照。
+全素数で局所密度 $1/p$ を仮定する定式化を使うには、
+各対に $p\le Y$ ごとの独立な一様剰余を付け、剰余ゼロを禁じる。元の重みを等分すれば、
+$e$ がこの範囲の平方自由な積のとき、法 $ed$ の誤差は元の法 $d$ の誤差の $1/e$ 倍となる。
+$\sum_e 1/e\ll\log Y$、付加した条件の生存率の逆数も $O(\log Y)$ だから、
+(2) の誤差は合計しても $O(X L^{-6}(\log Y)^2)=o(S_1 V)$ となる。
+
+\newpage
+\parthead{5}{重みの正値性と平方因子の除去}
+$S$ に残った対に対して、次の重みを与える。
+\[
+ W(i,j)=\lambda-\sum_{\substack{z\le p<y\\ (i,j)\in E_p}}
+             \left(1-\frac{\log p}{\log y}\right),\qquad
+ \lambda=4-\frac{\log(3n^2)}{\log y}.
+\]
+$F>1$ が平方自由で素因数が 4 個以上なら、全素因数は $z$ 以上で、$p\ge y$ の項は非正だから
+\[
+ \sum_{\substack{z\le p<y\\ (i,j)\in E_p}}
+       \left(1-\frac{\log p}{\log y}\right)
+ \ \ge\ \sum_{p\mid F}\left(1-\frac{\log p}{\log y}\right)
+ \ \ge\ 4-\frac{\log F}{\log y}\ \ge\ \lambda .
+\]
+従ってこのような対の重みは非正となる。
+
+$\lambda$ の極限が正となる $\be$ を選ぶものとする。(4) が与える重み総和の下界を $2\ee^\gamma\al S_1 V$ で割った主項は
+\[
+ G(\be)=\left(4-\frac{2}{(1-2\eta)\be}\right)\log\frac{1-\al}{\al}
+       -\int_\al^\be\frac{1-t/\be}{t(1-t)}\,dt .
+\]
+$b_*=1-\al$ とおくと、積分は $\be=b_*$ で
+$(1-\al/b_*)\log(b_*/\al)$ に等しい。したがって
+\[
+ G(b_*)=\frac{2+8\eta-2/(1-2\eta)}{b_*}\log\frac{b_*}{\al}>0 .
+\]
+連続性により $b_*$ の少し左に $G(\be)>0$ となる固定の $\be$ を取れる。
+積分が正だから、この選択で $\lambda$ の極限も正である。$W(i,j)\le4$ なので、正の重みを持つ対は $\gg_\eta X\ell/L$ 個ある。
+
+\tagline{平方因子の除去}
+$a$ を固定し、$1\le b\le n$ で $F(a,b)>1$ かつ $p^2\mid cab+\sigma$ となるものを数える。
+$z\le p\le n^{3/4}$ の範囲では各 $p$ につき高々 $n/p^2+1$ 個であり、
+合計 $\ll n/z+n^{3/4}$ 個である。$p>n^{3/4}$ のときは $cab+\sigma=k p^2$ として
+$k\le 3an^{-1/2}$、$p\le\sqrt{3an/k}$ である。合同式 $kp^2\equiv\sigma\pmod{ca}$
+が解を持てば $(k,ca)=1$。単元の平方根は奇素数冪ごとに高々 2 個、2 冪で高々 4 個のため、
+法 $ca$ では $n^{o(1)}$ 個以下である。よってこの範囲の対の数は
+\[
+ \ll n^{o(1)}\sum_{k\le 3an^{-1/2}}
+        \left(1+\frac{\sqrt{3an/k}}{ca}\right)
+ \ll n^{1/2+o(1)}.
+\]
+$F=0$ は小素数の条件で除外済みで、$F=1$ も各行で高々 1 個である。以上の合計は各行で $o(h\ell/L)$、
+列でも同様である。一点の場合は一点側を固定する。これらを除いても、正の重みを持つ対の
+必要数が残る。これで補題 4 が従う。\hfill$\square$
+\newpage
+\parthead{6}{剰余類ごとの道と、余った頂点の処理}
+$1,\ldots,n$ を奇数側と偶数側に分ける。$n$ が奇数なら $1$ を取り置く。
+残る左右の大きさは等しい。法 $M$ の剰余 $x$ に対し、$L_x$ は $x$ に合同な奇数側の頂点、
+$R_x$ は $\pi(x)$ に合同な偶数側の頂点とする。ここで $\pi$ は、各奇素数 $p\le w$ で
+\[
+ \pi(x)=
+ \begin{cases}-\sigma/(cx)&(x\not\equiv0\pmod p),\\
+ 0 &(x\equiv0\pmod p)
+ \end{cases}
+\]
+と定めた置換の直積である。各類は公差 $2M$、長さ $N+O(1)$ の等差数列である。
+$L_x,R_t$ の間で $F$ が $p\le w$ のどの素数でも割れないとき、この二類を適合すると呼ぶ。
+$x-t$ が法 $M$ の単元なら適合し、$x=0$ または $t=0$ でも適合する。$p=2$ は常に安全である。
+
+\tagline{適合する二類の間のグラフ}
+定理 1 の平方自由性、$P_3$ 性、素因数の下限をすべて満たすときに辺を引く。
+補題 4 から、全適合対に共通の定数 $\rho>0$ が存在し、$d_0=\rho N\ell/L$ とおくと
+\[
+ \delta\ge d_0,\qquad e(A,B)\ge \rho |A||B|\ell/L
+                 \quad (|A|,|B|\ge h).
+ \tag{5}
+\]
+ここで $\delta$ は最小次数、$e(A,B)$ は両集合間の辺数である。
+$M=o(h),\ h=o(d_0)$ に注意する。頂点を合計 $O(M)$ 個除いて左右が等数なら、
+残る平衡二部グラフで左右同数の独立集合の最大総数は $2h$ 未満、最小次数は $d_0-O(M)$ 以上となる。
+従って Favaron--Mago--Ordaz の定理 \cite{fmo} により、左右から任意に一点ずつを
+両端として指定した全頂点を通る道がある。用いた十分条件は、左右同数の独立集合の最大総数が
+最小次数より小さいことである。
+
+\tagline{組の順序}
+$L_x$ と $R_{x+1}$ を一組とし、$x$ を $2$ ずつ進める。$M$ は奇数なので全組を一巡する。
+組内の二類も、前の組の右と次の組の左も適合する。両側とも各類から最小の共通個数を残すことにすると、
+左右同数の余りが生じ、各側 $O(M)$ 個である。余りの頂点はまだ選ばず、その所属類だけを
+左右一対ずつ $L_u,R_v$ として記録する。
+
+\tagline{余り一対を通る区間}
+次の類列を一対につき一つずつ連ね、最初の組の右と 2 番目の組の左の間に挿入する。
+\[
+       L_0,\ R_v,\ L_0,\ R_1,\ L_{-1},\ R_1,\ L_{-1},\ R_0,\ L_u,\ R_0 .
+       \tag{6}
+\]
+すべての隣接は適合する。$L_u,R_v$ のほかに消費するのは組 $(L_0,R_1)$ と
+$(L_{-1},R_0)$ から各側 2 個ずつなので、どの組でも左右の残数がそろう。
+
+\tagline{挿入を一か所に集める理由}
+余りの頂点同士が適合する保証はない。(6) では $R_v$ を二つの $L_0$ で、
+$L_u$ を二つの $R_0$ で挟む。中央では $1$ と $-1$ の差が全ての奇素数で非零となる。
+区間の両端の添字も $0$ なので、区間をいくつ続けても適合性を失わない。
+同じ類が何度現れても、次節で相異なる整数を割り当てる。
+
+\newpage
+\parthead{7}{円の完成と個数}
+\tagline{両端の指定}
+偶数長では $x=0$ の組から始め、最後の組の右から最初の組の左へ辺を引く。
+奇数長で $F=ab-1$ のときは $x=3$ の組から始め、その左端を整数 $3$ と指定する。
+最後の組の右は $R_2$ なので、取り置いた $1$ と適合する。従って $R_2$ から $1$ に辺を引ける。
+$1$ から $3$ への辺の値は $2$ である。奇数長で $F=2ab\pm1$ のときは $x=0$ の組から始める。
+最初の $L_0$ も最後の $R_{-1}$ も整数 $1$ と適合し、それぞれ $1$ の隣を選べる。
+取り置いた整数の次数には補題 4 の一点の場合を用いた。
+
+これらの端を確保し、残る組間の辺と (6) の列の頂点を順次選ぶ。
+各組間では出発頂点を未使用のものから自由に選び、そこから次の組の入口まで未使用の隣接点を順に取る。
+(6) がある場合も到着点を最後に選べる。使用済みの頂点はこの段階で合計 $O(M)=o(d_0)$ 個なので
+(5) により選択は尽きない。各組では (6) で使用した頂点だけを外し、指定した入口と出口を含める。
+第 6 節の両端指定の道を各組で選び、組間の辺をつなぐと、求める一つの円を得る。
+
+\tagline{道の個数}
+$0<\xi<1/8$ を固定する。各組の残数を片側 $m=N+O(M)$ とし、入口 $s$ と出口 $t$ を固定する。
+両側から端点以外を $\lfloor\xi m\rfloor$ 個ずつ取り置き、全頂点が反対側の取り置き部分に
+$\xi d_0/3$ 個以上、その外の端点以外にも $d_0/3$ 個以上の隣を持つようにできる。
+実際、一様な固定サイズの標本では各次数が超幾何分布に従うので、集中不等式 \cite{hoeff}
+と合併上界から失敗確率は $O(m\exp(-c_\xi d_0^2/m))=o(1)$ である。
+
+取り置き部分と $t$ を使わずに $s$ から $2\lfloor(1-2\xi)m\rfloor$ 歩進む。
+どの段階も左右の未使用候補は各 $\xi m/2$ 個以上ある。次の頂点を選ぶ際、現在の頂点と同じ側の未使用候補集合を $B$ とする。これは次の頂点の
+選び方によらない。$B$ への次数が $\xi d_0/5$ に満たない次の候補は $h$ 個未満である。
+もし $h$ 個あれば、それらから $B$ への平均次数は (5) から少なくとも
+$\rho |B|\ell/L\ge(\xi/2+o(1))d_0$ となり、矛盾する。初手の次数とこの選択を
+帰納的に使えば、各歩で少なくとも $\xi d_0/6$ 通りの選択がある。
+偶数歩の後、最後の頂点と、取り置き部分・$t$ を含む全未使用頂点を残すと左右は同数である。
+最小次数は $\xi d_0/3$ 以上なので、再び \cite{fmo} により $t$ までの道が完成する。
+
+異なる接頭部は異なる道を与える。組間を固定して全組で掛け合わせ、円の読み方による重複を
+高々 $2n$ とすれば、組ごとの片側の残数を $m_x$ として
+\[
+ C_F(n,\ep)\ge \frac{1}{2n}
+ \left(\frac{\xi d_0}{6}\right)^{\sum_{x\bmod M}2\lfloor(1-2\xi)m_x\rfloor}.
+\]
+$2\sum_x m_x=n-O(M)$ かつ $\log d_0=(1-\eta+o(1))\log n$ より
+\[
+ \liminf_{n\to\infty}\frac{\log C_F(n,\ep)}{n\log n}\ge(1-2\xi)(1-\eta).
+\]
+$\xi,\eta$ はどちらも任意に小さくでき、上界は $n!$ である。これで定理 1 を得る。\hfill$\square$
+
+\newpage
+\parthead{8}{先行研究との関係と残る問い}
+出題ページ \cite{work} の有限計算は、奇数 $7\le n\le501$ のうち $13$ を除くすべてで
+素数だけを使った円を与えている。Sun の原典 \cite{sun} および OEIS \cite{oeis} には、
+三つの式に対する予想と数値例がある。定理 1 は各式の素数条件を一様に緩めた漸近結果であり、
+小さい $n$ での素数円の有無には触れていない。
+
+一定の小素数を排除するときには、剰余類を順に回る構成が使える。しかし、排除する素数を
+$z$ までとし、それらの積をそのまま法に取ると、法の大きさは $\exp((1+o(1))z)$ となる。
+第 6 節で直接使うのは $w=\eta\log n$ までの剰余類だけである。それ以後の処理を可能にしたのは、
+置換で記述された合同条件を任意の二集合に対して篩う補題 2 と 3 である。
+一行ずつの篩だけでは (5) の二つ目が得られず、成分が分かれている可能性を除けない。
+
+\tagline{残る問い}
+全辺を平方因子のない $P_2$ にできるか。第 5 節で $4$ を $3$ に変えると、
+$\be<1-\al$ の範囲では今回の $\lambda$ が負になるため、同じパラメータでは正の重みを確保できない。
+このことは $P_2$ 版の反例を意味しない。素数性そのものを実現する Sun の予想はさらに強い。
+
+\renewcommand{\refname}{\large\textsf{\color{ink}参考文献}}
+\begin{thebibliography}{9}
+\small
+\bibitem{sun} Z.-W. Sun, \href{https://arxiv.org/pdf/1309.1679v9\#page=14}{Some new problems in additive combinatorics},
+arXiv:1309.1679v9, Conjecture 3.16 and Remark 3.16, pp.~14--15.
+\bibitem{work} ずしフェス数学 Workshop,
+\href{https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/prime-circle/}{問題 09「Sun の素数円順列問題」},
+\href{https://zushi-math-workshop.hora-algebra.chatgpt.site/outcomes/}{成果まとめ}.
+\bibitem{oeis} Z.-W. Sun, \href{https://oeis.org/A229232}{OEIS A229232}, 2013.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan, \href{https://doi.org/10.1112/S0025579300004708}{The large sieve},
+\emph{Mathematika} \textbf{20} (1973), 119--134, Theorem 1.
+\bibitem{fi} J. Friedlander and H. Iwaniec, \href{https://www.ams.org/books/coll/057/}{\emph{Opera de Cribro}},
+Amer. Math. Soc. Colloquium Publications \textbf{57} (2010), Chapter 11, Theorem 11.12.
+\bibitem{tao} T. Tao, \href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{254A, Supplement 5: The linear sieve and Chen's theorem},
+2015, Theorem 2 and equations (10)--(13).
+\bibitem{iw} H. Iwaniec, \href{https://doi.org/10.4064/aa-36-2-171-202}{Rosser's sieve},
+\emph{Acta Arith.} \textbf{36} (1980), 171--202.
+\bibitem{fmo} O. Favaron, P. Mago and O. Ordaz,
+\href{https://doi.org/10.1016/0012-365X(93)90537-4}{On the bipartite independence number of a balanced bipartite graph},
+\emph{Discrete Math.} \textbf{121} (1993), 55--63.
+\bibitem{hoeff} W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables},
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30, \S6.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+bmax 7 box 185 tail start 65 slice periods {1: 24, 2: 10, 4: 27, 8: 58, 16: 9} lcm 16 onset 34 width 9
+all boundary equations 137088 passed onset 34 period 16 width 9

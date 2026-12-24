@@ -1,0 +1,4 @@
+fixed-axis catalogue [('four', 71742), ('short', 2520)]
+covers [(('four', 2), 3327), (('four', 3), 33), (('short', 2), 69)]
+located pivots [(('four', 2), 39)]
+smallest fixed-line upper bound [(2, 39)]

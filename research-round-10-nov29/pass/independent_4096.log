@@ -1,0 +1,6 @@
+Independent pass_c(4096) computed.
+Direct legal-move DP verified on all 160^3 = 4,096,000 triples.
+Verified 1125517 base 0..2-col signatures pairwise distinct.
+Verified 58688 level-3 split groups (extra3=614753).
+Verified 12120 level-4 split groups (extra4=93111).
+TOTAL INDEPENDENTLY CERTIFIED LOWER BOUND = 1833381 states!

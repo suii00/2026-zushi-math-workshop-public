@@ -1,0 +1,3 @@
+sweep 0 new 122 cuts 122
+sweep 1 new 0 cuts 122
+width 7 vertices 1059 state_visits 21465 moves 29913 completion false

@@ -1,0 +1,23 @@
+name = "passRegularity"
+defaultTargets = ["Regularity", "PassNimDef", "PassComplement", "RowPeriodLB", "PassSymmetry", "PassRow9", "PassSlenderRay"]
+
+[[lean_lib]]
+name = "Regularity"
+
+[[lean_lib]]
+name = "PassNimDef"
+
+[[lean_lib]]
+name = "PassComplement"
+
+[[lean_lib]]
+name = "RowPeriodLB"
+
+[[lean_lib]]
+name = "PassSymmetry"
+
+[[lean_lib]]
+name = "PassRow9"
+
+[[lean_lib]]
+name = "PassSlenderRay"

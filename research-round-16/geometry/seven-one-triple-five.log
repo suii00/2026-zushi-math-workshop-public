@@ -1,0 +1,6 @@
+selected pair lines 5
+covers by hard points and rich status of triple line [((11, False), 35943), ((11, True), 24240)]
+placements by hard points, rich status, and free points [((11, False, 1), 576204), ((11, False, 2), 25860), ((11, True, 1), 140277), ((11, True, 2), 10884)]
+placements passing pivot and fixed-line checks []
+placements passing joint sign constraints on fixed lines []
+deletions not eliminated in five-pair and one-triple case 0

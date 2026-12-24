@@ -1,0 +1,225 @@
+% Supplement to fibonacci.tex
+\clearpage
+\markright{\small\textsf{\textcolor{ink}{ずしフェス数学 Workshop　／　問題 03}}\hfill
+\textcolor{accent}{\textsf{補遺　勝ち手の集合}}\quad}
+\noindent{\small\sffamily\color{accent} 補遺　A\quad ゲーム規則から従う制約}
+\par\medskip
+\noindent{\Large\bfseries\color{ink} 勝ち手はどれだけ離れるか}
+\par\medskip
+\noindent
+第三山から取って勝てる個数の集合を $W_{a,b}(n)$ と書く。初手上限は設けず、第三山の全取りも許す。
+一山については Allen と Ponomarenko [3] が Zeckendorf 表示を使って勝ち手を分類している。
+ここでは固定した二山を加えた場合を扱う。
+
+\tagline{定理 A.1　同じ山の勝ち手の間隔}
+次の上限を $kd$ とする規則で、整数 $k\ge1$ を固定する。一つの局面で同じ山から
+$d$ 個取っても $e$ 個取っても勝て、$d<e$ なら
+\[
+                        (k+1)d<e.
+\]
+他の山の大きさには条件を課さない。
+
+\tagline{証明}
+$(k+1)d\ge e$ なら、$d$ 個取った直後、相手は同じ山から $e-d\le kd$ 個取れる。
+その結果は初手で $e$ 個取った局面と山の大きさが同じで、手番側の上限は
+$k(e-d)\le ke$ まで下がる。上限 $ke$ で必敗なら下げても必敗なので、
+相手に勝ち手が存在し、$d$ 個が勝ち手であることに反する。\hfill$\square$
+
+\tagline{定数の鋭さ}
+以下は $k=2$ に戻す。$a=b$ のとき任意の $n>0$ で $n\in W_{a,a}(n)$ である。
+残る二山では、相手の手をもう一方でまねればよい。従って全取り以外の $d$ は $3d<n$ を満たす。
+この境界は $a=b=6$ に固定しても鋭い。任意に大きい $j\equiv2\pmod3$ を取り、
+奇数 $F_j-8$ を $2d+1$ と書く。$n=3d+1$ から $d$ 個取れば、
+残る第三山では定理1により全取りでしか勝てず、上限 $2d$ ではその手が指せない。
+よって $d$ と $3d+1$ は同時に勝ち手になる。
+
+\tagline{定理 A.2　補完値の検出}
+$a,b$ を固定し、$r\ge\max(a,b)$ とする。
+$(a,b,n;r)$ が必敗となる $n$ が一つでもあれば、その最小値が補完値である。
+逆に補完値があれば、どのように $r$ を選んでも、この最小値は同じである。
+
+\tagline{証明}
+この上限で初めて必敗となる $n$ について、初手無制限なら勝てると仮定する。
+勝ち手は $d>r$ だから第三山を減らす。その移動先は上限 $2d$ で必敗なので
+上限 $r$ でも必敗となり、最小性に反する。補完値は高々一つである。二つあれば大きな方から
+小さな方へ移って勝てるからである。\hfill$\square$
+
+\tagline{検証箇所}
+\texttt{Nim.separation}、\texttt{sharp\_six}、\texttt{complement\_test}。
+定理 A.2 は有限区間の最初の必敗点を証人にできる。決めた範囲に必敗点がないだけでは
+補完値の不存在は結論できない。
+
+\tagline{補題2の最良定数}
+ここでは $k$ を標点集合 $Z_k$ の添字に戻す。
+$k\ge5$ で、ずれの最大差が $D$ 以下の全配置に補題2の結論が成り立つための
+必要十分条件は $3D\le F_{k-3}$ である。
+等号でも $F_{k-1}-3D>0$ は保たれ、途中の標点では閾値が上限と等しければ
+その手は勝てない。逆に $3D>F_{k-3}$ なら、$F_k$ だけを
+$h=\min(D,F_{k-3})$ だけ右へ動かす。順序は保たれるが、
+$2(F_{k-1}-h)<F_k+h$ となり $F_{k+1}$ から移動後の $F_k$ へ勝てる。
+$k=14$ の限界は $D=29$ である（\texttt{stability\_iff}）。
+
+\clearpage
+\noindent{\small\sffamily\color{accent} 補遺　B\quad 等山6から一山への移行}
+\par\medskip
+\noindent{\Large\bfseries\color{ink} 11 個以上の勝ち手を一山のゲームから求める}
+\par\medskip
+\tagline{定理 B}
+$n\ge359$、$d\ge11$ とする。このとき
+\[
+\boxed{\quad d\in W_{6,6}(n)
+  \quad\Longleftrightarrow\quad d=n\quad\text{または}\quad
+  \bigl(3d<n\ \text{かつ}\ d\in W_{0,0}(n+8)\bigr).\quad}
+\]
+$n$ と $d$ の下限はそれぞれ最良である。一山の側では、$3d<n$ の下で
+$2d<z(n+8-d)$ と判定すればよい。
+
+\tagline{証明}
+$P_a(m,r)$ を $(a,a,m;r)$ が必敗であることとする。先に次の比較を示す。
+\[
+ P_6(m,r)\quad\Longleftrightarrow\quad r<m\ \text{かつ}\ P_0(m+8,r)
+ \qquad(m\ge315,\ r\ge21). \tag{B1}
+\]
+$m\ge369$ では、標点なら式 (2) より閾値は $\min(m,z(m+8))$ である。
+標点以外では S, O, E の $u>0$ の各欄を、同じ表で一山の $u+8$ の欄と比較する。
+右にはみ出したときは補題1で許される次の表に移る。
+両欄は通常値で、同じ値か、ともに21以下である。
+これは \texttt{ZeckendorfCompact.lean} の \texttt{plus\_check} で全隣接を調べた。
+従って (B1) を得る。
+
+$m<369$ では $m>0$ として、次の値を定める。
+\[
+ C(m)=\begin{cases}
+ 21 & (m\ge315),\\
+ \max(22,2(359-m)) & (m<315).
+ \end{cases}
+\]
+初期表と S の冒頭を調べると、$\tau_6(m)$ と $\tau_0(m+8)$ は等しいか、ともに
+$C(m)$ 以下である。よって $r\ge C(m)$ なら両方の必敗判定が一致する。
+$\tau_6(m)\le m$ なので右辺に $r<m$ を加えられる。これで (B1) と小さい $m$ に必要な比較を得た。
+
+$d=n$ は常に勝ち、$d\ne n$ の場合は定理 A.1 より $3d<n$ の範囲だけを考えればよい。
+$m=n-d$、$r=2d$ と置けば $r<m$ かつ $r\ge C(m)$ だから比較が適用できる。\hfill$\square$
+
+\tagline{二つの境界}
+$n=358,d=44$ では移動先の閾値は $\tau_6(314)=86$ と
+$\tau_0(322)=89$。上限88では判定が逆になる。
+一方、偶数 $j\ge16$ で $n=F_j+23,d=10$ と置くと
+$\tau_6(F_j+13)=1$ だが $z(F_j+21)=21$。上限20で再び判定が逆になる。
+従って $n$ をどれほど大きくしても $d=10$ は含められない。
+
+\tagline{検証箇所}
+\texttt{Nim.transfer\_loss}、\texttt{transfer}、\texttt{obstruction}、\texttt{ten\_fails}。
+
+\clearpage
+\noindent{\small\sffamily\color{accent} 補遺　C\quad 勝てる取り数を指定する}
+\par\medskip
+\noindent{\Large\bfseries\color{ink} 勝ち手の種類数を自由に指定できる局面}
+\par\medskip
+\noindent
+定理 B は一山への帰着を与える。ここでは全取りを含む勝ち手の集合を
+一つの無限族について直接書き下す。次の部分和を用いる。
+\[
+ s_0=0,\qquad s_i=\sum_{h=0}^{i-1}F_{14+3h}\quad(i\ge1).
+\]
+
+\tagline{定理 C}
+任意の正整数 $m$ に対して
+\[
+ \boxed{\qquad W_{6,6}(s_m-8)=\{s_1,\ldots,s_{m-1},s_m-8\}.\qquad}
+\]
+このとき固定二山を減らす勝ち手もないので、ゲーム全体で勝てる取り数はちょうど
+$m$ 種類となる。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{crl}
+\hline
+$m$ & 第三山 $n$ & 勝てる取り数のすべて \\
+\hline
+1 &369   &369 \\
+2 &1966  &377, 1966 \\
+3 &8731  &377, 1974, 8731 \\
+4 &37388 &377, 1974, 8739, 37388 \\
+\hline
+\end{tabular}
+\end{center}
+
+\tagline{証明}
+$3F_j\le F_{j+3}\le5F_j$（$j\ge1$）を用いれば、帰納法で
+\[
+   2s_i+8<F_{14+3i},\qquad s_{i+2}\le6s_{i+1}
+   \qquad(i\ge0)
+\]
+を得る。$x=s_m-s_i$（$0\le i<m$）はちょうど添字 $14+3i$ から始まる
+Zeckendorf 和である。$x\in Z_{14}$ だから、等山6の標点 $x-8$ において
+式 (2) より
+\[
+                   \tau_6(x-8)=\min\{x-8,F_{14+3i}\}.
+\]
+$i=0$ なら最小勝利手は $\min(s_m-8,377)$ で、どちらの固定山もそれより小さい。
+$1\le i<m$ なら右辺の両項が $2s_i$ より大きいから、$s_i$ 個取って勝てる。
+最後の全取りも勝ち手である。
+
+挙げた勝ち手は順に大きくなり、隣り合う二つの比は高々6である。
+その間にさらに一つ勝ち手があれば、定理 A.1 を二度使って比は9を超える。
+従ってこれで尽きる。\hfill$\square$
+
+\tagline{検証箇所}
+\texttt{Nim.prescribed} で集合の両包含を、\texttt{Nim.exactly\_m} で
+列の重複がないことと長さを検証した。表の4例は直接再帰でも照合した。
+
+\clearpage
+\noindent{\small\sffamily\color{accent} 補遺　D\quad 28 行に共通する平均則}
+\par\medskip
+\noindent{\Large\bfseries\color{ink} 第三山の勝ち手は平均何個あるか}
+\par\medskip
+\tagline{命題 D}
+$0\le a\le b\le6$、$\varphi=(1+\sqrt5)/2$ とする。$N\to\infty$ のとき
+\[
+ \frac{1}{N}\sum_{n=1}^N |W_{a,b}(n)| =
+ \begin{cases}
+  \varphi^{-4}+O(1/N) & ((a,b)=(3,4)),\\[2pt]
+  \displaystyle\frac{\log_{\varphi}N}{2\sqrt5}+O(1) & (\text{他の27行}).
+ \end{cases}
+\]
+ここで数えるのは第三山を減らす勝ち手だけである。
+
+\tagline{桁の個数}
+$A_j(N)=\#\{x:1\le x\le N,\ z(x)=F_j\}$ とおくと、$j\ge2$ について一様に
+\[
+                         A_j(N)=N\varphi^{-j}+O(1).\tag{D1}
+\]
+実際、$[0,F_k)$ 内では $j<k$ のとき添字 $j$ を使い、$j+2$ 以上 $k-1$ 以下から
+非連続に選ぶので $F_{k-j}$ 個となる。一般には $N+1$ の Zeckendorf 和を降順に読み、
+$[0,N+1)$ をその項の長さの区間に分ける。長さ $F_k$ の区間の左端には添字
+$k+2$ 以上しか現れないので、区間内の正の相対位置では最小項は変わらない。
+左端自体の最小添字が $j$ となる区間は高々一つである。
+$k>j$ で $F_{k-j}-F_k\varphi^{-j}=O(\varphi^{-(k-j)})$、また
+$\varphi^{-j}\sum_{k\le j} F_k=O(1)$ より (D1) が従う。
+
+\tagline{移動先で数える}
+移動先の第三山が $u$、閾値が $v$ なら、出発点 $u+d\le N$ からの寄与は
+$\min(N-u,\lfloor(v-1)/2\rfloor)$ 個である。$v=\infty$ では $N-u$ 個とする。
+通常欄は $v\le256$ であり、補完値も高々一つなので、これらの総寄与は $O(N)$。
+
+補完値がある行の正の標点は $u=p(x)=x+O(1)$、$x\in Z_{14}$、$x>0$ である。
+$z(x)=F_j$ なら $|v-F_j|\le17$。従って各点の寄与は、右端の打切りを除き
+$F_j/2+O(1)$ である。同じ $j$ の点は補題1により少なくとも $F_{j-1}$ 離れるので、
+$N$ から距離 $O(F_j)$ 以内にある点は $O(1)$ 個である。打切りと $p(x)\le N$ を
+$x\le N$ に戻す際の誤差は各 $j$ で $O(F_j)$、総計 $O(N)$ となる。
+$K=\max\{j:F_j\le N\}$ とすれば、(D1) によって総数は
+\[
+ \tfrac12\sum_{j=14}^{K}F_j A_j(N)+O(N)
+ =\frac{NK}{2\sqrt5}+O(N).
+\]
+$K=\log_\varphi N+O(1)$ である。$(3,4)$ だけは系5から $d=1$ に限られ、
+$u=n-1$ の最小二添字が $2,4$ の場合にちょうど勝つ。最小添字4の数に1を足す全単射と
+(D1) を使えば結論を得る。\hfill$\square$
+
+\smallskip
+\noindent{\small\textbf{検証範囲}　補遺 A–C、標点の高さの誤差、$(3,4)$ の判定、
+$[0,F_k)$ の桁数は Lean で検証した。一般の $N$ での漸近計算は本頁の通常の証明による。\par}
+\noindent{\small [3] C. Allen and V. Ponomarenko,
+\href{https://doi.org/10.2140/involve.2014.7.807}{Fibonacci Nim and a full characterization of winning moves},
+\emph{Involve} 7 (2014), 807–822.\par}

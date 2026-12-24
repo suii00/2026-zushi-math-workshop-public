@@ -1,0 +1,3 @@
+smallest move 1: 7106 exact cycles match classified words and satisfy cyclic reverse mex
+non-vacuous condition (a) counts: {'triggering rule sets': 79}
+middle move twice smallest: 6720 exact cycles; gap spectra: {(3,): 3116, (3, 4): 3564, (4,): 40}

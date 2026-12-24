@@ -1,0 +1,43 @@
+import Std
+namespace OddRays
+set_option maxRecDepth 200000
+set_option maxHeartbeats 0
+
+-- Each small-heap slice stores 21 by 21 values of seven bits each.
+@@TABLE@@
+
+def coord (d f : Nat) : Nat :=
+  let h := min d f
+  (if h < 7 then h else 7 + (h-7)%8) + min 6 (d-h)
+
+def label (a b c d e f : Nat) : Nat :=
+  let rows := packed[((a*5+b)*2+c)*4+e]?.getD 0
+  (rows >>> (7*(21*coord d f+coord f d))) % 128
+
+def valid (a b c d e f : Nat) : Bool := Id.run do
+  let s0 := if a=0 then 0 else (label (a-1) b c d e f) &&& 33
+  let s1 := if b=0 then 0 else (label a (b-1) c d e f) &&& 3
+  let s2 := if c=0 then 0 else (label a b (c-1) d e f) &&& 6
+  let s3 := if d=0 then 0 else (label a b c (d-1) e f) &&& 12
+  let s4 := if e=0 then 0 else (label a b c d (e-1) f) &&& 24
+  let s5 := if f=0 then 0 else (label a b c d e (f-1)) &&& 48
+  let hits := s0 ||| s1 ||| s2 ||| s3 ||| s4 ||| s5
+  return label a b c d e f == (if hits=0 then 127 else hits)
+
+def slab (a b c e : Nat) : Bool :=
+  (List.range 16).all fun h =>
+    ((List.range 8).all fun g => valid a b c (h+g) e h) &&
+    ((List.range 7).all fun j => valid a b c h e (h+j+1))
+
+@@SLABS@@
+
+def allSlabs := (List.range 2).all fun a => (List.range 5).all fun b =>
+  (List.range 2).all fun c => (List.range 4).all fun e => slab a b c e
+
+theorem finite_certificate : allSlabs = true := by
+  change ([0,1] : List Nat).all (fun a => ([0,1,2,3,4] : List Nat).all (fun b =>
+    ([0,1] : List Nat).all (fun c => ([0,1,2,3] : List Nat).all (fun e => slab a b c e)))) = true
+  simp only [List.all_cons, List.all_nil, Bool.and_self, @@NAMES@@]
+
+#print axioms finite_certificate
+end OddRays

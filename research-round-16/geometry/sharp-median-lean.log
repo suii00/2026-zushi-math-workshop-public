@@ -1,0 +1,2 @@
+'SixNew.Incidence.median_normals_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixNew.Incidence.median_halfplanes_empty' depends on axioms: [propext, Classical.choice, Quot.sound]

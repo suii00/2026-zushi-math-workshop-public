@@ -1,0 +1,4 @@
+lines 135 18 sites 99
+cap (values <= 3 grouped at 3) [(3, 42878), (4, 10223), (5, 1080), (6, 83)]
+rich line sets checked by cost [(4, 1146), (5, 1194), (6, 1108)]
+unresolved 0

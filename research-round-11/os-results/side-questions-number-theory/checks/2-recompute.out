@@ -1,0 +1,5 @@
+primitive elements: [2, 6, 7, 8]
+N(2) = N(9) = [3, 8]
+forced cycle: 2-3-9-8-2
+DFS Hamilton-cycle count: 0 calls: 78
+ALL CHECKS PASSED

@@ -1,0 +1,6 @@
+vertices: 10 edges: 16 b(10): 15
+simple cycles: 85 lengths: {4: 6, 5: 8, 6: 16, 7: 12, 8: 19, 9: 18, 10: 6}
+cycles by number of low matching edges: {0: 2, 1: 12, 2: 36, 3: 27, 4: 6, 5: 2}
+cycles needing the 14-row hand check: 14
+nondecreasing simple paths: 86 maximum number with a fixed ordered endpoint pair: 1
+PASS: f(10) >= 16 > 15 = b(10), and the graph satisfies the original good-labeling definition.

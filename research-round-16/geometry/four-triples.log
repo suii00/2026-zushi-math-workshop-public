@@ -1,0 +1,7 @@
+deletions by number of hard pivots [(12, 867), (14, 417), (16, 45), (18, 1)]
+maximum hard pivots per useful three-new line 2
+old-line triangles with at least two rich opposite-pair candidates 59
+distinct complete quadrilaterals tested 15
+quadrilaterals surviving old determined lines 0
+surviving pairs of a deletion and a quadrilateral 0
+surviving pairs after checking every determined line 0

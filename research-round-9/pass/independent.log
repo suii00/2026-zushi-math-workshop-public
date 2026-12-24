@@ -1,0 +1,27 @@
+largest allowed prefix coordinate 63 state lower bound 139820
+largest allowed prefix coordinate 64 state lower bound 139860
+largest allowed prefix coordinate 65 state lower bound 139889
+largest allowed prefix coordinate 66 state lower bound 139923
+largest allowed prefix coordinate 67 state lower bound 139954
+largest allowed prefix coordinate 68 state lower bound 139982
+largest allowed prefix coordinate 69 state lower bound 140002
+largest allowed prefix coordinate 70 state lower bound 140016
+largest allowed prefix coordinate 71 state lower bound 140030
+largest allowed prefix coordinate 72 state lower bound 140040
+largest allowed prefix coordinate 73 state lower bound 140056
+largest allowed prefix coordinate 74 state lower bound 140068
+largest allowed prefix coordinate 75 state lower bound 140078
+largest allowed prefix coordinate 76 state lower bound 140102
+largest allowed prefix coordinate 77 state lower bound 140120
+largest allowed prefix coordinate 78 state lower bound 140142
+largest allowed prefix coordinate 79 state lower bound 140146
+largest allowed prefix coordinate 80 state lower bound 140154
+largest allowed prefix coordinate 81 state lower bound 140176
+largest allowed prefix coordinate 82 state lower bound 140194
+largest allowed prefix coordinate 83 state lower bound 140201
+largest allowed prefix coordinate 84 state lower bound 140205
+largest allowed prefix coordinate 85 state lower bound 140207
+largest allowed prefix coordinate 86 state lower bound 140211
+largest allowed prefix coordinate 87 state lower bound 140213
+independent ordered prefix count 524288 strictly split groups 577 replacement prefixes 3674
+every group and four-column outcome in the certificate matched; combined lower bound 140213

@@ -1,0 +1,61 @@
+completion table 4096 squared
+candidate records including permutations 7605265
+different exact short profiles 1508583
+sorted legal positions side 4096; different replayed 73-bit profiles 1508583
+completion table 8192 squared
+candidate records including permutations 33266245
+different exact short profiles 3917445
+sorted legal positions side 8192; different replayed 73-bit profiles 3917445
+completion table 16384 squared
+candidate records including permutations 144421171
+different exact short profiles 8959174
+sorted legal positions side 16384; different replayed 73-bit profiles 8959174
+completion table 32768 squared
+candidate records including permutations 615448387
+different exact short profiles 18362606
+sorted legal positions side 32768; different replayed 73-bit profiles 18362606
+mex side 16384 depth 3
+candidate records 46371265
+distinct children 21428924 parents 3917445 additional states 17511479
+mex side 16384 depth 4
+candidate records 11774989
+distinct children 8684896 parents 5698774 additional states 2986122
+mex side 16384 depth 5
+candidate records 2680981
+distinct children 2320535 parents 1974834 additional states 345701
+mex side 16384 depth 6
+candidate records 598117
+distinct children 549630 parents 512401 additional states 37229
+sorted legal table side 16384 depth 3
+independent replay: children 21428924 parents 3917445 additional states 17511479
+sorted legal table side 16384 depth 4
+independent replay: children 8684896 parents 5698774 additional states 2986122
+sorted legal table side 16384 depth 5
+independent replay: children 2320535 parents 1974834 additional states 345701
+sorted legal table side 16384 depth 6
+independent replay: children 549630 parents 512401 additional states 37229
+mex side 32768 depth 3
+candidate records 210678397
+distinct children 77577452 parents 8959174 additional states 68618278
+mex side 32768 depth 4
+candidate records 56610607
+distinct children 36931028 parents 21428924 additional states 15502104
+mex side 32768 depth 5
+candidate records 13034209
+distinct children 10691693 parents 8684896 additional states 2006797
+mex side 32768 depth 6
+candidate records 2825161
+distinct children 2545913 parents 2320535 additional states 225378
+mex side 32768 depth 7
+candidate records 615223
+distinct children 574515 parents 549630 additional states 24885
+sorted legal table side 32768 depth 3
+independent replay: children 77577452 parents 8959174 additional states 68618278
+sorted legal table side 32768 depth 4
+independent replay: children 36931028 parents 21428924 additional states 15502104
+sorted legal table side 32768 depth 5
+independent replay: children 10691693 parents 8684896 additional states 2006797
+sorted legal table side 32768 depth 6
+independent replay: children 2545913 parents 2320535 additional states 225378
+sorted legal table side 32768 depth 7
+independent replay: children 574515 parents 549630 additional states 24885

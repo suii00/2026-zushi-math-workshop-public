@@ -1,0 +1,4 @@
+deletion choices [((False, 0, 2, 12), 1086), ((False, 0, 2, 13), 3051), ((False, 1, 1, 12), 1173), ((True, 0, 2, 12), 96), ((True, 0, 2, 13), 738), ((True, 0, 2, 14), 2205), ((True, 1, 1, 12), 96), ((True, 1, 1, 13), 756)]
+support vectors [((False, 0, 2, 12), 156774), ((True, 0, 2, 12), 40638), ((True, 0, 2, 13), 17412), ((True, 0, 2, 14), 3648), ((True, 1, 1, 12), 522)]
+placement templates []
+unresolved 0 []

@@ -1,0 +1,3 @@
+'VanEckReturn.first_forced_at_last' depends on axioms: [propext, Quot.sound]
+'VanEckReturn.next_of_return' depends on axioms: [propext, Quot.sound]
+'VanEckReturn.singleton_in_tandem' depends on axioms: [propext, Quot.sound]

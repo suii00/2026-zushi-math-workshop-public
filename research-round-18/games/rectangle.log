@@ -1,0 +1,2 @@
+k=16..32768 fixed rectangle passes; normalized minimum (Fraction(8, 185), 16) last k missing 1/8 7944
+widen left range to a quarter: first bad (k,i,j,value,a[k]) (9108, 2276, 7969, 4799636, 4800028)

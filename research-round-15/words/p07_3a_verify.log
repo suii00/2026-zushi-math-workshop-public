@@ -1,0 +1,9 @@
+exact_3a matches brute-force distinct abelian-square-factor count for all n=4..11.
+  n= 4: min=1, total_mins=4, non_contig=['aaba', 'abaa']
+  n= 5: min=1, total_mins=1, non_contig=[]
+  n= 6: min=2, total_mins=8, non_contig=['aabbba', 'ababab', 'abbbaa', 'bababa']
+  n= 7: min=2, total_mins=4, non_contig=['bababab']
+  n= 8: min=2, total_mins=2, non_contig=[]
+  n= 9: min=2, total_mins=1, non_contig=[]
+  n=10: min=3, total_mins=4, non_contig=[]
+Complete 3-'a' minimizer classification verified for n=4..25 (non-contiguous exist ONLY at n=4,6,7).

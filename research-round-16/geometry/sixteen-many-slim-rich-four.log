@@ -1,0 +1,8 @@
+progress 1500 states 1800 layouts 0
+progress 3000 states 3189 layouts 0
+progress 4500 states 5490 layouts 0
+progress 6000 states 9330 layouts 0
+deletion and incidence groups [((False, 10, 3, 10), 1260), ((False, 10, 4, 8), 1260), ((False, 10, 4, 9), 3906), ((True, 10, 3, 11), 840), ((True, 10, 4, 10), 2571)]
+short support combinations meeting coverage [((False, 10, 3, 10), 4842), ((False, 10, 4, 8), 1230), ((False, 10, 4, 9), 0), ((True, 10, 3, 11), 357), ((True, 10, 4, 10), 0)]
+placement templates []
+unresolved 0 []

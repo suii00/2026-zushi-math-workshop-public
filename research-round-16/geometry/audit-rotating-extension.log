@@ -1,0 +1,7 @@
+fixed orbit generators 129 maximum minimum imbalance 1
+rich lines 18 quadratic and rational cuts 2250 direct cut and interval evaluations 4518
+maximum minimum imbalance on rich lines 1
+sharp example minimum 1 line imbalance counts [(1, 9), (2, 9), (3, 6), (4, 18), (6, 30), (8, 27), (9, 3), (10, 18), (12, 21), (14, 15), (16, 15), (18, 12), (20, 6)]
+real 5.92
+user 4.25
+sys 0.02

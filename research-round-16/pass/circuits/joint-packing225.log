@@ -1,0 +1,7 @@
+witness: 26 lanes, 58 positions, offset 14, 53 multi-length checks
+singleton=1, omitted pairs=0, ruled out=1
+singleton=1, omitted pairs=1, ruled out=21
+singleton=1, omitted pairs=2, ruled out=210
+singleton=0, omitted pairs=0, ruled out=1
+singleton=0, omitted pairs=1, ruled out=22
+27 impossible in all 255 cases; optimum 26

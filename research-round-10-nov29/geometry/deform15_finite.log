@@ -1,0 +1,7 @@
+Rich-line degrees per point: [(0, 1), (1, 2), (2, 2), (3, 2), (4, 4), (5, 5), (6, 2), (7, 4), (8, 2), (9, 4), (10, 4), (11, 5), (12, 2), (13, 4), (14, 5), (15, 1), (16, 4), (17, 2), (18, 2), (19, 1), (20, 2)]
+Degree-1 rich points: [0, 15, 19]
+Point 0 (on (0, 2, 4, 10, 16)): tested 19 steps, min_imbalance values=[1, 2], >=3 count=0
+Point 15 (on (4, 7, 9, 12, 15)): tested 19 steps, min_imbalance values=[1, 2], >=3 count=0
+Point 19 (on (9, 13, 16, 17, 19)): tested 19 steps, min_imbalance values=[1, 2], >=3 count=0
+Free coordinate variables (18): [(0, 'x'), (11, 'x'), (11, 'y'), (12, 'y'), (13, 'y'), (14, 'x'), (14, 'y'), (15, 'x'), (15, 'y'), (16, 'y'), (17, 'x'), (17, 'y'), (18, 'x'), (18, 'y'), (19, 'x'), (19, 'y'), (20, 'x'), (20, 'y')]
+Simultaneous 3-point deformation along rich lines (64 configs) min_imbalance counts: [(1, 37), (2, 27)]

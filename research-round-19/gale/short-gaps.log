@@ -1,0 +1,40 @@
+a=2 gap=1: least eventual bound 7, least onset 25, least period 8, bound attained at c=32 modulo 8
+a=2 gap=2: least eventual bound 4, least onset 12, least period 4, bound attained at c=14 modulo 4
+a=2 gap=3: least eventual bound 14, least onset 195, least period 96, bound attained at c=242 modulo 96
+a=2 gap=4: least eventual bound 8, least onset 32, least period 8, bound attained at c=32 modulo 8
+a=2 gap=5: least eventual bound 13, least onset 235, least period 96, bound attained at c=330 modulo 96
+a=2 gap=6: least eventual bound 21, least onset 1443, least period 384, bound attained at c=1826 modulo 384
+a=3 gap=1: least eventual bound 6, least onset 21, least period 4, bound attained at c=24 modulo 4
+  prefix: (3, 1, 2, 4, None, 1, 2, None, None, 1, 2, 4, 5, 1, 2, 4, None, 1, 2, 4, None) cycle: (1, 2, 4, 6)
+a=3 gap=2: least eventual bound 9, least onset 49, least period 32, bound attained at c=64 modulo 32
+a=3 gap=3: least eventual bound 7, least onset 36, least period 4, bound attained at c=39 modulo 4
+  prefix: (1, 7, None, 6, 1, 2, 4, None, 1, 2, None, 6, 1, 2, 4, None, 1, 2, 4, 6, 1, 2, 4, None, 1, 2, 4, None, 1, 2, 4, None, 1, 2, 4, None) cycle: (1, 2, 4, 7)
+a=3 gap=4: least eventual bound 19, least onset 1147, least period 384, bound attained at c=1530 modulo 384
+a=3 gap=5: least eventual bound 19, least onset 1234, least period 384, bound attained at c=1617 modulo 384
+a=3 gap=6: colors 0..31 cover density 3071/3072
+a=4 gap=1: least eventual bound 15, least onset 449, least period 96, bound attained at c=528 modulo 96
+a=4 gap=2: least eventual bound 6, least onset 41, least period 4, bound attained at c=41 modulo 4
+a=4 gap=3: least eventual bound 21, least onset 1436, least period 384, bound attained at c=1819 modulo 384
+a=4 gap=4: least eventual bound 19, least onset 1630, least period 384, bound attained at c=2013 modulo 384
+a=4 gap=5: least eventual bound 19, least onset 1496, least period 384, bound attained at c=1879 modulo 384
+a=4 gap=6: colors 0..31 cover density 3071/3072
+a=5 gap=1: least eventual bound 23, least onset 2228, least period 768, bound attained at c=2899 modulo 768
+a=5 gap=2: least eventual bound 17, least onset 1315, least period 384, bound attained at c=1458 modulo 384
+a=5 gap=3: least eventual bound 22, least onset 2211, least period 768, bound attained at c=2594 modulo 768
+a=5 gap=4: least eventual bound 18, least onset 1385, least period 384, bound attained at c=1608 modulo 384
+a=5 gap=5: least eventual bound 25, least onset 3871, least period 768, bound attained at c=4638 modulo 768
+a=5 gap=6: least eventual bound 23, least onset 2465, least period 768, bound attained at c=2952 modulo 768
+a=6 gap=1: least eventual bound 31, least onset 14132, least period 3072, bound attained at c=17203 modulo 3072
+a=6 gap=2: least eventual bound 8, least onset 87, least period 8, bound attained at c=87 modulo 8
+a=6 gap=3: least eventual bound 21, least onset 2450, least period 768, bound attained at c=2833 modulo 768
+a=6 gap=4: least eventual bound 22, least onset 2626, least period 768, bound attained at c=3393 modulo 768
+a=6 gap=5: least eventual bound 25, least onset 3840, least period 768, bound attained at c=4607 modulo 768
+a=6 gap=6: colors 0..31 cover density 1535/1536
+a=7 gap=1: least eventual bound 21, least onset 2069, least period 384, bound attained at c=2260 modulo 384
+a=7 gap=2: least eventual bound 28, least onset 7016, least period 1536, bound attained at c=7783 modulo 1536
+a=7 gap=3: colors 0..31 cover density 3071/3072
+a=7 gap=4: least eventual bound 26, least onset 5705, least period 768, bound attained at c=6472 modulo 768
+a=7 gap=5: least eventual bound 25, least onset 4264, least period 768, bound attained at c=4471 modulo 768
+a=7 gap=6: least eventual bound 28, least onset 9078, least period 768, bound attained at c=9749 modulo 768
+32 eventually periodic slices with sharp bounds
+independent original-move checks for a=3, gap=1 or 3, c=0..15, b=0..15

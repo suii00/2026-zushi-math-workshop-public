@@ -1,0 +1,11 @@
+triple concurrences 0, outside 0, cap 6, layouts 603
+triple concurrences 0, outside 0, cap 7, layouts 24
+triple concurrences 1, outside 0, cap 6, layouts 360
+triple concurrences 1, outside 0, cap 7, layouts 18
+triple concurrences 1, outside 0, cap 8, layouts 3
+triple concurrences 1, outside 1, cap 6, layouts 27
+triple concurrences 1, outside 1, cap 7, layouts 3
+triple concurrences 2, outside 0, cap 6, layouts 6
+triple concurrences 2, outside 0, cap 7, layouts 6
+triple concurrences 2, outside 1, cap 7, layouts 3
+total layouts 1053

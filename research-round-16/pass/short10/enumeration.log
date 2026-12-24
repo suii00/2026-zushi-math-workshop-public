@@ -1,0 +1,16 @@
+recomputed 1125517 distinct ten-bit keys in original archive order
+real 14.58
+user 14.45
+sys 0.09
+recomputed 673441 archived 3-column keys, refining 58688 ten-bit base groups
+real 18.56
+user 18.37
+sys 0.14
+recomputed 105231 archived four-column keys across 12120 parent groups
+table lookup arms AB, AC, BC: [81668, 11982, 11581]
+real 13.97
+user 13.81
+sys 0.13
+ee11625909c7e8e363348c6a0e35284a0fb1cebcd5a53d663a23594ede3782c1  records.tsv
+8c5e2899ad8b89172c88cbb4c802a548bcbbb7e1495328125b76ce8ee4006799  three.tsv
+3fb98b26037040ee7c744b641b10c8c3d809edfe6d0ec32e43b4f7f7004ef0f1  four.tsv

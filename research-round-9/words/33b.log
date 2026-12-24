@@ -1,0 +1,8 @@
+sweep 0 new 1794845 cuts 1794845
+sweep 1 new 829960 cuts 2624805
+sweep 2 new 61633 cuts 2686438
+sweep 3 new 15926 cuts 2702364
+sweep 4 new 375 cuts 2702739
+sweep 5 new 171 cuts 2702910
+sweep 6 new 0 cuts 2702910
+width 33 vertices 1383 state_visits 354556059 moves 500026782 completion false

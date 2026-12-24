@@ -1,0 +1,8 @@
+six-axis catalogue for bonus >= 5 has 124902 sets
+six-axis catalogue for bonus >= 4 has 2672487 sets
+six-axis catalogue for bonus >= 6 has 7545 sets
+six-axis catalogue for bonus >= 7 has 613 sets
+six-axis catalogue for bonus >= 8 has 40 sets
+three-triple incidence profiles [((False, 9, 0, 6), 16), ((False, 9, 0, 7), 16), ((False, 9, 0, 8), 16), ((False, 9, 0, 9), 16), ((False, 9, 1, 5), 34), ((False, 9, 1, 6), 34), ((False, 9, 1, 7), 34), ((False, 9, 1, 8), 34), ((False, 9, 1, 9), 34), ((False, 9, 2, 4), 12), ((False, 9, 2, 5), 12), ((False, 9, 2, 6), 12), ((False, 9, 2, 7), 12), ((False, 9, 2, 8), 12), ((False, 9, 2, 9), 12), ((False, 11, 0, 8), 11), ((False, 11, 0, 9), 11), ((False, 11, 1, 7), 18), ((False, 11, 1, 8), 18), ((False, 11, 1, 9), 18), ((False, 11, 2, 6), 5), ((False, 11, 2, 7), 5), ((False, 11, 2, 8), 5), ((False, 11, 2, 9), 5)]
+tested [(('supports', False), 646)]
+unresolved 0

@@ -1,0 +1,3 @@
+side=1024 losing_positions=915126 old_zero_prefixes=243622 distinct_four_column_profiles=755 witness_profiles=755 sets_equal=true
+prefix 0 0 2 accepted suffixes:
+prefix 3 10 13 accepted suffixes: (15,15,0)

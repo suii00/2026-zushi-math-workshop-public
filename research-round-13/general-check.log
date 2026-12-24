@@ -1,0 +1,14 @@
+m=1 leaves=22 N=9 L=4  Fs(G)=5 (L+1=5)  Fs(G-ab)=5  bound L+floor((24-2m)/7)=7  OK
+m=1 leaves=25 N=12 L=7  Fs(G)=8 (L+1=8)  Fs(G-ab)=8  bound L+floor((24-2m)/7)=10  OK
+m=2 leaves=2322 N=16 L=9  Fs(G)=10 (L+1=10)  Fs(G-ab)=9  bound L+floor((24-2m)/7)=11  OK
+m=2 leaves=2342 N=18 L=11  Fs(G)=12 (L+1=12)  Fs(G-ab)=11  bound L+floor((24-2m)/7)=13  OK
+m=2 leaves=3324 N=19 L=12  Fs(G)=13 (L+1=13)  Fs(G-ab)=12  bound L+floor((24-2m)/7)=14  OK
+m=3 leaves=222222 N=21 L=12  Fs(G)=13 (L+1=13)  Fs(G-ab)=11  bound L+floor((24-2m)/7)=14  OK
+m=3 leaves=223222 N=22 L=13  Fs(G)=14 (L+1=14)  Fs(G-ab)=12  bound L+floor((24-2m)/7)=15  OK
+m=3 leaves=232322 N=23 L=14  Fs(G)=15 (L+1=15)  Fs(G-ab)=13  bound L+floor((24-2m)/7)=16  OK
+m=3 leaves=332222 N=23 L=14  Fs(G)=15 (L+1=15)  Fs(G-ab)=13  bound L+floor((24-2m)/7)=16  OK
+m=3 leaves=224222 N=23 L=14  Fs(G)=15 (L+1=15)  Fs(G-ab)=13  bound L+floor((24-2m)/7)=16  OK
+m=3 leaves=222333 N=24 L=15  Fs(G)=16 (L+1=16)  Fs(G-ab)=14  bound L+floor((24-2m)/7)=17  OK
+m=4 leaves=22222222 N=27 L=16  Fs(G)=17 (L+1=17)  Fs(G-ab)=15  bound L+floor((24-2m)/7)=18  OK
+m=2 leaves=1111 N=11 L=4  Fs(G)=5 (L+1=5)  Fs(G-ab)=5  bound L+floor((24-2m)/7)=6  OK
+m=3 leaves=121212 N=18 L=9  Fs(G)=10 (L+1=10)  Fs(G-ab)=10  bound L+floor((24-2m)/7)=11  OK

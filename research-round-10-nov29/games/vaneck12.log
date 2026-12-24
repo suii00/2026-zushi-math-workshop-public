@@ -1,0 +1,18 @@
+Total positive mex arrivals up to 10000000: 51
+FAIL <=1M: d=22 j=323 witness=4 pairs_w=3 occ_w=30 inside_sum_w=7 pair_times=153(3),165(4),322(0),
+FAIL <=1M: d=41 j=547 witness=6 pairs_w=6 occ_w=38 inside_sum_w=16 pair_times=117(1),311(3),345(4),484(6),505(2),546(0),
+FAIL <=1M: d=53 j=1485 witness=6 pairs_w=7 occ_w=79 inside_sum_w=17 pair_times=170(3),505(6),696(2),716(2),773(1),1041(3),1484(0),
+FAIL <=1M: d=161 j=7618 witness=4 pairs_w=27 occ_w=383 inside_sum_w=304 pair_times=300(18),349(16),500(17),533(18),637(20),690(16),747(17),851(17),861(16),990(12),1007(13),1050(11),1151(13),1206(13),1272(10),1468(10),1574(8),1819(8),1980(7),2391(7),2569(5),3098(8),3868(9),5383(4),5395(5),5545(6),7617(0),
+FAIL <=1M: d=379 j=24861 witness=14 pairs_w=3 occ_w=173 inside_sum_w=5 pair_times=20968(1),21537(4),24860(0),
+FAIL <=1M: d=1673 j=199860 witness=12 pairs_w=9 occ_w=1229 inside_sum_w=95 pair_times=18307(17),26029(12),27702(9),35620(9),42313(16),64568(16),70273(9),153205(7),199859(0),
+REC >1M: d=8756 j=1271260 witness=20082 lb_bonf=1 pairs_w=1 occ_w=5 inside_sum_w=0
+REC >1M: d=11054 j=1422152 witness=208 lb_bonf=1 pairs_w=1 occ_w=413 inside_sum_w=0
+REC >1M: d=12081 j=1956765 witness=846 lb_bonf=1 pairs_w=1 occ_w=159 inside_sum_w=0
+REC >1M: d=13923 j=2090762 witness=256 lb_bonf=1 pairs_w=1 occ_w=469 inside_sum_w=0
+REC >1M: d=16635 j=2174545 witness=2039 lb_bonf=1 pairs_w=1 occ_w=64 inside_sum_w=0
+REC >1M: d=17598 j=2828951 witness=688 lb_bonf=1 pairs_w=1 occ_w=243 inside_sum_w=0
+REC >1M: d=18088 j=4330547 witness=1053 lb_bonf=1 pairs_w=1 occ_w=224 inside_sum_w=0
+REC >1M: d=31960 j=5006694 witness=17505 lb_bonf=1 pairs_w=1 occ_w=15 inside_sum_w=0
+REC >1M: d=38099 j=6481879 witness=1478 lb_bonf=1 pairs_w=1 occ_w=268 inside_sum_w=0
+REC >1M: d=41373 j=9493374 witness=9814 lb_bonf=1 pairs_w=1 occ_w=62 inside_sum_w=0
+Summary <=1M: 35/41, All <=10M: 45/51

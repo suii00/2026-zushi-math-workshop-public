@@ -1,0 +1,2 @@
+warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'
+'SubtractionParity.additive_parity' depends on axioms: [propext, Classical.choice, Quot.sound]

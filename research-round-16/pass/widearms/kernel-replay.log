@@ -1,0 +1,16 @@
+Lean 4.37.0-rc1; actual 4096 completion projection
+All wider arm records use the packed lookup equivalence.
+[0,8192): verified 8192 wide arm rows in 16 shards; real 196.62 s
+[8192,32768): verified 24576 wide arm rows in 48 shards; real 378.81 s
+[32768,65536): verified 32768 wide arm rows in 64 shards; real 524.71 s
+[65536,131072): verified 65536 wide arm rows in 128 shards; real 339.94 s
+[131072,262144): verified 131072 wide arm rows in 256 shards; real 403.62 s
+[262144,383066): verified 120922 wide arm rows in 237 shards; real 331.75 s
+Active batch wall time: 2175.45 s
+Total: 383,066 rows across 749 shards.
+cached WideArmBound
+WideWitness2216447: Lean exit 0 (3.0s)
+'PassNim.Large.bound2216447FromWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 5.07
+user 1.92
+sys 1.04

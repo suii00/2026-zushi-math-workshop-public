@@ -1,0 +1,22 @@
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 0 --census
+three-triple incidence profiles [((True, 9, 0, 19), 24), ((True, 9, 1, 19), 69), ((True, 9, 2, 19), 19)]
+tested []
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 1 --census
+three-triple incidence profiles [((False, 9, 0, 16), 737), ((False, 9, 1, 16), 1080), ((False, 9, 2, 16), 358), ((False, 9, 3, 16), 26), ((True, 9, 0, 17), 58), ((True, 9, 1, 16), 39), ((True, 9, 1, 17), 183), ((True, 9, 2, 16), 22), ((True, 9, 2, 17), 35)]
+tested []
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 2 --census
+three-triple incidence profiles [((False, 9, 0, 14), 852), ((False, 9, 1, 13), 1077), ((False, 9, 1, 14), 1080), ((False, 9, 2, 13), 358), ((False, 9, 2, 14), 292), ((False, 9, 3, 13), 26), ((False, 9, 3, 14), 18), ((True, 9, 0, 15), 74), ((True, 9, 1, 14), 42), ((True, 9, 1, 15), 192), ((True, 9, 2, 13), 6), ((True, 9, 2, 14), 24), ((True, 9, 2, 15), 29), ((True, 11, 2, 15), 35)]
+tested []
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 3 --census --verify-caps
+thin axes and rich cap 1 [(15, 126), (16, 9)]
+thin axes and rich cap 2 [(12, 7824), (13, 1185), (14, 36)]
+thin axes and rich cap 3 [(9, 319213), (10, 76629), (11, 5064), (12, 89)]
+three-triple incidence profiles [((False, 9, 0, 12), 1034), ((False, 9, 1, 11), 1080), ((False, 9, 1, 12), 1080), ((False, 9, 2, 10), 358), ((False, 9, 2, 11), 292), ((False, 9, 2, 12), 292), ((False, 9, 3, 10), 26), ((False, 9, 3, 11), 18), ((False, 9, 3, 12), 18), ((False, 11, 2, 12), 407)]
+tested []
+unresolved 0

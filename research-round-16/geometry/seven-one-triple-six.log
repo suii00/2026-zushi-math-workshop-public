@@ -1,0 +1,5 @@
+selected pair lines 6
+covers by hard points and rich status of triple line [((11, False), 354786), ((11, True), 159291), ((13, False), 25032), ((13, True), 14589)]
+placements by hard points, rich status, and free points [((11, False, 0), 46116), ((11, False, 1), 12), ((11, True, 0), 14970), ((13, False, 0), 3708), ((13, True, 0), 540)]
+placements passing old lines [((11, False, 0), 48)]
+placements passing all determined lines []

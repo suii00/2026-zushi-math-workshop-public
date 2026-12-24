@@ -1,0 +1,6 @@
+Lean 4.35.0, mathlib 4.35.0, -j1
+One-shot decode comparison: rowData31.map (fun n => n == 1) = Array.ofFn (fun i : Fin 5456 => flag31 i.val)
+Read-only process sample at 20m04s wall time: 8m53.28s CPU time, 2272992 KiB resident.
+Stopped only the one-shot comparison at the wall-time limit.
+Mask31 exit -15 time 1218.19
+No kernel proof returned by this trial. The concrete arrays were compared independently in check_flags.py.

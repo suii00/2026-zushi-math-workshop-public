@@ -1,0 +1,11 @@
+$ clang++ -O2 -std=c++20 w6_check_outerplanar.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=6.84s]
+
+Outerplanar n=3 (1 labeled): h1(0)=0 h2(0)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=4 (3 labeled): h1(8)=0 h2(4)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=5 (11 labeled): h1(80)=0 h2(0)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=6 (45 labeled): h1(234)=0 h2(96)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=7 (197 labeled): h1(2100)=0 h2(119)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=8 (903 labeled): h1(10840)=0 h2(2008)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=9 (4279 labeled): h1(63252)=0 h2(6480)=0 star=0 p3=0 p2(nonC4)=0
+Outerplanar n=10 (20793 labeled): h1(445760)=0 h2(46100)=0 star=0 p3=0 p2(nonC4)=0

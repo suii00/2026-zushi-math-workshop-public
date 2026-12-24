@@ -1,0 +1,20 @@
+Lean 4.37.0-rc1; actual 4096 completion projection
+The half-open intervals are consecutive.
+[0,49152): verified 49152 base rows in 48 projected shards; real 67.77 s
+[49152,180224): verified 131072 base rows in 128 projected shards; real 197.59 s
+[180224,311296): verified 131072 base rows in 128 projected shards; real 194.96 s
+[311296,573440): verified 262144 base rows in 256 projected shards; real 301.38 s
+[573440,835584): verified 262144 base rows in 256 projected shards; real 312.63 s
+[835584,1125517): verified 289933 base rows in 284 projected shards; real 350.51 s
+Active batch wall time: 1424.84 s
+Total: 1,125,517 rows across 1,100 shards.
+'PassNim.projectedValue_eq' depends on axioms: [propext, Classical.choice]
+cached PackedTrue
+cached ChunkedProfile
+cached CubeSemantics
+cached Short10Bound
+WideWitness1125517: Lean exit 0 (1.1s)
+'PassNim.Large.bound1125517FromWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.92
+user 0.79
+sys 0.68

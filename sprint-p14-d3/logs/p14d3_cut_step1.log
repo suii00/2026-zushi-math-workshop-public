@@ -1,0 +1,16 @@
+$ clang++ -O2 -std=c++20 p14d3_cut_step1.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=2.23s]
+
+=== 1. C1 FAILING PARTITIONS ===
+C1 failing partition #1:
+  Guided L3C: UNSAT
+  Adversarial cycle-check with E2++={{1,2},{3,4}}, F^-=empty: FAIL
+  5-band random search did not find solution in 2000 trials.
+C1 failing partition #2:
+  Guided L3C: UNSAT
+  Adversarial cycle-check with E2++={{1,2},{3,4}}, F^-=empty: FAIL
+  5-band random search did not find solution in 2000 trials.
+
+=== 2. R16b EMBEDDING A + b(10) WITH ALL PLANAR CHORDS ===
+R16b Embedding A: 6 planar chord sets in Region 1 ({1,2,3,7,6,5})!
+  R16b Embedding A Total=25 SAT=25 FAIL=0

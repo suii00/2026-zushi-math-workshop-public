@@ -1,0 +1,19 @@
+tight multisets by auxiliary weight: [(0, 407), (1, 401), (2, 44), (3, 9)]
+mod 3: period colour 1, all 407 balanced multisets have colour 0
+mod 5: period colour 1, all 407 balanced multisets have colour 0
+equality in 53*T/2 requires 2, 3, and 5 to divide T; thirty periods suffice
+3 periods: 79 disjoint physical supports
+5 periods: 132 disjoint physical supports
+7 periods: 185 disjoint physical supports
+9 periods: 238 disjoint physical supports
+11 periods: 291 disjoint physical supports
+13 periods: 344 disjoint physical supports
+15 periods: 397 disjoint physical supports
+17 periods: 450 disjoint physical supports
+19 periods: 503 disjoint physical supports
+21 periods: 556 disjoint physical supports
+23 periods: 609 disjoint physical supports
+25 periods: 662 disjoint physical supports
+27 periods: 715 disjoint physical supports
+29 periods: 768 disjoint physical supports
+all odd remainder classes 1 through 29 attain the integer upper bound

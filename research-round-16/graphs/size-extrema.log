@@ -1,0 +1,10 @@
+17 34 2 207 2032 53
+forward and reverse both have exactly 3 deficient endpoints [(1, 1, 5), (1, 1, 6)]
+verified edges 33 reached ordered pairs 274
+21 45 0 88 19831 603
+verified edges 44 reached ordered pairs 410
+23 51 0 2 366 0
+verified edges 50 reached ordered pairs 504
+27 63 0 97 105523 2475
+verified edges 62 reached ordered pairs 696
+35 89 0 69 4126 93

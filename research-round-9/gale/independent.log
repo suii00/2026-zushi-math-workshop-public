@@ -1,0 +1,4 @@
+5456 codes; all 52360 sorted positions agree with legal-move DP
+(0, 15): positions=153 losing=7
+(15, 15): positions=153 losing=17
+(30, 30): positions=3 losing=2

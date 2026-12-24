@@ -1,0 +1,53 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+gale-round4.zip SHA-256 4eb53ba428a1c0333051c33d2d80627b038a6ad9103476b7e169a5d6e3f7357a
+$ lean -j1 -o GaleLowerBound.olean GaleLowerBound.lean
+Gale.DFA.card_le_of_residual_ne.{u, w, u_1} {α : Type u} (M : DFA α) {ι : Type w} [Fintype ι] [Fintype M.State]
+  (pre : ι → List α) (S : List (List α))
+  (h : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(M.Accepts (pre i ++ s) ↔ M.Accepts (pre j ++ s))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.card_le_of_gale_residual_ne.{w, u_1} {ι : Type w} [Fintype ι] {M : DFA Column} [Fintype M.State] (hM : Correct M)
+  (pre : ι → Word) (S : List Word) (hnormal : ∀ (i : ι), ∀ s ∈ S, NormalWord (pre i ++ s))
+  (hresidual : ∀ (i j : ι), i ≠ j → ∃ s ∈ S, ¬(Losing (decode (pre i ++ s)) ↔ Losing (decode (pre j ++ s)))) :
+  Fintype.card ι ≤ Fintype.card M.State
+Gale.value_correct_of_follows {value : Pos → Bool} {B : ℕ} (hrec : FollowsRecurrence value B) (n : ℕ) (x : Pos) :
+  mass x = n → InBox B x → (value x = true ↔ Losing x)
+Gale.followsRecurrence_of_validTable {value : Pos → Bool} {B : ℕ} (h : validTable value B = true) :
+  FollowsRecurrence value B
+$ lean -j1 -o GaleSort.olean GaleSort.lean
+Gale.Losing_reindex (x : Pos) (σ : Equiv.Perm (Fin 4)) : Losing (reindex x σ) ↔ Losing x
+Gale.Losing_sort (x : Pos) : Losing (sort x) ↔ Losing x
+Gale.sorted_sort (x : Pos) : Sorted (sort x)
+Gale.sort_eq_self {x : Pos} (hx : Sorted x) : sort x = x
+Gale.sort_sort (x : Pos) : sort (sort x) = sort x
+Gale.inBox_sort (B : ℕ) (x : Pos) : InBox B (sort x) ↔ InBox B x
+Gale.sort_decode_of_normal {w : Word} (hw : NormalWord w) : sort (decode w) = decode w
+Gale.Losing_sortedMoves (x : Pos) : Losing x ↔ Terminal x ∨ ∀ y ∈ sortedMoves x, ¬Losing y
+'Gale.Losing_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.Losing_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.sorted_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.inBox_sort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.Losing_sortedMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j1 -o RowCertificate.olean RowCertificate.lean
+$ lean -j1 -o RowArray31.olean RowArray31.lean
+$ lean -j1 -o RowSlice.olean RowSlice.lean
+$ lean -j1 -o RowTile.olean RowTile.lean
+RowTile.lean:27:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+$ lean -j1 -o FastTile.olean FastTile.lean
+$ lean -j1 -o Flags31.olean Flags31.lean
+$ lean -j1 -o FastTileCheck.olean FastTileCheck.lean
+'Gale.tile_with_flag_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j1 -o PackedFlags.olean PackedFlags.lean
+'Gale.flags_match' depends on axioms: [propext, Quot.sound]
+$ lean -j1 -o OriginalTile.olean OriginalTile.lean
+'Gale.original_tile_0_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j1 -o PackedRows.olean PackedRows.lean
+$ lean -j1 -o Codes31.olean Codes31.lean
+$ lean -j1 -o PositiveTile.olean PositiveTile.lean
+'Gale.lookup_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.positive_tile_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -j1 -o InteriorTile.olean InteriorTile.lean
+'Gale.positive_tile_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+all 15 modules rebuilt through round 9

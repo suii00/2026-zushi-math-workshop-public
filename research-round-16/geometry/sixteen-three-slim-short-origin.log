@@ -1,0 +1,11 @@
+axis quadruples and layout patterns 441 792
+progress 1000 census 1938 layouts 0
+progress 2000 census 2610 layouts 0
+progress 3000 census 3414 layouts 0
+progress 4000 census 4551 layouts 0
+progress 5000 census 6774 layouts 0
+progress 6000 census 8244 layouts 0
+incidence census [((10, 9), 846), ((10, 10), 2571), ((10, 11), 4473), ((12, 10), 60), ((12, 11), 648)]
+axis choices [((10, 9), 576), ((10, 10), 9), ((10, 11), 0), ((12, 10), 0), ((12, 11), 0)]
+placement templates []
+unresolved 0 []

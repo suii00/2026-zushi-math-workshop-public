@@ -1,0 +1,13 @@
+replace 0 by 1 attempts 7500 survivors 0 max_first_period 100 extremal_start 3745 extremal_code 0
+replace 1 by 2 attempts 14996 survivors 0 max_first_period 100 extremal_start 3744 extremal_code 1
+replace 2 by 3 attempts 29984 survivors 0 max_first_period 275 extremal_start 4 extremal_code 7
+replace 3 by 4 attempts 59952 survivors 0 max_first_period 275 extremal_start 3 extremal_code 15
+replace 4 by 5 attempts 119872 survivors 0 max_first_period 275 extremal_start 2 extremal_code 31
+replace 5 by 6 attempts 239680 survivors 0 max_first_period 275 extremal_start 1 extremal_code 63
+replace 6 by 7 attempts 479232 survivors 0 max_first_period 275 extremal_start 0 extremal_code 126
+replace 7 by 8 attempts 958208 survivors 0 max_first_period 275 extremal_start 0 extremal_code 254
+replace 8 by 9 attempts 1915904 survivors 0 max_first_period 275 extremal_start 0 extremal_code 254
+replace 9 by 10 attempts 3830784 survivors 0 max_first_period 275 extremal_start 0 extremal_code 510
+replace 10 by 11 attempts 7659520 survivors 0 max_first_period 281 extremal_start 3 extremal_code 382
+replace 11 by 12 attempts 15314944 survivors 0 max_first_period 281 extremal_start 2 extremal_code 765
+replace 12 by 13 attempts 30621696 survivors 0 max_first_period 281 extremal_start 1 extremal_code 1531

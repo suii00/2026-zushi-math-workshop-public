@@ -1,0 +1,6 @@
+three deletions, by hard-pivot count: [(12, 867), (14, 417), (16, 45), (18, 1)]
+(hard pivots, useful pair lines), support choices: [((12, 5), 3765), ((12, 6), 55403), ((14, 6), 306)]
+(hard pivots, useful pair lines), fixed or parameterized placements: [((12, 5), 477), ((12, 6), 71341), ((14, 6), 384)]
+(hard pivots, useful pair lines, moving points), after old lines: [((12, 6, 0), 7), ((12, 6, 1), 48)]
+(moving points, upper bound from the best fixed line): [((0, 0), 7), ((1, 2), 48)]
+surviving configurations covered with at most one useful triple line: 0

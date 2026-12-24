@@ -1,0 +1,7 @@
+6 -1 88 8 1150 origins 438 cycle True
+7 1 88 8 1150 origins 367 cycle False
+7 1 120 8 1750 origins 491 cycle True
+1 7 88 8 1150 origins 1667 cycle True
+CERT {"d": 1, "e": 7, "radius": 88, "g": 8, "s": 5655, "h": 730, "access": [[-20, -41, -55, -76]], "cycle": [[-20, -41, -55, -76]], "origin_states": 1667}
+CERT {"d": 6, "e": -1, "radius": 88, "g": 8, "s": 5636, "h": 708, "access": [[-48, -9, 31, 70], [-85, -59, -32, -6]], "cycle": [[-52, -59, -65, -72]], "origin_states": 438}
+CERT {"d": 7, "e": 1, "radius": 120, "g": 8, "s": 10236, "h": 450, "access": [[-65, -4, 57, 117]], "cycle": [[-65, -4, 57, 117]], "origin_states": 491}

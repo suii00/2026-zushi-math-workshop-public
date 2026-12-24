@@ -1,0 +1,13 @@
+name = "problem16ConvexUnfolding"
+defaultTargets = ["ConvexUnfolding", "TetrahedronHexagon"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "31ce06eaadf4a200c0e1407c5f10953cf606b8f8"
+
+[[lean_lib]]
+name = "ConvexUnfolding"
+
+[[lean_lib]]
+name = "TetrahedronHexagon"

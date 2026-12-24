@@ -1,0 +1,10 @@
+k  n=2^k  |E(Q_k)|  k*2^(k-1)  MMP upper  recursive GEL check
+0      1         0           0          0  PASS
+1      2         1           1          1  PASS
+2      4         4           4          4  PASS
+3      8        12          12         12  PASS
+4     16        32          32         32  PASS
+5     32        80          80         80  not run
+6     64       192         192        192  not run
+7    128       448         448        448  not run
+8    256      1024        1024       1024  not run

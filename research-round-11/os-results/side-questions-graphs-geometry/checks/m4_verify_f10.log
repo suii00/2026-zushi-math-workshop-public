@@ -1,0 +1,5 @@
+Every ordered pair has at most one increasing simple path: PASS
+increasing paths by length: {1: 32, 2: 36, 3: 16, 4: 2}
+increasing paths by source: {0: 9, 1: 7, 2: 9, 3: 9, 4: 9, 5: 7, 6: 9, 7: 9, 8: 9, 9: 9}
+total increasing paths: 86
+b(10) = 15 ; floor(MMP upper bound) = 16 ; explicit good-graph edges = 16

@@ -1,0 +1,21 @@
+# One selected exterior triple and an original carrier for the five additions
+
+Take sixteen retained original points and eight additions, five on L and three noncollinear exterior points A, B, C. Choose rotation witnesses at all points in a hypothetical configuration whose determined lines all have absolute open-side difference at least three. Suppose that exactly one selected line other than L has three additions. Name it M; its additions are A, B and an axial point X. This branch is impossible whenever L contains two of the original twenty-one points. Those originals may have been deleted.
+
+M has at least five points in all, so it contains at least two retained originals. Every other non-axial witness for a hard old pivot must contain exactly two new points and at least three retained points. It lies on one of the eighteen original rich lines. Of those selected hard lines, let N be their number and J the number joining two exterior points. Each join connects C to A or B because AB is M. Each other hard line is a transversal with one axial and one exterior point.
+
+There are at most three available non-M rich incidences at A and B together. On a rich M each point other than the exceptional origin is on at most one other rich line, and the origin is on at most two others. On a two-original-point M, a coordinate check gives at most one fresh intersection of two rich lines anywhere on M, and M cannot contain the origin. At C there are at most two rich incidences. Indeed C cannot be the origin: its own witness would then need three retained old points and at most two new points on one original central line, where the origin is between the old extremes and cannot be a rotation endpoint. Thus N+J≤5. With h hard old points, h≤3+2+2N by the capacities on L, M and the other hard lines. Therefore 3≤N≤5, and sixteens with h=16 are excluded immediately.
+
+The checker chooses N rich old masks and the original line M. The union of the masks on the arms and one simultaneously feasible three-addition mask on M must account for every hard pivot that L cannot cover. For each of the 153 original determined possibilities for L through the remaining hard pivots it checks that L and M have a finite fresh intersection X. Axes with fewer than two retained originals are allowed to cover any of their retained hard pivots.
+
+Among the N hard lines, choose the zero, one, or two that contain C. Designate any subset of these as exterior joins, respecting N+J≤5. Each join and each line not through C fixes its meeting with M as A or B, so the distinct fresh hits on M must number at most two. Two chosen lines through C fix C at their intersection. One leaves C moving on that line. If none is assigned, C still needs a witness with at most two new points, so it ranges along an additional rich line. Each unfixed A or B ranges along M. Every transversal fixes its intersection with L. The checker retains precisely those partial layouts with the required fixed incidences; free points can move along their assigned carriers. In particular incidental collinearities on unselected lines are permitted.
+
+The located hard-pivot bound checks actual fixed ray positions and allows any free point to take either off-line sign when its carrier crosses the selected line. Only the surviving placements require balance testing. Depending on the number and carriers of remaining positions this uses a fixed-point bound, the [collinear insertion sweep](collinear-insertion.md), the exact one-point sweep, or the simultaneous constraints from all determined base lines on the different moving carriers. The latter uses open intervals and singleton cuts, with a Cartesian product when there are two exterior movers. Every real placement is included.
+
+Run from the repository root
+
+```sh
+python3 -B research-round-16/geometry/sixteen_five_single_axis15.py
+```
+
+The output is in `sixteen-five-single-axis.log`. Across all 153 original carriers, 755 three-arm and 54 four-arm layouts survive the located test. All 809 are excluded by the final balance checks. An additional run restricted to L with at least two retained points leaves 755 three-arm and 30 four-arm layouts after the located check, with zero survivors. The case of a carrier outside all 153 original lines requires a separate argument.

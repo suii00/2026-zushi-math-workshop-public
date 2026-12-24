@@ -1,0 +1,65 @@
+# ずしフェス数学 Workshop の16問を追う
+
+2026年11月14日に ZEN大学逗子キャンパスで開かれた「ずしフェス数学 Workshop」の問題を、イベント後も個人で調べた研究ノートです。組合せゲーム、文字列、整数列、グラフ、幾何の問題について、証明の草稿、計算に使ったコードとデータ、Lean 4 の形式証明を収録しています。
+
+[主催者の問題一覧](https://zushi-math-workshop.hora-algebra.chatgpt.site/#problems) · [公開論文と参加者の報告](https://zushi-math-workshop.hora-algebra.chatgpt.site/outcomes/) · [研究の始め方](https://zushi-math-workshop.hora-algebra.chatgpt.site/start/)
+
+## 読み始めるには
+
+- **一つの証明を読む**　[第17巡の草稿](research-round-17/README.md)に、[Global Fibonacci Nim](output/pdf/fibonacci.pdf)、[素数円](output/pdf/prime-circle.pdf)、[Fool’s Solitaire](output/pdf/solitaire.pdf) の PDF と[二進語の証明ノート](research-round-17/07-abelian/unimodal.md)があります。[Lean で確認した範囲](lean/round17/README.md)も問題ごとに示しています。
+- **どこまで分かったかを調べる**　[第20巡の一覧](research-round-20/README.md)では、問題10を除く15問について2026年12月24日時点の結果と残る問いを対にしています。問題10は[奇素数への帰着](lean/workshop-api/README.md)と[その証明の解説](research-round-11/gpf-tribonacci/parity.md)を参照してください。
+- **途中の試行をたどる**　[研究記録](NOTES.md)から各巡の報告、証拠、行き詰まった点に進めます。[初期の記録](RESEARCH_HISTORY.md)には、11月から12月上旬の計算と集中研究の要約を残しています。
+
+## 手元で検算する
+
+リポジトリのルートから実行します。以下の3例は Python 3.12 の標準ライブラリだけで動き、ネットワーク接続や API キーは不要です。`assert` を使う検算があるため、最適化オプション `-O` は外してください。
+
+```sh
+python3.12 -B problems/03-global-fibonacci-nim/verify_cancellation.py
+python3.12 -B problems/09-sun-prime-circle/verify_circle.py
+python3.12 -B research-round-20/geometry/bound14.py
+```
+
+| 問題 | 確認する内容 | 実行結果の目印 |
+|---|---|---|
+| 03 | 等しい二山のサイズが2・3・4のときの勝敗を、再帰計算と照合 | `Independent direct outcome checks: 6350` |
+| 09 | 指定した奇素数が各辺の値を割らない円を構成して検算 | `Verified 733 constructed circles.` |
+| 14 | 60頂点での辺数の上界計算と174辺の構成を検算 | `upper 175` と `174 edges verified`（[出力全文](research-round-20/geometry/bound14.log)） |
+
+Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の再現手順](lean/round17/README.md)では Lean 4.36.0 だけを使います。C++ のコンパイル方法は [問題02・04](sprint-p04-p02/REPRODUCE.md)、[問題13](sprint-p13/REPRODUCE.md)、[問題14](sprint-p14/REPRODUCE.md)と[最小次数3以上の場合](sprint-p14-d3/REPRODUCE.md)を参照してください。過去の巡のデータを読む検算もあるため、ディレクトリ構成は保ってください。
+
+## 問題一覧
+
+問題名のリンクは出典サイト、右のリンクはこのリポジトリ内の資料です。各行では、原問のうちどの範囲を調べたか、または関連してどんな問いを扱ったかを示しています。
+
+| 番号 | 原問 | 研究ノートと検証範囲 |
+|---|---|---|
+| 01 | [Circular Nim (6,2) の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/circular-nim/) | 奇数個の石で生じる[必敗局面の無限族](research-round-3/games/01/proof.md)と、[三山部分ゲームの周期96](research-round-1/01-proof/README.md)。 |
+| 02 | [Gale’s Nim の4山分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/gales-nim/) | [小さい二山を固定した勝敗の分類](research-round-16/gale/README.md)と、[決定性有限オートマトンの状態数の計算下界](research-round-16/gale/affine-periods.md)。 |
+| 03 | [3山 Global Fibonacci Nim の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/global-fibonacci-nim/) | [固定二山が6以下の全28通り](research-round-17/03-global-fibonacci/manuscript.md)を分類。[複数の勝ち手がある条件](research-round-20/games/handoff-03.md)も検討。 |
+| 04 | [3山 Nim with a Pass の必敗局面分類問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/nim-with-pass/) | 上位桁から読む決定性有限オートマトンには[Lean で2,216,447状態以上](research-round-16/pass/README.md)、[別の計算で144,252,265状態以上](research-round-16/pass/expanded/README.md)が必要。存在自体は未解決。 |
+| 05 | [4文字 shuffle-square-free 無限語の存在問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/shuffle-squares/) | [半長437以上の shuffle square と半長2以上の通常平方を同時に避ける無限語](research-round-20/words/shuffle.md)。短い shuffle square は残る。 |
+| 06 | [Mäkelä の短い abelian square 回避問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/makela/) | [公表語の検算](research-round-1/05-08/README.md)と[長さ3の因子に制限を加えた探索](research-round-20/words/README.md)。 |
+| 07 | [二進語の abelian square 個数下界問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/few-abelian-squares/) | [ラン長が文字ごとに弱単峰になる場合](research-round-17/07-abelian/unimodal.md)と[文字数をそろえたブロック列の場合](research-round-20/words/period.md)の下界。 |
+| 08 | [abelian cube が有限種類しかない二進無限語の存在問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/finite-abelian-cubes/) | [長さ3,749の有限例](research-round-1/08-proof/finite-bound.pdf)と[Dekking 固定点を短い二進語に写す方法の限界](research-round-20/words/codes.md)。 |
+| 09 | [Sun の素数円順列問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/prime-circle/) | [指定した素数を避ける構成](problems/09-sun-prime-circle/notes.md)から、[各辺の素因数を高々3個に抑える草稿](output/pdf/prime-circle.pdf)へ。 |
+| 10 | [GPF-Tribonacci の最終周期性問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/gpf-tribonacci/) | [2の出現が有限回であることの Lean 証明](lean/workshop-api/README.md)と[素数和が連続する回数の上界](research-round-11/gpf-tribonacci/prime-sum-runs.md)。一般の最終周期性は未解決。 |
+| 11 | [Stanley数列 S(0,4) の増大度問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/stanley-sequence/) | [初期の計算例](research-round-4/games/stanley-next-check.log)と[既出の対が排除する整数の割合](research-round-20/games/README.md)の有限検査。 |
+| 12 | [Van Eck 数列の全整数出現問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/van-eck/) | [成長に関する既知結果の整理](research-round-1/04-09-11-12/van-eck-limsup-idea.md)と[初出時刻に関する有限検査](research-round-20/games/README.md)。 |
+| 13 | [Fool’s Solitaire の独立数下界問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/) | [木の下界の Lean 証明](lean/problem13-all-trees/AllTrees.lean)、[一回細分とハミルトン路](research-round-17/13-solitaire/subdivision.md)、[辺の削除による変化](research-round-13/edge-deletion.md)。 |
+| 14 | [平面グラフの girth 5 と good edge-labeling 存在問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/good-edge-labeling/) | [平面グラフでのカットによる還元と残る場合](sprint-p14-d3/sprint_report.md)。別の問いとして[一般の単純グラフの60頂点での最大辺数](research-round-20/geometry/bound14.md)を174か175に限定。 |
+| 15 | [Kupitz–Perles 型の平衡直線問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/balanced-lines/) | 公表例の21点から[16点以上を残す24点配置](research-round-16/geometry/README.md)と、[15点を残し追加点に制限を置く場合](research-round-20/geometry/six15.md)。 |
+| 16 | [立方体と正四面体の1段階 refolding 問題](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/cube-tetrahedron/) | [凸な共通展開図に関する形式化](lean/problem16-convex-unfolding/README.md)と[正四面体の展開図が満たす必要条件](research-round-20/geometry/area16.md)。 |
+
+## 証明と検算の読み方
+
+- **草稿**には証明の試みや未解決の箇所も含まれます。新規性や先行研究との関係は確認中です。研究記録の「等級A・B」は[個人の研究計画](RESEARCH_PLAN.md)で使う分類です。
+- **計算による確認**の範囲は各プログラムの入力条件に従います。有限の検査から一般の結論を導く場合には、有限範囲に帰着する論証も併せて読んでください。
+- **Lean での検証**は記述した定義と定理が対象です。例えば第17巡の問題07と09では、主定理の証明に使う一部の補題を形式化しています。
+- **AI の利用**　探索、執筆、コード作成、検算、論証の点検に Codex、Open Math OS、Claude などを使っています。記録中の「査読」「独立査読」には AI による再検討が含まれます。学術誌の査読を受けたことを意味しません。
+
+## 出典とライセンス
+
+このリポジトリは個人の研究記録です。問題文や出題の背景は[ワークショップの公式サイト](https://zushi-math-workshop.hora-algebra.chatgpt.site/)を参照してください。引用の際は、原問の出典と参照したノートのファイル名・版を併記してください。
+
+本リポジトリの独自の成果物には [Apache License 2.0](LICENSE) を適用します。原問題、引用文、参照先の論文や第三者の資料の権利は各権利者に帰属します。

@@ -1,0 +1,5 @@
+row 9 MOD5 via two P tests: accepting sets [0, 2] [0, 3]
+MOD 5 heap 10 period 160 accepted shifts [0] binary strings checked 4095
+MOD 15 heap 27 period 1920 accepted shifts [0] binary strings checked 4095
+MOD 225 heap 37 period 230400 accepted shifts [0] binary strings checked 4095
+first rows with each cumulative set of odd prime factors: [(0, []), (9, [5]), (27, [3, 5])]

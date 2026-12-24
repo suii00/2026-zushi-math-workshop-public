@@ -1,0 +1,3 @@
+width=32 vertices=1383 cuts=7 acyclic_vertices=1376 cut_words=1768580 initial_edges=1391 invariant_states=219750488 checked_moves=309572550 missing_cut_infeasible=819566 completion=false
+'verified' does not depend on any axioms
+Arc32B Lean source SHA-256 bbad6756c9cf65559efc1110ca94faf62937a017c86faf4ba5fee7b8ff463199

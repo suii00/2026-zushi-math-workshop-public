@@ -1,0 +1,5 @@
+>A /tmp/zushi-r16-nauty-src/nauty2_9_3/geng -td3D10 n=13 e=23
+>Z 98178 graphs generated in 0.30 sec
+graph6 sha256 b12a06804b39d4dd76160f57c6a739b0ae4b6db7522d897a3177a207e5e2a9a3
+class counts {'K2,3': 94669, 6: 532, 5: 2977}
+checked positive-hint LRAT additions 377566

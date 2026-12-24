@@ -1,0 +1,12 @@
+Exact old-identity incidence census
+deletions 1500 incidence profiles [((False, 10, 0, 12), 56), ((False, 10, 1, 12), 56), ((False, 10, 1, 13), 216), ((True, 10, 0, 12), 10), ((True, 10, 0, 13), 76), ((True, 10, 1, 12), 10), ((True, 10, 1, 13), 76), ((True, 10, 1, 14), 195), ((True, 12, 1, 14), 18)]
+deletions 3000 incidence profiles [((False, 10, 0, 12), 105), ((False, 10, 1, 12), 105), ((False, 10, 1, 13), 417), ((True, 10, 0, 12), 13), ((True, 10, 0, 13), 104), ((True, 10, 1, 12), 13), ((True, 10, 1, 13), 104), ((True, 10, 1, 14), 316), ((True, 12, 1, 14), 19)]
+deletions 4500 incidence profiles [((False, 10, 0, 12), 179), ((False, 10, 1, 12), 179), ((False, 10, 1, 13), 701), ((True, 10, 0, 12), 25), ((True, 10, 0, 13), 185), ((True, 10, 1, 12), 25), ((True, 10, 1, 13), 185), ((True, 10, 1, 14), 548), ((True, 12, 1, 14), 19)]
+deletions 6000 incidence profiles [((False, 10, 0, 12), 390), ((False, 10, 1, 12), 384), ((False, 10, 1, 13), 1143), ((True, 10, 0, 12), 32), ((True, 10, 0, 13), 263), ((True, 10, 1, 12), 32), ((True, 10, 1, 13), 266), ((True, 10, 1, 14), 800), ((True, 12, 1, 14), 19)]
+incidence profiles [((False, 10, 0, 12), 407), ((False, 10, 1, 12), 399), ((False, 10, 1, 13), 1200), ((True, 10, 0, 12), 32), ((True, 10, 0, 13), 263), ((True, 10, 1, 12), 32), ((True, 10, 1, 13), 266), ((True, 10, 1, 14), 820), ((True, 12, 1, 14), 19)]
+
+Full geometry replay
+coarse deletion cases with minimum incidence at least twelve 2133
+geometric shapes [((False, 12, True), 2217), ((True, 12, False), 72), ((True, 12, True), 26886), ((True, 13, True), 753)]
+counts [(('geometric layouts', 0), 15899019), (('geometric layouts', 1), 108645), (('located layouts', 0), 27)]
+unresolved 0

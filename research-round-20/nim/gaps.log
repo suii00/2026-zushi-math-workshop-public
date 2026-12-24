@@ -1,0 +1,13 @@
+ordinary mex checks with translated unused-set snapshots: 1651146
+a=3 k=6: M=34 start=17654 period=3072
+  residues attaining M: [2293]
+  at c=17653: >34 vs cyclic extension 34
+a=4 k=6: M=36 start=24518 period=3072
+  residues attaining M: [3013]
+  at c=24517: >36 vs cyclic extension 36
+a=6 k=6: M=34 start=21703 period=3072
+  residues attaining M: [198, 1734]
+  at c=21702: >34 vs cyclic extension 34
+a=7 k=3: M=32 start=13874 period=3072
+  residues attaining M: [1585]
+  at c=13873: >32 vs cyclic extension 32

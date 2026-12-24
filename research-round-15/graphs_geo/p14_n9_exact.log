@@ -1,0 +1,10 @@
+B-type P3: 0 raw
+B-type 2K2: 24 raw
+B-type P4: 48 raw
+B-type K1,3: 24 raw
+B-type C4: 0 raw
+UNIQUE non-isomorphic {C3,K2,3}-free (9v, 14e): 3
+Graph #0: BAD  edges=01 02 03 04 15 17 25 28 36 37 46 48 56 78 
+Graph #1: BAD  edges=01 02 03 04 15 17 25 28 36 38 47 56 67 78 
+Graph #2: BAD  edges=01 02 03 04 15 26 27 36 38 47 48 56 57 58 
+TOTAL GOOD (9v, 14e) = 0

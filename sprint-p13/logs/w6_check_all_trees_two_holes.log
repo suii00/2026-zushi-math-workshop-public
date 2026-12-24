@@ -1,0 +1,12 @@
+$ clang++ -O2 -std=c++20 w6_check_all_trees_two_holes.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=0.79s]
+
+Exhaustive labeled trees n=3 (3 trees): min(2*Fs({u,v}) - alpha) = 0
+Exhaustive labeled trees n=4 (16 trees): min(2*Fs({u,v}) - alpha) = -1
+Exhaustive labeled trees n=5 (125 trees): min(2*Fs({u,v}) - alpha) = -1
+Exhaustive labeled trees n=6 (1296 trees): min(2*Fs({u,v}) - alpha) = -1
+Exhaustive labeled trees n=7 (16807 trees): min(2*Fs({u,v}) - alpha) = 0
+n=8 a=5 fs2=4 diff=3 uv=3,7 edges: 0-1 0-2 0-3 1-6 3-4 3-5 6-7
+n=8 a=5 fs2=3 diff=1 uv=5,4 edges: 0-1 0-2 0-3 1-6 3-4 3-5 6-7
+n=8 a=5 fs2=2 diff=-1 uv=2,3 edges: 0-1 0-2 1-4 1-5 2-3 2-6 4-7
+Random trees n=8..18 min(2*Fs({u,v}) - alpha) = -1

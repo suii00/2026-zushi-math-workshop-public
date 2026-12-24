@@ -1,0 +1,31 @@
+Independent Sol replay, 2026-11-27 (JST)
+Legal-move DP and witness enumeration
+legal-move DP: 1048576 completions in first-two rows, max third=1405
+published two-column calculation: 34038 prefixes, 14172 distinct nonempty profiles
+old keys: short=107644, split=4361, final=137116
+third prefix < 64, strict groups=532, witness profiles=3236, bound=139820
+third prefix < 128, strict groups=577, witness profiles=3674, bound=140213
+cube witness profiles retained in the rectangle: 3236 / 3236
+
+Lean 4.35.0 theorem stage on the verified chunks
+MultiBound 
+State139820 'PassNim.Large.bound139820' depends on axioms: [propext, Classical.choice, Quot.sound]
+MultiBound 
+RectBound 
+State140213 'PassNim.Large.bound140213' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent factor graph and certificate decoding
+φ1 length=35 pairs=12 raw vertices=4236 raw edges=4260 quotient=(1059,1065) graph sha256=5da1cf0be7de1d0ba62b40463477e08c35f3a360d98567998a1cb64047322b0c
+33a.delta.gz words=18409720 length32=1485443 length33=67405 decoded sha256=fe42e319afd44839813b98d3ec8983a2455ed5d84ed57ea760598e1ec1e59c28
+φ2 length=37 pairs=12 raw vertices=5532 raw edges=5564 quotient=(1383,1391) graph sha256=9afb3ca1772064c226feac85857deeb5c18481df61995cb0d9c6d4d7d9f84a78
+33b.delta.gz words=2702910 length32=31791 length33=4081 decoded sha256=e6098fde5874fa04bd40aecbf783a2c42f7d4dbdfbe18650f18ae6bb1ebc5db9
+
+Original width-33 ASCII certificates
+fe42e319afd44839813b98d3ec8983a2455ed5d84ed57ea760598e1ec1e59c28  33a.txt
+e6098fde5874fa04bd40aecbf783a2c42f7d4dbdfbe18650f18ae6bb1ebc5db9  33b.txt
+
+Full certificate replays from the saved compressed files
+width=32 vertices=1059 cuts=5 acyclic_vertices=1054 cut_words=2139434 initial_edges=1065 invariant_states=269622526 checked_moves=388205389 missing_cut_infeasible=695889 completion=false
+width=32 vertices=1383 cuts=7 acyclic_vertices=1376 cut_words=1768580 initial_edges=1391 invariant_states=219750488 checked_moves=309572550 missing_cut_infeasible=819566 completion=false
+width=33 vertices=1059 cuts=5 acyclic_vertices=1054 cut_words=18409720 initial_edges=1065 invariant_states=1378942744 checked_moves=2035936044 missing_cut_infeasible=7213320 completion=false
+width=33 vertices=1383 cuts=7 acyclic_vertices=1376 cut_words=2702910 initial_edges=1391 invariant_states=324053637 checked_moves=457160980 missing_cut_infeasible=1323489 completion=false

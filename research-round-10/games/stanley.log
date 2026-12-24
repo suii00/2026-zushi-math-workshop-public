@@ -1,0 +1,12 @@
+k 16 first passing dyadic bin count 16 width 1 lower 607/9990 exact 607/9990
+k 32 first passing dyadic bin count 8 width 4 lower 92/333 exact 62327/98235
+k 64 first passing dyadic bin count 16 width 4 lower 16568/97999 exact 430711/881991
+k 128 first passing dyadic bin count 16 width 8 lower 162084/1214191 exact 5169909/9713528
+k 256 first passing dyadic bin count 16 width 16 lower 560296/7714243 exact 31736123/61713944
+k 512 first passing dyadic bin count 32 width 16 lower 108271624/701489569 exact 625295349/1402979138
+k 1024 first passing dyadic bin count 16 width 64 lower 6716503296/19038465457 exact 19059991410/19038465457
+k 2048 first passing dyadic bin count 32 width 64 lower 14893880384/84867855653 exact 45004224604/84867855653
+k 4096 first passing dyadic bin count 64 width 64 lower 2016698560/9295760607 exact 188291677090/393520532363
+k 8192 first passing dyadic bin count 16 width 512 lower 2286117852160/4283253800633 exact 13849360240707/8566507601266
+k 16384 first passing dyadic bin count 64 width 256 lower 1862639413200/7410266227507 exact 59688740190979/118564259640112
+k 32768 first passing dyadic bin count 64 width 512 lower 9490275534656/135499607419319 exact 877034337558705/2167993718709104

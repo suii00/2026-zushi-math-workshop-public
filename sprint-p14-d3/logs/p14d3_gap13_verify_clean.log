@@ -1,0 +1,15 @@
+$ clang++ -O2 -std=c++20 p14d3_gap13_verify_clean.cpp -o /tmp/bin && /tmp/bin
+[exit=0, elapsed=1.44s]
+
+=== 1. HOMOMORPHIC 1b (9=10) ALL CHORDS ===
+[1-island] 1b-homo (9=10, d0=4,d5=4,d9=4, d8=3,d10=3): Chords=2 Total=9 | L3=8 L3B=1 L3C=0 FAIL=0 (0.10339s)
+
+=== 2. H_20 ALL-CHORDS CHECKS (capped at 500 chord sets if large) ===
+[1-island] 1b: H_20 [chords]: Chords=130 Total=2606 | L3=2606 L3B=0 L3C=0 FAIL=0 (0.05982s)
+[1-island] 1c: H_20 [chords]: Chords=113 Total=2375 | L3=2375 L3B=0 L3C=0 FAIL=0 (0.0648823s)
+[1-island] 1d: H_20 [chords]: Chords=103 Total=2400 | L3=2400 L3B=0 L3C=0 FAIL=0 (0.0608218s)
+
+=== 3. GAP 3 ALL-CHORDS & CORRECTED H_15 ENUMERATION ===
+[1-island] Gap 3 (B on (2,3), N2,N3=(4,3^5)-6-faces) [ALL CHORDS]: Chords=175 Total=4013 | L3=4013 L3B=0 L3C=0 FAIL=0 (0.0401889s)
+Gap 3 H_15 (B on (2,3), proper 4 spokes): neutral_5face=16 no_T1T2=0 has_T1T2=16
+Gap 3 H_15 (B on (1,2), proper 4 spokes): neutral_5face=21 no_T1T2=0 has_T1T2=21

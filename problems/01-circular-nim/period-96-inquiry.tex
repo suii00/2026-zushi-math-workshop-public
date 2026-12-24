@@ -1,0 +1,77 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[margin=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\LARGE\bfseries An additive period of 96 in Auxiliary Nim\par}
+\vspace{2pt}
+{\small Technical summary for a literature inquiry\par}
+\vspace{6pt}
+
+\textbf{Game and result.}
+Let \(g_b(c)\) be the Sprague--Grundy value of the three heaps
+\((b,1,c)\) on a path. A move reduces one heap or two adjacent heaps.
+This is three-heap Auxiliary Nim with the auxiliary heap of size one.
+Write \(h_b(c)=g_b(c)-c\). For \(b=24\), the least eventual additive
+period is \(96\), and its earliest starting index is \(410\):
+\[
+  g_{24}(c+96)=g_{24}(c)+96\qquad(c\ge 410).
+\]
+Every smaller fixed endpoint \(0\le b<24\) has a least eventual
+period dividing \(32\).
+
+\textbf{Why the period triples.}
+The bounds \(c+1-b\le g_b(c)\le c+b+1\) reduce the memory needed for
+the mex calculation to the unused values in \([c+1-b,c+b]\).
+The next value \(c+b+1\) is always available. The other moves forbid
+values from smaller rows and from two-heap XOR when the center becomes
+zero. For row \(24\), these exclusions, relative to the column index,
+repeat every \(32\) columns once the smaller rows have stabilized.
+At a block boundary there are two unused values, relative to that boundary.
+Their update over three successive blocks is
+\[
+  \{17,23\}\ \longmapsto\ \{21,23\}\ \longmapsto\
+  \{19,23\}\ \longmapsto\ \{17,23\}.
+\]
+The first \(16\) columns induce the cycle \(17\to21\to19\to17\)
+on the variable entry. The remaining \(16\) columns repeat a four-column
+update that swaps \(17\) and \(21\), with \(19\) fixed, in relative
+coordinates. Four swaps leave the initial three-cycle intact.
+
+\textbf{Finite checks and scope.}
+Direct mex computation checks the smaller rows, the exclusions,
+entry into the cycle at \(480\), and the prefix back to \(410\).
+Offsets at \(409\) and \(505\) differ. Offsets at \(412,444\) and at
+\(410,458\) rule out periods \(32\) and \(48\), respectively, and hence
+all proper divisors of \(96\).
+The two accompanying standard-library Python files reproduce these checks
+with \texttt{python3 verify\_period96.py}.
+In Circular Nim \((6,2)\), the resulting four-heap slice has losing
+positions \((24,1,c,0,d,0)\) exactly when \(d=g_{24}(c)\).
+
+Existence of additive periodicity also follows from
+\href{https://arxiv.org/abs/1902.06299}{Askgaard's general theorem}
+by adding finitely many missing values to the seed and truncating
+the exclusion sets.
+
+\textbf{Questions for the authors.}
+Is this example, or a related three-cycle of unused values, already known?
+How does this example fit with the even-endpoint cases discussed before
+Section~3.1 of your paper?
+
+{\small
+C.~Beideman, M.~Bowen, and A.~M\"uyesser,
+\href{https://math.colgate.edu/~integers/ug4/ug4.pdf}
+{\emph{The Sprague--Grundy Function for Some Selective Compound Games}},
+\emph{Integers} 20 (2020), G4, Corollary~2 and Section~3.1.
+}
+
+\end{document}

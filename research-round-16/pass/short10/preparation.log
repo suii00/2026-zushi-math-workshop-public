@@ -1,0 +1,19 @@
+Lean 4.37.0-rc1, Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8.
+
+base: 550 compiled modules
+three-column: 329 compiled modules
+four-column: 103 compiled modules
+split-owner: 58 compiled modules
+
+Generic theorem axioms:
+'PassNim.Large.short10_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Large.three10_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Large.quad_profile_of_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PassNim.Large.four10_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Projected 4096 completion values, four-column kernel probe:
+row 2, arm AB, prefix (19, 242, 233)
+row 0, arm AC, prefix (65, 280, 248)
+row 6, arm BC, prefix (263, 246, 37)
+The three exact reply-mask equations all compiled successfully.
+The probe uses the needed completion values, independently of the full table proof.

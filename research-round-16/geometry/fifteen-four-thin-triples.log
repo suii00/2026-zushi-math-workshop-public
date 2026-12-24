@@ -1,0 +1,25 @@
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 4 --total 4 --deletions 1 4500
+three-triple incidence profiles [((False, 9, 0, 10), 288), ((False, 9, 0, 11), 284), ((False, 9, 1, 9), 315), ((False, 9, 1, 10), 315), ((False, 9, 1, 11), 308), ((False, 9, 2, 8), 70), ((False, 9, 2, 9), 70), ((False, 9, 2, 10), 70), ((False, 9, 2, 11), 67), ((False, 11, 1, 11), 970), ((False, 11, 2, 10), 196), ((False, 11, 2, 11), 185)]
+tested [(('layouts', False, 0), 1192), (('supports', False), 90451)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 4 --total 4 --deletions 4501 9000
+three-triple incidence profiles [((False, 9, 0, 10), 175), ((False, 9, 0, 11), 172), ((False, 9, 1, 9), 169), ((False, 9, 1, 10), 169), ((False, 9, 1, 11), 159), ((False, 9, 2, 8), 35), ((False, 9, 2, 9), 33), ((False, 9, 2, 10), 33), ((False, 9, 2, 11), 31), ((False, 11, 1, 11), 663), ((False, 11, 2, 10), 103), ((False, 11, 2, 11), 91)]
+tested [(('layouts', False, 0), 559), (('supports', False), 55943)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 4 --total 4 --deletions 9001 13500
+three-triple incidence profiles [((False, 9, 0, 10), 337), ((False, 9, 0, 11), 311), ((False, 9, 1, 9), 336), ((False, 9, 1, 10), 336), ((False, 9, 1, 11), 310), ((False, 9, 2, 8), 90), ((False, 9, 2, 9), 89), ((False, 9, 2, 10), 89), ((False, 9, 2, 11), 77), ((False, 11, 1, 11), 530), ((False, 11, 2, 10), 86), ((False, 11, 2, 11), 73)]
+tested [(('layouts', False, 0), 42), (('supports', False), 47176)]
+unresolved 0
+
+$ python3.12 -B research-round-16/geometry/fifteen_three_triples15.py --thin 4 --total 4 --deletions 13501 18102
+three-triple incidence profiles [((False, 9, 0, 10), 317), ((False, 9, 0, 11), 267), ((False, 9, 1, 9), 397), ((False, 9, 1, 10), 397), ((False, 9, 1, 11), 303), ((False, 9, 2, 8), 182), ((False, 9, 2, 9), 166), ((False, 9, 2, 10), 166), ((False, 9, 2, 11), 117), ((False, 9, 3, 8), 29), ((False, 9, 3, 9), 26), ((False, 9, 3, 10), 26), ((False, 9, 3, 11), 18), ((False, 11, 1, 11), 507), ((False, 11, 2, 10), 72), ((False, 11, 2, 11), 58)]
+tested [(('layouts', False, 0), 2478), (('supports', False), 87126)]
+unresolved 0
+
+Independent census
+three-triple incidence profiles [((False, 9, 0, 10), 1117), ((False, 9, 0, 11), 1034), ((False, 9, 1, 9), 1217), ((False, 9, 1, 10), 1217), ((False, 9, 1, 11), 1080), ((False, 9, 2, 8), 377), ((False, 9, 2, 9), 358), ((False, 9, 2, 10), 358), ((False, 9, 2, 11), 292), ((False, 9, 3, 8), 29), ((False, 9, 3, 9), 26), ((False, 9, 3, 10), 26), ((False, 9, 3, 11), 18), ((False, 11, 1, 11), 2670), ((False, 11, 2, 10), 457), ((False, 11, 2, 11), 407)]
+Combined tests
+[(('layouts', False, 0), 4271), (('supports', False), 280696)]
+unresolved 0

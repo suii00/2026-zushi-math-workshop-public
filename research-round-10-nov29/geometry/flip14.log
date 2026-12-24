@@ -1,0 +1,6 @@
+Case (4,2,+1): |L|=35, |R|=45, fresh=49, anchors=[(0, 4), (0, 1)]
+  FOUND at 1 transposition (span 5) on L: (1, 2) <-> (2, 3)
+Case (4,4,-1): |L|=35, |R|=45, fresh=49, anchors=[(0, 4), (0, 1)]
+  FOUND at 1 transposition (span 5) on L: (1, 2) <-> (2, 3)
+Case (3,3,+1): |L|=35, |R|=45, fresh=49, anchors=[(0, 4), (3, 4)]
+  FOUND at 1 transposition (span 19) on L: (1, 2) <-> (0, 1)

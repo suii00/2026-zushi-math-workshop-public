@@ -1,0 +1,7 @@
+rows 64 through 76, common start 787442, period 230400, 1017834 prefixes z>=8
+gap 0: 998770 colors, 499400 even and 499370 odd signatures
+gap 1: 1017833 colors, 508917 even and 508916 odd signatures
+gap 2: 1 colors, 1 even and 1 odd signatures
+real 15.16
+user 11.30
+sys 0.36

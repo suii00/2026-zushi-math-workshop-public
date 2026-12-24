@@ -1,0 +1,45 @@
+1 arrival 2 witness letter 0 global lower 1 per-letter lower 1
+2 arrival 4 witness letter 0 global lower 1 per-letter lower 1
+3 arrival 19 witness letter 5 global lower 1 per-letter lower 1
+7 arrival 65 witness letter 4 global lower 1 per-letter lower 1
+10 arrival 147 witness letter 13 global lower -4 per-letter lower 1
+12 arrival 172 witness letter 1 global lower -12 per-letter lower 1
+22 arrival 323 witness letter 4 global lower -39 per-letter lower 0
+30 arrival 470 witness letter 1 global lower -84 per-letter lower 1
+35 arrival 538 witness letter 19 global lower -148 per-letter lower 1
+41 arrival 547 witness letter 6 global lower -171 per-letter lower 0
+48 arrival 620 witness letter 5 global lower -206 per-letter lower 1
+49 arrival 669 witness letter 5 global lower -300 per-letter lower 1
+53 arrival 1485 witness letter 6 global lower -606 per-letter lower 0
+74 arrival 2108 witness letter 39 global lower -862 per-letter lower 1
+77 arrival 2692 witness letter 21 global lower -1147 per-letter lower 1
+81 arrival 3734 witness letter 37 global lower -1885 per-letter lower 1
+127 arrival 7573 witness letter 40 global lower -4791 per-letter lower 1
+161 arrival 7618 witness letter 4 global lower -6945 per-letter lower 0
+205 arrival 7885 witness letter 37 global lower -9436 per-letter lower 1
+251 arrival 13190 witness letter 18 global lower -16780 per-letter lower 1
+349 arrival 15115 witness letter 50 global lower -26653 per-letter lower 1
+379 arrival 24861 witness letter 14 global lower -43318 per-letter lower 0
+560 arrival 27716 witness letter 49 global lower -69678 per-letter lower 1
+604 arrival 29980 witness letter 255 global lower -79947 per-letter lower 1
+725 arrival 31678 witness letter 64 global lower -98234 per-letter lower 1
+726 arrival 45109 witness letter 300 global lower -140103 per-letter lower 1
+820 arrival 59596 witness letter 906 global lower -196121 per-letter lower 1
+1037 arrival 60875 witness letter 205 global lower -250275 per-letter lower 1
+1095 arrival 65606 witness letter 141 global lower -289669 per-letter lower 1
+1112 arrival 78846 witness letter 334 global lower -328261 per-letter lower 1
+1145 arrival 82958 witness letter 308 global lower -378881 per-letter lower 1
+1239 arrival 96997 witness letter 121 global lower -459653 per-letter lower 1
+1594 arrival 102839 witness letter 610 global lower -610629 per-letter lower 1
+1673 arrival 199860 witness letter 12 global lower -1163348 per-letter lower 0
+1908 arrival 293757 witness letter 79 global lower -1843462 per-letter lower 1
+2895 arrival 368317 witness letter 1233 global lower -3352073 per-letter lower 1
+4391 arrival 371582 witness letter 931 global lower -5205599 per-letter lower 1
+4551 arrival 382471 witness letter 7409 global lower -5464574 per-letter lower 1
+5342 arrival 440643 witness letter 458 global lower -7063757 per-letter lower 1
+5404 arrival 523874 witness letter 144 global lower -8497750 per-letter lower 1
+5410 arrival 841337 witness letter 1616 global lower -13155125 per-letter lower 1
+8756 arrival 1271260 witness letter 20082 global lower -30320891 per-letter lower 1
+positive globally, per letter (False, False) count 6 gaps [22, 41, 53, 161, 379, 1673]
+positive globally, per letter (False, True) count 32 gaps [10, 12, 30, 35, 48, 49, 74, 77, 81, 127, 205, 251, 349, 560, 604, 725, 726, 820, 1037, 1095, 1112, 1145, 1239, 1594, 1908, 2895, 4391, 4551, 5342, 5404, 5410, 8756]
+positive globally, per letter (True, True) count 4 gaps [1, 2, 3, 7]

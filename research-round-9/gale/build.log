@@ -1,0 +1,7 @@
+PackedRows.lean
+Codes31.lean
+PositiveTile.lean
+'Gale.lookup_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gale.positive_tile_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+InteriorTile.lean
+'Gale.positive_tile_15' depends on axioms: [propext, Classical.choice, Quot.sound]

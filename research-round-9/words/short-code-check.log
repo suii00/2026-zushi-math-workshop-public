@@ -1,0 +1,1 @@
+edges 34 output 47 verified ('ab', 'a') ('ac', 'cb') ('ad', 'ccc') ('ba', 'b') ('bc', 'a') ('bd', 'aa') ('ca', 'bb') ('cb', 'c') ('cd', 'a') ('da', 'aca') ('db', 'b') ('dc', 'a')

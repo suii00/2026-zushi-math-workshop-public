@@ -1,0 +1,14 @@
+adjacent-take family parity filters checked: 15542
+e 305 d from 128 to 304 exceptional parity filter counts [177, 0, 0, 0]
+e 492 d from 128 to 491 exceptional parity filter counts [364, 0, 0, 0]
+e 493 d from 128 to 492 exceptional parity filter counts [365, 0, 0, 0]
+e 506 d from 128 to 505 exceptional parity filter counts [376, 1, 1, 0]
+e 510 d from 128 to 509 exceptional parity filter counts [380, 1, 1, 0]
+e 798 d from 128 to 797 exceptional parity filter counts [668, 1, 1, 0]
+e 987 d from 128 to 986 exceptional parity filter counts [859, 0, 0, 0]
+e 1292 d from 128 to 1291 exceptional parity filter counts [1162, 1, 1, 0]
+e 1597 d from 128 to 1596 exceptional parity filter counts [1469, 0, 0, 0]
+e 2000 d from 128 to 1999 exceptional parity filter counts [1870, 1, 1, 0]
+first examples of even only (1), odd only (2): [(1, (129, 506)), (2, (130, 506))]
+mutually incompatible takes conditional on 798 : {1: 187, 2: 188}
+direct checks conditional on larger take winning: 2793862

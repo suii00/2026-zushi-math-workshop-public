@@ -1,0 +1,13 @@
+lengths 0 through 0: 228774 nonzero prefixes
+lengths 0 through 1: 726579 nonzero prefixes
+lengths 0 through 2: 1167834 nonzero prefixes
+366129 signatures including zero on 512^3 prefixes
+sorted legal-move DP through width 1: 228774 nonzero prefixes
+sorted legal-move DP through width 2: 726579 nonzero prefixes
+sorted legal-move DP through width 4: 1167834 nonzero prefixes
+all 366129 chosen prefix/signature pairs checked, every key recovered
+archived ten-bit base: all 1125517 distinct keys replayed; all nine-bit keys included
+real 22.65
+user 20.39
+sys 0.13
+a17fb18429887945f373090c97adffb34932f6d4776f29f32012f8a837644792  records.tsv

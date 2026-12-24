@@ -1,0 +1,29 @@
+(1, 1) alpha 6 hole 2 moves [(0, 1, 2), (3, 2, 1), (6, 5, 0), (0, 1, 2), (8, 7, 0)] end [0, 2, 4, 9, 10]
+(1, 2) alpha 7 hole 2 moves [(0, 1, 2), (3, 2, 1), (6, 5, 0), (0, 1, 2), (8, 7, 0)] end [0, 2, 4, 9, 10, 11]
+(2, 1) alpha 7 hole 2 moves [(0, 1, 2), (3, 2, 1), (6, 5, 0), (0, 1, 2), (8, 7, 0)] end [0, 2, 4, 9, 10, 11]
+(2, 2) alpha 8 hole 2 moves [(0, 1, 2), (3, 2, 1), (6, 5, 0), (0, 1, 2), (8, 7, 0)] end [0, 2, 4, 9, 10, 11, 12]
+Counts of maximum end-position candidates, each unable to reverse four steps:
+1 [3, 3, 3, 3, 3]
+2 [3, 3, 3, 3, 3]
+3 [3, 3, 3, 3, 3]
+4 [3, 3, 3, 3, 3]
+5 [3, 3, 3, 3, 3]
+matching cut colorings on a wheel: 14 including two constant
+immune disk vertex counts: 23 29
+join: vertices 49 edges 78 girth 5
+all simple increasing paths verified from every vertex; unrestricted distinct ranks.
+Old determined-line sizes: [(2, 135), (3, 15), (5, 3)]
+Off the three 5-point lines: [1, 3, 5, 6, 8, 11, 14, 18, 20]
+Old lines through three of those nine points: [(3, 5, 11), (5, 14, 18), (8, 11, 14)]
+Their union covers six of nine; three further points cannot produce minimum imbalance 3.
+upper cover 1764 x 4 = 7056 triangles
+half-turn x shift in 1/84 units [10] seam edges 292 self-paired edge midpoints (1/168) [] fixed vertices (1/84) [(5, 21), (47, 21)]
+34 internal grid edges: 16 exchanged pairs and 2 self-paired edges
+per period: 36 cells; four quarter turns tile 144 cells
+complementary half turn: (x,y) maps to (11/12-x, 1/2-y), x modulo 1
+cut intercept: 647/1008 face counts V,E,F: 4993 12242 7250 Euler characteristic 1 area 6
+face components 1 boundary components 1 boundary degrees {2: 1493}
+half periods v = 185/168 3/2 w = 60754553/32836944 -79773/390916 shift t = -26591/97729
+three opposite edge pairs squared: 97729/28224 38228347777/11033213184 38228347777/11033213184 ordinary lengths: 1.860811775772232 1.861408785156143 1.861408785156143
+'Broom13.finiteObstruction' depends on axioms: [propext, Quot.sound]
+'OldLines15.oldLineCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
