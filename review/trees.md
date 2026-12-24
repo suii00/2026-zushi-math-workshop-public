@@ -109,3 +109,5 @@ python3.12 -B research-round-19/geometry/dense13.py
 python3.12 -B research-round-20/geometry/degree13.py
 (cd lean/problem13-all-trees && lake build)
 ```
+
+**損失が増えるときの係数。** [跳び返しの重み付き評価](../lean/edge-loss/Sublinear.md)で遠くから届く駒を一つずつ数えると、損失 $k$ が発散し $k/n$ が零に近付く全域で、条件付き確率の逆数の二進対数を $kn$ で割った量は漸近的に 2 と 6 の間に入る。局所の応手は Lean で確認した。深部の森と数え上げは手証明。最良の係数、優先権は未確定。
