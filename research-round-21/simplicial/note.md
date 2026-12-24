@@ -2,7 +2,7 @@
 
 *Research note · Workshop problem 01 · 25 December 2026*
 
-**Abstract.** A losing position with all heaps even can become winning when every heap is halved. We classify the simplicial complexes on at most four vertices for which this happens. There are just two, each consisting of a three-vertex graph and an isolated vertex. Five vertices suffice and are necessary for a connected example, even if every heap must be positive. On the three-vertex path with an isolated heap we give an infinite family that transfers to every circular game $\mathrm{CN}(n,k)$ with $k\ge2$ and $n\ge3k$. On the six-cycle with every heap positive, the least possible maximum heap before doubling is seven, with a unique witness up to rotation. The proof uses elementary strategies and small finite computations.
+**Abstract.** A losing position with all heaps even can become winning when every heap is halved. We classify the simplicial complexes on at most four vertices for which this happens. There are just two, each consisting of a three-vertex graph and an isolated vertex. Five vertices suffice and are necessary for a connected example, even if every heap must be positive. On the three-vertex path with an isolated heap we give an infinite family that transfers to every circular game $\mathrm{CN}(n,k)$ with $k\ge2$ and $n\ge3k$. On the six-cycle with every heap positive, the least possible maximum heap before doubling is seven, with a unique witness up to rotation. We also classify two infinite families with all heaps positive on the six-cycle. The proof uses elementary strategies and small finite computations.
 
 ## 1. The question
 
@@ -111,6 +111,33 @@ In particular, the smallest possible maximum heap of a positive witness is seven
 
 For completeness, [the second algorithm](check.py) processes all $15^6=11{,}390{,}625$ positions with heights from 0 to 14. Index a position $u$ by $t=\sum_{i=0}^5 u_i15^i$. Process the indices in increasing order. At each unmarked index record a P-position, then mark every position in the box obtainable by increasing one or two entries of a cyclically adjacent pair. This marks precisely the positions with a move to that P-position, all later in the order. By induction the unmarked indices encountered are exactly the P-positions. There are 40,395. Whenever all six digits of such an index are positive and even, the index of its half is $t/2$ and has already been classified. The cases where this half was marked give precisely the rotations displayed above. $\square$
 
+**Proposition 4 (two infinite slices).** Let $X=(1,2,1,u,1,v)$, $h=\min(u,v)$ and $d=u-v$, with $u,v\ge0$. Then
+
+* $X$ is P exactly when $|d|=1$ and $h$ is odd.
+* $2X$ is P exactly when $|d|=1$ and either $h=1$ or $h=20+12j$ for an integer $j\ge0$.
+
+In particular, $(1,2,1,20+12j,1,21+12j)$ violates (H) for every $j\ge0$. Decreasing the last heap by two gives a positive P-position whose double is N.
+
+On the slice through Proposition 3, $Y=(y,2,y,1,5,1)$ violates (H) exactly for $y=7,21,27$ or
+$$
+y\ge44,\qquad y\bmod96\in\{5,11,29,43,51,53,59,77,83,85,87,91\}.
+$$
+
+**Proof.** We use the [diagonal recurrence](../../review/games.md) for $(a,b,c,u,e,v)$, with upper bounds on $(a,b,c,e)$ of sum $S$. No heap in a P-position exceeds the sum of the others. Otherwise take such a P-position of least total and reduce the excessive heap by one. The resulting N-position has a move to P. If that move touches the same heap then the two moves combine into a legal move from the original P-position. If it does not, the new P-position still has an excessive heap, contradicting minimality.
+
+Use one bit per edge to indicate whether a P-position can be obtained by weakly decreasing its two endpoints, allowing no change. Add a seventh bit for P itself. If $u>v+S$, no edge missing $u$ can have its bit set, and any P-position counted by another edge must lower $u$ to at most $v+S$. Hence replacing $u$ by $v+S+1$ leaves the label unchanged. The same holds with $u,v$ exchanged.
+
+At each $h$ keep all labels for the bounded four heaps and $|d|\le S+1$. For each positive heap, decrement it by one and collect from the resulting label the two bits incident to that heap. Their union over all heaps detects precisely the edges giving a move to P. If empty, set all seven bits, otherwise keep just the union. Process bounded tuples in lexicographic order and then in increasing $|d|$. Decreasing a bounded heap or the larger variable uses an earlier entry on this diagonal. Decreasing a minimum variable uses the preceding diagonal, clipping $|d|$ at $S+1$. From $h=1$ on, this is the same deterministic update, so equal diagonals have equal futures.
+
+The [finite check](positive.py) locates the following equalities. For $Y$, rotate by three sites first.
+
+| Slice | Bounds including doubles | Labels per diagonal | Equal indices | Tested parameters |
+|---|---|---:|---|---|
+| $X$ | $(2,4,2,2)$ | 3,105 | 23, 47 | $0\le h<47$, $-5\le d\le5$ |
+| $Y$ | $(2,10,2,4)$ | 19,305 | 122, 314 | $0\le y<314$ |
+
+For each tested parameter the program checks the stated equivalences, using $(2h,2d)$ for the double and folding indices at the second equal diagonal back by the period. For $X$ the bound on excessive heaps excludes both P-conditions when $|d|>5$. Beyond the first equal index, increasing the parameter by the index gap (24 or 192) preserves both labels, since the doubled index increases by twice that gap. The displayed criteria have the same periods there. This proves the claims for all parameters. $\square$
+
 This determines a scaling property of the cycle games. Classifying all their P-positions, including those of the four-heap subgame in [Kadam, Dufour and Heubach, Open Problem 3](https://arxiv.org/pdf/2604.02587v1#page=29), remains outside these results.
 
 ## Verification and scope
@@ -119,9 +146,10 @@ Run the following from the repository root with Python 3.12 and Lean 4.36.0.
 
 ~~~sh
 python3.12 -B research-round-21/simplicial/check.py
+python3.12 -B research-round-21/simplicial/positive.py
 lean +leanprover/lean4:v4.36.0 research-round-15/lean/Problem01_DoublingConverse.lean
 ~~~
 
-The Python program reproduces the table, verifies the 1,482-entry path calculation and checks an earlier six-vertex example with all initial heaps equal to one. It also checks Proposition 3 by the two algorithms above. Only the all-ones example is formalized in the [Lean proof](../../research-round-15/lean/Problem01_DoublingConverse.lean). Its theorem uses the unrestricted game and reports the axioms *propext* and *Quot.sound*. The smaller examples, the two inductions and the classification are separate arguments.
+The Python program reproduces the table, verifies the 1,482-entry path calculation and checks an earlier six-vertex example with all initial heaps equal to one. It also checks Proposition 3 by the two algorithms above. Only the all-ones example is formalized in the [Lean proof](../../research-round-15/lean/Problem01_DoublingConverse.lean). Its theorem uses the unrestricted game and reports the axioms *propext* and *Quot.sound*. The smaller examples, the inductions and the classifications are separate arguments.
 
 AI assistance was used in finding examples, deriving proofs, writing code, checking sources and drafting this note. No human peer review or claim of priority is implied. The [source review and verification record](README.md) distinguish the direct consequence of the triangle formula from the additional claims.
