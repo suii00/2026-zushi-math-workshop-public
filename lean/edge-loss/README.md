@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[51件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[103件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全74モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全97モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 ~~~sh
 LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss
@@ -29,6 +29,12 @@ $$
 `ed_bits` は十分大きい n で分子が正であることも証明する。[Maximum](EdgeLoss/Maximum.lean) の `maximum_theta` は同じ構成で k を ⌊n/100⌋ に増やし、可能な最大損失が Θ(n) となることを示す。原稿の定理1の三つの結論を含む。
 
 **続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
+
+### 続編の証明と形式化の境界
+
+- [全位相の個数と本数分布](AllPhases.md)は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。
+- [二駒での指数四の上界](Save4.md)は C++ の有限検査と手証明による。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
+- 原問では[全連結盤の下界](General.md)に使う応答と費用評価を [Incident](EdgeLoss/Incident.lean) で検証した。森を使う準備と[二部での線形の改善](Linear.md)は手証明である。
 
 ## 典型的な形
 
@@ -67,4 +73,4 @@ $$
 
 ## 検証の範囲
 
-原稿の定理1・2の結論を、途中の補題や定数に変更を加えて独立に形式化した。非連結の場合を扱う第6節、問題13の原問である一般の連結盤の半分下界、線形の誤差を n で割った量の収束は対象外。AI による形式化であり、人による専門査読と新規性の確認は残っている。
+原稿の定理1・2の結論を、途中の補題や定数に変更を加えて独立に形式化した。非連結の場合を扱う第6節、問題13の原問である一般の連結盤の半分下界、続編の振動と個数の精密評価の全体は形式化の対象外である。AI による形式化であり、人による専門査読と新規性の確認は残っている。
