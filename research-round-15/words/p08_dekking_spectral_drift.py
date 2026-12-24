@@ -28,14 +28,8 @@ def main():
     assert mod2 > 1.451
     print(f"Dekking matrix M spectrum: rho={rho:.12f}, lam1={lam1:.12f}, |lam_2,3|={mod2:.12f} (> 1, NON-PISOT)")
 
-    # 2. Algebraic identity check for M * (e, -d, d-e)^T = (d+e, e-2d, 2d-e)^T
-    #    => sum of entries (dL') = (d+e)+(e-2d)+(2d-e) = d + e?? WAIT: CHECK!
-    #    M = [[2,0,1],[1,2,0],[1,1,2]] applied to u = (e, -d, d-e):
-    #      row 0: 2*e + 0 + (d-e) = d + e
-    #      row 1: e - 2*d + 0     = e - 2*d
-    #      row 2: e - d + 2*(d-e) = d - e
-    #    Sum = (d+e) + (e-2d) + (d-e) = e !!
-    #    Projection (d, e, 0) . (M u) = d*(d+e) + e*(e-2d) = d^2 - d*e + e^2 !!
+    # M(e, -d, d-e) = (d+e, e-2d, d-e). Only the quadratic factor
+    # has a fixed sign, since 4 Q = (2d-e)^2 + 3e^2.
     for d in range(-10, 11):
         for e in range(-10, 11):
             u = (e, -d, d - e)
@@ -44,7 +38,7 @@ def main():
             assert d * Mu[0] + e * Mu[1] == d * d - d * e + e * e
             if (d, e) != (0, 0):
                 assert d * d - d * e + e * e > 0
-    print("Algebraic 1-step drift law verified for all (d,e) in [-10..10]^2: dL'=alpha*e, dpi'=alpha*(d^2-de+e^2) > 0.")
+    print("Algebraic 1-step drift law verified for all (d,e) in [-10..10]^2: dL'=alpha*e, dpi'=alpha*Q, Q=d^2-de+e^2 positive off (0,0).")
 
     # 3. Direct check on actual Dekking gen 9 -> gen 10 words for Round 10 surviving cuts (8,3) and (1,-7)
     w = "0"

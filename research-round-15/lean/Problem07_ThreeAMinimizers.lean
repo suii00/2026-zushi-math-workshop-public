@@ -1,10 +1,6 @@
 /-
-Problem 07 (Round 12): 100% kernel-only Lean 4 proof (zero sorry, zero native_decide)
-of the complete 3-'a' minimizer classification for ALL n >= 8 (fixing Fazekas et al. Theorem 8(b)):
-For EVERY binary word w = b^{g0} a b^{g1} a b^{g2} a b^{g3} of length n = g0+g1+g2+g3+3 >= 8
-with max(g1, g2) >= 1, the number of distinct abelian square factors of w is strictly greater
-than the contiguous minimum (n - 2) / 4 + 1 = (g0 + g1 + g2 + g3 + 1) / 4 + 1.
-Verified axioms: [propext, Classical.choice, Quot.sound].
+Arithmetic lower bound for non-contiguous placements of three a’s, n >= 8.
+The connection between total3aClean and distinct factors is not formalized here.
 -/
 
 def gapEvenLB (L0 g L2 : Nat) : Nat :=

@@ -488,7 +488,7 @@ $$\delta(s)\le n-2(m-r)=r.$$
 
 By (1), this holds with probability tending to $1$. This proves the upper bounds, including $\delta(s)\le2$ w.h.p. for even $n$.
 
-Finally, if $n$ is odd then $s$ itself cannot be a shuffle square, so always $\delta(s)\ge1$. If $n$ is even and both letter counts in $s$ are odd, then $\delta(s)\ge2$: zero deletions cannot work, one deletion leaves odd length, and parity requires deleting an odd number of each letter. This occurs with probability tending to $1/4$, so $\delta(s)\le1$ cannot hold w.h.p. ∎
+Finally, if $n$ is odd then $s$ itself cannot be a shuffle square, so always $\delta(s)\ge1$. If $n$ is even and both letter counts in $s$ are odd, then $\delta(s)\ge2$: zero deletions cannot work, one deletion leaves odd length, and parity requires deleting an odd number of each letter. For every positive even $n$ this occurs with probability exactly $1/2$ (flipping the first bit interchanges the two possible parity patterns), so $\delta(s)\le1$ cannot hold w.h.p. ∎
 
 **Finite sanity check.** The word $0001$ has both letter counts odd. It is not a shuffle square; deleting one bit leaves odd length; deleting one $0$ and the $1$ leaves $00$. Thus $\delta(0001)=2$. No numerical computation is used in the asymptotic proof.
 
