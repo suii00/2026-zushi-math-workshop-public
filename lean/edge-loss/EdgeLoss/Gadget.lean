@@ -1,5 +1,9 @@
-import EdgeLoss.Game
-import EdgeLoss.Path
+module
+
+public import EdgeLoss.Game
+public import EdgeLoss.Path
+
+@[expose] public section
 
 /-! ## The board of Section 4 and its projection onto the potential model -/
 

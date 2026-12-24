@@ -1,6 +1,10 @@
-import EdgeLoss.Prepare
-import EdgeLoss.Play
-import EdgeLoss.Endgame
+module
+
+public import EdgeLoss.Prepare
+public import EdgeLoss.Play
+public import EdgeLoss.Endgame
+
+@[expose] public section
 
 /-! The cost inequality gives genuine plays. In fact every inclusion-maximal
 independent set is reachable as a final position. -/

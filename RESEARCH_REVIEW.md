@@ -24,7 +24,7 @@
 | [10　A](review/numbers.md) | 商の剰余列がどの長さでも戻れば、素数列そのものが戻る | 回帰との同値は Lean。有限反復の改善は手証明。回帰の必然性が未解決 | 初期最大値の定数倍を否定した Hora の結果と両立。判定条件の初出未確認 |
 | [11　B](review/numbers.md) | 禁止された整数が何通りの対で説明できるかを倍増前後で比較する | 正の一様な増分は観測範囲内。大きさの一般上界は条件付き | 被覆の数え方は比較可能。初出と漸近的な増分は未確認 |
 | [12　B](review/numbers.md) | 零の間隔と最小未出値を分け、経験的な出現期限を反例で絞る | 有限反例と極限の補題。全整数出現は残る | 法固定版は既報範囲と重複。標本内最良値は全域に外挿できない |
-| [13　S・A](review/trees.md) | S は辺削除の頻度と形。A は全木、一頂点の削除で森になる盤、一回細分の上端 | 頻度・森への拡張は手証明。全木・細分の同値と一部の局所不等式は Lean。全連結盤の下界は残る | 損失例の存在は既知定理から出る。減衰速度・典型形や拡張は初出未確認 |
+| [13　S・A](review/trees.md) | S は辺削除の頻度と形。A は全木、一頂点の削除で森になる盤、一回細分の上端 | [頻度・形・最大損失](lean/edge-loss/README.md)、全木・細分の同値は Lean。一点を除くと森になる場合は手証明。全連結盤の下界は残る | 損失例の存在は既知定理から出る。減衰速度・典型形や拡張は初出未確認 |
 | [14　S・A](review/labeling.md) | S は極値の第2項と重複のない伝言。A は平面グラフの切断補題 | 誤差 $3\sqrt n$ は手証明。上界は別証明を Lean で確認。平面・内周5の原問は残る | 10頂点例は Klein にもある。上界は既報の帰結。全頂点数での達成精度は初出未確認 |
 | [15　A](review/geometry.md) | 偶数点を載せる平行線は3本で二等分を保証し、4本で破れる | 回転による証明。特定の21点を残す配置の分岐は一部未追試 | [Lim が一般問題の否定解を報告](https://hexagonmath.org/pdf/2612.02568v1#page=2)。小さい行数の鋭さの初出は未確認 |
 | [16　A](review/geometry.md) | 切断線を知らずに頂点の四項差と面積で候補を除く | 手証明と非凸14頂点例の厳密計算。正多面体どうしの可否は残る | 既知の貼合せ型から出る場合あり。一般の必要条件の優先権は未確認 |
@@ -60,7 +60,8 @@
 **対象の母数。** 基準コミットの追跡対象は2,220ファイル。Markdown 434、Lean 223、単体 PDF 14件40ページ、ZIP 4件。履歴中の同一ファイルの全版を数えたものではない。各分野で証明と対応する根拠を選んで再計算した。別担当が同じソースや補題を共有した箇所もあるので、独立性の強い証拠としては別実装、別証明、原典との一致を優先した。
 
 - **PDF と証書。** 全ページをレンダリングして確認。[第17巡の3編](research-round-17/README.md)は03が13ページ、09と13が各8ページ。第1・4・6・9・10・11・15巡の一枚資料11件は当時の数値と記載範囲で読んだ。4 ZIP の展開検査と Gale の2アーカイブの照合（180・403ファイル）、パスの目録と同梱 PDF の重複、SetNim の Lean ソースの一致を確認。各 ZIP 内の生成証明を全て再ビルドしたわけではない。第21巡の新しい8ページの PDF は TeX から Tectonic で再生成し、全ページを確認した。
-- **第17巡。** Lean 4.36.0 で [ビルドと依存公理の記録](lean/round17/README.md)を再現。52件の出力を照合し、LeanChecker で25モジュールを再生した。03は分類自体、13は細分盤の上端の特徴付けまで。07の単峰語と09の概素数円は部分補題。第21巡の[枝の評価](research-round-21/solitaire/Branch.lean)4件は同版で標準公理の範囲。漸近定理には手証明が必要。
+- **第17巡。** Lean 4.36.0 で [ビルドと依存公理の記録](lean/round17/README.md)を再現。52件の出力を照合し、LeanChecker で25モジュールを再生した。03は分類自体、13は細分盤の上端の特徴付けまで。07の単峰語と09の概素数円は部分補題。第21巡の[枝の評価](research-round-21/solitaire/Branch.lean)4件は同版で標準公理の範囲。
+- **問題13の辺削除。** [別の Lean プロジェクト](lean/edge-loss/README.md)で第21巡の定理1・2を独立に証明。連結な盤から出発し、削除後も連結な場合を扱う。固定した正整数 k ごとの対数の主項、最大損失の線形性、典型形から外れる割合の指数上界を含む。Lean 4.37.0-rc1 と固定版の Mathlib で[主要6件の依存公理](lean/edge-loss/axioms.log)を確認した。人による査読、新規性の確認、非連結の場合の形式化は残る。
 - **その他の Lean。** 01、[10](output/open-math-os/problem10/README.md)、[13の全木](lean/problem13-all-trees/AllTrees.lean)、[14のカット](lean/problem14-cut-reductions/)、[第15巡の5本](research-round-15/lean/)を再検査。14の[極値上界](research-round-16/graphs/verify_dyadic14.py)は Lean 4.37.0-rc1 と Mathlib `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` で12件、15・16は[異なる37宣言](review/geometry.md)で標準公理の範囲を確認した。
 - **要注意の宣言。** コメントを除く簡易走査で `sorry`・`admit` の使用は見つからなかった。全定理の依存閉包を調べた結論ではない。[02の初期証書](research-round-1/02-audit/open-math-os/GaleFive.lean#L62)の `native_decide` はネイティブ計算の正しさに追加の信頼が要る。[第2巡](research-round-2/nim-van-eck/os-verification/README.md)は分割検査に移行。[04の141,035状態](research-round-10-nov29/pass/ThreeArms1024.lean#L40)は `axiom` で宣言した目標であり証明には数えない。後の2,216,447状態の証明と144,252,265状態の計算を区別した。最大表全体は今回再生成していない。
 - **Open Math OS。** [第11巡](research-round-11/os-results/README.md)の問い表、判定台帳、証明、撤回を照合。数論の11元体の検算と、グラフの85閉路・86本の道を再生した。元の実行フォルダが要る9本は対象外。ゲーム・語の未同梱 ZIP やクラウドの全実行履歴は検証できない。問題10は公開収録されたソースからビルドし、同梱ログと照合した。
@@ -77,6 +78,7 @@ python3.12 -B scripts/check_publication.py
 (cd output/open-math-os/problem10 && sh verify.sh)
 (cd lean/round17 && lake build && lake env lean -s65536 Audit.lean | diff -u audit.log -)
 (cd lean/round17 && lake env lean ../../research-round-21/solitaire/Branch.lean | diff -u ../../research-round-21/solitaire/axioms.log -)
+(cd lean/edge-loss && lake exe cache get && lake --fail-level=warning build && lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -)
 ~~~
 
 ## 発表先の適性

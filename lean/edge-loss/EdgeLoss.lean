@@ -1,4 +1,6 @@
-import EdgeLoss.Shape
+module
+
+public import EdgeLoss.Shape
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main

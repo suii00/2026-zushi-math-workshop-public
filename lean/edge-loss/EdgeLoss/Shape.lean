@@ -1,6 +1,10 @@
-import EdgeLoss.Main
-import EdgeLoss.ShapeDepth
-import EdgeLoss.ShapePath
+module
+
+public import EdgeLoss.Main
+public import EdgeLoss.ShapeDepth
+public import EdgeLoss.ShapePath
+
+@[expose] public section
 
 /-!
 # Theorem 2. Almost every exceptional class has a long thin path

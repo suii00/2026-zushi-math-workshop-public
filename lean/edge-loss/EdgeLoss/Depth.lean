@@ -1,5 +1,9 @@
-import EdgeLoss.Game
-import EdgeLoss.Scale
+module
+
+public import EdgeLoss.Game
+public import EdgeLoss.Scale
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における低次数点と深さ

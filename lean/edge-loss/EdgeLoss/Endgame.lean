@@ -1,5 +1,9 @@
-import EdgeLoss.Terminal
-import EdgeLoss.Hamiltonian
+module
+
+public import EdgeLoss.Terminal
+public import EdgeLoss.Hamiltonian
+
+@[expose] public section
 
 /-!
 # Finishing on a Hamiltonian subset

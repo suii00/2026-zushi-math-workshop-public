@@ -1,4 +1,8 @@
-import EdgeLoss.Classes
+module
+
+public import EdgeLoss.Classes
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における同型類の数え上げ

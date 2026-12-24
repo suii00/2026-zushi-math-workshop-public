@@ -1,5 +1,14 @@
 # 研究の再開記録
 
+## 2026-12-25　問題13　黄金比と一辺の削除の形式証明
+
+[第21巡の原稿](research-round-21/solitaire/README.md)の定理1・2を[Lean 4.37.0-rc1 と Mathlib で証明](lean/edge-loss/README.md)した。削除前後が連結な場合を扱う。
+
+- [頻度](lean/edge-loss/EdgeLoss/Main.lean)は全同型類と連結同型類の両方を分母として証明。[最大損失](lean/edge-loss/EdgeLoss/Maximum.lean)は頂点数に比例する。
+- [典型形](lean/edge-loss/EdgeLoss/Shape.lean)は、損失が正の全ての辺が対象。道の長さと外れる点数に許す定数を調整すれば、任意の固定した $c>0$ に対し、十分大きい $n$ で条件を外れる割合を $2^{-cn}$ 以下にできる。
+- [6件の依存公理](lean/edge-loss/axioms.log)は標準の3公理のみ。全33モジュールを警告なしでビルドし、LeanChecker で再生した。既存の有限検査15件も再実行した。初版 PDF・HTML の検証状況は形式化の前のもの。
+- **再開点**　[次の課題](RESEARCH_PRIORITIES.md)は対数の線形誤差の収束。非連結の場合の形式化、全連結盤での半分下界、人による査読、優先権の確認は残る。
+
 ## 2026-12-25　第21巡　全16問の再評価と三つの集中研究
 
 [全体評価・出典・訂正・掲載条件](RESEARCH_REVIEW.md)に問題10、Open Math OS、集中研究を含めた。[評価基準](QUALITY.md)の S は、独立して発表する数学的価値についての編集判断。原問の完答、人による査読、優先権の認定とは区別する。

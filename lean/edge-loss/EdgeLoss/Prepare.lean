@@ -1,4 +1,8 @@
-import EdgeLoss.Ready
+module
+
+public import EdgeLoss.Ready
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における消去の準備

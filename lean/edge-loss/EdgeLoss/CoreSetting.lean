@@ -1,4 +1,8 @@
-import EdgeLoss.Ready
+module
+
+public import EdgeLoss.Ready
+
+@[expose] public section
 
 /-!
 # 問題13　中心の一点の占有状態を指定する

@@ -1,5 +1,9 @@
-import EdgeLoss.Depth
-import EdgeLoss.Cost
+module
+
+public import EdgeLoss.Depth
+public import EdgeLoss.Cost
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における深さと数え上げの接続

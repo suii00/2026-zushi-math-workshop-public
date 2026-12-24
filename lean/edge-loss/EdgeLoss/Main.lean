@@ -1,4 +1,8 @@
-import EdgeLoss.Maximum
+module
+
+public import EdgeLoss.Maximum
+
+@[expose] public section
 
 /-!
 # When one edge matters in fool's solitaire, Theorem 1

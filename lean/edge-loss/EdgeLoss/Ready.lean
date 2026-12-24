@@ -1,5 +1,9 @@
-import EdgeLoss.Geometry
-import EdgeLoss.Terminal
+module
+
+public import EdgeLoss.Geometry
+public import EdgeLoss.Terminal
+
+@[expose] public section
 
 /-! Store enough vacant core vertices in advance. A jump can fill at most
 one of them and increases the total number of holes by just one. -/

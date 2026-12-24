@@ -1,4 +1,8 @@
-import EdgeLoss.Classes
+module
+
+public import EdgeLoss.Classes
+
+@[expose] public section
 
 /-! The event whose probability is studied. There is no probability measure
 on vertex-labelled graphs in this definition. Every isomorphism class counts

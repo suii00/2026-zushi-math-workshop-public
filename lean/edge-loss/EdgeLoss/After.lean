@@ -1,5 +1,9 @@
-import EdgeLoss.Gadget
-import EdgeLoss.Terminal
+module
+
+public import EdgeLoss.Gadget
+public import EdgeLoss.Terminal
+
+@[expose] public section
 
 /-!
 # From actual jumps to the lower bound on the loss

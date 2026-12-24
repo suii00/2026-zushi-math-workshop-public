@@ -1,4 +1,8 @@
-import EdgeLoss.Geometry
+module
+
+public import EdgeLoss.Geometry
+
+@[expose] public section
 
 /-!
 # Shape of the longest descent after an edge deletion

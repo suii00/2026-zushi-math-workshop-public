@@ -1,6 +1,10 @@
-import EdgeLoss.Construction
-import EdgeLoss.Exceptional
-import EdgeLoss.Dense
+module
+
+public import EdgeLoss.Construction
+public import EdgeLoss.Exceptional
+public import EdgeLoss.Dense
+
+@[expose] public section
 
 /-!
 # 問題13　一辺の削除による最大損失

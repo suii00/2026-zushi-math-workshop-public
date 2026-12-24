@@ -1,7 +1,11 @@
-import EdgeLoss.Before
-import EdgeLoss.After
-import EdgeLoss.Counting
-import EdgeLoss.Scale
+module
+
+public import EdgeLoss.Before
+public import EdgeLoss.After
+public import EdgeLoss.Counting
+public import EdgeLoss.Scale
+
+@[expose] public section
 
 /-!
 # 問題13　辺を消すと損失を生じるグラフの構成と数え上げ

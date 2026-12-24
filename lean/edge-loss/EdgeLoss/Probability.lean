@@ -1,6 +1,10 @@
-import EdgeLoss.Entropy
-import EdgeLoss.Exceptional
-import EdgeLoss.Exterior
+module
+
+public import EdgeLoss.Entropy
+public import EdgeLoss.Exceptional
+public import EdgeLoss.Exterior
+
+@[expose] public section
 
 /-! An upper bound for any collection of classes covered by the two
     finite descriptions from §3. Existence of a short description for

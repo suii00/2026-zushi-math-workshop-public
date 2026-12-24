@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-! Binary sizes of graph codes. The term log₂(n!) must cancel even for
     isomorphism classes. All bounds below use explicit finite exponents. -/

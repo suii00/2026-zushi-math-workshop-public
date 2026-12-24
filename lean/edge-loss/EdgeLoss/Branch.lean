@@ -1,7 +1,10 @@
-/- The local inequalities in Section 4. Lean 4.36.0, no Mathlib.
-   The number of leaf holes j can be arbitrary, including in a larger branch.
-   Graph classification of jumps and the path and core estimates are on paper. -/
-import Std
+module
+
+public import Std
+
+@[expose] public section
+
+/-! Section 4 local inequalities from the standalone Lean 4.36 proof. -/
 
 namespace EdgeLoss
 

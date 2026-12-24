@@ -1,4 +1,8 @@
-import EdgeLoss.Counting
+module
+
+public import EdgeLoss.Counting
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における外側の頂点の記録

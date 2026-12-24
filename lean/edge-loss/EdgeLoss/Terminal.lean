@@ -1,4 +1,8 @@
-import EdgeLoss.Game
+module
+
+public import EdgeLoss.Game
+
+@[expose] public section
 
 namespace EdgeLoss
 open SimpleGraph Finset Relation

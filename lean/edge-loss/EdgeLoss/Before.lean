@@ -1,5 +1,9 @@
-import EdgeLoss.Gadget
-import EdgeLoss.Terminal
+module
+
+public import EdgeLoss.Gadget
+public import EdgeLoss.Terminal
+
+@[expose] public section
 
 /-!
 # 問題13　辺を消す前に到達できる終局

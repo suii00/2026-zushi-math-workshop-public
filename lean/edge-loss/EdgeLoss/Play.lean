@@ -1,4 +1,8 @@
-import EdgeLoss.CoreSetting
+module
+
+public import EdgeLoss.CoreSetting
+
+@[expose] public section
 
 /-! Reversing a play by interchanging pegs with holes. To set a vertex
 at positive depth, set its parent and grandparent first. At depth one

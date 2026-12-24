@@ -1,5 +1,9 @@
-import EdgeLoss.Scale
-import EdgeLoss.Counting
+module
+
+public import EdgeLoss.Scale
+public import EdgeLoss.Counting
+
+@[expose] public section
 
 noncomputable section
 namespace EdgeLoss

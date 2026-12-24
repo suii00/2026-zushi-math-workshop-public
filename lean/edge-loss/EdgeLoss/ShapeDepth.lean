@@ -1,5 +1,9 @@
-import EdgeLoss.Geometry
-import EdgeLoss.Probability
+module
+
+public import EdgeLoss.Geometry
+public import EdgeLoss.Probability
+
+@[expose] public section
 
 /-!
 # 問題 13 の派生問題における典型的な最大深さ

@@ -1,7 +1,11 @@
-import EdgeLoss.Geometry
-import EdgeLoss.Terminal
-import EdgeLoss.Clearance
-import EdgeLoss.Probability
+module
+
+public import EdgeLoss.Geometry
+public import EdgeLoss.Terminal
+public import EdgeLoss.Clearance
+public import EdgeLoss.Probability
+
+@[expose] public section
 
 /-!
 # Crossing edges and degrees after a deletion

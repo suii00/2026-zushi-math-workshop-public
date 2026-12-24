@@ -1,5 +1,9 @@
-import Mathlib
-import EdgeLoss.Branch
+module
+
+public import Mathlib
+public import EdgeLoss.Branch
+
+@[expose] public section
 
 /-!
 # Section 4. The potential after deleting the edge between the hubs

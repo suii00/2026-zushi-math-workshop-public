@@ -1,6 +1,10 @@
-import EdgeLoss.Game
-import EdgeLoss.Counting
-import EdgeLoss.Sparse
+module
+
+public import EdgeLoss.Game
+public import EdgeLoss.Counting
+public import EdgeLoss.Sparse
+
+@[expose] public section
 
 /-!
 # 問題13　例外となる標識付きグラフの数
