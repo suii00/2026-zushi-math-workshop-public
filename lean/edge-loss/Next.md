@@ -14,7 +14,7 @@ $$
 
 ## 分母の誤差を消す
 
-[SharpCount.lean](EdgeLoss/SharpCount.lean) の `sharp_count` は、十分大きな n に対し
+[SharpCount.lean](EdgeLoss/SharpCount.lean) の `sharp_count` と [Entropy.lean](EdgeLoss/Entropy.lean) の `class_bits` は、十分大きな n に対し
 
 $$
 0\le \log_2(i(n)n!)-\binom n2 \le 10(\log_2 n)^2
@@ -32,6 +32,8 @@ $$
 
 ## 奇数長の道を使う
 
+以下で Q は N 頂点の連結盤で、$F(Q)=\alpha(Q)$ とし、どの一点を空けても駒が両端にある辺が残るとする。
+
 [Odd.lean](EdgeLoss/Odd.lean) では両側にそれぞれ m 本の枝を付ける。遠端の盤 Q までの道の**内部頂点数** $\ell$ を正の偶数とし、辺数を奇数とする。道を一対ずつ処理すると最後の内部頂点は空で、Q は満杯になる。
 
 Q の最適手順の最初の跳躍で使う二駒を考える。二つは隣接しているので、終局で少なくとも一方の場所が空く。そこを接続点に選び、最初の着地先を道の最後の穴に変更する。Q の中には元の手順と同じ二つの穴が生じ、以降の手順を再現できる。接続点は最後に空くため、道に一つ余分に残せる。Q には一手以上指せる最適手順が必要で、用いる密な盤では `core_first` がこれを保証する。
@@ -48,7 +50,7 @@ Lean 4.37.0-rc1 と固定版の Mathlib で、[初回の準備](README.md)の後
 
 ## 道と Q をつなぐ辺にも選択の余地がある
 
-接続点 $c$ を一つに固定する必要はない。Q で選んだ最適手順の終局を $I$ として、$c\in A\subseteq V(Q)\setminus I$ を満たす任意の $A$ に道の最後の内部頂点をつなぐ。削除前には同じ手順が使え、終局の独立性も保てる。削除後に新たに可能になる手も、Q と道の間で実際に使う接続点を選び直すか、Q の内部として重みを評価できる。[Free.lean](EdgeLoss/Free.lean) の `free_loss` がこの一様性を証明する。
+接続点 $c$ を一つに固定する必要はない。Q で選んだ最適手順の終局を $I$ として、$c\in A\subseteq V(Q)\setminus I$ を満たす任意の $A$ に道の最後の内部頂点をつなぐ。削除前には同じ手順が使え、終局の独立性も保てる。削除後の各手は、その手に使う接続点を一つ選び直せば説明できる。ただし、Q の点から道の末端を越えて Q の別の点へ移る手は例外である。この手では出発点と着地点の重みが同じなので、飛び越した駒の分だけ重みが減る。[Free.lean](EdgeLoss/Free.lean) の `free_loss` がこの一様性を証明する。
 
 [SmallIndep.lean](EdgeLoss/SmallIndep.lean) の `many_good` により、十分大きな $N$ では、全標識付きグラフの少なくとも 1/4 が必要な密度条件と $\alpha(Q)\le 5\log_2 N$ を満たす。[FreeCount.lean](EdgeLoss/FreeCount.lean) の `lower_free` は、ラベルを固定すれば Q と A の両方が復元できることを使う。したがって
 
@@ -90,9 +92,37 @@ M_n\ge\left\lfloor\frac{n-2L}{9}\right\rfloor,\qquad
 \frac{\mathrm{ED}_{64}(n)}{\mathrm{ED}_1(n)}\le 2^{-3n/2}.
 $$
 
-最初の式は [UniformLower.lean](EdgeLoss/UniformLower.lean) の `maxLoss_floor`。実際、先ほどの下界は $9k+2L\le n$ を満たす全ての正整数 k で同時に成立し、分子は正である（`uniform_phase`）。二つの偶奇だけに場合分けしてから盤の大きさを選べる。従って $\liminf M_n/n\ge1/9$。以前の $M_n\ge\lfloor n/100\rfloor$ を強める。
+最初の式は [UniformLower.lean](EdgeLoss/UniformLower.lean) の `maxLoss_floor`。実際、先ほどの下界は $9k+2L\le n$ を満たす全ての正整数 k で同時に成立し、分子は正である（`uniform_phase`）。二つの偶奇だけに場合分けしてから盤の大きさを選べる。従って $\liminf M_n/n\ge1/9$。以前の Lean 証明の $M_n\ge\lfloor n/100\rfloor$ を強める。
 
 後の二式は [LossTail.lean](EdgeLoss/LossTail.lean) の `conditional_tail`。一駒でも損失が起きうる同型類から一様に一つ選ぶ。そのうち少なくとも $1-2^{-n/2}$ の割合では、**連結性を保つどの辺を消しても**損失は 62 以下になる。削除する辺を無作為に選ぶ必要はない。62 は証明できた上限で、最適値や典型値の予想ではない。十分大きい n の開始点も評価していない。
+
+## 指定した辺の損失はどこまで大きくなるか
+
+**最大損失の下界。** [CliqueLoss.lean](EdgeLoss/CliqueLoss.lean) の `maxLoss_constant` は全ての n に対して
+
+$$
+M_n\ge \left\lfloor\frac{\max(n-19,0)}9\right\rfloor
+$$
+
+を保証する。右辺を k とする。$k>0$ なら $19\le n-9k\le27$。$m=\lfloor(3k+3)/2\rfloor$ とし、$n-9k\le20$ のとき $d=4$、他は $d=6$ と置く。k が偶数なら $\ell=d+2$、奇数なら $\ell=d$ とする。残りの $N=n-6m-3-\ell$ は $3\le N\le\varphi^d$ を満たす。Q に N 頂点の完全グラフを使えば、上記の二つの十分条件が成り立つ。偶数の場合は $\varphi^{-2}+\varphi=2$ を使う。
+
+係数 $1/9$ 自体は[第13巡の手証明](../../research-round-13/edge-deletion-exact.md)にもある。そちらの盤は道も Q も持たず、各根の葉を2枚以上に増やせる。損失 k に必要な頂点数の上界は $9k+6$ で、定数はそちらが小さい。今回の Lean 証明は、頻度の下界にも使う道付きの盤でこの係数を達成する。
+
+**同じ盤での逆向きの評価。** [Tight.lean](EdgeLoss/Tight.lean) の `tight_hub` では、上の仮定を満たす Q と偶数 $\ell\ge2$、片側 $m=3p$ 本の枝（$p\ge1$）を取る。ある接続点 c と Q の最大独立集合 I があり、$c\in A\subseteq V(Q)\setminus I$ となる全ての A について、削除前の値は正確に $12p+\ell/2+1+\alpha(Q)$。三角形に高々一駒、各枝に高々二駒、道と Q にもそれぞれ独立数までしか残らないためである（[Cap.lean](EdgeLoss/Cap.lean)）。二つの分岐点を結ぶ辺を消すときの損失を $\Delta$ とすると
+
+$$
+\Delta\le2p\le n/9,\qquad
+N\varphi^{-\ell}+\varphi\le3\ \Longrightarrow\
+\Delta\in\{2p-1,2p\}.
+$$
+
+上界の鍵は、辺を消しても駒を多く残せる手順である。[Triple.lean](EdgeLoss/Triple.lean) は第13巡の四手を使う。空いている分岐点 h の側の三つの根を u, v, w とし、添字 x は葉を表す。跳ぶ駒、越す駒、着地先の順に
+
+$$
+(u_x,u,h),\quad(v,h,u),\quad(w_x,w,h),\quad(h,u,u_x).
+$$
+
+h は空きに戻り、三つの根と葉一枚だけが空く。片側を処理したら、反対の分岐点から中央を越して h に跳び、もう一方を処理する。葉の穴は計 $2p$ 個。[Continue.lean](EdgeLoss/Continue.lean) では、その穴を全局面から除いても道と Q の手順が使えることを示す。下界は $k=2p-1$ を十分条件に入れると得られる。**この上界はこの構成の指定辺に限る。** 全ての盤・全ての辺について $M_n\le n/9$ を示すものではない。
 
 ## 上界で k が効く理由
 
@@ -137,6 +167,6 @@ $$
 
 $k=63,64$ では $8\le g\le9$、$(q-g)_++\varphi^2\le58$、$51000\cdot58\le\varphi^{31}$ から $A_k\le42-k$。順に $j=1,2$ を代入し、誤差を $n/4$ で吸収すれば冒頭の割合が出る。丸めを別々に評価すると、この比較の精度は落ちる。
 
-`lake --fail-level=warning build EdgeLoss.LossTail` で以上の結果をまとめて検証できる。先行研究は[第21巡の比較](../../research-round-21/solitaire/literature.md)に続き、2026年12月25日に `fool's solitaire` と `edge deletion`、`maximum loss`、`density` を組み合わせて再検索した。今回の条件付き頻度、係数の一致する結果は照合範囲で未発見。初出の判定は保留する。
+`lake --fail-level=warning build EdgeLoss.LossTail EdgeLoss.Tight EdgeLoss.CliqueLoss` で以上の結果をまとめて検証できる。先行研究は[第21巡の比較](../../research-round-21/solitaire/literature.md)に続き、2026年12月25日に `fool's solitaire` と `edge deletion`、`maximum loss`、`density` を組み合わせて再検索した。今回の条件付き頻度と一致する結果は照合範囲で未発見。初出の判定は保留する。
 
 **残る問い**　上下の式の隔たりは大きく、$R_k(n)$ が収束するかは未解決。次は、遠端に少数の枝があるとき、道を介して一駒を送る費用と指定した終局を作る費用がどの条件で一致するかを調べたい。

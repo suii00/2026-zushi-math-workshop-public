@@ -26,9 +26,9 @@ def oddPos (l m : ℕ) (p : Finset Q) :=
   position l m false False (fun _ => m) (l/2+1) p
 
 /-- t_l への跳躍により遠端に隣接する二つの空きをつくる。 -/
-private theorem bridge_jump (hl : Even l) (hp : 2 ≤ l)
+theorem bridge_jump {keep : Bool} (hl : Even l) (hp : 2 ≤ l)
     {x : Q} (hx : G.Adj x c) :
-    Jump (board l m G c true) (track l m c (l/2) false False)
+    Jump (board l m G c keep) (track l m c (l/2) false False)
       (oddPos l m ((univ.erase x).erase c)) := by
   rw [Nat.even_iff] at hl
   let t : Fin l := ⟨l-1, by omega⟩
@@ -42,8 +42,8 @@ private theorem bridge_jump (hl : Even l) (hp : 2 ≤ l)
       simp [track, oddPos, position, sp, path, core, active, t, Fin.ext_iff,
         show 2*(l/2) ≤ l by omega]; omega
 
-private theorem lift_odd {p q : Finset Q} (hj : Jump G p q) :
-    Jump (board l m G c true) (oddPos l m p) (oddPos l m q) := by
+theorem lift_odd {keep : Bool} {p q : Finset Q} (hj : Jump G p q) :
+    Jump (board l m G c keep) (oddPos l m p) (oddPos l m q) := by
   obtain ⟨x,y,z,hxy,hyz,hx,hy,hz,rfl⟩ := hj
   refine ⟨sp (core x), sp (core y), sp (core z), Edge.spine (.inl (.inside hxy)),
     Edge.spine (.inl (.inside hyz)), ?_, ?_, ?_, ?_⟩

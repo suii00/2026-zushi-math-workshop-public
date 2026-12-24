@@ -194,7 +194,7 @@ theorem after_extended {k : ℕ}
     ((projected_step hjump).2 (project_start x) hs))
 
 omit [Fintype Q] in
-private theorem play_mono (hc : c ∈ A)
+theorem play_mono (hc : c ∈ A)
     (h : ReflTransGen (Jump (board l m G c keep)) p q) :
     ReflTransGen (Jump (extended l m G A keep)) p q := by
   induction h with

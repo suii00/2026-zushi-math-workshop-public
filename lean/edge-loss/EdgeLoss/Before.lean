@@ -97,8 +97,8 @@ private theorem from_d :
     rcases v with ((_ | b) | (i | x)) | ⟨⟨b,i⟩, _ | f⟩ <;>
       simp [track, branches, position, sp, hub, d]
 
-private theorem via_d :
-    Jump (board l m G c true) (track l m c 1 true True) (track l m c 1 false False) := by
+theorem via_d {keep : Bool} :
+    Jump (board l m G c keep) (track l m c 1 true True) (track l m c 1 false False) := by
   refine ⟨sp (hub true), sp d, sp (hub false), Edge.spine (.inl (.trunk true)),
     Edge.spine (.inr (.trunk false)), ?_, ?_, ?_, ?_⟩
   · simp [sp, hub, track, position]
@@ -110,8 +110,8 @@ private theorem via_d :
 
 /-- t_(2j+2) から t_(2j+1) を越えて t_(2j) へ。
 最初は d に着き、最後は c から出る。長さ2なら同じ手で両方が起こる。 -/
-private theorem track_move {j : ℕ} (hj : 2*j < l) (b : Bool) :
-    Jump (board l m G c true)
+theorem track_move {keep : Bool} {j : ℕ} (hj : 2*j < l) (b : Bool) :
+    Jump (board l m G c keep)
       (track l m c j b False) (track l m c (j+1) b (j = 0)) := by
   let mid : Fin l := ⟨2*j,hj⟩
   let src : V l Q := if h : 2*j + 1 < l then path ⟨2*j+1,h⟩ else core c
@@ -146,11 +146,11 @@ theorem track_play {j : ℕ} (hj : 1 ≤ j) (hend : 2*j ≤ l + 1) :
       (branches l m Q m) (track l m c j false False) := by
   induction j, hj using Nat.le_induction with
   | base =>
-    have jump := track_move (G := G) (c := c) (m := m) (j := 0) (l := l) (by omega) true
+    have jump := track_move (keep := true) (G := G) (c := c) (m := m) (j := 0) (l := l) (by omega) true
     rw [eq_self] at jump
     exact ((ReflTransGen.single from_d).tail jump).tail via_d
   | succ j hj ih =>
-    have jump := track_move (G := G) (c := c) (m := m) (j := j) (l := l) (by omega) false
+    have jump := track_move (keep := true) (G := G) (c := c) (m := m) (j := j) (l := l) (by omega) false
     rw [eq_false (by omega : ¬ j = 0)] at jump
     exact (ih (by omega)).tail jump
 
