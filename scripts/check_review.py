@@ -1,4 +1,4 @@
-"""Reproduce the finite checks added in round 21, without network access."""
+"""Reproduce the finite checks from round 21 and follow-up research, without network access."""
 from pathlib import Path
 import subprocess
 import sys
@@ -17,6 +17,7 @@ CHECKS = (
     "research-round-21/solitaire/count_6.py",
     "research-round-21/solitaire/referee.py",
     "research-round-21/solitaire/clearance.py",
+    "lean/edge-loss/check_delivery.py",
     "research-round-21/labeling/check_cuts.py",
     "research-round-21/labeling/check13.py",
     "research-round-21/labeling/verify_gossip.py",

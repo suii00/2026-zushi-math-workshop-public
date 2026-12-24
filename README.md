@@ -8,7 +8,7 @@
 
 ## 読み始めるには
 
-- **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。
+- **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。続編では[大きな損失の珍しさ](lean/edge-loss/Next.md)と[八駒あっても届かない十二頂点の盤](lean/edge-loss/Delivery.md)を扱います。
 - **第21巡**　[六山を半分にしたときの勝敗の逆転](research-round-21/simplicial/README.md)、[重複のない伝言と良い辺ラベルの最大辺数](review/labeling.md)も独立した原稿にまとめました。[品質基準](QUALITY.md)と[今後の研究課題](RESEARCH_PRIORITIES.md)を併せてご覧ください。
 - **以前の証明を読む**　[第17巡の草稿](research-round-17/README.md)に、[Global Fibonacci Nim](output/pdf/fibonacci.pdf)、[素数円](output/pdf/prime-circle.pdf)、[Fool’s Solitaire](output/pdf/solitaire.pdf) の PDF と[二進語の証明ノート](research-round-17/07-abelian/unimodal.md)があります。[Lean で確認した範囲](lean/round17/README.md)も問題ごとに示しています。
 - **過去の進展を調べる**　[第20巡の一覧](research-round-20/README.md)では、問題10を除く15問について2026年12月24日時点の結果と残る問いを対にしています。問題10は[周期性の研究ノート](output/open-math-os/problem10/README.md)と[奇素数への帰着](research-round-11/gpf-tribonacci/parity.md)を参照してください。
@@ -31,13 +31,13 @@ python3.12 -B research-round-20/geometry/bound14.py
 | 09 | 指定した奇素数が各辺の値を割らない円を構成して検算 | `Verified 733 constructed circles.` |
 | 14 | 60頂点での辺数の上界計算と174辺の構成を検算 | `upper 175` と `174 edges verified`（[出力全文](research-round-20/geometry/bound14.log)） |
 
-第21巡の[有限検査15件](scripts/check_review.py)は `python3.12 -B scripts/check_review.py` でまとめて実行できます。最後の表示は `15 finite checks passed` です。有限計算が各定理のどの範囲を支えるかは[研究評価](RESEARCH_REVIEW.md)を参照してください。
+第21巡と続編の[有限検査16件](scripts/check_review.py)は `python3.12 -B scripts/check_review.py` でまとめて実行できます。最後の表示は `16 finite checks passed` です。有限計算が各定理のどの範囲を支えるかは[研究評価](RESEARCH_REVIEW.md)を参照してください。
 
 Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の再現手順](lean/round17/README.md)では Lean 4.36.0 だけを使います。C++ のコンパイル方法は [問題02・04](sprint-p04-p02/REPRODUCE.md)、[問題13](sprint-p13/REPRODUCE.md)、[問題14](sprint-p14/REPRODUCE.md)と[最小次数3以上の場合](sprint-p14-d3/REPRODUCE.md)を参照してください。過去の巡のデータを読む検算もあるため、ディレクトリ構成は保ってください。
 
 [![検証状況](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml)
 
-[GitHub Actions](.github/workflows/verify.yml) では、上の3例、第21巡の有限検査と[枝の重みの Lean 検証](research-round-21/solitaire/Branch.lean)、[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。[辺削除の主定理](lean/edge-loss/README.md)には Mathlib が必要で、別途ローカルで検証します。全資料の再現や新規性の確認は対象外です。
+[GitHub Actions](.github/workflows/verify.yml) では、上の3例、第21巡と続編の有限検査、[枝の重みの Lean 検証](research-round-21/solitaire/Branch.lean)、[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。[辺削除の主定理](lean/edge-loss/README.md)には Mathlib が必要で、別途ローカルで検証します。全資料の再現や新規性の確認は対象外です。
 
 ## 問題一覧
 
