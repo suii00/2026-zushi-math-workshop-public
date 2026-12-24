@@ -3,6 +3,7 @@
 // No types, child orders or recursive procedures for solving a tree.
 #include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <iostream>
 #include <set>
 #include <stdexcept>
@@ -50,7 +51,9 @@ struct Cost {
 struct State { int mask, stage; Cost cost; };
 struct Jump { int take, land; char kind; };
 
-long long verify(const Graph& tree, bool alternative) {
+template<class Predicate>
+int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
+            Predicate fits, vector<int>& missing) {
     const int n = int(tree.size()), full = bit(n)-1, p = n, g = n+1;
     Graph adj = tree;
     adj[0].push_back(p);
@@ -68,23 +71,15 @@ long long verify(const Graph& tree, bool alternative) {
     }
     vector<bool> wanted(full+1);
     int todo = 0;
-    for (int s = leaves; s <= full; ++s) {
-        if ((s & leaves) != leaves) continue;
+    for (int s = 0; s <= full; ++s) {
+        if (target != -1 && s != target) continue;
+        if (keep_leaves && (s & leaves) != leaves) continue;
         bool independent = true;
         for (int x = 0; x < n; ++x) if (s & bit(x))
             for (int y : tree[x]) if (s & bit(y)) independent = false;
         if (independent) { wanted[s] = true; ++todo; }
     }
     const int original = todo;
-    auto fits = [&](Cost a, int z) {
-        if (a.out > n) return false;
-        if (alternative && n == 12)
-            return a.l <= fib[n-6]+z && a.b <= fib[n-7]+1-z;
-        if ((alternative || n <= 7) && (5*a.l > 3*n || a.l+a.b > n)) return false;
-        if (alternative) return true;
-        if (n <= 11 && (a.l > 2*n || 2*(a.l+a.b) > 7*n)) return false;
-        return a.l <= fib[n] && a.b <= fib[n-1];
-    };
     // 0 = full start or accepted prefix. 1 = awaiting the first letter,
     // 2 = just F, 3 = just S. Between requests the two exterior sites
     // can be reset to the occupations needed for the next jump.
@@ -121,11 +116,105 @@ long long verify(const Graph& tree, bool alternative) {
                 c.b+(k=='S'||k=='R'), c.out+(k=='E'||k=='R')});
         }
     }
-    if (todo || !original) throw runtime_error("missing target");
+    if (!original) throw runtime_error("no admissible target");
+    for (int v = 0; v <= full; ++v) if (wanted[v]) missing.push_back(v);
     return original;
 }
 
+int verify(const Graph& tree, bool alternative) {
+    const int n = int(tree.size());
+    auto fits = [&](Cost a, int z) {
+        if (a.out > n) return false;
+        if (alternative && n == 12)
+            return a.l <= fib[n-6]+z && a.b <= fib[n-7]+1-z;
+        if ((alternative || n <= 7) && (5*a.l > 3*n || a.l+a.b > n)) return false;
+        if (alternative) return true;
+        if (n <= 11 && (a.l > 2*n || 2*(a.l+a.b) > 7*n)) return false;
+        return a.l <= fib[n] && a.b <= fib[n-1];
+    };
+    vector<int> missing;
+    int original = explore(tree,alternative,true,-1,fits,missing);
+    if (!missing.empty()) throw runtime_error("missing target");
+    return original;
+}
+
+// A strict test on all twelve-vertex trees, followed by one extra edge.
+// 1.618033 < phi < 1.618034. Upper bounds are rounded outwards.
+using i64 = long long;
+constexpr i64 scale = 1000000, lower = 1618033, upper = 1618034;
+bool cheap(Cost c, int z) {
+    // W <= lambda_z + (23/25) phi^6, phi^6 = 8 phi + 5.
+    return c.out <= 12 && 25*(upper*c.l+scale*c.b) <=
+        25*(z ? lower : scale)+23*(8*lower+5*scale);
+}
+
+string path_code(int n) { return string(n,'(')+string(n,')'); }
+string fork_code(int n) { return string(n-4,'(')+"(())(())"+string(n-4,')'); }
+
+void strict_test(const string& code, const Graph& tree) {
+    vector<int> missing;
+    explore(tree,true,true,-1,cheap,missing);
+    for (int v : missing) {
+        string mask;
+        for (int i=0; i<12; ++i) mask += (v & bit(i)) ? '1' : '0';
+        cout << "exception " << code << " " << mask << endl;
+        bool path = code == path_code(12);
+        if (!(path && (mask == "010101010001" || mask == "001010100101"
+                    || mask == "101010100101")) &&
+            !(code == fork_code(12) && mask == "010101010101"))
+            throw runtime_error("unexpected exception");
+        for (int i=0; i<12; ++i) for (int j=i+1; j<12; ++j) {
+            if (find(tree[i].begin(),tree[i].end(),j) != tree[i].end()) continue;
+            if ((v & bit(i)) && (v & bit(j))) continue;
+            Graph extra = tree;
+            extra[i].push_back(j);
+            extra[j].push_back(i);
+            vector<int> bad;
+            explore(extra,true,false,v,cheap,bad);
+            if (bad.empty()) continue;
+            if (!path || i != 8 || j != 11 || mask == "010101010001")
+                throw runtime_error("unexpected edge");
+            int alt = v ^ (15 << 8);
+            bad.clear();
+            explore(extra,true,false,alt,cheap,bad);
+            if (!bad.empty()) throw runtime_error("replacement failed");
+            cout << "switched pair " << i << " " << j << endl;
+        }
+    }
+}
+
+void small_branches() {
+    // The first two rows are for an arbitrary independent path target.
+    // The next two rows cover a path or fork including all its leaves.
+    const int caps[4][13] = {
+        {0,2,3,4,6,6,9,13,20,31,49,78,125},
+        {0,2,3,4,4,5,5,6,6,9,13,20,31},
+        {0,0,2,3,4,6,6,9,13,20,31,49,78},
+        {0,0,2,3,3,4,4,5,6,6,9,13,20}
+    };
+    for (int n=1; n<=12; ++n) for (int row=0; row<4; ++row) {
+        auto ok = [&](Cost c, int) {
+            return c.out <= n && upper*c.l+scale*c.b <= scale*caps[row][n];
+        };
+        vector<int> bad;
+        explore(decode(path_code(n)),row%2,row>=2,-1,ok,bad);
+        if (row>=2 && n>=5) explore(decode(fork_code(n)),row%2,true,-1,ok,bad);
+        if (!bad.empty()) throw runtime_error("branch bound");
+    }
+    for (int a=1; a<=12; ++a) for (int b=1; b<=12; ++b) if (a+b>=12) {
+        for (int row : {0,2}) {
+            if (row==0 ? abs(a-b)>1 : b<2) continue;
+            int w = min(caps[1][a]+caps[row][b],caps[0][a]+caps[row+1][b]);
+            int cap = 16;
+            for (int i=12; i<a+b; ++i) cap = 8*cap/5;
+            if (w > cap) throw runtime_error("branch sum");
+        }
+    }
+    cout << "branch bounds OK" << endl;
+}
+
 int main() {
+    small_branches();
     for (int i = 2; i <= limit; ++i) fib[i] = fib[i-1] + fib[i-2];
     set<string> codes{"()"};
     for (int n = 1; n <= limit; ++n) {
@@ -135,6 +224,7 @@ int main() {
             auto tree = decode(s);
             count += verify(tree,false);
             if (n >= 8) verify(tree,true);
+            if (n == 12) strict_test(s,tree);
             if (n < limit) for (int i = 0; i < n; ++i)
                 next.insert(encode(tree,0,-1,i));
         }
