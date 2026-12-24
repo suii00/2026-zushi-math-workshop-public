@@ -1,0 +1,516 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,tikz,hyperref}
+\definecolor{ink}{HTML}{143661}
+\definecolor{link}{HTML}{086C69}
+\definecolor{accent}{HTML}{A03F27}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=ink,citecolor=link,
+ pdftitle={When one edge matters in fool's solitaire},pdfauthor={Zushi workshop research notes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ED}{\operatorname{ED}}
+\newcommand{\ph}{\varphi}
+\newcommand{\lbl}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\sect}[1]{\section{\color{ink}#1}}
+\newcommand{\jump}[3]{(#1,#2,#3)}
+\pagestyle{myheadings}
+\markright{\small\textsc{Fool's solitaire}\quad\textcolor{link}{Edge deletion and the golden ratio}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{link} ZUSHI WORKSHOP RESEARCH NOTES \hfill GRAPH GAMES / 13}
+\par\smallskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}When one edge matters in fool's solitaire\par}
+\smallskip
+\noindent{\large A counting theorem and the shape of a typical exception\par}
+\medskip
+\noindent{\small December 2026 \quad$\cdot$\quad AI-generated research draft for independent review}
+\bigskip
+
+\noindent\textbf{Abstract.}
+One deleted edge can cost a linear number of surviving pegs. Yet among
+unlabelled connected graphs on $n$ vertices, the proportion suffering
+even a single loss is $2^{-n\log_\ph n+O(n)}$, where $\ph=(1+\sqrt5)/2$.
+Typically the deletion exposes a path of length $\log_\ph n+O(1)$
+to a dense subgraph. Almost all its internal vertices have degree two.
+The same scale arises twice, from the cost of setting a distant peg
+and from the decay of an invariant that limits the help a dense graph can give.
+
+\sect{The question and the answer}
+All boards are finite simple connected graphs unless specified otherwise.
+Begin with one hole of our choice and a peg everywhere else. A jump
+$\jump{x}{y}{z}$ changes $110$ to $001$ along edges $xy,yz$ on distinct
+vertices. The edge $xz$ is allowed. Continue until no jump is legal.
+Write $F(G)$ for the largest final number of pegs and $\alpha(G)$ for
+the independence number. For $n\ge2$, the survivors are independent.
+Indeed any component of adjacent pegs of size at least two has a boundary
+vertex next to a hole, allowing a jump.
+
+Beeler and Rodriguez \cite[\S5, p.~479]{br} asked how large a loss can
+occur, whether such losses persist, and what fraction of graphs exhibit
+one. Let $i(n)$ count all isomorphism classes of graphs on $n$ vertices.
+Let $\ED_k(n)$ count connected classes with an edge $e$ for which
+$G-e$ is connected and $F(G)-F(G-e)\ge k$. Each graph counts once.
+Thus $\ED_1$ is their $\ED$ under the connected-board convention.
+
+\begin{theorem}\label{main}
+For every fixed positive integer $k$,
+\[
+ \boxed{\displaystyle \log_2\frac{\ED_k(n)}{i(n)}
+              =-n\log_\ph n+O_k(n).}
+\]
+The same estimate holds with a connected denominator. The maximum
+loss on $n$ vertices is $\Theta(n)$.
+\end{theorem}
+
+\begin{theorem}\label{shape}
+Put $L=\log_\ph n$. Apart from a fraction $2^{-\Omega_k(n)}$ of the
+classes counted by $\ED_k(n)$, the following holds for \emph{every}
+edge whose deletion leaves a connected board and causes any loss.
+Let $C=\{v:\deg_G(v)>\lfloor n/100\rfloor\}$. In $G-e$ a shortest path
+from a vertex farthest from $C$ to $C$ has length $L+O_k(1)$.
+Only $O_k(1)$ vertices outside $C$ are off this path. All but $O_k(1)$
+internal vertices have degree two even in $G$.
+\end{theorem}
+
+\noindent The workshop question $F(G)\ge\alpha(G)/2$ for all connected
+boards remains open here. Section~\ref{conventions} explains why the
+choice of connected inputs matters.
+
+\newpage
+\sect{Controlling a dense part of the board}
+Reversing time and exchanging pegs with holes preserves the jump rule
+\cite[Corollary 1.2]{br}. An independent set $I$ can therefore be the
+final set of pegs if we can reduce the pegs on its complement to one.
+This is where a dense subgraph will serve two purposes. It supplies
+local changes, then provides a way to finish the game.
+
+Let $n$ be sufficiently large, $D=\lfloor n/100\rfloor$,
+$b=\lfloor D/100\rfloor$, and $C$ as in Theorem~\ref{shape}. Put
+$t=n-|C|$. For now assume
+\begin{equation}\label{regular}
+ \alpha(G)\le b,\qquad
+ e_G(U,V)\ge2\quad (U,V\text{ disjoint of size }b),\qquad t\le 2L.
+\end{equation}
+Here $e_G$ counts edges between sets. Let $H$ be $G$ itself or $G-e$,
+and assume $H$ connected. Thus $\alpha(H)\le b+1$ and every such pair
+of sets has an edge in $H$. Each vertex of $C$ has at least
+$D-t-1>90b$ neighbours within $C$ in $H$. Depth $d(v)$ means distance
+to $C$ in $H$.
+
+\begin{lemma}\label{clear}
+If
+\begin{equation}\label{budget}
+ 6+5\sum_{v\notin C}\ph^{d(v)}\le b,
+\end{equation}
+then every maximal independent set of $H$ can be attained.
+In particular $F(H)=\alpha(H)$.
+\end{lemma}
+\begin{proof}
+Start the reverse game with holes at a maximal independent set $I$.
+We budget at most $b$ jumps before the final game inside $C$.
+At any step within budget there are at most $2b+1$ holes in total,
+since each jump creates one extra hole. Hence even after avoiding a
+few specified vertices any core vertex has more than $80b$ occupied
+neighbours in the core.
+
+\lbl{Preparing holes.}
+Given a core hole $h$, two occupied core neighbours must be adjacent
+by the independence bound. Jump one over the other to $h$ to gain a
+core hole in total. If no core hole exists, maximality of $I$ gives
+a hole at depth one. Jump into it over an adjacent core vertex from
+one of that vertex's core neighbours. This creates two core holes.
+In at most six jumps we have at least six core holes.
+
+\lbl{Setting a core vertex.}
+We can prescribe the occupancy of $a\in C$ using at most two core
+jumps, while leaving one other marked core vertex untouched. If the
+value is correct we do nothing. To fill a hole, use the preceding
+adjacent pair, avoiding the mark. To empty $a$, choose an unmarked
+core hole $h$. Choose disjoint sets $U,V$ of occupied core neighbours
+of $a,h$ respectively, avoiding $a$ and the mark, with
+$|U|=2b+2$, $|V|=b$. At most $b+1$ vertices are isolated in $H[U]$
+since they are independent. Thus there is an edge $uv$ to $V$ from
+a nonisolated $u\in U$. Choose $w\in U$ adjacent to $u$ and play
+\[
+                 (u,v,h),\qquad (a,w,u).
+\]
+These operations never reduce the number of core holes.
+
+\newpage
+\lbl{Setting an exterior vertex.}
+Give each such $x$ a parent $p$ one level nearer the core. If $p$
+is exterior take its parent as $g$. Otherwise take any core neighbour
+$g$ of $p$. To set a wrong bit at $x$ to $\epsilon$, first set $p$ to
+one recursively and then set $g$ to $\epsilon$. The latter operation
+touches only levels strictly shallower than $p$ if $p$ is exterior.
+If $p$ lies in the core, mark it during the second operation. Now play
+\[
+ \begin{array}{c|c|c}
+ \epsilon & \text{occupancies at } (x,p,g)&\text{jump}\\\hline
+ 0 & 110 &(x,p,g)\\
+ 1 & 011 &(g,p,x)
+ \end{array}
+\]
+Only a depth-two clearance can cost a core hole on this last jump.
+If needed, replenish to six with a single core jump. This cannot
+disturb any exterior value. A call for an exterior vertex touches
+no other vertex at its depth or deeper.
+
+Clear the exterior in decreasing depth. The worst number of jumps per
+call is bounded by
+\[
+ M_0=2,\qquad M_1=5,\qquad M_j=M_{j-1}+M_{j-2}+2\quad(j\ge2).
+\]
+The first level needs two core calls and a jump. Induction gives
+$M_j+2\le5\ph^j$ since $\ph^2=\ph+1$. Thus (\ref{budget}) pays for
+the entire procedure. More formally, the recursion tree bounds
+the length even of a prefix ending in a first unavailable move,
+counting that move. Before it the hole bound still holds, so the
+choices above are available.
+
+\lbl{Finishing inside the core.}
+Ignore the empty exterior and all but one core hole. If the remaining
+order is odd, jump into that hole using two adjacent occupied neighbours
+and ignore the newly empty source. This leaves one hole and even
+order. We have excluded at most $2b+2$ core vertices. The induced
+board $Y$ has minimum degree greater than $80b$ and independence
+number at most $b+1$. Deleting at most $b$ vertices leaves it connected,
+since each component would have at least $b$ vertices and two such
+components must have an edge between them.
+
+For completeness, apply the following argument of Chv\'atal and
+Erd\H{o}s \cite[Theorem 1]{ce}. A longest cycle has length at least
+$\delta(Y)+1$ by considering the last neighbour of the first vertex
+on a longest path. A component outside the cycle would have at least
+$b+1$ attachments on it by connectivity. Their successors in cyclic
+order have no neighbour in that component, since otherwise one could
+insert a path through it. No two successors are adjacent either.
+Indeed, delete the two edges to those successors, join the attachments
+through the component, and join the successors directly to make a
+longer cycle. Thus the successors and one outside vertex contradict
+$\alpha(Y)\le b+1$.
+
+Number the spanning cycle $0,\ldots,2m-1$ from the hole. Play
+$(2i,2i-1,2i-2)$ for $1\le i\le m-1$, then $(2m-1,0,1)$, then
+$(2i-1,2i,2i+1)$ for $1\le i\le m-2$, in increasing order.
+Only one peg remains, proving the lemma by reversal.
+\end{proof}
+
+\newpage
+\sect{Counting the boards that can resist clearance}
+Write $s=|\{v:d(v)\ge2\}|$. The sorted depths of these vertices
+satisfy $d_i\le i+1$ for $1\le i\le s$, since each intermediate
+level occurs. Thus the left side of (\ref{budget}) is at most
+$6+5t+5\ph^{s+3}$. If $e$ causes a loss, $F(H)<F(G)\le\alpha(G)
+\le\alpha(H)$, so Lemma~\ref{clear} gives, under (\ref{regular}),
+\begin{equation}\label{deep}
+ \sum_{v\notin C}\ph^{d(v)}=\Omega(n),\qquad s\ge L-O(1).
+\end{equation}
+Every edge from these $s$ vertices to $C$ in $G$ must be the one
+deleted edge. This near absence of edges will pay for the exponent.
+
+\lbl{Unlabelled counting.}
+We record the estimate
+\begin{equation}\label{burn}
+ i(m)=(1+o(1))\,2^{\binom m2}/m!.
+\end{equation}
+Indeed, a permutation moving $r$ vertices fixes at most
+$\binom{m-r}2+r/2$ unordered pairs. Every other pair lies in an
+orbit of size at least two, so the number of pair orbits falls short
+of $\binom m2$ by at least $r(m-2)/4$. An invariant edge set is a
+union of orbits. In the orbit-counting average, the ratio of the
+nonidentity terms to the identity term is bounded by
+$\sum_{r=2}^m m^r2^{-r(m-2)/4}=o(1)$. With the same leading term,
+almost all classes are connected. The labelled proportion having
+a separating cut is at most
+$\sum_{j=1}^{\lfloor m/2\rfloor}\binom mj2^{-j(m-j)}=o(1)$,
+and the nonidentity terms are still negligible.
+
+\lbl{Exceptions to (\ref{regular}).}
+The first two conditions fail on a fraction $2^{-\Omega(n^2)}$.
+In the labelled model a specified independent $(b+1)$-set costs
+$\binom{b+1}2$ independent bits, and a specified pair of sets has
+at most one cross edge with probability $(1+b^2)2^{-b^2}$.
+The choices of sets and even a factor $n!$ are harmless.
+The number of possible neighbourhoods of size at most $D$ is at most
+\[
+ B=\sum_{j=0}^D\binom nj\le 2^{n/4}.
+\]
+For instance use $(D+1)(\mathrm e n/D)^D$ for large $n$.
+If $t>2L$, give names to $\ell=\lfloor 2L\rfloor$ low-degree vertices.
+Choose one fixed labelled representative of each isomorphism class
+on the other vertices. Recording all $\ell$ neighbourhoods gives
+at most $i(n-\ell) B^\ell$ classes. By (\ref{burn}) their fraction
+is at most $2^{-(3/2)nL+O(n)}$.
+
+\lbl{The main count.}
+For fixed $s,t$ in a graph satisfying (\ref{regular}), choose the core from
+$i(n-t)$ representatives. Give the exterior vertices names, with
+the deep ones first. Record the graph on the exterior, at most one
+edge from the deep vertices to the core, and $t-s$ shallow
+neighbourhoods in the core. Dividing this bound by $i(n)$ gives
+\begin{equation}\label{count}
+ \frac{i(n-t)\,2^{\binom t2}(1+n^2)B^{t-s}}{i(n)}
+ \le 2^{-n[s+3(t-s)/4]+O(\log^2 n)} .
+\end{equation}
+Every graph with a witness has such a description. We need no
+canonical choice of witness. Summing and using (\ref{deep}) proves
+the upper bound in Theorem~\ref{main}.
+
+\newpage
+\sect{A local loss protected by a long path}
+Choose a fixed $m\ge6$ with $2m\ge3k+8$. Take a triangle on $a,b,d$.
+Attach $m$ new roots to each of $a,b$ and two leaves to each root.
+Call these $6m+3$ vertices the gadget and write $P=4m$ for the
+number of leaves. Let $R$ be the smallest even integer at least $L+4$.
+Join $d$ to $c$ in a disjoint board $Q$ by a path
+$t_0=d,t_1,\ldots,t_R=c$, using $R-1$ new vertices. Thus
+$N=|Q|=n-6m-R-2$. Assume $F(Q)=\alpha(Q)$ and choose $c$ as a
+starting hole attaining that value.
+
+\begin{center}
+\begin{tikzpicture}[x=0.93cm,y=0.82cm,thick,ink,
+ dot/.style={circle,fill=ink,inner sep=1.85pt},every label/.style={font=\small}]
+ \fill[link!8] (11,0) ellipse (1.45 and 1.5);
+ \draw[link] (11,0) ellipse (1.45 and 1.5);
+ \node[link] at (11.15,0) {$Q$};
+ \node[dot,label=above:$a$] (a) at (3,1) {};
+ \node[dot,label=below:$b$] (b) at (3,-1) {};
+ \node[dot,label=above:$d$] (d) at (4.35,0) {};
+ \draw (a)--(d)--(b);
+ \draw[accent,very thick,dashed] (a)--(b) node[midway,left] {\small $e$};
+ \foreach \s/\hub in {1/a,-1/b}{
+   \foreach \j in {0.65,1.7}{
+     \draw (\hub) -- (1.35,\s*\j) node[dot] {};
+     \foreach \f in {-0.32,0.32}{
+       \draw (1.35,\s*\j) -- (0.45,\s*\j+\f) node[dot] {};
+     }}
+   \node at (2.0,\s*1.14) {\scriptsize $\cdots$};}
+ \draw (d)--(5.35,0) node[dot,label=above:$t_1$] {}
+ --(6.35,0) node[dot,label=above:$t_2$] {} --(6.85,0);
+ \node at (7.4,0) {$\cdots$};
+ \draw (7.95,0)--(8.55,0) node[dot,label=above:$t_{R-1}$] {}
+ --(9.55,0) node[dot,label=above:$c$] {};
+ \node[link] at (7,-.9) {\small $R$ edges};
+\end{tikzpicture}
+
+{\small Two of the $m$ branches on each side are shown.
+The dashed edge is deleted.}
+\end{center}
+
+\lbl{With the edge.}
+Begin with $b$ empty. For each pair of roots $a_i,b_i$ play
+$(a_i,a,b)$ and $(b_i,b,a)$. This restores the hub positions.
+Next play
+\[
+ (d,a,b),\quad(t_2,t_1,d),\quad(b,d,a),\quad
+ (t_{2i},t_{2i-1},t_{2i-2})\quad (i=2,\ldots,R/2).
+\]
+The leaves, $a$ and the even internal path vertices remain occupied
+outside $Q$. In $Q$ only $c$ is empty. Complete the game in $Q$.
+Since $t_{R-1}$ is empty, the full final set is independent and
+\begin{equation}\label{before}
+ F(G)\ge P+R/2+\alpha(Q).
+\end{equation}
+
+\lbl{Without the edge.}
+On $H=G-ab$, let $A,B,Z$ be the occupancy bits of $a,b,d$. For a
+branch let $p$ indicate an occupied root and $j$ count the empty
+leaves. With $X_v$ denoting occupancy, put
+\begin{align*}
+ w(p,0)&=1-p,& w(p,j)&=-j-1+p\quad(j>0),\\
+ W_0&=2+2(A+B)+Z+\sum_{\rm branches}w(p,j),\\
+ W&= W_0+\sum_{i=1}^{R-1}\ph^{1-i}X_{t_i}
+                  +\ph^{1-R}\sum_{v\in Q} X_v .
+\end{align*}
+The sign of the change when a root empties depends on the leaves.
+This dependence lets us bound the number of survivors near the
+deleted edge even when the remote board is very large.
+
+\newpage
+\lbl{Checking monotonicity.}
+For a jump within the gadget, let $h$ denote either hub, $u,u'$
+distinct roots there, and $f,f'$ leaves of $u$. The following
+changes follow by substitution. For example, emptying $u$ changes
+its branch weight by $+1$ for $j=0$ and by $-1$ otherwise.
+Filling $u'$ has the opposite alternatives, while emptying $h$
+always costs two.
+\begin{center}
+\begin{tabular}{lc@{\qquad\qquad}lc}
+\toprule
+Jump & $\Delta W$ & Jump & $\Delta W$ \\
+\midrule
+$(f,u,f')$ & $-1$ & $(u,h,d)$ & $0,-2$\\
+$(f,u,h)$ & $0$ & $(d,h,u)$ & $-2,-4$\\
+$(h,u,f)$ & $0,-2$ & $(a,d,b)$ or $(b,d,a)$ & $-1$\\
+$(u,h,u')$ & $0,-2,-4$ & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For all remaining jumps, each of the three individual weights is
+at most the sum of the other two. Through $d$ the crossing triple
+has weights $2,1,1$. The first path triple has $1,1,\ph^{-1}$,
+later triples use $\ph^2=\ph+1$, and at $c$ we have a multiple of
+$(\ph,1,1)$. Inside $Q$ all weights agree. Hence $W$ never increases.
+
+With one hole, $W_0\le8$, even if the hole is outside the gadget.
+The path sum is bounded by $\ph^2$, and $n\ph^{1-R}\le\ph^{-3}$.
+Consequently
+\[
+                   W\le 8+\ph^2+\ph^{-3}<11.
+\]
+If the terminal gadget holds $q$ pegs, independence gives
+\[
+                   W\ge W_0\ge 2m+3(q-P).
+\]
+Indeed each branch contributes at least $1+3(p-j)$, since $p=1$
+forces $j=2$. The trunk contributes at least $3(A+B+Z)$, since
+$Z=1$ forces $A=B=0$. If $q\ge P-k+1$, this yields
+$W\ge2m-3k+3\ge11$, impossible. At most $R/2$ pegs occupy the
+internal path and at most $\alpha(Q)$ occupy $Q$. With
+(\ref{before}) this proves a loss of at least $k$.
+
+\lbl{Counting the construction.}
+Almost every labelled $Q$ satisfies (\ref{regular}) at order $N$ with
+$t=0$, by the same set estimates and a union bound using $B$ on
+individual neighbourhoods. Such a board is connected by its minimum
+degree and the cross-edge condition, and Lemma~\ref{clear} applies.
+Choose one suitable $c$ per labelled $Q$ and use fixed labels for
+every other vertex. Restriction recovers $Q$. Division by $n!$ and
+then by $i(n)$ yields
+\begin{equation}\label{lower}
+ \frac{\ED_k(n)}{i(n)}
+ \ge (1-o(1))\,2^{\binom N2-\binom n2}
+ = 2^{-nL+O_k(n)}.
+\end{equation}
+For the worst case take the gadget alone, $m=\lfloor(n-3)/6\rfloor$,
+and put any leftover vertices on one root as extra leaves. Before
+deletion, use the root pairs and $(d,a,b)$, leaving all leaves and $b$.
+After deletion the same table and terminal bound hold with $j\ge0$
+and $P$ the new leaf count, so $q\le P+(8-2m)/3$.
+The trivial upper bound $n$ completes Theorem~\ref{main}.
+
+\newpage
+\sect{The typical shape of a loss}
+\begin{proof}[Proof of Theorem~\ref{shape}]
+Compare (\ref{count}) with (\ref{lower}). For a sufficiently large
+constant $A_k$, the classes admitting even one loss with
+\[
+                  s+\tfrac34(t-s)>L+A_k
+\]
+are an exponentially small fraction of $\ED_k(n)$, as are the
+exceptions to (\ref{regular}). This uses the count for \emph{any}
+loss in the numerator, even if a different edge witnesses loss $k$.
+By (\ref{deep}), the remaining classes have
+$s=L+O_k(1)$ and $t-s=O_k(1)$ for every loss.
+
+Let $r$ be the largest depth in $H$. Each level from $2$ to $r$
+occurs. Giving every duplicate the largest depth yields
+\[
+ \sum_{v\notin C}\ph^{d(v)}
+ \le (t-s)\ph+
+       \bigl(s-r+1+\ph^2\bigr)\ph^r.
+\]
+By (\ref{deep}), $\ph^{L-r}=O_k(s-r+1)$. Since $r\le s+1$ and
+$s=L+O_k(1)$, exponential growth forces $L-r=O_k(1)$.
+A shortest path descending to the core therefore omits only
+$t-r=O_k(1)$ exterior vertices.
+
+The path is induced. Any exterior vertex off it can meet at most
+three consecutive levels. Only level one meets the core. This leaves
+at most $O_k(1)$ internal vertices with additional neighbours in
+$H$, and restoring the missing edge affects at most two more.
+\end{proof}
+
+\sect{What changes on disconnected boards?}\label{conventions}
+Suppose we extend the game by allowing only one initial hole in
+the entire graph, stopping when no jump exists. All components
+without that hole stay full. If $G$ starts connected and $e$ is a
+bridge, we can keep the larger component full, so $F(G-e)\ge n/2$.
+A loss would require $\alpha(G)>n/2$. These boards are already
+among the negligible exceptions. Thus allowing bridge deletions
+does not change Theorem~\ref{main}.
+
+If we also allow disconnected \emph{inputs}, let $E^*(n)$ count all
+classes with a loss of at least one. In this convention
+\[
+ E^*(n)\sim i(n-4),\qquad
+ \frac{E^*(n)}{i(n)}\sim n(n-1)(n-2)(n-3)\,2^{-4n+10}.
+\]
+Indeed $F(G)=n-\min_j(|G_j|-F(G_j))$ for the connected components
+$G_j$. A loss requires a loss in the affected component. The smallest
+possible component is the diamond $K_4$ minus an edge. Deleting the
+edge joining its degree-three vertices gives $C_4$, a loss from
+two to one. To see minimality, orders at most three give no loss
+by inspection. On four vertices bridges leave at least three pegs
+attainable. Among the connected four-vertex boards with cycles,
+$K_4$ has value one, $C_4$ value one and the diamond and the triangle
+with a pendant vertex value two. Deleting a cycle edge of the last
+board leaves a path or a star, both attaining at least two.
+
+\newpage
+A diamond component contributes at most $i(n-4)$ classes. Conversely
+adjoin it to a connected graph on $n-4$ vertices of deficiency
+$|G_j|-F(G_j)>2$. Almost every class there qualifies, by (\ref{burn})
+and the independence bound. Deleting the indicated edge causes a loss.
+For component orders $5\le j\le n/2$ the fraction is at most
+\[
+ \sum_{5\le j\le n/2}\frac{i(j)i(n-j)}{i(n)}
+ \ \ll\sum_{5\le j\le n/2}\binom nj 2^{-j(n-j)}
+ \ \le 2^{-5n+O(\log n)} .
+\]
+Treat $j=5,\ldots,10$ separately and use $\binom nj\le 2^n$ thereafter.
+For $j>n/2$ the connected estimate, including the bridge observation,
+contributes a further factor $2^{-\Omega(n\log n)}$ to the
+corresponding component count. This proves the claim.
+
+\sect{Context and checks}
+Existence at every order $n\ge4$ already follows from
+\cite[Theorem 3.3]{br} and \cite[Theorem 2.2]{lw}. Add one edge to
+the smaller part of $K_{j,n-j}$ for $2\le j\le\lfloor n/2\rfloor$.
+The values before and after deletion are $n-j$ and $n-j-1$.
+Distinct $j$ give distinct edge counts. Earlier project notes
+\cite{prior} established unbounded loss and a zero limiting proportion.
+Here the two arguments are combined through a common distance scale.
+Classical decreasing weights \cite[Lemma 2.1]{weight} limit transport
+towards a target. The converse estimate on the cost of clearing the
+exterior gives the same exponential base. A sharper question is whether
+the bounded term in $n^{-1}\log_2(\ED_1(n)/i(n))+L$ converges or
+oscillates with the fractional part of $L$.
+
+\lbl{Verification and disclosure.}
+The proofs are mathematical arguments, independent of the programs.
+The companion files \texttt{referee.py}, \texttt{clearance.py} and
+\texttt{count\_6.py} exercise the construction, the local moves and
+the small counts $\ED_1(4),\ED_1(5),\ED_1(6)=1,3,11$, respectively.
+Run each with Python 3.12 and assertions enabled. The file
+\texttt{Branch.lean} checks local integer inequalities in Section~4
+in Lean 4.36.0. AI systems developed
+and checked the arguments and drafted the text. No human peer review,
+formal verification of the asymptotic results or priority claim is implied.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{br} R. A. Beeler and T. K. Rodriguez.
+\href{https://doi.org/10.2140/involve.2012.5.473}{Fool's solitaire on graphs}.
+\emph{Involve} 5 (2012), 473--480.
+\bibitem{ce} V. Chv\'atal and P. Erd\H{o}s.
+\href{https://www.renyi.hu/~p_erdos/1972-02.pdf}{A note on Hamiltonian circuits}.
+\emph{Discrete Math.} 2 (1972), 111--113.
+\bibitem{weight} G. Helleloid, M. Khalid, D. P. Moulton and P. M. Wood.
+\href{https://arxiv.org/abs/0804.1095}{Graph pegging numbers}.
+\emph{Discrete Math.} 309 (2009), 1971--1985.
+\bibitem{lw} S. Loeb and J. Wise.
+\href{https://arxiv.org/abs/1402.7105}{Fool's solitaire on joins and Cartesian products of graphs}.
+arXiv:1402.7105 (2014).
+\bibitem{prior} Zushi workshop research notes.
+\href{https://github.com/suii00/2026-zushi-math-workshop-public/tree/05f4401/research-round-13}{Round 13, edge-deletion-exact.md and density.md}
+(2026). AI-generated working notes in Japanese.
+\end{thebibliography}
+\endgroup
+\end{document}
