@@ -136,4 +136,4 @@ clang++ -std=c++17 -O3 -Wall -Wextra -Werror replay_trees.cpp -o /tmp/replay_tre
 /tmp/replay_trees
 ~~~
 
-冒頭に `branch bounds OK`、12 点の 4 例と 2 回の交換を表示し、末尾は `12 trees 4766 targets 34821`。12 点までの有限証明と手証明を組み合わせた AI による研究である。先行研究は[前稿の照合範囲](Oscillation.md)に留まる。全体の Lean 形式化と人による査読は未了。元の盤で通用する全ての近道の分類と、二駒以上の場合の端部の特定は残る。
+冒頭に `branch bounds OK`、12 点の 4 例と 2 回の交換を表示し、末尾は `12 trees 4766 targets 34821`。12 点までの有限証明と手証明を組み合わせた AI による研究である。先行研究は[前稿の照合範囲](Oscillation.md)に留まる。全体の Lean 形式化と人による査読は未了。[続編](Multiplicity.md)では、ほぼ全ての盤で有効な近道を一本に絞り、その位置の分布を求めた。全ての近道の分類と、二駒以上の場合の端部の特定は残る。
