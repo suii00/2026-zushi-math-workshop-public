@@ -20,7 +20,7 @@ open scoped goldenRatio Topology
 
 theorem uniform_bounds_at :
     ∀ᶠ n : ℕ in atTop, ∀ w k : ℕ, 0 < w → (w:ℝ) ≤ L n / 2 →
-      0 < k → k ≤ w → 2*(w-1) < 3*k + 2*(buffer w/2) →
+      0 < k → k ≤ w → (2*(w-1) < 3*k + 2*(buffer w/2) ∨ 3*(w-1) < 5*k + 3*((buffer w-1)/2)) →
       0 < ED k n ∧
       -(9*(k:ℝ)+13) - (1 + 10*D n^2)/n ≤ remainder k n ∧
       remainder k n ≤ ceilingOffset w n + 48*D n^2/n := by
@@ -122,6 +122,46 @@ theorem smooth_bound {k : ℕ} (hk : 0 < k) :
   push_cast at h
   linarith
 
+/-- Count the complement of the independent set from the penultimate
+layer onwards. Credit every other layer in the remaining strip. -/
+theorem reserve_upper :
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 6 →
+      remainder k n ≤ logb φ 51000 + 45/4 + 3/2 * L k - 5/3 * k + 48*D n^2/n := by
+  filter_upwards [uniform_bounds_at] with n h
+  intro k hk hl
+  let w := (5*k+2)/3 + (buffer k-1)/2
+  have hkw : k ≤ w := by unfold w; omega
+  have hw : 0 < w := lt_of_lt_of_le hk hkw
+  have hlog : L k ≤ L w := logb_le_logb_of_le one_lt_goldenRatio
+    (Nat.cast_pos.mpr hk) (Nat.cast_le.mpr hkw)
+  have hb : buffer k ≤ buffer w := Nat.ceil_mono hlog
+  have sc : 3*(w-1) < 5*k + 3*((buffer w-1)/2) := by unfold w at hb ⊢; omega
+  have bnd : buffer k ≤ 2*k := by
+    apply Nat.ceil_le.mpr
+    apply (logb_le_iff_le_rpow one_lt_goldenRatio (Nat.cast_pos.mpr hk)).mpr
+    rw [rpow_natCast,pow_mul]
+    have hp : (2:ℝ) ≤ φ^2 := by linarith [goldenRatio_sq,one_lt_goldenRatio]
+    exact le_trans (by exact_mod_cast (Nat.lt_two_pow_self (n := k)).le : (k:ℝ) ≤ 2^k)
+      (pow_le_pow_left₀ (by norm_num) hp _)
+  have h₁ : (w:ℝ) ≤ 3*k := by exact_mod_cast (show w ≤ 3*k by unfold w; omega)
+  have h₂ : (10:ℝ)*k + 3*buffer k ≤ 6*w+6 := by
+    exact_mod_cast (show 10*k + 3*buffer k ≤ 6*w+6 by unfold w; omega)
+  have h₃ : L k ≤ (buffer k:ℝ) := Nat.le_ceil _
+  have h₄ : L w ≤ L k + 3 := by
+    have hφ : (3:ℝ) ≤ φ^3 := by
+      rw [pow_succ,goldenRatio_sq]
+      nlinarith [goldenRatio_sq,one_lt_goldenRatio]
+    have hp : (w:ℝ) ≤ k*φ^3 := h₁.trans (by
+      rw [mul_comm (3:ℝ)]
+      exact mul_le_mul_of_nonneg_left hφ (by positivity))
+    have h' := logb_le_logb_of_le one_lt_goldenRatio (Nat.cast_pos.mpr hw) hp
+    rw [logb_mul (by positivity) (by positivity),logb_pow,logb_self_eq_one one_lt_goldenRatio] at h'
+    simpa [L] using h'
+  have wl : (w:ℝ) ≤ L n / 2 := by linarith
+  refine (h w k hw wl hk hkw (.inr sc)).2.2.trans ?_
+  linarith only [(ceiling_bounds hw wl).2,smooth_bound hw,h₂,h₃,h₄]
+
+#print axioms reserve_upper
 #print axioms uniform_bounds_at
 #print axioms uniform_bounds
 #print axioms upper_limits

@@ -14,7 +14,7 @@ public import EdgeLoss.Main
 
 Given that some edge causes a loss, the base-two logarithm of the
 reciprocal probability of a loss of at least k is Θ(kn), uniformly
-for all attainable thresholds k ≥ 39. Neither constant is optimized.
+for all attainable thresholds k ≥ 35. Neither constant is optimized.
 -/
 
 namespace EdgeLoss
@@ -62,11 +62,20 @@ private theorem high_tail :
 
 /-- No assumption of attainability is needed for the upper estimate. -/
 theorem tail_upper_all :
-    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 39 ≤ k →
+    ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 35 ≤ k →
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
   filter_upwards [mid_tail,high_tail] with n h₁ h₂
   intro k hk
   exact (le_total (k:ℝ) (10^14 * L n)).elim (h₁ k hk) (h₂ k)
+
+/-- From 35 to the extreme value. The explicit exponent also
+retains the coefficient 9 for growing loss. -/
+theorem reserve_tail :
+    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧ ∀ k : ℕ, 35 ≤ k → k ≤ maxLoss n →
+      (2:ℝ)^(-(9*(k:ℝ)+39)*n) ≤ (ED k n : ℝ) / ED 1 n ∧
+      (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
+  filter_upwards [conditional_reserve,tail_lower_all_explicit,tail_upper_all] with n h h₁ h₂
+  exact ⟨h.1,fun k hk ha => ⟨h₁ k (by omega) ha,h₂ k hk⟩⟩
 
 /-- All nonempty tails from 39 to the extreme value. The quantifier
 on n is outside the one on k. -/
@@ -74,8 +83,8 @@ theorem full_tail :
     ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧ ∀ k : ℕ, 39 ≤ k → k ≤ maxLoss n →
       (2:ℝ)^(-10*(k:ℝ)*n) ≤ (ED k n : ℝ) / ED 1 n ∧
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ (-(k:ℝ)*n/10^18) := by
-  filter_upwards [conditional_paired,tail_lower_all,tail_upper_all] with n h h₁ h₂
-  exact ⟨h.1,fun k hk ha => ⟨h₁ k hk ha,h₂ k hk⟩⟩
+  filter_upwards [conditional_reserve,tail_lower_all,tail_upper_all] with n h h₁ h₂
+  exact ⟨h.1,fun k hk ha => ⟨h₁ k hk ha,h₂ k (by omega)⟩⟩
 
 /-- Losing at least a tenth of the board, rounded down, is possible
 at every sufficiently large order. The exponent is quadratic. -/
@@ -97,5 +106,6 @@ theorem tenth_tail :
 #print axioms tenth_tail
 #print axioms many_low
 #print axioms tail_upper_all
+#print axioms reserve_tail
 #print axioms full_tail
 end EdgeLoss

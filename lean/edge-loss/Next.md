@@ -84,19 +84,19 @@ $$
 
 ## 最大損失と、損失のある盤での典型的な上限
 
-**一辺の削除で頂点数の約 1/9 もの駒を失う例を作れる。一方、損失のある盤の中で 39 駒以上の損失が起きうるものの割合は指数的に 0 へ行く。**
+**一辺の削除で頂点数の約 1/9 もの駒を失う例を作れる。一方、損失のある盤の中で 35 駒以上の損失が起きうるものの割合は指数的に 0 へ行く。**
 
 $M_n$ を n 頂点で可能な最大損失とする。全て十分大きな n で
 
 $$
 M_n\ge\left\lfloor\frac{n-2L}{9}\right\rfloor,\qquad
-\frac{\mathrm{ED}_{39}(n)}{\mathrm{ED}_1(n)}\le 2^{-n/2},\qquad
-\frac{\mathrm{ED}_{40}(n)}{\mathrm{ED}_1(n)}\le 2^{-3n/2}.
+\frac{\mathrm{ED}_{35}(n)}{\mathrm{ED}_1(n)}\le 2^{-n/2},\qquad
+\frac{\mathrm{ED}_{36}(n)}{\mathrm{ED}_1(n)}\le 2^{-3n/2}.
 $$
 
 最初の式は [UniformLower.lean](EdgeLoss/UniformLower.lean) の `maxLoss_floor`。実際、先ほどの下界は $9k+2L\le n$ を満たす全ての正整数 k で同時に成立し、分子は正である（`uniform_phase`）。二つの偶奇だけに場合分けしてから盤の大きさを選べる。従って $\liminf M_n/n\ge1/9$。以前の Lean 証明の $M_n\ge\lfloor n/100\rfloor$ を強める。
 
-後の二式は [LossTail.lean](EdgeLoss/LossTail.lean) の `conditional_paired`。一駒でも損失が起きうる同型類から一様に一つ選ぶ。そのうち少なくとも $1-2^{-n/2}$ の割合では、**連結性を保つどの辺を消しても**損失は 38 以下になる。削除する辺を無作為に選ぶ必要はない。38 は証明できた上限で、最適値や典型値の予想ではない。十分大きい n の開始点も評価していない。
+後の二式は [LossTail.lean](EdgeLoss/LossTail.lean) の `conditional_reserve`。一駒でも損失が起きうる同型類から一様に一つ選ぶ。そのうち少なくとも $1-2^{-n/2}$ の割合では、**連結性を保つどの辺を消しても**損失は 34 以下になる。削除する辺を無作為に選ぶ必要はない。34 は証明できた上限で、最適値や典型値の予想ではない。十分大きい n の開始点も評価していない。
 
 ## 指定した辺の損失はどこまで大きくなるか
 
@@ -177,7 +177,7 @@ $$
 \le (1/4-j)n+1+58(\log_2 n)^2.
 $$
 
-$k=63,64$ では $8\le g\le9$、$(q-g)_++\varphi^2\le58$、$51000\cdot58\le\varphi^{31}$ から $A_k\le42-k$。順に $j=1,2$ を代入し、誤差を $n/4$ で吸収すれば63 駒と 64 駒に対する上界が出る。丸めを別々に評価すると、この比較の精度は落ちる。
+$k=63,64$ では $8\le g\le9$、$(q-g)_++\varphi^2\le58$、$51000\cdot58\le\varphi^{31}$ から $A_k\le42-k$。順に $j=1,2$ を代入し、誤差を $n/4$ で吸収すれば 63 駒と 64 駒に対する上界が出る。丸めを別々に評価すると、この比較の精度は落ちる。
 
 `lake --fail-level=warning build EdgeLoss.LossTail EdgeLoss.Tight EdgeLoss.CliqueLoss` で以上の結果をまとめて検証できる。先行研究は[第21巡の比較](../../research-round-21/solitaire/literature.md)に続き、2026年12月25日に `fool's solitaire` と `edge deletion`、`maximum loss`、`density` を組み合わせて再検索した。今回の条件付き頻度と一致する結果は照合範囲で未発見。初出の判定は保留する。
 
@@ -199,7 +199,35 @@ $$
 $$
 R_k(n)\le-3k/2+2\log_\varphi k+O(1).
 $$
-$w=63,64$ では $\lfloor g/2\rfloor\ge4$ なので、順に $k=39,40$ が使える。実際 $124<117+8$、$126<120+8$ である。これで先の丸めの比較がそのまま移り、冒頭の二式を得る。
+$w=63,64$ では $\lfloor g/2\rfloor\ge4$ なので、順に $k=39,40$ が使える。実際 $124<117+8$、$126<120+8$ である。これで先の丸めの比較がそのまま移る。
+
+### 三手を必要とする場合を分ける
+
+二番目の局面の余分な駒は $J\setminus M$ である。$g\ge1$ とすると、
+$$
+R=\{x:D(x)>d+g-1\}\setminus M
+$$
+は[長さ二の道を覆う条件](Cover.md)を満たす。実際 $i\in M$ と $b\in J\setminus M$ の共通隣点は M の外で、深さは少なくとも $D(b)-1$。よって
+$$
+2k\le 2|J\setminus M|+|R|\le 3|R|.
+$$
+最短路上の対のうち R と重ならない最初の $g-1$ 層を数えると
+$$
+5k+3\lfloor(g-1)/2\rfloor\le3q.
+$$
+$g=0$ なら $w=1,q=0$ で、最初の局面だけで正の損失を排除できる。従って $3(w-1)<5k+3\lfloor(g-1)/2\rfloor$ でも同じ比較ができる。$w=63,64$ では $g=9$。$k=35,36$ に対して $186<175+12$、$189<180+12$ となり、冒頭の上界を得る。
+
+[Uniform.lean](EdgeLoss/Uniform.lean) の `reserve_upper` では、
+$$
+w=\lceil5k/3\rceil+
+\left\lfloor\frac{\max(0,\lceil\log_\varphi k\rceil-1)}{2}\right\rfloor
+$$
+を取る。$w\le3k$ なので、十分大きい n で $1\le k\le L/6$ の全域について
+$$
+R_k(n)\le -\frac53 k+\frac32\log_\varphi k+
+\log_\varphi 51000+\frac{45}{4}+\frac{48(\log_2 n)^2}{n}.
+$$
+深い部分での二通りの手順が k の係数を改善し、空白に使う層のうち約半数が対数項も改善する。
 
 ## 一層の空白と跳び返し
 
@@ -219,20 +247,20 @@ $$
 
 ## 実際の最大損失まで一つの式で数える
 
-**定理**　損失のある非同型盤から一様に選び、連結性を保つ辺の削除で失いうる最大駒数を X とする。十分大きい n について、全ての整数 $39\le k\le M_n$ で同時に
+**定理**　損失のある非同型盤から一様に選び、連結性を保つ辺の削除で失いうる最大駒数を X とする。十分大きい n について、全ての整数 $35\le k\le M_n$ で同時に
 
 $$
-2^{-10kn}\ \le\
+2^{-(9k+39)n}\ \le\
 \Pr(X\ge k)=\frac{\mathrm{ED}_k(n)}{\mathrm{ED}_1(n)}
 \ \le\ 2^{-kn/10^{18}}.
 $$
 
-従って確率の逆数の二進対数は **$\Theta(kn)$** である。例えば $k=\lfloor n/10\rfloor$ は十分大きい n で最大損失の下界に収まる。この場合の指数は n の二乗の規模になる（`tenth_tail`）。係数には大きな開きがある。39 駒・40 駒に対しては先に述べた上界の方が強い。上界だけなら $k>M_n$ にも当てはまるが、その範囲の分子は 0 である。
+従って確率の逆数の二進対数は **$\Theta(kn)$** である。例えば $k=\lfloor n/10\rfloor$ は十分大きい n で最大損失の下界に収まる。この場合の指数は n の二乗の規模になる（`tenth_tail`）。係数には大きな開きがある。35 駒・36 駒に対しては先に述べた上界の方が強い。上界だけなら $k>M_n$ にも当てはまるが、その範囲の分子は 0 である。
 
-[FullTail.lean](EdgeLoss/FullTail.lean) の `full_tail` では、n の下限を選んだ後で k を自由に変えられる。証明の要点は、両側で異なる範囲分けを使うことにある。
+[FullTail.lean](EdgeLoss/FullTail.lean) の `reserve_tail` では、n の下限を選んだ後で k を自由に変えられる。証明の要点は、両側で異なる範囲分けを使うことにある。
 
 - **下界。** [TailLower.lean](EdgeLoss/TailLower.lean) の `tail_lower_all_explicit` は $1\le k\le M_n$ で $2^{-(9k+39)n}$ を保証する。$9k+2L\le n$ なら構成による分子の下界を、$k=1$ の分母の上界と比較する。$A_1-3/4\le51/2$ と二つの誤差の和が $1/2$ 未満になることを使う。それ以外では十分大きな n で $n\le18k$ だから、分子が 1 以上、分母が $2^{\binom n2}$ 以下という評価で足りる。
-- **上界のうち $k\le10^{14}L$ の部分。** [MidTail.lean](EdgeLoss/MidTail.lean) で $k\le5\cdot10^{17}$ には 39 駒の評価を使う。それより大きければ $j=\lfloor k/(2\cdot10^{14})\rfloor$ は $1000\le j\le L/2$ に入る。$A_j\le-20-\lfloor j/2\rfloor$ を用い、丸めを比較した上界を j に適用する。損失が k 以上なら j 以上でもある。
+- **上界のうち $k\le10^{14}L$ の部分。** [MidTail.lean](EdgeLoss/MidTail.lean) で $k\le5\cdot10^{17}$ には 35 駒の評価を使う。それより大きければ $j=\lfloor k/(2\cdot10^{14})\rfloor$ は $1000\le j\le L/2$ に入る。$A_j\le-20-\lfloor j/2\rfloor$ を用い、丸めを比較した上界を j に適用する。損失が k 以上なら j 以上でもある。
 - **上界のうち $k\ge10^{14}L$ の部分。** 二つの互いに素な $\lfloor n/50000\rfloor$ 点集合の間に辺がない例外を先に除く。残りは [Dense.lean](EdgeLoss/Dense.lean) と跳び返しから $k\le10^6|T|$ が必要となる。実際、$|T|\le n/10^6$ なら $k\le2|T|$、それ以外なら $k\le n$ でよい。[HighCount.lean](EdgeLoss/HighCount.lean) では低次数点を $\lfloor k/10^6\rfloor$ 個選び、その近傍の候補の少なさを使う。除いた例外にも欠けている辺が少なくとも $\lfloor n/50000\rfloor^2$ 本ある。二つを合わせた個数の二進対数の上界は $\binom n2-n\log_2 n-nL-kn/10^{12}$（個数が正の場合）。これを一駒の損失例の個数と比較する。
 
 定数 $10^{14}$ は二つの評価が重なるように選んだ。そこで確率の挙動が変わるという意味はない。再検証は `lake --fail-level=warning build EdgeLoss.FullTail`。原典の二つの問いに関わるが、ここでの分母は損失のある同型類だけであり、削除後も連結な場合に限る。

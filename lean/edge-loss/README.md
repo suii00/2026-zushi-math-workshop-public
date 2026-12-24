@@ -44,7 +44,7 @@ $$
 
 [大きな損失はどれだけ珍しいか](Next.md)を、損失が一度でも起きる非同型盤の中で調べた。同じ盤ではどの辺を消すか選べる。連結性を保つ削除だけを数える。
 
-- [LossTail](EdgeLoss/LossTail.lean) の `conditional_paired` で、39 駒以上を失える割合は十分大きな n で $2^{-n/2}$ 以下。最大損失を $M_n$ としたとき、[FullTail](EdgeLoss/FullTail.lean) の `full_tail` は、全ての $39\le k\le M_n$ について同時に $2^{-10kn}\le\mathrm{ED}_k(n)/\mathrm{ED}_1(n)\le2^{-kn/10^{18}}$ を示す。`tenth_tail` は $k=\lfloor n/10\rfloor$ でこの割合の逆数の二進対数が n の二乗の規模になることを確認する。
+- [LossTail](EdgeLoss/LossTail.lean) の `conditional_reserve` で、35 駒以上を失える割合は十分大きな n で $2^{-n/2}$ 以下。最大損失を $M_n$ としたとき、[FullTail](EdgeLoss/FullTail.lean) の `reserve_tail` は、全ての $35\le k\le M_n$ について同時に $2^{-(9k+39)n}\le\mathrm{ED}_k(n)/\mathrm{ED}_1(n)\le2^{-kn/10^{18}}$ を示す。`tenth_tail` は $k=\lfloor n/10\rfloor$ でこの割合の逆数の二進対数が n の二乗の規模になることを確認する。
 - [Uniform](EdgeLoss/Uniform.lean) と [Phase](EdgeLoss/Phase.lean) は、黄金比の対数からのずれを評価する。道の長さを切り上げる境目は、実際の頻度の剰余の振動を示すには足りない。[Parry](EdgeLoss/Parry.lean) の跳び返しで遠方の駒を処理すると、大きな k にも進める。
 - [CliqueLoss](EdgeLoss/CliqueLoss.lean) は $M_n\ge\lfloor\max(n-19,0)/9\rfloor$ を全ての n で保証する。[Tight](EdgeLoss/Tight.lean) は片側 $3p$ 本の枝と十分長い道を持つ特定の盤で、指定した一辺の損失が正確に $2p-1$ であることを示す。係数 $1/9$ の[先行する手証明](../../research-round-13/edge-deletion-exact.md)は道を付けない別の盤を使う。
 

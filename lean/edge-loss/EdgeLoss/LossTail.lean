@@ -42,7 +42,7 @@ theorem compare_roundings {n k j : ℕ} (hl : 0 ≤ L n)
 
 theorem tail_bits_at :
     ∀ᶠ n : ℕ in atTop, ∀ w k j : ℕ, 0 < w → (w:ℝ) ≤ L n / 2 →
-      0 < k → k ≤ w → 2*(w-1) < 3*k + 2*(buffer w/2) →
+      0 < k → k ≤ w → (2*(w-1) < 3*k + 2*(buffer w/2) ∨ 3*(w-1) < 5*k + 3*((buffer w-1)/2)) →
       depthOffset w ≤ -20 - (j:ℝ) →
       0 < ED 1 n ∧ 0 < ED k n ∧
       logb 2 ((ED k n : ℝ) / ED 1 n) ≤ (1/4 - (j:ℝ))*n + (1 + 58*D n^2) := by
@@ -74,7 +74,7 @@ theorem tail_bits :
   exact h k k j hk hl hk le_rfl (by omega)
 
 private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) :
-    depthOffset k ≤ 42 - (k:ℝ) ∧ 4 ≤ buffer k/2 := by
+    depthOffset k ≤ 42 - (k:ℝ) ∧ 9 ≤ buffer k := by
   have hv : (1618:ℝ)/1000 ≤ φ := by nlinarith [one_lt_goldenRatio,goldenRatio_sq]
   have hk : (0:ℝ) < k := by exact_mod_cast (by omega : 0 < k)
   have hb : buffer k ≤ 9 := by
@@ -83,11 +83,11 @@ private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) :
     rw [rpow_natCast]
     exact (show (k:ℝ) ≤ 64 by exact_mod_cast h').trans
       (le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hv _))
-  have hg : 7 < buffer k := by
+  have hg : 8 < buffer k := by
     apply Nat.lt_ceil.mpr
     apply (lt_logb_iff_rpow_lt one_lt_goldenRatio hk).mpr
     rw [rpow_natCast]
-    have hv' : φ ≤ (17:ℝ)/10 := by nlinarith [goldenRatio_sq,one_lt_goldenRatio]
+    have hv' : φ ≤ (162:ℝ)/100 := by nlinarith [goldenRatio_sq,one_lt_goldenRatio]
     exact lt_of_le_of_lt (pow_le_pow_left₀ goldenRatio_pos.le hv' _)
       (lt_of_lt_of_le (by norm_num) (show (63:ℝ) ≤ k by exact_mod_cast h))
   have hp : (((k-1-buffer k:ℕ):ℝ) + φ^2) ≤ 58 := by
@@ -107,7 +107,7 @@ private lemma small_offset (k : ℕ) (h : 63 ≤ k) (h' : k ≤ 64) :
   linarith
 
 theorem tail_rate_at {w k j : ℕ} (hw : 0 < w) (hkw : k ≤ w)
-    (hscale : 2*(w-1) < 3*k + 2*(buffer w/2)) (hk : 0 < k) (ha : depthOffset w ≤ -20 - (j:ℝ))
+    (hscale : (2*(w-1) < 3*k + 2*(buffer w/2) ∨ 3*(w-1) < 5*k + 3*((buffer w-1)/2))) (hk : 0 < k) (ha : depthOffset w ≤ -20 - (j:ℝ))
     {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧
       (ED k n : ℝ) / ED 1 n ≤ 2 ^ ((1/4 - (j:ℝ) + ε) * n) := by
@@ -143,6 +143,20 @@ theorem conditional_paired :
   filter_upwards [a,b] with n ha hb
   refine ⟨ha.1,ha.2.trans_eq ?_,hb.2.trans_eq ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
+/-- Using the cover also on the layer next to the far end. -/
+theorem conditional_reserve :
+    ∀ᶠ n : ℕ in atTop, 0 < ED 1 n ∧
+      (ED 35 n : ℝ) / ED 1 n ≤ 2 ^ (-(n:ℝ)/2) ∧
+      (ED 36 n : ℝ) / ED 1 n ≤ 2 ^ (-3*(n:ℝ)/2) := by
+  obtain ⟨h₁,g₁⟩ := small_offset 63 le_rfl (by decide)
+  obtain ⟨h₂,g₂⟩ := small_offset 64 (by decide) le_rfl
+  have a := tail_rate_at (w := 63) (k := 35) (j := 1) (by decide) (by decide)
+    (by omega) (by decide) (by norm_num at h₁ ⊢; exact h₁) (show (0:ℝ) < 1/4 by norm_num)
+  have b := tail_rate_at (w := 64) (k := 36) (j := 2) (by decide) (by decide)
+    (by omega) (by decide) (by norm_num at h₂ ⊢; exact h₂) (show (0:ℝ) < 1/4 by norm_num)
+  filter_upwards [a,b] with n ha hb
+  refine ⟨ha.1,ha.2.trans_eq ?_,hb.2.trans_eq ?_⟩ <;> congr 1 <;> push_cast <;> ring
+
 /-- Among classes with at least one losing deletion, all but an
 exponentially small fraction lose at most 62 pegs on *every*
 connectivity-preserving deletion. The cutoff is not claimed sharp. -/
@@ -157,6 +171,7 @@ theorem conditional_tail :
   filter_upwards [a,b] with n ha hb
   refine ⟨ha.1,ha.2.trans_eq ?_,hb.2.trans_eq ?_⟩ <;> congr 1 <;> push_cast <;> ring
 
+#print axioms conditional_reserve
 #print axioms conditional_paired
 #print axioms tail_bits
 #print axioms conditional_tail

@@ -2,6 +2,7 @@ module
 
 public import EdgeLoss.Freeze
 public import EdgeLoss.Close
+public import EdgeLoss.Reserve
 
 @[expose] public section
 
@@ -72,7 +73,7 @@ theorem paired_freeze {b k q : ℕ}
     (hg : (q : ℝ) < φ ^ g)
     (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b)
     (hk : 0 < k) (hl : F H + k ≤ H.indepNum) :
-    3*k + 2*(g/2) ≤ 2*q := by
+    3*k + 2*(g/2) ≤ 2*q ∧ 5*k + 3*((g-1)/2) ≤ 3*q := by
   obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
   let D := depth H T
   let I := M.filter (fun x => D x ≤ d)
@@ -114,25 +115,56 @@ theorem paired_freeze {b k q : ℕ}
   have nonempty : J.Nonempty := card_pos.mp (by
     have := card_le_card (sdiff_subset (s := J) (t := M))
     omega)
-  let B := T.filter (fun x => d < D x ∧ D x ≤ d+g ∧ x ∉ M)
-  have strip : g/2 ≤ B.card := by
-    apply strip_count hc ht hi
-    obtain ⟨x,hx⟩ := nonempty
-    exact ⟨x,mem_filter.mp hx⟩
-  have dis : Disjoint (M \ I) (J \ M) :=
-    disjoint_left.mpr fun _ h h' => (mem_sdiff.mp h').2 (mem_sdiff.mp h).1
-  have dis' : Disjoint ((M \ I) ∪ (J \ M)) B := by
-    refine disjoint_left.mpr fun _ h h' => ?_
-    obtain ⟨_,_,up,ne⟩ := mem_filter.mp h'
-    rcases mem_union.mp h with h | h
-    · exact ne (mem_sdiff.mp h).1
-    · exact up.not_gt (mem_filter.mp (mem_sdiff.mp h).1).2
-  have sub : (M \ I) ∪ (J \ M) ∪ B ⊆ U := by
-    refine union_subset (union_subset mi ((sdiff_subset).trans js)) ?_
-    intro x hx
-    exact mem_filter.mpr ⟨(mem_filter.mp hx).1,(mem_filter.mp hx).2.1⟩
-  have size := (card_le_card sub).trans hhigh
-  rw [card_union_of_disjoint dis',card_union_of_disjoint dis] at size
+  let extra := fun r => T.filter (fun x => d+r < D x) \ M
+  have tally (r : ℕ) (hr : r ≤ g) : k + (extra r).card + r/2 ≤ q := by
+    let Y := T.filter (fun x => d+r < D x)
+    have ys : Y ⊆ U := fun x hx =>
+      mem_filter.mpr ⟨(mem_filter.mp hx).1,lt_of_le_of_lt (Nat.le_add_right _ _) (mem_filter.mp hx).2⟩
+    let B := T.filter (fun x => d < D x ∧ D x ≤ d+r ∧ x ∉ M)
+    have strip : r/2 ≤ B.card := by
+      apply strip_count hc ht hi
+      obtain ⟨x,hx⟩ := nonempty
+      obtain ⟨he,up⟩ := mem_filter.mp hx
+      exact ⟨x,he,show d+r < D x by omega⟩
+    have dis : Disjoint (M \ I) (Y \ M) :=
+      disjoint_left.mpr fun _ h h' => (mem_sdiff.mp h').2 (mem_sdiff.mp h).1
+    have dis' : Disjoint ((M \ I) ∪ (Y \ M)) B := by
+      refine disjoint_left.mpr fun _ h h' => ?_
+      obtain ⟨_,_,up,ne⟩ := mem_filter.mp h'
+      rcases mem_union.mp h with h | h
+      · exact ne (mem_sdiff.mp h).1
+      · exact up.not_gt (mem_filter.mp (mem_sdiff.mp h).1).2
+    have sub : (M \ I) ∪ (Y \ M) ∪ B ⊆ U := by
+      refine union_subset (union_subset mi ((sdiff_subset).trans ys)) ?_
+      intro x hx
+      exact mem_filter.mpr ⟨(mem_filter.mp hx).1,(mem_filter.mp hx).2.1⟩
+    have size := (card_le_card sub).trans hhigh
+    rw [card_union_of_disjoint dis',card_union_of_disjoint dis] at size
+    change k + (Y \ M).card + r/2 ≤ q
+    omega
+  have t₁ : k + (J \ M).card + g/2 ≤ q := tally g le_rfl
+  refine ⟨by omega,?_⟩
+  have gp : 0 < g := by
+    by_contra! e
+    rw [show g = 0 by omega,pow_zero] at hg
+    have hq : (1:ℝ) ≤ q := by exact_mod_cast (by omega : 1 ≤ q)
+    linarith
+  let R := extra (g-1)
+  have covered : Reserve H M (J \ M) R := by
+    refine ⟨hi,disjoint_left.mpr (fun _ a b => (mem_sdiff.mp b).2 a),?_,?_⟩
+    · intro x hx
+      obtain ⟨hj,hm'⟩ := mem_sdiff.mp hx
+      obtain ⟨he,up⟩ := mem_filter.mp hj
+      exact mem_sdiff.mpr ⟨mem_filter.mpr ⟨he,by omega⟩,hm'⟩
+    intro i hi' b hb' c ic bc
+    have up := (mem_filter.mp (mem_sdiff.mp hb').1).2
+    have down : D b ≤ D c + 1 := depth_adj_le hc ht bc
+    have hc' : c ∈ T := (depth_pos_iff hc ht).mp (show 0 < D c by omega)
+    exact Or.inr (mem_sdiff.mpr ⟨mem_filter.mpr ⟨hc',by omega⟩,fun h => hi hi' h ic.ne ic⟩)
+  rw [eq] at hv
+  have bound := reserve_bound covered ⟨v,hv⟩
+  have small : (J \ M).card ≤ R.card := card_le_card covered.sub
+  have t₂ : k + R.card + (g-1)/2 ≤ q := tally _ (by omega)
   omega
 
 #print axioms paired_freeze

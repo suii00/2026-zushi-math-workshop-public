@@ -85,7 +85,7 @@ private theorem one_shallow {n s u : ℕ} {T : Finset (Fin n)} {H : SimpleGraph 
 
 theorem loss_window_at :
     ∀ᶠ n : ℕ in atTop, ∀ k : ℕ, 0 < k → (k:ℝ) ≤ L n / 2 →
-      ∀ j : ℕ, 0 < j → 2*(k-1) < 3*j + 2*(buffer k/2) →
+      ∀ j : ℕ, 0 < j → (2*(k-1) < 3*j + 2*(buffer k/2) ∨ 3*(k-1) < 5*j + 3*((buffer k-1)/2)) →
       ∀ G : SimpleGraph (Fin n), Loss j G → EmptyCut G ∨ Thin (ceilingOffset k n) G := by
   have hl : Tendsto L atTop atTop :=
     (tendsto_logb_atTop one_lt_goldenRatio).comp tendsto_natCast_atTop_atTop
