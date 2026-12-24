@@ -37,7 +37,7 @@ even a single loss is $2^{-n\log_\ph n+O(n)}$, where $\ph=(1+\sqrt5)/2$.
 Typically the deletion exposes a path of length $\log_\ph n+O(1)$
 to a dense subgraph. Almost all its internal vertices have degree two.
 The same scale arises twice, from the cost of setting a distant peg
-and from the decay of an invariant that limits the help a dense graph can give.
+and from the decay of a nonincreasing weight that limits the help a dense graph can give.
 
 \sect{The question and the answer}
 All boards are finite simple connected graphs unless specified otherwise.
@@ -77,7 +77,7 @@ internal vertices have degree two even in $G$.
 \end{theorem}
 
 \noindent The workshop question $F(G)\ge\alpha(G)/2$ for all connected
-boards remains open here. Section~\ref{conventions} explains why the
+boards of order at least two remains open here. Section~\ref{conventions} explains why the
 choice of connected inputs matters.
 
 \newpage
@@ -205,7 +205,7 @@ Only one peg remains, proving the lemma by reversal.
 Write $s=|\{v:d(v)\ge2\}|$. The sorted depths of these vertices
 satisfy $d_i\le i+1$ for $1\le i\le s$, since each intermediate
 level occurs. Thus the left side of (\ref{budget}) is at most
-$6+5t+5\ph^{s+3}$. If $e$ causes a loss, $F(H)<F(G)\le\alpha(G)
+$6+5\ph(t-s)+5\ph^{s+3}$. If $e$ causes a loss, $F(H)<F(G)\le\alpha(G)
 \le\alpha(H)$, so Lemma~\ref{clear} gives, under (\ref{regular}),
 \begin{equation}\label{deep}
  \sum_{v\notin C}\ph^{d(v)}=\Omega(n),\qquad s\ge L-O(1).
@@ -415,7 +415,7 @@ occurs. Giving every duplicate the largest depth yields
  \le (t-s)\ph+
        \bigl(s-r+1+\ph^2\bigr)\ph^r.
 \]
-By (\ref{deep}), $\ph^{L-r}=O_k(s-r+1)$. Since $r\le s+1$ and
+By (\ref{deep}), $\ph^{L-r}=O_k(s-r+2)$. Since $r\le s+1$ and
 $s=L+O_k(1)$, exponential growth forces $L-r=O_k(1)$.
 A shortest path descending to the core therefore omits only
 $t-r=O_k(1)$ exterior vertices.
