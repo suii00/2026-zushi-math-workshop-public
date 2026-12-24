@@ -80,3 +80,5 @@ $J$ を小さくしながら $2|I|-2|J|-|R|$ を減らさない。合法手 $(a,
 [頻度の議論](Next.md)では、J の一層手前までに限定して R を選べる。全盤で一律に $V\setminus I$ を使うと、この応用では遠端に必要な点数を取り出せない。
 
 `lake --fail-level=warning build EdgeLoss.Reserve` で `reserve_play`、`reserve_bound`、`reserve_lower`、`reserve_half` を検証できる。頂点を `Fin n` で表示した有限単純グラフについての形式証明である。
+
+さらに[補集合のマッチングによる評価](Side.md)では、途中で二駒を失うたびに端点を共有しない辺が必要になる。最小頂点被覆の中に互いに端点を共有しない三辺がなければ、係数を 1 に下げられる。

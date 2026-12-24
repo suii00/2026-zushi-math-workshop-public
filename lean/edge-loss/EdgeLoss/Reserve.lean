@@ -72,10 +72,19 @@ private lemma two_jumps {a b c i : Fin n} (e : H.Adj a b) (f : H.Adj b c)
   simp only [mem_erase,mem_insert]
   grind
 
+/-- A two-peg loss has a witness edge b,c. After this step neither
+endpoint belongs to B or has a neighbour there. -/
+inductive Defence (H : SimpleGraph (Fin n)) (I J A B : Finset (Fin n)) : Prop
+  | single {z : Fin n} (sub : I.erase z ⊆ A)
+  | pair {z i b c : Fin n} (sub : (I.erase i).erase z ⊆ A) (bj : b ∈ J)
+      (bc : H.Adj b c) (ic : H.Adj i c) (bn : b ∉ B) (cn : c ∉ B)
+      (be : ¬ ∃ y ∈ B, H.Adj y b) (ce : ¬ ∃ y ∈ B, H.Adj y c)
+
 private def Advance (H : SimpleGraph (Fin n)) (I J R : Finset (Fin n)) : Prop :=
   ∃ A B S : Finset (Fin n), ReflTransGen (Jump H) (I ∪ J) (A ∪ B) ∧
     Reserve H A B S ∧ B.card < J.card ∧
-    2*I.card + 2*B.card + S.card ≤ 2*A.card + 2*J.card + R.card
+    2*I.card + 2*B.card + S.card ≤ 2*A.card + 2*J.card + R.card ∧
+    B ⊆ J ∧ Defence H I J A B
 
 private lemma basic_exchange (h : Reserve H I J R) {a i : Fin n}
     (ha : a ∈ J)
@@ -91,7 +100,8 @@ private lemma basic_exchange (h : Reserve H I J R) {a i : Fin n}
     rw [erase_eq_of_notMem he]
     omega
   exact ⟨_,_,R,play,h.shrink (erase_subset _ _) ((erase_subset _ _).trans
-    (erase_subset _ _)),by omega,by omega⟩
+    (erase_subset _ _)),by omega,by omega,(erase_subset _ _).trans (erase_subset _ _),
+    .single (z := i) (Subset.refl _)⟩
 
 private lemma promote_landing (h : Reserve H I J R) {a b c : Fin n}
     (ha : a ∈ I ∪ J) (hb : b ∈ I ∪ J) (hc : c ∉ I ∪ J)
@@ -125,9 +135,18 @@ private lemma promote_landing (h : Reserve H I J R) {a b c : Fin n}
     simp [A,B]
     tauto
   obtain ⟨c₁,c₂⟩ := size
+  have witness : Defence H I J (insert c A) B := by
+    by_cases ax : a ∈ I
+    · have bx : b ∉ I := fun h' => h.ind ax h' e.ne e
+      refine .single (z := a) ?_
+      simp only [A,erase_eq_of_notMem (by simp [bx] : b ∉ I.erase a)]
+      exact subset_insert _ _
+    refine .single (z := b) ?_
+    simp only [A,erase_eq_of_notMem ax]
+    exact subset_insert _ _
   have c₃ := card_insert_le c R
   exact ⟨_,_,insert c R,.single step,(h.shrink subA subB).promote (subset_insert _ _)
-    (mem_insert_self _ _) nc' safe,c₂,by omega⟩
+    (mem_insert_self _ _) nc' safe,c₂,by omega,subB,witness⟩
 
 private lemma hard_exchange (h : Reserve H I J R) {a b c i : Fin n}
     (ha : a ∈ I) (hb : b ∈ J) (hc : c ∉ I ∪ J) (hi : i ∈ I) (ia : i ≠ a)
@@ -147,6 +166,10 @@ private lemma hard_exchange (h : Reserve H I J R) {a b c i : Fin n}
   have ci : A.card + 1 = (I.erase a).card := card_erase_add_one (mem_erase.mpr ⟨ia,hi⟩)
   have cb := card_erase_add_one hb
   have br := h.sub hb
+  have cn' : c ∉ J.erase b := fun h => hc (mem_union_right _ (mem_erase.mp h).2)
+  have bn' : ¬ ∃ y ∈ J.erase b, H.Adj y b := by
+    rintro ⟨y,hy,hyb⟩
+    exact bn ⟨y,(mem_erase.mp hy).2,hyb⟩
   by_cases threat : ∃ x ∈ A, H.Adj x b
   case neg =>
     have eq : A ∪ J = insert b A ∪ J.erase b := by ext; simp; grind
@@ -155,7 +178,9 @@ private lemma hard_exchange (h : Reserve H I J R) {a b c i : Fin n}
     have cnew := card_insert_of_notMem (show b ∉ A from fun h => nb (sub h))
     change ReflTransGen (Jump H) (I ∪ J) (A ∪ J) at path
     rw [eq] at path
-    exact ⟨_,_,_,path,safe,by omega,by omega⟩
+    exact ⟨_,_,_,path,safe,by omega,by omega,erase_subset _ _,
+      .pair (z := a) (i := i) (by rw [erase_right_comm]; exact subset_insert _ _)
+        hb f g (notMem_erase _ _) cn' bn' cn⟩
   obtain ⟨x,hx,xb⟩ := threat
   have nx : x ∉ J := disjoint_left.mp h.dis (sub hx)
   have bx : b ∉ A := fun h => nb (sub h)
@@ -173,10 +198,9 @@ private lemma hard_exchange (h : Reserve H I J R) {a b c i : Fin n}
   have sub' : B ⊆ I := (erase_subset _ _).trans (erase_subset _ _)
   have n₁ : b ∉ B := fun h => nb (sub' h)
   have n₂ : b ∉ K := notMem_erase _ _
-  have n₃ : ¬ ∃ y ∈ K, H.Adj y b := by
-    rintro ⟨y,hy,hyb⟩
-    exact bn ⟨y,(mem_erase.mp hy).2,hyb⟩
-  have short := (h.shrink sub' (erase_subset b J)).release n₁ n₂ n₃
+  have witness : Defence H I J B K := .pair (z := x) (i := i)
+    (Subset.refl _) hb f g n₂ cn' bn' cn
+  have short := (h.shrink sub' (erase_subset b J)).release n₁ n₂ bn'
   have ci' := card_erase_add_one hi
   have cx : B.card + 1 = (I.erase i).card :=
     card_erase_add_one (mem_erase.mpr ⟨(mem_erase.mp hx).1,sub hx⟩)
@@ -184,11 +208,11 @@ private lemma hard_exchange (h : Reserve H I J R) {a b c i : Fin n}
   rcases h.cover i hi b hb c g f with hir | hcr
   · have rel := short.release (show i ∉ B by simp [B]) (show i ∉ K by simp [K,ni]) ine
     have := card_erase_add_one (mem_erase.mpr ⟨ib,hir⟩ : i ∈ R.erase b)
-    exact ⟨_,_,_,path.tail third,rel,by omega,by omega⟩
+    exact ⟨_,_,_,path.tail third,rel,by omega,by omega,erase_subset _ _,witness⟩
   have rel := short.release (show c ∉ B from fun h => hc (mem_union_left _ (sub' h)))
     (show c ∉ K from fun h => hc (mem_union_right _ (mem_erase.mp h).2)) cn
   have := card_erase_add_one (mem_erase.mpr ⟨f.ne.symm,hcr⟩ : c ∈ R.erase b)
-  exact ⟨_,_,_,path.tail third,rel,by omega,by omega⟩
+  exact ⟨_,_,_,path.tail third,rel,by omega,by omega,erase_subset _ _,witness⟩
 
 private lemma reserve_step (h : Reserve H I J R) (step : Jump H (I ∪ J) p) :
     Advance H I J R := by
@@ -221,6 +245,18 @@ private lemma reserve_step (h : Reserve H I J R) (step : Jump H (I ∪ J) p) :
     exact basic_exchange h hy (two_jumps ey g f (mem_union_right _ hy) hi' hc hb yb.symm ib.symm)
   exact hard_exchange h ai bj hc hi ia e f g bn cn ine
 
+/-- The same strategy also records which vertices can account for
+the occasional second peg lost in a single step. -/
+theorem defence_step (hi : H.IsIndepSet (I : Set (Fin n))) (hd : Disjoint I J)
+    (step : Jump H (I ∪ J) p) :
+    ∃ A B : Finset (Fin n), ReflTransGen (Jump H) (I ∪ J) (A ∪ B) ∧
+      H.IsIndepSet (A : Set (Fin n)) ∧ Disjoint A B ∧ B.card < J.card ∧
+      B ⊆ J ∧ Defence H I J A B := by
+  have all : Reserve H I J univ :=
+    ⟨hi,hd,subset_univ _,fun i _ _ _ _ _ _ => .inl (mem_univ i)⟩
+  obtain ⟨A,B,_,play,h,sm,_,sub,shape⟩ := reserve_step all step
+  exact ⟨A,B,play,h.ind,h.dis,sm,sub,shape⟩
+
 /-- A bound in terms of a cover for the paths of length two. -/
 theorem reserve_play (h : Reserve H I J R) :
     ∃ p, ReflTransGen (Jump H) (I ∪ J) p ∧ (¬ ∃ q, Jump H p q) ∧
@@ -229,7 +265,7 @@ theorem reserve_play (h : Reserve H I J R) :
   | ind m ih =>
     by_cases hj : ∃ q, Jump H (I ∪ J) q
     · obtain ⟨q,step⟩ := hj
-      obtain ⟨A,B,S,path,hr,sm,le⟩ := reserve_step h step
+      obtain ⟨A,B,S,path,hr,sm,le,_⟩ := reserve_step h step
       obtain ⟨p,play,stop,size⟩ := ih _ (show B.card < m by omega) hr rfl
       exact ⟨p,path.trans play,stop,by omega⟩
     have := card_le_card (subset_union_left (s₁ := I) (s₂ := J))
