@@ -10,6 +10,10 @@
 
 [Lean の定義](../lean/problem13-all-trees/Graph.lean) は到達可能な独立集合の最大サイズである。穴のある連結盤なら、隣接駒を含む占有成分の境界から穴へ跳べるので、独立と終局が同値になる。[AllTrees.lean](../lean/problem13-all-trees/AllTrees.lean) の `main_induction` は上の二命題 P1・P2、指定穴の $2F(T,v)\ge\alpha(T)-1$（P3）、隣接二穴の下界 D2、指定一穴と隣接二穴の和の下界 D3 を同時に扱う。`all_trees_strict_bound` と `corollary_L1` を含めて依存公理は `propext`、`Classical.choice`、`Quot.sound`。任意の二穴に対する[別の定理2](../sprint-p13/proof_unicyclic_cactus.md)や辺和の等号例の完全分類は、この Lean 定理の範囲外である。
 
+## 直径4の木での訂正
+
+[既報の厳密式を独立に導き直す](../lean/edge-loss/DiameterFour.md)と、各 $\alpha\ge3$ での最小値は $\alpha-1-\lfloor(\alpha-1)/6\rfloor$ となる。Beeler–Walvoort の第4節末尾と後続文献に現れる下界 $5/6$ は、同論文の十点の例でも破れる。五点の道の比 $2/3$ はゲームから Lean で検証した。これを除く最小比は $5/7$。等号分類の数値部分も Lean、一般の手順は手証明。厳密式は既報で、訂正の初出は未確認。
+
 ## A　一頂点を消すと森になる全ての盤
 
 **第21巡の定理。** 2頂点以上の連結グラフ $G$ で、ある頂点 $r$ を消すと森になるなら、$2F(G)\ge\alpha(G)$。その頂点が切断点かどうかは問わない。[英語での証明](apex.md)・[検算器](apex.py)。一般化した部分は手証明で、優先権は未確認。

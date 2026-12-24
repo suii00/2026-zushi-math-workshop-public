@@ -40,7 +40,7 @@ For **every nontrivial tree $T$** ($n \ge 2$, **no diameter bound**), proving fi
 ## 2. Literature & Novelty Check (`p13-lit-scout-1..6`, through Dec 2026)
 - **REGS Problem 2** remains **OPEN** across arXiv, aiXiv (homepage/search-indexed), Hexagon, Zenodo, ETSU theses, and journals through Dec 2026.
 - **AI Literature Check (Human Verification Pending; Novelty Not Claimed Yet)**: AI literature scouts (`p13-lit-scout-1..6`) found no prior published proof in scanned sources for $\mathrm{Fs}(T) > \alpha(T)/2$ (all trees without diameter restrictions), $\mathrm{Fs}(G) \ge \alpha(G)/2$ (all unicyclic graphs), the edge-sum invariant $\mathrm{Fs}(G,u)+\mathrm{Fs}(G,v) \ge \alpha(G)$, 2-move hole-splitting, or `RF-from-any-h-in-I` ($S(G_0)$, $H$-Hamiltonian, $S(K_{2,m})$, $\Theta(3^k)$). Because these are natural statements and AI search is not exhaustive, **novelty is NOT claimed until verified directly by human literature review**.
-- **No connected graph $G \neq C_4$ with $\mathrm{Fs}(G)/\alpha(G) < 2/3$** is known in the literature (tightest published non-$C_4$ ratio was $> 5/6$ in Beeler–Walvoort 2015, and $2/3$ on $P_5, C_6, K_{2,3}, B(3,1)$).
+- **No connected graph $G \neq C_4$ with $\mathrm{Fs}(G)/\alpha(G) < 2/3$** is known in the literature (the $5/6$ remark in Beeler–Walvoort 2015 needs [correction](../lean/edge-loss/DiameterFour.md). The ratio is $2/3$ on $P_5, C_6, K_{2,3}, B(3,1)$).
 
 ---
 
