@@ -17,16 +17,18 @@ namespace EdgeLoss
 open SimpleGraph Finset Relation
 open scoped Classical goldenRatio
 
-/-- Clearing the first d+g levels suffices for a deficit of at most k
-if at most k vertices lie beyond level d and the gap has width g. -/
-theorem freeze {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+/-- Reach a protected shallow part of a maximum independent set together
+with all vertices beyond the cleared strip. The use of the resulting
+position is independent of how it was reached. -/
+theorem reach_slice {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
     (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
     (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
     (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
     (hd : 1 ≤ d) (hkb : k ≤ b) (hhigh : (T.filter (fun x => d < depth H T x)).card ≤ k)
-    (hg : (k : ℝ) < φ ^ g)
     (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b) :
-    H.indepNum ≤ F H + k := by
+    ∃ I J : Finset (Fin n), H.IsIndepSet (I : Set (Fin n)) ∧ H.indepNum ≤ I.card + k ∧
+      (∀ x ∈ I, depth H T x ≤ d) ∧ (∀ x ∈ J, d + g < depth H T x) ∧ J.card ≤ k ∧
+      ∃ x, ReflTransGen (Jump H) ({x} : Finset (Fin n))ᶜ (I ∪ J) := by
   obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
   have hmax : Maximal (fun J : Finset (Fin n) => H.IsIndepSet (J : Set (Fin n))) M := by
     refine ⟨hi,fun J hJ hsub => ?_⟩
@@ -81,12 +83,26 @@ theorem freeze {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
   obtain ⟨v,hv⟩ := endgame hb ht hdeg hcut empty (by omega) ⟨x,mem_compl.mp hxt,hxq⟩
   have back := reverse_play ((hp.trans hq).trans hv)
   rw [compl_compl] at back
-  refine retained.trans (Nat.add_le_add_right ?_ _)
   have independent : H.IsIndepSet (I : Set (Fin n)) :=
     fun _ hx _ hy => hi (mem_filter.mp hx).1 (mem_filter.mp hy).1
-  exact gap ht hc independent (fun _ hx => (mem_filter.mp hx).2)
-    (fun _ hx => (mem_filter.mp hx).2) small hg ⟨v,back⟩
+  exact ⟨I, J, independent, retained, fun _ hx => (mem_filter.mp hx).2,
+    fun _ hx => (mem_filter.mp hx).2, small, v, back⟩
 
+/-- Clearing the first d+g levels suffices for a deficit of at most k
+if at most k vertices lie beyond level d and the gap has width g. -/
+theorem freeze {n b d g k : ℕ} {H : SimpleGraph (Fin n)} {T : Finset (Fin n)}
+    (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
+    (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
+    (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
+    (hd : 1 ≤ d) (hkb : k ≤ b) (hhigh : (T.filter (fun x => d < depth H T x)).card ≤ k)
+    (hg : (k : ℝ) < φ ^ g)
+    (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b) :
+    H.indepNum ≤ F H + k := by
+  obtain ⟨I,J,hi,retained,hl,hh,small,play⟩ :=
+    reach_slice hb ht hc hdeg hcut hd hkb hhigh hcost
+  exact retained.trans (Nat.add_le_add_right (gap ht hc hi hl hh small hg play) _)
+
+#print axioms reach_slice
 #print axioms freeze
 
 end EdgeLoss

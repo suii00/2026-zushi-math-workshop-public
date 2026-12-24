@@ -169,4 +169,20 @@ $k=63,64$ では $8\le g\le9$、$(q-g)_++\varphi^2\le58$、$51000\cdot58\le\varp
 
 `lake --fail-level=warning build EdgeLoss.LossTail EdgeLoss.Tight EdgeLoss.CliqueLoss` で以上の結果をまとめて検証できる。先行研究は[第21巡の比較](../../research-round-21/solitaire/literature.md)に続き、2026年12月25日に `fool's solitaire` と `edge deletion`、`maximum loss`、`density` を組み合わせて再検索した。今回の条件付き頻度と一致する結果は照合範囲で未発見。初出の判定は保留する。
 
+## 一層の空白と跳び返し
+
+ここまでは遠くの駒が届かないように守った。損失の閾値 k が大きければ、守る駒を一部使ってもよい。この切り替えで、遠端までの距離に依存しない評価ができる。
+
+[Parry.lean](EdgeLoss/Parry.lean) の `parry` は任意の有限盤に使える。ある初期穴から、占有点が互いに素な I と J の和集合である局面に到達したとする。I は独立で、I と J の間には辺がない。J の内部は任意でよい。このとき
+
+$$
+F(H)\ge |I|-|J|.
+$$
+
+続けられるなら、跳ぶ駒 a も越される駒 b も J にある。着地点 c が I に隣接しなければ J の二駒を一駒に置き換えればよい。隣接すれば、その隣の $i\in I$ で **c を越え、いま空いた b に跳び返す**。二手の後は $I\setminus\{i\}$ と $J\setminus\{a\}$ が残る。どちらの場合も $|I|-|J|$ は減らず、J は一つ小さくなる。
+
+`parry_bound` での応用は $n\ge10^6$、$|T|\le\lfloor n/10^6\rfloor$ とし、削除後の連結盤 H で中心の各点に中心内の隣点が $60b$ 個以上あり、任意の b 点集合二つの間に辺がある場合。ここで $b=\lfloor n/10^4\rfloor$ で、二集合の重なりも許す。[Freeze.lean](EdgeLoss/Freeze.lean) の `reach_slice` を $d=g=1$ で使う。深さ 1 までの最大独立集合の一部を I、深さ 3 以上の全点を J とし、深さ 2 を空ける。準備の費用は $6+15|T|\le b$ で収まる。
+
+最大独立集合から取りこぼした駒も、J の駒もそれぞれ高々 $|T|$ 個なので、$\alpha(H)-F(H)\le2|T|$。この二倍は保証のための値で、最適性は主張しない。実行は `lake --fail-level=warning build EdgeLoss.Parry`。
+
 **残る問い**　上下の式の隔たりは大きく、$R_k(n)$ が収束するかは未解決。次は、遠端に少数の枝があるとき、道を介して一駒を送る費用と指定した終局を作る費用がどの条件で一致するかを調べたい。
