@@ -27,6 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Check Markdown links and the pass certificate
         run: python -B scripts/check_publication.py
+      - name: Replay round 21 and review checks
+        run: python -B scripts/check_review.py
       - name: Check Gale’s Nim certificates
         run: |
           python -B research-round-3/gale/rebuild_archive.py --audit-only
@@ -59,6 +61,9 @@ jobs:
       - name: Check the round 17 axiom report
         working-directory: lean/round17
         run: lake env lean -s65536 Audit.lean | diff -u audit.log -
+      - name: Check the edge loss inequalities and their axioms
+        working-directory: lean/round17
+        run: lake env lean ../../research-round-21/solitaire/Branch.lean | diff -u ../../research-round-21/solitaire/axioms.log -
       - name: Replay all round 17 proofs
         working-directory: lean/round17
         env:
