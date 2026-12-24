@@ -1,9 +1,7 @@
-"""Problem 07 (Round 12):
-1) Independent verification of the exact 3-'a' abelian square formula & complete classification
-   of ALL 3-'a' minimizers for n = 4..30 (correcting Fazekas et al. Theorem 8(b): n=6 misses 4
-   non-contiguous minimizers, n=7 misses 'bababab'; for all n >= 8 only contiguous b^p a^3 b^q
-   minimize, formalized in ../lean/Problem07_ThreeAMinimizers.lean).
-2) Verification that total3aClean <= exact_3a for all 3-'a' words of length n = 4..18."""
+"""Three-a minimizers. Compare the factor formula against direct enumeration
+at lengths 4..11, test the lower bound at 4..18, and classify by the formula
+at 4..25. The Lean companion proves an arithmetic inequality for the bound.
+"""
 
 
 def exact_3a(g0, g1, g2, g3):
@@ -102,7 +100,7 @@ def main():
             print(f"  n={n:2d}: min={best}, total_mins={len(mins)}, non_contig={non_contig}")
         if n >= 8:
             assert len(non_contig) == 0
-    assert True
+        assert mins
     print("Complete 3-'a' minimizer classification verified for n=4..25 (non-contiguous exist ONLY at n=4,6,7).")
 
 
