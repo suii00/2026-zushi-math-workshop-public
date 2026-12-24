@@ -63,9 +63,10 @@ private lemma strip_count (hc : H.Connected) (ht : T.card < n)
     rw [card_insert_of_notMem hn] at hsize
     exact le_trans (by omega : (g+2)/2 ≤ B.card+1) hsize
 
-/-- Two plays force three disjoint contributions to the number of
-vertices beyond depth d. The two plays may start at different holes. -/
-theorem paired_freeze {b k q : ℕ}
+/-- Compare the shallow solution with a fixed independent set while
+keeping all positions beyond d+g occupied in a second play. -/
+theorem paired_context {b k q : ℕ}
+    (hi : H.IsIndepSet (M : Set (Fin n))) (hm : M.card = H.indepNum)
     (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
     (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
     (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
@@ -73,8 +74,10 @@ theorem paired_freeze {b k q : ℕ}
     (hg : (q : ℝ) < φ ^ g)
     (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b)
     (hk : 0 < k) (hl : F H + k ≤ H.indepNum) :
-    3*k + 2*(g/2) ≤ 2*q ∧ 5*k + 3*((g-1)/2) ≤ 3*q := by
-  obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
+    (∃ v, ReflTransGen (Jump H) ({v} : Finset (Fin n))ᶜ
+      (M ∪ (T.filter (fun x => d+g < depth H T x) \ M))) ∧
+    k ≤ 2*(T.filter (fun x => d+g < depth H T x) \ M).card ∧
+    ∀ r ≤ g, k + (T.filter (fun x => d+r < depth H T x) \ M).card + r/2 ≤ q := by
   let D := depth H T
   let I := M.filter (fun x => D x ≤ d)
   let J := T.filter (fun x => d+g < D x)
@@ -142,6 +145,26 @@ theorem paired_freeze {b k q : ℕ}
     rw [card_union_of_disjoint dis',card_union_of_disjoint dis] at size
     change k + (Y \ M).card + r/2 ≤ q
     omega
+  rw [eq] at hv
+  exact ⟨⟨v,hv⟩,other,tally⟩
+
+/-- Two plays force three disjoint contributions to the number of
+vertices beyond depth d. The two plays may start at different holes. -/
+theorem paired_freeze {b k q : ℕ}
+    (hb : 5 ≤ b) (ht : T.card < n) (hc : H.Connected)
+    (hdeg : ∀ x ∉ T, 60*b ≤ (Tᶜ.filter (H.Adj x)).card)
+    (hcut : ∀ A B : Finset (Fin n), b ≤ A.card → b ≤ B.card → ∃ x ∈ A, ∃ y ∈ B, H.Adj x y)
+    (hd : 1 ≤ d) (hqb : q ≤ b) (hhigh : (T.filter (fun x => d < depth H T x)).card ≤ q)
+    (hg : (q : ℝ) < φ ^ g)
+    (hcost : (6:ℝ)+5*(∑ v ∈ T.filter (fun x => depth H T x ≤ d+g), φ ^ depth H T v) ≤ b)
+    (hk : 0 < k) (hl : F H + k ≤ H.indepNum) :
+    3*k + 2*(g/2) ≤ 2*q ∧ 5*k + 3*((g-1)/2) ≤ 3*q := by
+  obtain ⟨M,hi,hm⟩ := exists_isNIndepSet_indepNum (G := H)
+  obtain ⟨⟨v,hv⟩,other,tally⟩ := paired_context hi hm hb ht hc hdeg hcut hd hqb hhigh hg hcost hk hl
+  let D := depth H T
+  let J := T.filter (fun x => d+g < D x)
+  let extra := fun r => T.filter (fun x => d+r < D x) \ M
+  change k ≤ 2*(J \ M).card at other
   have t₁ : k + (J \ M).card + g/2 ≤ q := tally g le_rfl
   refine ⟨by omega,?_⟩
   have gp : 0 < g := by
@@ -161,7 +184,6 @@ theorem paired_freeze {b k q : ℕ}
     have down : D b ≤ D c + 1 := depth_adj_le hc ht bc
     have hc' : c ∈ T := (depth_pos_iff hc ht).mp (show 0 < D c by omega)
     exact Or.inr (mem_sdiff.mpr ⟨mem_filter.mpr ⟨hc',by omega⟩,fun h => hi hi' h ic.ne ic⟩)
-  rw [eq] at hv
   have bound := reserve_bound covered ⟨v,hv⟩
   have small : (J \ M).card ≤ R.card := card_le_card covered.sub
   have t₂ : k + R.card + (g-1)/2 ≤ q := tally _ (by omega)
