@@ -31,7 +31,7 @@ def project (p : Finset (Node l m Q)) : Board l m Q :=
 @[simp] private theorem mem_project (v : V l Q) :
     v ∈ (project p).1 ↔ sp v ∈ p := by simp [project]
 
-private theorem project_sp (v : V l Q) :
+theorem project_sp (v : V l Q) :
     project (insert (sp v) p) = (insert v (project p).1, (project p).2) := by
   refine Prod.ext ?_ ?_
   · ext

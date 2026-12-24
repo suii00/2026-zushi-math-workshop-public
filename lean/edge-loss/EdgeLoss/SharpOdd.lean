@@ -39,7 +39,7 @@ private theorem intact (h : OneHole S) (hs : 0 < score S.2) (i : Index m) :
   unfold OneHole at h
   omega
 
-private theorem first_drop (h : OneHole S) (hs : 0 < score S.2)
+theorem first_drop (h : OneHole S) (hs : 0 < score S.2)
     (j : Move G c S T) : potential T + 1 ≤ potential S := by
   have he : S.1 = univ := by
     have := score_le_holes S.2
@@ -81,13 +81,13 @@ private theorem first_drop (h : OneHole S) (hs : 0 < score S.2)
     norm_num
     linarith
 
-/-- Starting with a vacant root cannot increase the effective initial budget. -/
-theorem played_bound (start : OneHole S) (play : ReflTransGen (Move G c) S T)
-    (finish : Independent G c T) :
+theorem played_bound_from (start : OneHole S) (finish : Independent G c T)
+    (mono : potential T ≤ potential S)
+    (drop : 0 < score S.2 → S = T ∨ potential T + 1 ≤ potential S) :
     potential T ≤ 7 + (1 - (φ⁻¹)^l) * φ ^ 2 + Fintype.card Q * (φ⁻¹)^l := by
   have hs : potential T ≤ 2 + ∑ v ∈ S.1, weight v := by
     by_cases h : 0 < score S.2
-    · rcases play.cases_head with eq | ⟨U,hj,hrest⟩
+    · rcases drop h with eq | hl
       · subst T
         have h₀ := score_le_holes S.2
         unfold OneHole at start
@@ -98,11 +98,10 @@ theorem played_bound (start : OneHole S) (play : ReflTransGen (Move G c) S T)
       have hh := score_le_holes S.2
       have h₁ : (score S.2 : ℝ) ≤ 1 := by
         exact_mod_cast (show score S.2 ≤ 1 by unfold OneHole at start; omega)
-      have hl := (add_le_add_left (play_nonincrease hrest) 1).trans (first_drop start h hj)
       unfold potential at hl ⊢
       linarith
     have h₁ : (score S.2 : ℝ) ≤ 0 := by exact_mod_cast (not_lt.mp h)
-    apply (play_nonincrease play).trans
+    apply mono.trans
     unfold potential
     linarith
   have hu : ∑ v ∈ S.1, weight v ≤ ∑ v : V l Q, weight v := by
@@ -114,6 +113,16 @@ theorem played_bound (start : OneHole S) (play : ReflTransGen (Move G c) S T)
   simp only [weight_d, weight_hub, weight_path, weight_core, sum_const, card_univ, nsmul_eq_mul,
     path_sum] at hu
   linarith
+
+/-- Starting with a vacant root cannot increase the effective initial budget. -/
+theorem played_bound (start : OneHole S) (play : ReflTransGen (Move G c) S T)
+    (finish : Independent G c T) :
+    potential T ≤ 7 + (1 - (φ⁻¹)^l) * φ ^ 2 + Fintype.card Q * (φ⁻¹)^l := by
+  apply played_bound_from start finish (play_nonincrease play)
+  intro h
+  rcases play.cases_head with eq | ⟨U,hj,hrest⟩
+  · exact Or.inl eq
+  exact Or.inr ((add_le_add_left (play_nonincrease hrest) 1).trans (first_drop start h hj))
 
 /-- Keep the weight of the pegs left on the path. -/
 private theorem terminal_path (h : Independent G c S) :
@@ -190,17 +199,24 @@ private theorem omitted (h : Independent G c S) (hl : Even l) :
     sum_nonneg (fun _ _ => pow_nonneg inv_pos_phi.le _)
   linarith [mul_pos hp hφ]
 
-theorem terminal_sharp {k : ℕ} (hl : Even l)
+theorem terminal_from_upper {k : ℕ} (hl : Even l)
     (hc : Fintype.card Q * (φ⁻¹)^l + φ + 1 + 3*k ≤ (2:ℝ)*m)
-    (start : OneHole S) (play : ReflTransGen (Move G c) S T) (finish : Independent G c T) :
+    (finish : Independent G c T)
+    (hu : potential T ≤ 7 + (1 - (φ⁻¹)^l) * φ ^ 2 + Fintype.card Q * (φ⁻¹)^l) :
     pegs T + k ≤ 4*m + l/2 + 1 + G.indepNum := by
   rw [pegs_parts]
   have h : (gadgetPegs T : ℝ) + (internal T.1).card + k <
       4*m + (↑(l/2 : ℕ) : ℝ) + 2 := by
-    linarith only [terminal_path finish,played_bound start play finish,omitted finish hl,hc]
+    linarith only [terminal_path finish,hu,omitted finish hl,hc]
   have h' : gadgetPegs T + (internal T.1).card + k < 4*m + l/2 + 2 := by exact_mod_cast h
   have := remote_bound finish
   omega
+
+theorem terminal_sharp {k : ℕ} (hl : Even l)
+    (hc : Fintype.card Q * (φ⁻¹)^l + φ + 1 + 3*k ≤ (2:ℝ)*m)
+    (start : OneHole S) (play : ReflTransGen (Move G c) S T) (finish : Independent G c T) :
+    pegs T + k ≤ 4*m + l/2 + 1 + G.indepNum :=
+  terminal_from_upper hl hc finish (played_bound start play finish)
 
 end Path
 

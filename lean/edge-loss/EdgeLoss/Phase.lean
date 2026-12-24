@@ -1,7 +1,7 @@
 module
 
 public import EdgeLoss.SharpCount
-public import EdgeLoss.SharpOdd
+public import EdgeLoss.FreeCount
 
 @[expose] public section
 
@@ -60,6 +60,80 @@ private theorem weight_le {N n : ℕ} {a : ℝ} (hn : 0 < n) (hN : N ≤ n)
     _ ≤ _ := rpow_le_rpow_of_exponent_le one_lt_goldenRatio.le
       (by unfold rounding at hr; linarith)
 
+/-- Varying the attachment set supplies N free bits except for one
+distinguished vertex and the independent set that must stay clear.
+Together with the choice of core this pays for N+1 vertices, up to
+a factor polynomial in n. -/
+theorem attachment_bits {N k n : ℕ}
+    (hc : 2^N.choose 2 ≤ 4 * Nat.card (Good N))
+    (hu : Nat.card (Good N) * 2^(N - (⌊5*D N⌋₊+1)) ≤ ED k n * n.factorial) :
+    2^(N+1).choose 2 ≤ 2^(⌊5*D N⌋₊+3) * ED k n * n.factorial := by
+  let u := ⌊5*D N⌋₊+1
+  have he : (N+1).choose 2 = N + N.choose 2 := by
+    rw [Nat.choose_succ_succ, Nat.choose_one_right]
+  calc
+    _ ≤ 2^(u + (N - u) + N.choose 2) := Nat.pow_le_pow_right (by decide) (by omega)
+    _ = 2^u * 2^(N-u) * 2^N.choose 2 := by rw [pow_add, pow_add]
+    _ ≤ 2^u * 2^(N-u) * (4 * Nat.card (Good N)) := Nat.mul_le_mul_left _ hc
+    _ = 2^(u+2) * (Nat.card (Good N) * 2^(N-u)) := by rw [pow_add]; ring
+    _ ≤ 2^(⌊5*D N⌋₊+3) * ED k n * n.factorial := by
+      rw [mul_assoc (2^(⌊5*D N⌋₊+3))]
+      exact Nat.mul_le_mul_left _ hu
+
+/-- Reinsert the cost of the reserved vertices into the explicit
+nonlinear overhead of the sorted-row count. -/
+private theorem free_count_bits :
+    ∀ᶠ n : ℕ in atTop, ∀ N : ℕ, 1 ≤ N → N ≤ n →
+      logb 2 (Counting.i n) + logb 2 n.factorial + ((⌊5*D N⌋₊+3 : ℕ) : ℝ) ≤
+        (n.choose 2 : ℝ) + (1 + 10*D n^2) := by
+  have hlog : Tendsto D atTop atTop :=
+    (tendsto_logb_atTop (by norm_num : (1:ℝ)<2)).comp tendsto_natCast_atTop_atTop
+  filter_upwards [scales, class_bits, hlog.eventually (eventually_ge_atTop 2)] with n hs hi hD
+  obtain ⟨hn,_,_,_,hd,_⟩ := hs
+  have hn' : (16:ℝ) ≤ n := by exact_mod_cast hn
+  intro N hp hN
+  have h₁ : 0 ≤ D N := logb_nonneg (by norm_num) (by exact_mod_cast hp)
+  have h₂ : D N ≤ D n := logb_le_logb_of_le (by norm_num) (by positivity) (by exact_mod_cast hN)
+  have hf := Nat.floor_le (show 0 ≤ 5 * D N by linarith)
+  let d := 2 * (Nat.log 2 n + 1)
+  have hsize : (d : ℝ) ≤ 2 * (D n + 1) := by
+    unfold d
+    push_cast
+    linarith [(digit_bounds n (by omega)).1]
+  have hdn : d ≤ n := by
+    exact_mod_cast (show (d : ℝ) ≤ n by nlinarith [sq_nonneg (D n - 2)])
+  obtain ⟨m,he⟩ := Nat.exists_eq_add_of_le hdn
+  have hm : m^2 ≤ 2^d := by
+    unfold d
+    rw [mul_comm 2, pow_mul]
+    exact Nat.pow_le_pow_left ((show m ≤ n by omega).trans
+      (Nat.lt_pow_succ_log_self (by decide : 1 < 2) n).le) 2
+  have hu := distinguished_bits (by omega) he hm hi.1
+  push_cast
+  nlinarith [mul_le_mul_of_nonneg_right hsize (by linarith : 0 ≤ D n)]
+
+theorem remainder_free : ∀ᶠ n : ℕ in atTop, ∀ (k N : ℕ), 1 ≤ N → N+1 ≤ n →
+    2^(N+1).choose 2 ≤ 2^(⌊5*D N⌋₊+3) * ED k n * n.factorial →
+    L n - (n - ((N+1:ℕ):ℝ)) - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
+  filter_upwards [free_count_bits, class_bits, eventually_gt_atTop 0] with n hd hi hn
+  intro k N hp hN hc
+  have h := hd N hp (by omega)
+  have hi' := hi.1
+  have he := (log_lower _ (ED k n) _ n hn hc).1
+  have hf := Nat.factorial_pos n
+  have hl : (2 : ℝ)^(N+1).choose 2 ≤ 2^(⌊5*D N⌋₊+3) * (ED k n : ℝ) * n.factorial := by
+    exact_mod_cast hc
+  have hr := logb_le_logb_of_le (by norm_num : (1:ℝ)<2) (by positivity) hl
+  rw [pow2_log, logb_mul (by positivity) (by positivity),
+    logb_mul (by positivity) (by positivity), pow2_log] at hr
+  have hn' : (0 : ℝ) < n := by positivity
+  have hN' : ((N+1:ℕ) : ℝ) ≤ n := by exact_mod_cast hN
+  rw [Nat.cast_choose_two] at h hr
+  unfold remainder
+  rw [logb_div (by positivity) (by positivity)]
+  field_simp
+  nlinarith only [h, hr, hN', sq_nonneg ((n:ℝ) - ((N+1:ℕ):ℝ))]
+
 variable {k m : ℕ} {a : ℝ}
   (hk : 0 < k) (hm : 3*k+3 ≤ 2*m)
   (ha : φ^(-a) + φ + 1 + 3*k ≤ (2:ℝ)*m)
@@ -67,9 +141,9 @@ variable {k m : ℕ} {a : ℝ}
 include hk hm ha in
 theorem phase_lower :
     ∀ᶠ n : ℕ in atTop,
-      -(6*(m:ℝ)+3) - a - rounding a n - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
-  obtain ⟨N₀,hN₀⟩ := eventually_atTop.mp (many_cores.and typical_core)
-  filter_upwards [remainder_lower, rounding_bounds a, length_bounds a (6*m+6+N₀)]
+      -(6*(m:ℝ)+2) - a - rounding a n - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
+  obtain ⟨N₀,hN₀⟩ := eventually_atTop.mp (many_good.and typical_core)
+  filter_upwards [remainder_free, rounding_bounds a, length_bounds a (6*m+6+N₀)]
     with n h hr hl
   let l := evenLength a n
   have hsize : 6*m + 3 + l ≤ n := by unfold l; omega
@@ -78,19 +152,18 @@ theorem phase_lower :
   obtain ⟨hc,hcore⟩ := hN₀ N hN.2
   have hw := weight_le (N := N) (by omega : 0 < n) (by omega) hr.1
   have hl' : Even l := even_two_mul _
-  have hu := lower_odd_sharp k n m l N hk hm hl' hl.1 (by unfold l; linarith) he hN.1 hcore
-  have hh : 2^N.choose 2 ≤ 2 * ED k n * n.factorial := by
-    rw [mul_assoc]
-    exact hc.trans (Nat.mul_le_mul_left _ hu)
+  have hu := lower_free k n m l N hk hm hl' hl.1 (by unfold l; linarith) he hN.1 hcore
+  have hh := attachment_bits hc hu
   have hn : (n : ℝ) = 6 * (m : ℝ) + 3 + (l : ℝ) + N := by exact_mod_cast he
-  refine le_trans (le_of_eq ?_) (h k N (by omega) hh)
+  refine le_trans (le_of_eq ?_) (h k N (by omega) (by omega) hh)
   unfold rounding
   unfold l at hn
+  push_cast
   linarith
 
 include hk hm ha in
 theorem phase_eventually {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n : ℕ in atTop, -(6*(m:ℝ)+5) - a - ε ≤ remainder k n := by
+    ∀ᶠ n : ℕ in atTop, -(6*(m:ℝ)+4) - a - ε ≤ remainder k n := by
   filter_upwards [phase_lower hk hm ha, rounding_bounds a,
     sharp_error.eventually (gt_mem_nhds hε)] with n h hr he
   linarith
@@ -149,7 +222,7 @@ theorem rounding_jump (a : ℝ) {ε : ℝ} (hε : 0 < ε) :
 
 include hk hm ha in
 theorem phase_frequently {ε : ℝ} (hε : 0 < ε) :
-    ∃ᶠ n : ℕ in atTop, -(6*(m:ℝ)+3) - a - ε ≤ remainder k n := by
+    ∃ᶠ n : ℕ in atTop, -(6*(m:ℝ)+2) - a - ε ≤ remainder k n := by
   have h := (rounding_jump a (half_pos hε)).and_eventually
     ((phase_lower hk hm ha).and (sharp_error.eventually (gt_mem_nhds (half_pos hε))))
   apply h.mono
@@ -158,7 +231,7 @@ theorem phase_frequently {ε : ℝ} (hε : 0 < ε) :
 
 /-- Cost beyond 9k for the rounded construction at a favorable phase. -/
 def parityCost (k : ℕ) : ℝ :=
-  if Odd k then 14 else 15 - logb φ (3 - φ)
+  if Odd k then 13 else 14 - logb φ (3 - φ)
 
 private lemma odd_slack : φ ^ (-(2:ℝ)) = 2 - φ := by
   rw [rpow_neg goldenRatio_pos.le, rpow_two, goldenRatio_sq]
@@ -175,7 +248,7 @@ theorem phase_parity {ε : ℝ} (hε : 0 < ε) :
   let b := (3*k+4)/2
   have hb : 3*k+3 ≤ 2*b := by unfold b; omega
   obtain ⟨t, ht, he⟩ : ∃ t : ℝ, φ^(-t) + φ + 1 + 3*k ≤ (2:ℝ)*b ∧
-      6*(b:ℝ) + 3 + t = 9*(k:ℝ) + parityCost k := by
+      6*(b:ℝ) + 2 + t = 9*(k:ℝ) + parityCost k := by
     by_cases h : Odd k
     · have ho := Nat.odd_iff.mp h
       have he : (2:ℝ)*b = 3*(k:ℝ)+3 := by
@@ -200,6 +273,41 @@ theorem phase_parity {ε : ℝ} (hε : 0 < ε) :
     linarith
   · exact (phase_frequently hk hb ht hε).mono fun n h => by linarith
 
+include hk in
+theorem remainder_bdd : IsBoundedUnder (· ≤ ·) atTop (remainder k) := by
+  refine ⟨offset + 17, eventually_map.mpr ?_⟩
+  filter_upwards [class_bits, ed_bits k hk, eventually_gt_atTop 0] with n hi he hn
+  have h₀ := hi.1
+  have h₁ := he.1
+  change remainder k n ≤ _
+  unfold remainder
+  rw [logb_div (by positivity) (by positivity), ← le_sub_iff_add_le,
+      div_le_iff₀ (by positivity : 0 < (n : ℝ))]
+  linarith [hi.2.1,he.2.2]
+
+include hk in
+theorem phase_limits :
+    -(9*(k:ℝ)+parityCost k) - 2 ≤ liminf (remainder k) atTop ∧
+    -(9*(k:ℝ)+parityCost k) ≤ limsup (remainder k) atTop := by
+  have hb := remainder_bdd hk
+  constructor
+  · apply le_of_forall_pos_le_add
+    intro ε hε
+    exact sub_le_iff_le_add.mp (le_liminf_of_le hb.isCoboundedUnder_ge (phase_parity hk hε).1)
+  · apply le_of_forall_pos_le_add
+    intro ε hε
+    exact sub_le_iff_le_add.mp (le_limsup_of_frequently_le (phase_parity hk hε).2 hb)
+
+theorem phase_one :
+    -24 ≤ liminf (remainder 1) atTop ∧ -22 ≤ limsup (remainder 1) atTop := by
+  have h := phase_limits (k := 1) one_pos
+  norm_num [parityCost, odd_one] at h
+  constructor <;> linarith
+
+#print axioms phase_limits
+#print axioms phase_one
+#print axioms attachment_bits
+#print axioms remainder_free
 #print axioms phase_parity
 #print axioms rounding_jump
 #print axioms phase_frequently

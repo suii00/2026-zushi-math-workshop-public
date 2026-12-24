@@ -46,22 +46,34 @@ $$
 
 Lean 4.37.0-rc1 と固定版の Mathlib で、[初回の準備](README.md)の後に `lake --fail-level=warning build EdgeLoss.SharpCount EdgeLoss.SharpOdd` を実行する。各ファイル末尾の依存公理は標準の3公理の範囲。
 
+## 道と Q をつなぐ辺にも選択の余地がある
+
+接続点 $c$ を一つに固定する必要はない。Q で選んだ最適手順の終局を $I$ として、$c\in A\subseteq V(Q)\setminus I$ を満たす任意の $A$ に道の最後の内部頂点をつなぐ。削除前には同じ手順が使え、終局の独立性も保てる。削除後に新たに可能になる手も、Q と道の間で実際に使う接続点を選び直すか、Q の内部として重みを評価できる。[Free.lean](EdgeLoss/Free.lean) の `free_loss` がこの一様性を証明する。
+
+[SmallIndep.lean](EdgeLoss/SmallIndep.lean) の `many_good` により、十分大きな $N$ では、全標識付きグラフの少なくとも 1/4 が必要な密度条件と $\alpha(Q)\le 5\log_2 N$ を満たす。[FreeCount.lean](EdgeLoss/FreeCount.lean) の `lower_free` は、ラベルを固定すれば Q と A の両方が復元できることを使う。したがって
+
+$$
+2^{\binom{N+1}2}\le 2^{\lfloor5\log_2 N\rfloor+3}\,\mathrm{ED}_k(n)n!.
+$$
+
+$\binom N2+N=\binom{N+1}2$ なので、接続の自由度だけでほぼ一頂点分を取り戻した。
+
 ## 実際の頻度に対する下界
 
 [Phase.lean](EdgeLoss/Phase.lean) の `phase_lower` では $2m\ge3k+3$ を固定し、$\varphi^{-a}+\varphi+1+3k\le2m$ となる実数 a を選ぶ。$\ell=2\lceil(L+a)/2\rceil$、$\rho_a(n)=\ell-L-a$ とすると十分大きい n で
 
 $$
-R_k(n)\ge -(6m+3)-a-\rho_a(n)-\frac{1+10(\log_2 n)^2}{n}.
+R_k(n)\ge -(6m+2)-a-\rho_a(n)-\frac{1+10(\log_2 n)^2}{n}.
 $$
 
 $0\le \rho_a(n)<2$ であり、`rounding_jump` は任意の $\varepsilon>0$ に対して $\rho_a(n)\le\varepsilon$ かつ $\rho_a(n+1)\ge2-\varepsilon$ が無限回起きると示す。$n=\lfloor\varphi^{2j-a}\rfloor$ で偶数への切り上げの境目を挟むからである。
 
-最小の $m=\lceil(3k+3)/2\rceil$ を使うと、`phase_parity` から次を得る。$C_k$ を k が奇数なら $14$、偶数なら $15-\log_\varphi(3-\varphi)$ とする。
+最小の $m=\lceil(3k+3)/2\rceil$ を使うと、`phase_limits` から次を得る。$C_k$ を k が奇数なら $13$、偶数なら $14-\log_\varphi(3-\varphi)$ とする。
 
 $$
 \liminf R_k\ge -9k-C_k-2,\qquad \limsup R_k\ge -9k-C_k.
 $$
 
-例えば $k=1$ なら下極限は $-25$ 以上、上極限は $-23$ 以上。**どちらも下界である。** これだけでは上下の極限に差があるとはいえない。異なる盤の族を合わせたときに落差が埋まる可能性が残る。
+例えば $k=1$ なら下極限は $-24$ 以上、上極限は $-22$ 以上（`phase_one`）。**どちらも下界である。** これだけでは上下の極限に差があるとはいえない。異なる盤の族を合わせたときに落差が埋まる可能性が残る。
 
 `lake --fail-level=warning build EdgeLoss.Phase` で前節を含めて検証できる。

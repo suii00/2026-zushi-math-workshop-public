@@ -22,7 +22,7 @@ namespace Gadget
 open EdgeLoss.Path
 variable {l m : ℕ} {Q : Type} [Fintype Q] {G : SimpleGraph Q} {c : Q}
 
-private def oddPos (l m : ℕ) (p : Finset Q) :=
+def oddPos (l m : ℕ) (p : Finset Q) :=
   position l m false False (fun _ => m) (l/2+1) p
 
 /-- t_l への跳躍により遠端に隣接する二つの空きをつくる。 -/
@@ -73,7 +73,7 @@ private theorem odd_link {p : Finset Q} (hl : Even l) (hi : G.IsIndepSet (p : Se
     simp [oddPos, sp, core, position, he] at hw
 
 /-- 接続点 c は終局で空になるように選ぶ。 -/
-private theorem oddPos_independent {p : Finset Q} (hl : Even l)
+theorem oddPos_independent {p : Finset Q} (hl : Even l)
     (hi : G.IsIndepSet (p : Set Q)) (he : c ∉ p) :
     (board l m G c true).IsIndepSet (oddPos l m p : Set (Node l m Q)) := by
   intro x hx y hy _ h
@@ -109,7 +109,7 @@ private theorem odd_active_count (hl : Even l) :
     exact Fin.ext (by omega)
   simpa using card_le_card_of_injOn f h hinj.injOn
 
-private theorem oddPos_count (p : Finset Q) (m : ℕ) (hl : Even l) :
+theorem oddPos_count (p : Finset Q) (m : ℕ) (hl : Even l) :
     4*m + l/2 + 1 + p.card ≤ (oddPos l m p).card := by
   unfold oddPos position
   rw [card_filter, Fintype.sum_sum_type, Fintype.sum_sum_type, Fintype.sum_sum_type,
@@ -125,24 +125,29 @@ private theorem oddPos_count (p : Finset Q) (m : ℕ) (hl : Even l) :
   omega
 
 
-/-- 遠端の二つの穴から始めて、道の偶数番目と幹に駒を残す。 -/
-theorem before_odd {p : Finset Q} {x : Q} (hl : Even l) (hp : 2 ≤ l)
-    (hx : G.Adj x c) (hplay : ReflTransGen (Jump G) ((univ.erase x).erase c) p)
-    (hi : G.IsIndepSet (p : Set Q)) (he : c ∉ p) :
-    4*m + l/2 + 1 + p.card ≤ F (board l m G c true) := by
+/-- 実現する盤面を明示する。接続点を増やすときにも同じ手順が使える。 -/
+theorem before_odd_play {p : Finset Q} {x : Q} (hl : Even l) (hp : 2 ≤ l)
+    (hx : G.Adj x c) (hplay : ReflTransGen (Jump G) ((univ.erase x).erase c) p) :
+    ReflTransGen (Jump (board l m G c true)) (univ.erase (sp (hub true))) (oddPos l m p) := by
   have hr := roots_cleared (G := G) (c := c) (l := l) m le_rfl
   have ht := track_play (G := G) (c := c) (l := l) (m := m)
     (j := l/2) (by omega) (by omega)
   have hj := (hr.trans ht).tail (bridge_jump hl hp hx)
   have rest : ReflTransGen (Jump (board l m G c true))
       (oddPos l m ((univ.erase x).erase c)) (oddPos l m p) := by
-    clear hi he
     induction hplay with
     | refl => exact .refl
     | tail _ h ih => exact ih.tail (lift_odd h)
+  exact hj.trans rest
+
+/-- 遠端の二つの穴から始めて、道の偶数番目と幹に駒を残す。 -/
+theorem before_odd {p : Finset Q} {x : Q} (hl : Even l) (hp : 2 ≤ l)
+    (hx : G.Adj x c) (hplay : ReflTransGen (Jump G) ((univ.erase x).erase c) p)
+    (hi : G.IsIndepSet (p : Set Q)) (he : c ∉ p) :
+    4*m + l/2 + 1 + p.card ≤ F (board l m G c true) := by
   refine (oddPos_count p m hl).trans (le_F
     ⟨⟨sp (hub true), ?_⟩, no_jump (oddPos_independent hl hi he)⟩)
-  convert hj.trans rest using 1
+  convert before_odd_play (m := m) hl hp hx hplay using 1
   congr 1
   exact Subsingleton.elim _ _
 
@@ -169,10 +174,8 @@ theorem two_holes {p : Finset Q} (hc : G.Connected) (hf : Finish G p)
     exact hr
   exact ⟨u,v,huv,h,hr⟩
 
-theorem before_odd_optimal (m : ℕ) (hl : Even l) (hp : 2 ≤ l)
-    (hc : G.Connected) (hG : F G = G.indepNum)
-    (h₀ : ∀ y : Q, ¬ G.IsIndepSet (↑(univ.erase y) : Set Q)) :
-    ∃ c, 4*m + l/2 + 1 + G.indepNum ≤ F (board l m G c true) := by
+theorem core_finish (hc : G.Connected) (hG : F G = G.indepNum) :
+    ∃ p, Finish G p ∧ p.card = G.indepNum := by
   obtain ⟨v⟩ := hc.nonempty
   have hs : G.IsIndepSet (({v} : Finset Q) : Set Q) := by
     intro a ha b hb h
@@ -185,9 +188,15 @@ theorem before_odd_optimal (m : ℕ) (hl : Even l) (hp : 2 ≤ l)
     rw [F, not_nonempty_iff_eq_empty.mp h, sup_empty, Nat.bot_eq_zero] at hG
     omega
   obtain ⟨p,hm,hcard⟩ := exists_mem_eq_sup _ hn Finset.card
-  have hf := (mem_filter.mp hm).2
+  exact ⟨p,(mem_filter.mp hm).2,hcard.symm.trans hG⟩
+
+theorem before_odd_optimal (m : ℕ) (hl : Even l) (hp : 2 ≤ l)
+    (hc : G.Connected) (hG : F G = G.indepNum)
+    (h₀ : ∀ y : Q, ¬ G.IsIndepSet (↑(univ.erase y) : Set Q)) :
+    ∃ c, 4*m + l/2 + 1 + G.indepNum ≤ F (board l m G c true) := by
+  obtain ⟨p,hf,hcard⟩ := core_finish hc hG
   obtain ⟨x,c,hx,he,hplay⟩ := two_holes hc hf h₀
-  rw [← hG,F,hcard]
+  rw [← hcard]
   exact ⟨c, before_odd hl hp hx hplay (finish_independent hc hf) he⟩
 end Gadget
 
