@@ -23,7 +23,7 @@ def losing(piles):
 
 
 def main():
-    assert hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() == "4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5"
+    assert hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() == "e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675"
     with ZipFile(ARCHIVE) as archive:
         table = archive.read(next(n for n in archive.namelist() if n.endswith("/RowArray31.lean"))).decode()
     rows = [int(s) for s in re.search(r"#\[(.*?)\]", table, re.S).group(1).replace(","," ").split()]

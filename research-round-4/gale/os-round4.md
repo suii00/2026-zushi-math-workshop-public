@@ -2,7 +2,9 @@
 
 ## 公開用ZIPと原本の記録
 
-[公開用ZIP](gale-round4.zip) は404ファイル、3,814,400バイト。SHA-256 は `4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5`。目録を除く403件のハッシュを `--audit-only` で検査できる。Lean ソース、行データ、証書、数値検算用の C++ は原本と同じ。ログの作業先は相対パスに省略し、展開後の配置とモジュールの依存順に合わせてビルド用スクリプトを調整した。
+[公開用ZIP](gale-round4.zip) は404ファイル、3,814,439バイト。SHA-256 は `e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675`。目録を除く403件のハッシュを `--audit-only` で検査できる。Lean ソース、行データ、証書、数値検算用の C++ は原本と同じ。ログの作業先は相対パスに省略し、展開後の配置とモジュールの依存順に合わせてビルド用スクリプトを調整した。
+
+`external/m6/REPORT.md` のログ5件は ZIP に含まれないため、元のファイル名だけを記した。手元での検算は[数値検証の手順と結果](numerical-replay.md)を参照。
 
 [原典PDF](https://zushi-math-workshop.hora-algebra.chatgpt.site/notes/gale-finite-machines.pdf)と[公開検算器](https://zushi-math-workshop.hora-algebra.chatgpt.site/notes/verify_gale_residuals.cpp)は同梱していない。出典サイトから取得した2点を展開先の `lean/problem02-gale-lower-bound/round4/source/` に保存すると、`round4/` で `shasum -a 256 -c source/SHA256SUMS` を実行して当時の版と照合できる。以下の検査と再ビルドには不要。
 

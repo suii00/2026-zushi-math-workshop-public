@@ -18,7 +18,7 @@ def main():
     args = parser.parse_args()
     version = subprocess.check_output(["lean", "--version"], text=True).strip()
     assert "version 4.35.0," in version, version
-    assert sha256(ARCHIVE.read_bytes()).hexdigest() == "4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5"
+    assert sha256(ARCHIVE.read_bytes()).hexdigest() == "e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675"
     base = "lean/problem02-gale-lower-bound/"
     original = ["GaleLowerBound", "round3/GaleSort", "round4/RowCertificate",
                 "round4/RowArray31", "round4/RowSlice", "round4/RowTile"]

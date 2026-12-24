@@ -1,0 +1,9 @@
+cff-version: "1.2.0"
+message: "引用の際は、原問の出典と、この研究ノートで参照したファイル名・コミット ID を併記してください。"
+title: "ずしフェス数学 Workshop の16問を追う"
+authors:
+  - name: "suii00"
+    website: "https://github.com/suii00"
+repository-code: "https://github.com/suii00/2026-zushi-math-workshop-public"
+date-released: "2026-12-24"
+license: Apache-2.0

@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE / 'gale-round4.zip'
-SHA = '4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5'
+SHA = 'e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675'
 BASE = 'lean/problem02-gale-lower-bound/'
 R4 = BASE + 'round4/'
 MANIFEST = R4 + 'ZIP-MANIFEST.sha256'

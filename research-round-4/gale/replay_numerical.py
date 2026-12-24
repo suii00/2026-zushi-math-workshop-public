@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 from zipfile import ZipFile
 
-ARCHIVE_SHA256 = "4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5"
+ARCHIVE_SHA256 = "e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675"
 PREFIX = "lean/problem02-gale-lower-bound/round4/"
 SCRIPTS = ("numerical/rebuild-and-audit.sh", "external/m6/reproduce.sh")
 

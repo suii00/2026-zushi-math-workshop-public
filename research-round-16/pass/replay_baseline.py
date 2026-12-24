@@ -15,7 +15,7 @@ sys.path.insert(0, str(OLD))
 from verify_large import BASICS, DATA_PARTS, WITNESS_PARTS, GAME_CHECKS, WITNESS_CHECKS
 
 ARCHIVE = OLD / "pass-nim-137116-certificate.zip"
-ARCHIVE_HASH = "e84350506f580e05ba93d31341709920b95eef125395a96587a3502e5abb81d3"
+ARCHIVE_HASH = "174586139067c186c2de6ee55dedc63ec2d38baf25fd608102a474330ad27f48"
 
 
 def digest(path):

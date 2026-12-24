@@ -1,0 +1,7 @@
+'GPFTribonacci.prime_of_isGPFTribonacci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPFTribonacci.backchain_recurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPFTribonacci.defect_pow135' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPFTribonacci.pow_le_natAbs_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPFTribonacci.pow_le_natAbs_defect_of_gpf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GPFTribonacci.defect_pow135_of_gpf' depends on axioms: [propext, Classical.choice, Quot.sound]
+TIME 0:02.45 MAXRSS 6900240 KB EXIT 0

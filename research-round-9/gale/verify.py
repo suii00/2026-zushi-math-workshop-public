@@ -10,7 +10,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 ARCHIVE = ROOT / "research-round-4/gale/gale-round4.zip"
-SHA256 = "4cc7365ed09a54cb1531bb144956c5bf42940db93a595dec36de088e1c63d8c5"
+SHA256 = "e1d31333139aa9191cf2519b8207895196b802a2624ca357889d233197f45675"
 ORIGINAL = (
     "GaleLowerBound", "round3/GaleSort", "round4/RowCertificate",
     "round4/RowArray31", "round4/RowSlice", "round4/RowTile",
