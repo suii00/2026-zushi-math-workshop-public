@@ -46,7 +46,7 @@ lemma empty_bits : ∀ᶠ n : ℕ in atTop,
 def Thin {n : ℕ} (A : ℝ) (G : SimpleGraph (Fin n)) : Prop :=
   ∃ s u : ℕ, (s:ℝ)+u ≤ 2*L n ∧ L n - A ≤ (s:ℝ)+3/4*u ∧ Exterior s u G
 
-private lemma count_real {α β : Type} [Finite α] [Fintype β]
+lemma count_real {α β : Type} [Finite α] [Fintype β]
     (P : Set α) (Q : β → Set α) (B : ℝ)
     (cover : ∀ a ∈ P, ∃ b, a ∈ Q b)
     (size : ∀ b, (Nat.card (Q b) : ℝ) ≤ B) :
@@ -67,7 +67,7 @@ private lemma count_real {α β : Type} [Finite α] [Fintype β]
         simpa only [F,Set.toFinset_card,← Nat.card_eq_fintype_card] using size b
     _ = _ := by simp
 
-private lemma empty_classes (n : ℕ) :
+lemma empty_classes (n : ℕ) :
     Nat.card {c : Class n // ∃ G, toClass G = c ∧ EmptyCut G} ≤
       2 ^ (2*n+n.choose 2-(n/50000)^2) := by
   let pick (c : {c : Class n // ∃ G, toClass G = c ∧ EmptyCut G}) :

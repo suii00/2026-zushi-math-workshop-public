@@ -119,7 +119,7 @@ theorem core_connected (hn : 60000 ≤ n) (q : Core n) : q.val.Connected := by
   exact ((mem_filter.mp hu).2.reachable.trans huw.reachable).trans
     (mem_filter.mp hw).2.symm.reachable
 
-private theorem exterior_small :
+theorem exterior_small :
     ∀ᶠ n : ℕ in atTop, 2 * L n ≤ ((n / 100 / 100 : ℕ) : ℝ) := by
   have small := (isLittleO_logb_id_atTop (b := φ)).def
     (show (0 : ℝ) < 1 / 40000 by norm_num)

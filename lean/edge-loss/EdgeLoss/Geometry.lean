@@ -64,7 +64,7 @@ theorem depth_step (hc : H.Connected) (ht : T.card < n) (hx : x ∈ T) :
 
 /-- 最大深さの点を一つずつ除く。残った集合にも一つ前の層があり、
 深さの列の第 `i` 項は `i + 2` 以下になる（添字 0 始まり）。 -/
-private theorem depth_list (D : Fin n → ℕ) (S : Finset (Fin n))
+theorem depth_list (D : Fin n → ℕ) (S : Finset (Fin n))
     (hstep : ∀ x ∈ S, 2 < D x → ∃ y ∈ S, D y + 1 = D x) :
     (∀ x ∈ S, D x ≤ S.card + 1) ∧
     ∃ d : ℕ → ℕ, (∀ i < S.card, d i ≤ i + 2) ∧
@@ -140,9 +140,10 @@ private theorem deep_edges (e : Sym2 (Fin n)) (U S : Finset (Fin n))
   · exact (hs' (h₁ ▸ hx)).elim
 
 /-- 外側の分割、深さの列、最大深さの上界。 -/
-theorem depth_partition_full (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))
+theorem depth_partition_size (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))
     (hc : (G.deleteEdges {e}).Connected) (ht : (low G).card < n) :
-    ∃ (s u : ℕ) (d : ℕ → ℕ), s + u = (low G).card ∧ Counting.Exterior s u G ∧
+    ∃ (s u : ℕ) (d : ℕ → ℕ), s = ((low G).filter (fun x => 2 ≤ depth (G.deleteEdges {e}) (low G) x)).card ∧
+      s + u = (low G).card ∧ Counting.Exterior s u G ∧
       (∀ i < s, d i ≤ i + 2) ∧
       (∀ i < s, ∃ x ∈ low G, d i = depth (G.deleteEdges {e}) (low G) x) ∧
       (∀ x ∈ low G, depth (G.deleteEdges {e}) (low G) x ≤ s + 1) ∧
@@ -176,7 +177,7 @@ theorem depth_partition_full (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))
       · exact hy (mem_filter.mpr ⟨hyT, h⟩)
     have hf : D x ≤ 1 := (depth_le hyn).trans_eq (dist_eq_one_iff_adj.mpr ha)
     exact Nat.not_succ_le_self 1 ((mem_filter.mp hx).2.trans hf)
-  refine ⟨S.card, U.card, d, card_filter_add_card_filter_not (s := T) (fun x => 2 ≤ D x),
+  refine ⟨S.card, U.card, d, rfl, card_filter_add_card_filter_not (s := T) (fun x => 2 ≤ D x),
     hex, hd, ?_, ?_, ?_⟩
   · intro i hi
     obtain ⟨x, hx, hdx⟩ := hw i hi
@@ -194,6 +195,17 @@ theorem depth_partition_full (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))
     sum_filter_add_sum_filter_not T (fun x => 2 ≤ D x) _
   rw [hsum, husum, add_comm] at htotal
   exact htotal.symm
+
+theorem depth_partition_full (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))
+    (hc : (G.deleteEdges {e}).Connected) (ht : (low G).card < n) :
+    ∃ (s u : ℕ) (d : ℕ → ℕ), s + u = (low G).card ∧ Counting.Exterior s u G ∧
+      (∀ i < s, d i ≤ i + 2) ∧
+      (∀ i < s, ∃ x ∈ low G, d i = depth (G.deleteEdges {e}) (low G) x) ∧
+      (∀ x ∈ low G, depth (G.deleteEdges {e}) (low G) x ≤ s + 1) ∧
+      (∑ v ∈ low G, φ ^ depth (G.deleteEdges {e}) (low G) v) =
+        (u : ℝ) * φ + ∑ i ∈ range s, φ ^ d i := by
+  obtain ⟨s,u,d,_,h⟩ := depth_partition_size G e hc ht
+  exact ⟨s,u,d,h⟩
 
 /-- 小さい外側の分割と、予算の式で使う深さの列。 -/
 theorem depth_partition (G : SimpleGraph (Fin n)) (e : Sym2 (Fin n))

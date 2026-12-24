@@ -138,13 +138,21 @@ variable {k m : ℕ} {a : ℝ}
   (hk : 0 < k) (hm : 3*k+3 ≤ 2*m)
   (ha : φ^(-a) + φ + 1 + 3*k ≤ (2:ℝ)*m)
 
-include hk hm ha in
-theorem phase_lower :
-    ∀ᶠ n : ℕ in atTop,
+/-- A fixed shift works simultaneously for every admissible pair
+of branch count and loss. The margin of 12 accommodates the rounding
+of 3k+3 to an even number when 9k+2L ≤ n. -/
+theorem phase_range (a : ℝ) :
+    ∀ᶠ n : ℕ in atTop, ∀ k m : ℕ, 0 < k → 3*k+3 ≤ 2*m →
+      φ^(-a) + φ + 1 + 3*k ≤ (2:ℝ)*m → 6*(m:ℝ) + 2*L n ≤ n+12 →
+      0 < ED k n ∧
       -(6*(m:ℝ)+2) - a - rounding a n - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
   obtain ⟨N₀,hN₀⟩ := eventually_atTop.mp (many_good.and typical_core)
-  filter_upwards [remainder_free, rounding_bounds a, length_bounds a (6*m+6+N₀)]
-    with n h hr hl
+  filter_upwards [remainder_free, rounding_bounds a, length_bounds a 0,
+    tendsto_L.eventually (eventually_ge_atTop (a+N₀+20))] with n h hr hl hL
+  intro k m hk hm ha hroom
+  have room : 6*m+6+N₀ + evenLength a n ≤ n := by
+    unfold rounding at hr
+    exact_mod_cast (show 6*(m:ℝ)+6+N₀ + evenLength a n ≤ n by linarith)
   let l := evenLength a n
   have hsize : 6*m + 3 + l ≤ n := by unfold l; omega
   obtain ⟨N, he⟩ := Nat.exists_eq_add_of_le hsize
@@ -155,11 +163,20 @@ theorem phase_lower :
   have hu := lower_free k n m l N hk hm hl' hl.1 (by unfold l; linarith) he hN.1 hcore
   have hh := attachment_bits hc hu
   have hn : (n : ℝ) = 6 * (m : ℝ) + 3 + (l : ℝ) + N := by exact_mod_cast he
+  refine ⟨(log_lower _ _ _ _ (by omega : 0 < n) hh).1, ?_⟩
   refine le_trans (le_of_eq ?_) (h k N (by omega) (by omega) hh)
   unfold rounding
   unfold l at hn
   push_cast
   linarith
+
+include hk hm ha in
+theorem phase_lower :
+    ∀ᶠ n : ℕ in atTop,
+      -(6*(m:ℝ)+2) - a - rounding a n - (1 + 10 * D n ^ 2) / n ≤ remainder k n := by
+  filter_upwards [phase_range a, scales, eventually_ge_atTop (12*m)] with n h hs hn
+  have hm' : 12*(m:ℝ) ≤ n := by exact_mod_cast hn
+  exact (h k m hk hm ha (by nlinarith [hs.2.2.2.1, sq_nonneg (L n - 2)])).2
 
 include hk hm ha in
 theorem phase_eventually {ε : ℝ} (hε : 0 < ε) :
@@ -239,6 +256,30 @@ private lemma odd_slack : φ ^ (-(2:ℝ)) = 2 - φ := by
   rw [inv_eq_one_div, div_eq_iff hp.ne']
   nlinarith [goldenRatio_sq]
 
+/-- The shift realizing equality in the slack constraint. -/
+def parityShift (k : ℕ) : ℝ :=
+  if Odd k then 2 else -logb φ (3-φ)
+
+theorem parity_parameters (k : ℕ) :
+    let b := (3*k+4)/2
+    φ^(-parityShift k) + φ + 1 + 3*k ≤ (2:ℝ)*b ∧
+      6*(b:ℝ) + 2 + parityShift k = 9*(k:ℝ) + parityCost k := by
+  let b := (3*k+4)/2
+  by_cases h : Odd k
+  · have ho := Nat.odd_iff.mp h
+    have he : (2:ℝ)*b = 3*(k:ℝ)+3 := by
+      exact_mod_cast (show 2*b = 3*k+3 by unfold b; omega)
+    change _ ≤ (2:ℝ)*b ∧ 6*(b:ℝ) + 2 + _ = _
+    rw [parityShift, parityCost, ite_eq_left h, ite_eq_left h, odd_slack]
+    constructor <;> linarith
+  · have ho := mt Nat.odd_iff.mpr h
+    have he : (2:ℝ)*b = 3*(k:ℝ)+4 := by
+      exact_mod_cast (show 2*b = 3*k+4 by unfold b; omega)
+    change _ ≤ (2:ℝ)*b ∧ 6*(b:ℝ) + 2 + _ = _
+    rw [parityShift, parityCost, ite_eq_right h, ite_eq_right h, neg_neg,
+      rpow_logb goldenRatio_pos one_lt_goldenRatio.ne' (by linarith [goldenRatio_lt_two])]
+    constructor <;> linarith
+
 include hk in
 /-- Choose the fewest pairs of branches allowed by the sharp weight
 bound, then take equality in the slack constraint. -/
@@ -247,26 +288,7 @@ theorem phase_parity {ε : ℝ} (hε : 0 < ε) :
     (∃ᶠ n : ℕ in atTop, -(9*(k:ℝ) + parityCost k) - ε ≤ remainder k n) := by
   let b := (3*k+4)/2
   have hb : 3*k+3 ≤ 2*b := by unfold b; omega
-  obtain ⟨t, ht, he⟩ : ∃ t : ℝ, φ^(-t) + φ + 1 + 3*k ≤ (2:ℝ)*b ∧
-      6*(b:ℝ) + 2 + t = 9*(k:ℝ) + parityCost k := by
-    by_cases h : Odd k
-    · have ho := Nat.odd_iff.mp h
-      have he : (2:ℝ)*b = 3*(k:ℝ)+3 := by
-        exact_mod_cast (show 2*b = 3*k+3 by unfold b; omega)
-      refine ⟨2, ?_, ?_⟩
-      · rw [odd_slack]
-        linarith
-      · rw [parityCost, ite_eq_left h]
-        linarith
-    · have ho := mt Nat.odd_iff.mpr h
-      have he : (2:ℝ)*b = 3*(k:ℝ)+4 := by
-        exact_mod_cast (show 2*b = 3*k+4 by unfold b; omega)
-      refine ⟨-logb φ (3-φ), ?_, ?_⟩
-      · rw [neg_neg, rpow_logb goldenRatio_pos one_lt_goldenRatio.ne'
-          (by linarith [goldenRatio_lt_two])]
-        linarith
-      · rw [parityCost, ite_eq_right h]
-        linarith
+  obtain ⟨ht, he⟩ := parity_parameters k
   rw [← he]
   constructor
   · filter_upwards [phase_eventually hk hb ht hε] with n h
@@ -311,6 +333,7 @@ theorem phase_one :
 #print axioms phase_parity
 #print axioms rounding_jump
 #print axioms phase_frequently
+#print axioms phase_range
 #print axioms phase_lower
 #print axioms phase_eventually
 
