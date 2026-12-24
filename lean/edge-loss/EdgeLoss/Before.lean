@@ -24,12 +24,12 @@ variable {l m : ℕ} {Q : Type} [Fintype Q] {G : SimpleGraph Q} {c : Q}
 
 /-- 道の処理が j 対まで進んだ状態。未処理の部分と、
 既に一つ先の対から跳び込まれた偶数番目の点に駒がある。 -/
-private def active (j i : ℕ) : Prop :=
+def active (j i : ℕ) : Prop :=
   2 * j ≤ i ∨ (i % 2 = 1 ∧ i + 1 < 2 * j)
 
 /-- `h` は駒のある側、`z` は d の占有、`r` は各側で空けた根の数。
 葉は常に占有、遠端の盤の占有集合は `p`。 -/
-private def position (l m : ℕ) (h : Bool) (z : Prop) (r : Bool → ℕ)
+def position (l m : ℕ) (h : Bool) (z : Prop) (r : Bool → ℕ)
     (j : ℕ) (p : Finset Q) : Finset (Node l m Q) :=
   univ.filter fun
     | .inl (.inl none) => z
@@ -40,7 +40,7 @@ private def position (l m : ℕ) (h : Bool) (z : Prop) (r : Bool → ℕ)
     | .inr (_, some _) => True
 
 /-- 枝を両側とも k 本ずつ空けたところ。 -/
-private def branches (l m : ℕ) (Q : Type) [Fintype Q] (k : ℕ) :=
+def branches (l m : ℕ) (Q : Type) [Fintype Q] (k : ℕ) :=
   position l m false True (fun _ => k) 0 (univ : Finset Q)
 
 private theorem start :
@@ -74,7 +74,7 @@ private theorem pair_moves {k : ℕ} (hk : k < m) :
       cases b <;> simp
       omega
 
-private theorem roots_cleared (k : ℕ) (hk : k ≤ m) :
+theorem roots_cleared (k : ℕ) (hk : k ≤ m) :
     ReflTransGen (Jump (board l m G c true))
       (univ.erase (sp (hub true))) (branches l m Q k) := by
   induction k with
@@ -83,7 +83,7 @@ private theorem roots_cleared (k : ℕ) (hk : k ≤ m) :
 
 
 /-- 根が全て空になってから道を処理する間、最後の跳躍でだけ c が空く。 -/
-private def track (l m : ℕ) (c : Q) (j : ℕ) (h : Bool) (z : Prop) :=
+def track (l m : ℕ) (c : Q) (j : ℕ) (h : Bool) (z : Prop) :=
   position l m h z (fun _ => m) j (univ.filter fun x => x ≠ c ∨ 2*j ≤ l)
 
 private theorem from_d :
@@ -141,7 +141,7 @@ private theorem track_move {j : ℕ} (hj : 2*j < l) (b : Bool) :
       first | omega | grind
 
 
-private theorem track_play {j : ℕ} (hj : 1 ≤ j) (hend : 2*j ≤ l + 1) :
+theorem track_play {j : ℕ} (hj : 1 ≤ j) (hend : 2*j ≤ l + 1) :
     ReflTransGen (Jump (board l m G c true))
       (branches l m Q m) (track l m c j false False) := by
   induction j, hj using Nat.le_induction with

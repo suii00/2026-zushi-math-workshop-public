@@ -67,7 +67,7 @@ def weight (v : V l Q) : ℝ :=
 private theorem depth_step (h : Adj G c x y) : depth y ≤ depth x + 1 := by
   rcases h with h | h <;> cases h <;> simp [depth] <;> omega
 
-private theorem depth_weight (x : V l Q) : (φ⁻¹) ^ depth x ≤ weight x := by
+theorem depth_weight (x : V l Q) : (φ⁻¹) ^ depth x ≤ weight x := by
   rcases x with (_ | _) | (_ | _) <;> simp [weight]
 
 private theorem near_d (h : Adj G c d x) : depth x = 0 := by
@@ -77,9 +77,9 @@ private theorem near_hub (h : Bool) (a : Adj G c (hub h) x) : x = d := by
   rcases a with a | a <;> cases a
   rfl
 
-private theorem inv_pos_phi : 0 < φ⁻¹ := inv_pos.mpr Real.goldenRatio_pos
+theorem inv_pos_phi : 0 < φ⁻¹ := inv_pos.mpr Real.goldenRatio_pos
 
-private theorem partition : φ⁻¹ + (φ⁻¹) ^ 2 = 1 := by
+theorem partition : φ⁻¹ + (φ⁻¹) ^ 2 = 1 := by
   rw [Real.inv_goldenRatio, neg_sq, Real.goldenConj_sq]
   ring
 
@@ -162,7 +162,7 @@ def potential (S : Board l m Q) : ℝ :=
 
 open Function (update)
 
-private theorem update_score (B : Branches m) (i : Index m) (p : Bool) (j : Fin 3) :
+theorem update_score (B : Branches m) (i : Index m) (p : Bool) (j : Fin 3) :
     score (update B i (p, j)) = score B + w p j.val - w (B i).1 (B i).2.val := by
   have h : score (update B i (p, j)) - score B = w p j.val - w (B i).1 (B i).2.val := by
     unfold score
@@ -265,7 +265,7 @@ def holes (B : Branches m) : ℕ := ∑ i, (1 - (B i).1.toNat + (B i).2.val)
 
 def OneHole (S : Board l m Q) : Prop := (univ \ S.1).card + holes S.2 = 1
 
-private theorem score_le_holes (B : Branches m) : score B ≤ (holes B : ℤ) := by
+theorem score_le_holes (B : Branches m) : score B ≤ (holes B : ℤ) := by
   unfold score holes
   rw [Nat.cast_sum]
   refine sum_le_sum fun i _ => ?_
@@ -304,7 +304,7 @@ def remote (s : Finset (V l Q)) : Finset Q := univ.filter (fun q => core q ∈ s
 
 def bit (s : Finset (V l Q)) (v : V l Q) : ℕ := if v ∈ s then 1 else 0
 
-private theorem split_sum {A : Type} [AddCommMonoid A]
+theorem split_sum {A : Type} [AddCommMonoid A]
     (s : Finset (V l Q)) (f : V l Q → A) :
     (∑ v ∈ s, f v) =
       (if d ∈ s then f d else 0) +
@@ -342,7 +342,7 @@ private theorem branch_lower (b : Branch) (h : b.1 = true → b.2.val = 2) :
   omega
 
 omit [DecidableEq Q] [Fintype Q] in
-private theorem branches_lower (h : Independent G c S) :
+theorem branches_lower (h : Independent G c S) :
     (2 : ℤ) * m + 3 * ((∑ i, (branchPegs (S.2 i) : ℤ)) - 4 * m) ≤ score S.2 := by
   have hb := sum_le_sum (s := univ) (fun i _ =>
     branch_lower (S.2 i) (fun u => (h.roots i u).1))
@@ -353,7 +353,7 @@ private theorem branches_lower (h : Independent G c S) :
   linarith
 
 omit [Fintype Q] in
-private theorem hub_d (h : Independent G c S) (u : Bool) :
+theorem hub_d (h : Independent G c S) (u : Bool) :
     bit S.1 (hub u) + bit S.1 d ≤ 1 := by
   unfold bit
   split_ifs with ha hb

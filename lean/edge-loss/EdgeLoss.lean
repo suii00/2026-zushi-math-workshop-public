@@ -1,6 +1,7 @@
 module
 
 public import EdgeLoss.Shape
+public import EdgeLoss.Phase
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
