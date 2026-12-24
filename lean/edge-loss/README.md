@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[6件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[51件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` 以下の33モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全74モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 ~~~sh
 LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss
@@ -39,6 +39,20 @@ $$
 - 道の内点のうち、**削除前**の次数が 2 と異なる点は $3B+3$ 個以下。
 
 さらに `shape_rate` では任意の $c>0$ を先に指定し、B を k と c に応じて取り直せば例外の割合を $2^{-cn}$ 以下にできる。これは [ED の下界](EdgeLoss/Main.lean) と [外側を持つ盤の上界](EdgeLoss/Probability.lean) の指数の差から出る。c によらず同じ B が使えるとは主張していない。
+
+## 続編で分かったこと
+
+[大きな損失はどれだけ珍しいか](Next.md)を、損失が一度でも起きる非同型盤の中で調べた。同じ盤ではどの辺を消すか選べる。連結性を保つ削除だけを数える。
+
+- [LossTail](EdgeLoss/LossTail.lean) の `conditional_tail` で、63 駒以上を失える割合は十分大きな n で $2^{-n/2}$ 以下。最大損失を $M_n$ としたとき、[FullTail](EdgeLoss/FullTail.lean) の `full_tail` は、全ての $63\le k\le M_n$ について同時に $2^{-10kn}\le\mathrm{ED}_k(n)/\mathrm{ED}_1(n)\le2^{-kn/10^{18}}$ を示す。`tenth_tail` は $k=\lfloor n/10\rfloor$ でこの割合の逆数の二進対数が n の二乗の規模になることを確認する。
+- [Uniform](EdgeLoss/Uniform.lean) と [Phase](EdgeLoss/Phase.lean) は、黄金比の対数からのずれを評価する。道の長さを切り上げる境目は、実際の頻度の剰余の振動を示すには足りない。[Parry](EdgeLoss/Parry.lean) の跳び返しで遠方の駒を処理すると、大きな k にも進める。
+- [CliqueLoss](EdgeLoss/CliqueLoss.lean) は $M_n\ge\lfloor\max(n-19,0)/9\rfloor$ を全ての n で保証する。[Tight](EdgeLoss/Tight.lean) は片側 $3p$ 本の枝と十分長い道を持つ特定の盤で、指定した一辺の損失を $2p-1$ または $2p$ に絞る。係数 $1/9$ の[先行する手証明](../../research-round-13/edge-deletion-exact.md)は道を付けない別の盤を使う。
+
+[先端まで駒を届ける問題](Delivery.md)では、任意の配置から始め、途中で先端を占有すれば成功とする。辺削除の頻度とは初期配置も成功条件も異なる。
+
+- 補給点の全てが入口につながる場合、[Cone](EdgeLoss/Cone.lean) がフィボナッチ数とマッチング数による必要十分条件を与える。[Pagoda](EdgeLoss/Pagoda.lean) と [Minimal](EdgeLoss/Minimal.lean) は、単調な非負の頂点重みを全て使っても届くかどうか判定できない例と、その型での最小性を示す。
+- 補給点同士が完全グラフの場合、[TwoWeights](EdgeLoss/TwoWeights.lean) が二つの整数での判定を与える。[RandomSupply](EdgeLoss/RandomSupply.lean) で典型的な標識付きの補給グラフを扱い、[DensityRadius](EdgeLoss/DensityRadius.lean) では到達可能な最大長の補正値と接続密度 $1/\varphi$ の境目を調べた。ここでは同型を除かない。
+- 独立の有限検査は `python3.12 -B check_delivery.py`。条件と期待する出力は[追試の節](Delivery.md)を参照。Lean の証明はこの計算に依存しない。
 
 ## 証明をたどる
 
