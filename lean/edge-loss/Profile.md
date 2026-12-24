@@ -156,3 +156,5 @@ python3.12 -B check_profile.py
 [盤の定義](tight13_check.py)を再利用し、各枝の葉と、欠けた一辺の両端を除く $A$ 内外それぞれの置換を除いて全初期穴・全合法手を探索する。重みによる枝刈りはしない。期待する合計は `positions: 7039735`。末尾の二分法による近似表示は `critical point: 0.44372813, height: 0.34803282`。振動の存在は数値計算に依存しない。
 
 同日、`fool's solitaire` と `edge deletion`, `asymptotic density`, `random graphs`, `golden ratio`, `Fibonacci` などで先行例を調べた。[REGS の Question 3](https://dwest.web.illinois.edu/regs/foolsol.html)は辺削除による変化量、[Loeb–Wise](https://arxiv.org/abs/1402.7105) は結合や直積を扱う。本稿の二次項と同じ結果は照合範囲で確認できず、初出の判定は保留する。次に必要なのは、別の形の端部が、同じ $v$ に対してより少ない頂点と同じだけの接続の自由度を両立するかの判定である。
+
+[式 (3) のうち Lean で確認した範囲](TwoVisits.md)には、接続先が全ての最大独立集合に触れる場合の増分と、三つの重みが同時に等号となる例がある。
