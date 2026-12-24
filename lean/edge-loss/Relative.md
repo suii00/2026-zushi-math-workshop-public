@@ -228,3 +228,5 @@ lake env lean -DwarningAsError=true EdgeLoss/SupplyHarris.lean
 ~~~
 
 三定理の依存公理は `propext`、`Classical.choice`、`Quot.sound` だけである。
+
+続編の[全ての位相での補正式](AllPhases.md)は、第二式の $nL$ を各項ごとに補正し、整数境界でも相対誤差 $O(n^{-1/2})$ を達成する。
