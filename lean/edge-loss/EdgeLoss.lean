@@ -1,6 +1,6 @@
-import EdgeLoss.Dense
-import EdgeLoss.Construction
+import EdgeLoss.Main
 
-#print axioms EdgeLoss.thin_upper
-#print axioms EdgeLoss.class_bits
-#print axioms EdgeLoss.loss_lower
+#print axioms EdgeLoss.ed_bits
+#print axioms EdgeLoss.main
+#print axioms EdgeLoss.connected_main
+#print axioms EdgeLoss.maximum_theta
