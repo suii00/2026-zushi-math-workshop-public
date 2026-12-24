@@ -23,6 +23,56 @@ def boards(n):
         if reached == all_points:
             yield graph
 
+class UnionViolation(ValueError):
+    """A nonempty subfamily whose union has at most as many points as stars."""
+
+    def __init__(self, indices):
+        self.indices = frozenset(indices)
+        super().__init__(f"Union condition fails for stars {sorted(self.indices)}")
+
+
+def choose_forest(stars):
+    """Freeze one star at a time. The current matching may move on frozen pairs."""
+    choices = [sorted({center, *neighbors}) for center, neighbors in stars]
+    at = [None] * len(stars)
+    owner = {}
+
+    def augment(start, avoid):
+        queue = [start]
+        via = {}
+        for i in queue:
+            for v in choices[i]:
+                if v == avoid or v in via:
+                    continue
+                via[v] = i
+                if v in owner:
+                    queue.append(owner[v])
+                    continue
+                while v is not None:
+                    j = via[v]
+                    owner[v] = j
+                    at[j], v = v, at[j]
+                return
+        # Every reached point is matched to one of the queued stars.
+        # The initial unmatched star gives the strict Hall violation.
+        assert len(via) + 1 == len(queue)
+        raise UnionViolation(queue)
+
+    result = []
+    for i, (center, _) in enumerate(stars):
+        if i == 0:
+            for j in range(len(stars)):
+                augment(j, center)
+        elif center in owner:
+            j = owner.pop(center)
+            at[j] = None
+            augment(j, center)
+        y = at[i]
+        assert y != center
+        result.append(y)
+        choices[i] = (center, y)
+    return result
+
 def verify(graph, totals):
     full = sum(graph)
     independent = [s for s in range(full + 1)
@@ -35,24 +85,6 @@ def verify(graph, totals):
             return 0
         x = s & -s
         return max(best(s ^ x), 1 + best((s ^ x) & ~graph[x]))
-
-    def choose(paths, selected, forest=()):
-        """An edge at each prescribed star center, with no circuit."""
-        if not paths:
-            return list(forest)
-        path = paths[0]
-        connected = {path[0]}
-        for _ in forest:
-            for p, q in forest:
-                if p[0] in connected or q in connected:
-                    connected.update((p[0], q))
-        for y in points(graph[path[-1]] & selected):
-            if y in connected:
-                continue
-            out = choose(paths[1:], selected, forest + ((path, y),))
-            if out is not None:
-                return out
-        return None
 
     def build(h, root):
         """Return a selection and a forest on h. The phantom parent is 0."""
@@ -107,10 +139,11 @@ def verify(graph, totals):
                     union.add(path[0])
                     union.update(points(graph[path[-1]] & selected))
             assert len(union) > s.bit_count()
-        links = choose(fixed, selected)
-        assert links is not None
+        targets = choose_forest([(path[0], points(graph[path[-1]] & selected))
+                                 for path in fixed])
         edges = []
-        for path, y in links:
+        for path, y in zip(fixed, targets, strict=True):
+            assert y != path[0] and y & graph[path[-1]] & selected
             seq = [x for x in path if x] + [y]
             edges.extend(zip(seq, seq[1:]))
         while h:
