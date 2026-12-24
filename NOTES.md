@@ -4,6 +4,7 @@
 
 [全体評価・出典・訂正・掲載条件](RESEARCH_REVIEW.md)に問題10、Open Math OS、集中研究を含めた。[評価基準](QUALITY.md)の S は、独立して発表する数学的価値についての編集判断。原問の完答、人による査読、優先権の認定とは区別する。
 
+- **13・日本語版**　辺削除の定理と証明を[図を操作できるHTML](output/html/edge-loss-ja.html)と[PDF](output/pdf/edge-loss-ja.pdf)に収録。手数と重みに黄金比が現れる箇所はそれぞれ4ページと7ページ。
 - **13**　[辺削除による損失の頻度と典型形](research-round-21/solitaire/README.md)に黄金比が現れる。固定した損失幅に対する対数の主項を証明。原問でも[一頂点を削除すると森になる場合](review/apex.md)まで下界を拡張し、[全木の旧稿](sprint-p13/proof_edge_sum_trees.md)の違法手を修正した。
 - **01**　[倍加の逆への反例](research-round-21/simplicial/README.md)は最小4頂点、連結なら5頂点。全ての山が正の六山でも二つの無限族を得た。[奇数総数の必要十分条件](review/games.md)は19以上。
 - **14**　[良い辺ラベルの最大辺数](research-round-21/labeling/gossip.md)は既知の上界 $U$ から $3\sqrt n$ 以内で、$2U$ が整数なら床に達する。13頂点の別検算と切断補題の訂正は[評価稿](review/labeling.md)に記した。

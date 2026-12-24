@@ -16,7 +16,7 @@ $$
 
 さらに、この珍しい盤のほとんどでは、成績を下げる辺を消すと密な部分から長さがおよそ $\log_\varphi n$ の細い道が伸びています。駒を遠くへ送る手数を数えても、遠くにある駒がどれだけ役に立つかを重みで測っても、同じ長さが現れます。**頻度を予測した式から、例外の形まで見える**ところが、この結果を一番に推す理由です。
 
-[日本語の解説と追試](research-round-21/solitaire/README.md) · [英語原稿・図は5ページ](output/pdf/edge-loss.pdf) · [先行研究との比較](research-round-21/solitaire/literature.md)
+[日本語の解説と追試](research-round-21/solitaire/README.md) · [日本語PDF](output/pdf/edge-loss-ja.pdf) · [図を操作できる日本語HTML](output/html/edge-loss-ja.html) · [英語原稿・図は5ページ](output/pdf/edge-loss.pdf) · [先行研究との比較](research-round-21/solitaire/literature.md)
 
 ワークショップの原問は、隣り合わないように置ける最大個数の半分を必ず残せるか、というものです。今回、[一点を消すと森になる全ての連結盤](review/trees.md)で証明を得ました（2頂点以上）。[英文証明](review/apex.md)は全木の結果を使います。一般の連結盤は未解決です。
 
