@@ -39,10 +39,11 @@ private lemma erase_one {z : Fin n} (h : I.erase z ⊆ A) :
   rw [erase_eq_of_notMem hz] at sub
   exact (card_le_card sub).trans (by omega)
 
-private lemma contact_count (h : Contacts H M J U) (sub : B ⊆ J)
+private lemma contact_count {G : SimpleGraph (Fin n)} (h : Contacts H M J U)
+    (edges : ∀ x ∈ J, ∀ y, H.Adj x y → G.Adj x y) (sub : B ⊆ J)
     (step : Defence H I J A B) :
     ∃ W, Contacts H M B W ∧
-      (I ∩ M).card + matchNum H W ≤ (A ∩ M).card + matchNum H U + 1 := by
+      (I ∩ M).card + matchNum G W ≤ (A ∩ M).card + matchNum G U + 1 := by
   have small : Contacts H M B U := fun i im b bm => h i im b (sub bm)
   cases step with
   | @single z s =>
@@ -60,9 +61,9 @@ private lemma contact_count (h : Contacts H M J U) (sub : B ⊆ J)
       exact ⟨U,small,by omega⟩
     obtain ⟨bu,cu⟩ := h i im b bj c ic bc
     let W := (U.erase b).erase c
-    have less : matchNum H W + 1 ≤ matchNum H U := by
-      refine (match_add bc (S := W) (by simp [W]) (by simp [W])).trans ?_
-      exact match_mono H (insert_subset bu (insert_subset cu
+    have less : matchNum G W + 1 ≤ matchNum G U := by
+      refine (match_add (edges b bj c bc) (S := W) (by simp [W]) (by simp [W])).trans ?_
+      exact match_mono G (insert_subset bu (insert_subset cu
         ((erase_subset _ _).trans (erase_subset _ _))))
     have future : Contacts H M B W := by
       intro x xm y ym t xt yt
@@ -75,21 +76,28 @@ private lemma contact_count (h : Contacts H M J U) (sub : B ⊆ J)
     exact ⟨W,future,by omega⟩
 
 /-- The extra losses on the protected side are charged to a matching. -/
-theorem contact_play (hi : H.IsIndepSet (I : Set (Fin n))) (hd : Disjoint I J)
-    (h : Contacts H M J U) :
+theorem contact_play_on {G : SimpleGraph (Fin n)} (hi : H.IsIndepSet (I : Set (Fin n))) (hd : Disjoint I J)
+    (h : Contacts H M J U) (edges : ∀ x ∈ J, ∀ y, H.Adj x y → G.Adj x y) :
     ∃ p, ReflTransGen (Jump H) (I ∪ J) p ∧ (¬ ∃ q, Jump H p q) ∧
-      (I ∩ M).card ≤ p.card + J.card + matchNum H U := by
+      (I ∩ M).card ≤ p.card + J.card + matchNum G U := by
   induction he : J.card using Nat.strong_induction_on generalizing I J U with
   | ind m ih =>
     by_cases hj : ∃ q, Jump H (I ∪ J) q
     · obtain ⟨q,step⟩ := hj
       obtain ⟨A,B,path,ind,dis,sm,sub,tr⟩ := defence_step hi hd step
-      obtain ⟨W,hw,price⟩ := contact_count h sub tr
-      obtain ⟨p,play,stop,size⟩ := ih _ (show B.card < m by omega) ind dis hw rfl
+      obtain ⟨W,hw,price⟩ := contact_count h edges sub tr
+      obtain ⟨p,play,stop,size⟩ := ih _ (show B.card < m by omega) ind dis hw
+        (fun x hx => edges x (sub hx)) rfl
       exact ⟨p,path.trans play,stop,by omega⟩
     have hle : I ∩ M ⊆ I ∪ J := (inter_subset_left).trans subset_union_left
     have := card_le_card hle
     exact ⟨_,.refl,hj,by omega⟩
+
+theorem contact_play (hi : H.IsIndepSet (I : Set (Fin n))) (hd : Disjoint I J)
+    (h : Contacts H M J U) :
+    ∃ p, ReflTransGen (Jump H) (I ∪ J) p ∧ (¬ ∃ q, Jump H p q) ∧
+      (I ∩ M).card ≤ p.card + J.card + matchNum H U :=
+  contact_play_on hi hd h (fun _ _ _ e => e)
 
 theorem contact_bound (hi : H.IsIndepSet (I : Set (Fin n))) (hd : Disjoint I J)
     (h : Contacts H M J U)
