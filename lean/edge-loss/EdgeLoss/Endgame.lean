@@ -36,13 +36,18 @@ private theorem sweep {a h r : Fin n} {l : List (Fin n)} {s : Finset (Fin n)}
     (ha : a ∉ h :: l) (he : H.Adj a h) (hs : ∀ v ∈ h :: l, v ∉ s) :
     ∃ z ∈ l, ∃ E : Finset (Fin n), E ⊆ (h :: l).toFinset ∧ z ∉ E ∧ H.Adj z r ∧
       ReflTransGen (Jump H) (s ∪ l.toFinset) (insert z (s ∪ E)) ∧
-      ∃ v, ReflTransGen (Jump H) (insert a E) {v} := by
+      ∃ v, ReflTransGen (Jump H) (insert a E) {v} ∧
+        ∀ (t : List (Fin n)) (i j k : Fin n), a :: h :: l = t ++ [i,j,k] → v = i := by
   induction l using List.twoStepInduction generalizing a h s with
   | nil => simp at hop
   | singleton z =>
-    refine ⟨z, by simp, ∅, empty_subset _, notMem_empty _, hc.of_cons.rel, ?_, a, ?_⟩
+    refine ⟨z, by simp, ∅, empty_subset _, notMem_empty _, hc.of_cons.rel, ?_, a, .refl, ?_⟩
     · simpa using (ReflTransGen.refl : ReflTransGen (Jump H) (insert z s) (insert z s))
-    · exact .refl
+    · intro t i j k ht
+      have len := congrArg List.length ht
+      simp at len
+      subst t
+      exact (List.cons.inj ht).1
   | cons_cons x y l ih _ =>
     have hxy := hc.of_cons.rel
     have hhx := hc.rel
@@ -57,12 +62,12 @@ private theorem sweep {a h r : Fin n} {l : List (Fin n)} {s : Finset (Fin n)}
       intro v hv
       have hv' : v ≠ h := by rintro rfl; exact hhh.2 hv
       simp [hv', hs v (by simp [hv])]
-    obtain ⟨z, hz, E, hE, hze, hzr, first, v, last⟩ :=
+    obtain ⟨z, hz, E, hE, hze, hzr, first, v, last, endAt⟩ :=
       ih hnod (by omega) hchain hxx hxy hkeep
     have hxE : x ∉ E := fun h => hxx (List.mem_toFinset.mp (hE h))
     have hhE : h ∉ E := fun e => hhh.2 (List.mem_toFinset.mp (hE e))
     have haE : a ∉ E := fun e => ha.2.2 (List.mem_toFinset.mp (hE e))
-    refine ⟨z, by simp [hz], insert h E, ?_, ?_, hzr, ?_, v, ?_⟩
+    refine ⟨z, by simp [hz], insert h E, ?_, ?_, hzr, ?_, v, ?_, ?_⟩
     · intro u hu
       rcases mem_insert.mp hu with rfl | hu
       · simp
@@ -83,12 +88,20 @@ private theorem sweep {a h r : Fin n} {l : List (Fin n)} {s : Finset (Fin n)}
       exact first.head (cycle_jump hxy.symm hhx.symm (by rintro rfl; exact hhh.2 (by simp)) hy hx hh)
     · exact last.head (cycle_jump he hhx ha.2.1 haE hhE hxE)
 
+    · intro t i j k ht
+      have len := congrArg List.length ht
+      simp only [List.length_cons, List.length_append, List.length_nil] at len
+      match t with
+      | [] | [_] => simp only [List.length_cons,List.length_nil] at len; omega
+      | _ :: _ :: r => exact endAt r i j k (List.cons.inj (List.cons.inj ht).2).2
+
 /-- An even cycle of size at least four can be reduced to one peg
 starting with the hole at the head. Chords need not be absent. -/
-theorem solve_even_cycle {h : Fin n} {l : List (Fin n)} (hn : (h :: l).Nodup)
+private theorem cycle_finish {h : Fin n} {l : List (Fin n)} (hn : (h :: l).Nodup)
     (hop : l.length % 2 = 1) (hl : 3 ≤ l.length)
     (hc : (h :: (l ++ [h])).IsChain H.Adj) :
-    ∃ v, ReflTransGen (Jump H) l.toFinset {v} := by
+    ∃ v, ReflTransGen (Jump H) l.toFinset {v} ∧
+      ∀ (t : List (Fin n)) (i j k : Fin n), l = t ++ [i,j,k] → v = i := by
   match l with
   | [] => simp at hl
   | [_] => simp at hl
@@ -106,7 +119,7 @@ theorem solve_even_cycle {h : Fin n} {l : List (Fin n)} (hn : (h :: l).Nodup)
       rintro rfl
       exact hh.2 hv
     simp only [List.length_cons] at hop
-    obtain ⟨z, hz, E, hE, hze, hzh, first, v, last⟩ :=
+    obtain ⟨z, hz, E, hE, hze, hzh, first, v, last, endAt⟩ :=
       sweep hn.tail.tail (by omega) hchain hx hxy hs
     have hxE : x ∉ E := fun e => hx (List.mem_toFinset.mp (hE e))
     have hhE : h ∉ E := fun e => hh.2 (List.mem_toFinset.mp (hE e))
@@ -118,7 +131,25 @@ theorem solve_even_cycle {h : Fin n} {l : List (Fin n)} (hn : (h :: l).Nodup)
     simp only [singleton_union] at first
     simp only [List.toFinset_cons]
     rw [insert_comm x y]
-    exact ⟨v, ((first.head start).tail close).trans last⟩
+    exact ⟨v, ((first.head start).tail close).trans last, endAt⟩
+
+/-- With a chosen orientation, the last peg lands three edges before the hole.
+Only the indicated cycle edges are required. -/
+theorem solve_even_cycle_at {h i j k : Fin n} {t : List (Fin n)}
+    (hn : (h :: (t ++ [i,j,k])).Nodup) (ht : t.length % 2 = 0)
+    (hc : (h :: (t ++ [i,j,k,h])).IsChain H.Adj) :
+    ReflTransGen (Jump H) (t ++ [i,j,k]).toFinset {i} := by
+  obtain ⟨v, path, loc⟩ := cycle_finish (H := H) hn (by simp; omega) (by simp) (by simpa using hc)
+  rwa [loc t i j k rfl] at path
+
+theorem solve_even_cycle {h : Fin n} {l : List (Fin n)} (hn : (h :: l).Nodup)
+    (hop : l.length % 2 = 1) (hl : 3 ≤ l.length)
+    (hc : (h :: (l ++ [h])).IsChain H.Adj) :
+    ∃ v, ReflTransGen (Jump H) l.toFinset {v} := by
+  obtain ⟨v, path, _⟩ := cycle_finish hn hop hl hc
+  exact ⟨v,path⟩
+
+#print axioms solve_even_cycle_at
 
 private theorem retained_degree {s : Finset (Fin n)} {x : Fin n}
     (hfew : sᶜ.card ≤ 5 * b + 1)
