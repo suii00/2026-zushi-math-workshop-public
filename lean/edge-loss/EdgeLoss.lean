@@ -39,6 +39,7 @@ public import EdgeLoss.Routes
 public import EdgeLoss.TwoCentres
 public import EdgeLoss.Profile
 public import EdgeLoss.AssignedScore
+public import EdgeLoss.TargetRepair
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -196,3 +197,5 @@ public import EdgeLoss.AssignedScore
 #print axioms EdgeLoss.AssignedScore.finish
 #print axioms EdgeLoss.AssignedScore.double
 #print axioms EdgeLoss.AssignedScore.two
+#print axioms EdgeLoss.TargetRepair.adding
+#print axioms EdgeLoss.TargetRepair.pair

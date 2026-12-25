@@ -153,3 +153,5 @@
 'EdgeLoss.AssignedScore.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.AssignedScore.double' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.AssignedScore.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.TargetRepair.adding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.TargetRepair.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
