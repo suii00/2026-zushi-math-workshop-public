@@ -37,6 +37,7 @@ public import EdgeLoss.ThreeLifts
 public import EdgeLoss.Projection
 public import EdgeLoss.Routes
 public import EdgeLoss.TwoCentres
+public import EdgeLoss.Profile
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -188,3 +189,6 @@ public import EdgeLoss.TwoCentres
 #print axioms EdgeLoss.TwoCentres.invariant
 #print axioms EdgeLoss.TwoCentres.ordinary
 #print axioms EdgeLoss.TwoCentres.special
+#print axioms EdgeLoss.Profile.profile_concave
+#print axioms EdgeLoss.Profile.limits
+#print axioms EdgeLoss.Profile.cancellation

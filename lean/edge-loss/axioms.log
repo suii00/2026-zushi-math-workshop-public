@@ -147,3 +147,6 @@
 'EdgeLoss.TwoCentres.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.TwoCentres.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.TwoCentres.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Profile.profile_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Profile.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Profile.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
