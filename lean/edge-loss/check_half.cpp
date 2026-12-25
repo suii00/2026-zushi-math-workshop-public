@@ -24,7 +24,7 @@ int code(const string& s){
     return i==words.end()?-1:int(i-words.begin());
 }
 
-enum Mode { Branch, Loop };
+enum Mode { Branch, Loop, Hole };
 struct State {
     bool hole;
     string top;
@@ -264,7 +264,7 @@ Table go(int q,const vector<int>& x,Mode mode=Branch){
             }
         }
         u.add(z);
-        if(mode==Loop)return u.gain()>=0;
+        if(mode!=Branch)return u.gain()>=0;
         if(mode==Branch)for(int t:P[q])if(u.above(T[t]))return true;
         return false;
     };
@@ -491,6 +491,7 @@ void verify_words(){
     }
 }
 
+#ifndef PERFECT_ROOTS
 int main(){
     verify_words();
     for(int round=1;;round++){
@@ -525,3 +526,4 @@ int main(){
     }
     cout<<"root cases "<<P[B].size()<<" minimum "<<low<<endl;
 }
+#endif
