@@ -28,6 +28,7 @@ public import EdgeLoss.SaveSix
 public import EdgeLoss.Skew
 public import EdgeLoss.TreeCoverage
 public import EdgeLoss.TreeBoundary
+public import EdgeLoss.ArmBarrier
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -148,3 +149,9 @@ public import EdgeLoss.TreeBoundary
 #print axioms EdgeLoss.TreeReplay.mem_leafTargets
 #print axioms EdgeLoss.TreeReplay.batch_sound
 #print axioms EdgeLoss.TreeReplay.Boundary.checked
+#print axioms EdgeLoss.ArmBarrier.checked
+#print axioms EdgeLoss.ArmBarrier.Arm.final_bound
+#print axioms EdgeLoss.ArmBarrier.vacancy_bound
+#print axioms EdgeLoss.ArmBarrier.barrier
+#print axioms EdgeLoss.ArmBarrier.growth
+#print axioms EdgeLoss.ArmBarrier.allocation
