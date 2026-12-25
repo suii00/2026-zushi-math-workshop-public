@@ -40,6 +40,7 @@ public import EdgeLoss.TwoCentres
 public import EdgeLoss.Profile
 public import EdgeLoss.AssignedScore
 public import EdgeLoss.TargetRepair
+public import EdgeLoss.CoverMatch
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -199,3 +200,6 @@ public import EdgeLoss.TargetRepair
 #print axioms EdgeLoss.AssignedScore.two
 #print axioms EdgeLoss.TargetRepair.adding
 #print axioms EdgeLoss.TargetRepair.pair
+#print axioms EdgeLoss.CoverMatch.saturate
+#print axioms EdgeLoss.CoverMatch.decompose
+#print axioms EdgeLoss.CoverMatch.necessary

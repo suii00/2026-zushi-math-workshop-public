@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[157件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[160件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全116モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全117モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、下記の再生で出力されるモジュール名を Git 管理下の Lean ファイル一覧と突き合わせる。新しいファイルがビルドから漏れた場合も差分として検出する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -49,6 +49,7 @@ $$
 - [二駒不足の形別の相対近似](Relative2.md)では、木の形だけを取り出すと六点少ない一駒不足の盤とほぼ一対一になる。二駒以上を失える盤は、二駒以上不足する盤の $n\log_\varphi n+O(n)$ 倍である。
 - [二駒損失の典型的な端部は二種類](Rigidity2.md)で、どちらでも損失はちょうど二駒となる。[二駒での指数六の決定](Save6.md)は [従来の指数四の上界](Save4.md)を強めた。手証明と C++ の有限検査による。[深さの和の最小性による交換の補題](MinDepth.md)は Lean で証明し、深さの条件を一段緩めた反例も調べた。[二つの補給費用の定数項までの上界](Prices6.md)では要求語の評価を入力とする整数の帰納を形式化した。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
 - [一辺削除で増える幅を二駒に抑える](Reverse.md)比較と、[小さくした二目標から元の盤に戻す](TargetRepair.md)部分は [Lean](EdgeLoss/TargetRepair.lean) で検証した。[二駒増える盤の数の下界](ReverseLower.md)には八点の頭部を使う。
+- [最小被覆を全て覆う最大マッチング](CoverMatch.md)は目標の外同士をちょうど $n-\alpha-\nu$ 本の辺で結ぶ。[Lean](EdgeLoss/CoverMatch.lean) でその分解と本数の最小性を検証した。
 - **[全ての連結 König–Egerváry グラフで半分下界](KonigHalf.md)**（二点以上）。独立数と最大マッチングの本数の和が頂点数になる場合全てを含む。二つの最大独立集合の共通部分を最小にし、途中で確保できた組に応じて目標を交換する。
 - **[最大独立集合に二つずつ隣点を持つ盤での半分下界](TwoNeighbours.md)** では、補集合を覆うマッチングがあれば、奇閉路があっても同じ目標への二手順で足りる。
 - **[指定穴でも独立数の半分を切り捨てまで残す](AssignedHole.md)**（二点以上の連結二部）。初期穴からの道で目標を切り替え、木の外の辺があるときには木を取り直す。四角形での処理も含めて有限条件を検査した。
