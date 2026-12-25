@@ -34,6 +34,7 @@ public import EdgeLoss.MatchedGain
 public import EdgeLoss.PairClosure
 public import EdgeLoss.Transfers
 public import EdgeLoss.ThreeLifts
+public import EdgeLoss.Projection
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -179,3 +180,4 @@ public import EdgeLoss.ThreeLifts
 #print axioms EdgeLoss.TreeReplay.Children.transfer_E
 #print axioms EdgeLoss.ThreeLifts.tail_forward
 #print axioms EdgeLoss.ThreeLifts.propagate
+#print axioms EdgeLoss.Projection.remove_pair
