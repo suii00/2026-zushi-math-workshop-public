@@ -124,6 +124,10 @@ jobs:
           df -h .
       - name: Build EdgeLoss with warnings as errors
         run: lake --fail-level=warning build
+      - name: Check rooted tree certificates against independent Lean enumeration
+        run: |
+          c++ -std=c++17 -O3 -Wall -Wextra -pedantic replay_trees.cpp -o .lake/build/replay_trees
+          .lake/build/replay_trees --certificates | lake env lean -DwarningAsError=true --run verify_trees.lean
       - name: Compare the EdgeLoss axiom report
         run: lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
       - name: Replay every tracked EdgeLoss module

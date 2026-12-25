@@ -113,3 +113,6 @@
 'EdgeLoss.SaveSix.weight_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.SaveSix.Plan.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.TreeWords.Lifted.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.TreeReplay.mem_leafTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.TreeReplay.batch_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.TreeReplay.Boundary.checked' depends on axioms: [propext, Classical.choice, Quot.sound]

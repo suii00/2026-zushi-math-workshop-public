@@ -26,6 +26,8 @@ public import EdgeLoss.MinDepth
 public import EdgeLoss.TreeLift
 public import EdgeLoss.SaveSix
 public import EdgeLoss.Skew
+public import EdgeLoss.TreeCoverage
+public import EdgeLoss.TreeBoundary
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -143,3 +145,6 @@ public import EdgeLoss.Skew
 #print axioms EdgeLoss.SaveSix.weight_lift
 #print axioms EdgeLoss.SaveSix.Plan.prices
 #print axioms EdgeLoss.TreeWords.Lifted.linear
+#print axioms EdgeLoss.TreeReplay.mem_leafTargets
+#print axioms EdgeLoss.TreeReplay.batch_sound
+#print axioms EdgeLoss.TreeReplay.Boundary.checked

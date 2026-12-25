@@ -145,6 +145,6 @@ $$
 
 ## 検証範囲
 
-[Lean](EdgeLoss/TreeWords.lean) で、子の要求語を持ち上げる変換、先頭条件 (2) の保存、(3) の帰納段階の整数不等式と (1) の費用への換算を確認した。主な定理は `EdgeLoss.TreeWords` の `Bounds.parent`、`parentWord_ready`、`Sharp.prices` である。12 点以下の基底は上記の Python による有限証明である。[手順の検査と親・子の合成](TreeReplay.md)で、要求語と実際の跳躍との対応も外の補給を仮定して形式化した。有限検査の網羅性、密な外部での逆向きの手、葉の仮定を外した反例の Lean 形式化と人による査読は未了である。
+[Lean](EdgeLoss/TreeWords.lean) で、子の要求語を持ち上げる変換、先頭条件 (2) の保存、(3) の帰納段階の整数不等式と (1) の費用への換算を確認した。主な定理は `EdgeLoss.TreeWords` の `Bounds.parent`、`parentWord_ready`、`Sharp.prices` である。12 点以下の基底は上記の Python による有限証明である。[C++ の手順を Lean で検査する方法](TreeCertificates.md)でも、独立集合の列挙を形式化し、全 51,637 組で二つの手順を確認した。[手順の検査と親・子の合成](TreeReplay.md)で、要求語と実際の跳躍との対応も外の補給を仮定して形式化した。全ての木の列挙の網羅性、密な外部での逆向きの手、葉の仮定を外した反例の Lean 形式化と人による査読は未了である。
 
 [準備](README.md)の後、Lean 4.37.0-rc1 と固定版 Mathlib で `lake --fail-level=warning build EdgeLoss.TreeWords` を実行する。上記三定理の依存公理は `propext`、`Classical.choice`、`Quot.sound` のみ。本稿は AI を用いた研究で、新規性は未確認。

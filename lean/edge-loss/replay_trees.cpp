@@ -3,6 +3,7 @@
 // No types, child orders or recursive procedures for solving a tree.
 #include <algorithm>
 #include <array>
+#include <cstddef>
 #include <cstdlib>
 #include <iostream>
 #include <set>
@@ -48,12 +49,41 @@ struct Cost {
         return l <= other.l && b <= other.b && out <= other.out;
     }
 };
-struct State { int mask, stage; Cost cost; };
-struct Jump { int take, land; char kind; };
+struct State { int mask, stage; Cost cost; int parent, move; };
+struct Jump { int take, land; char kind; int x, y, z; };
+
+struct Transcript { int hole; string moves; };
+
+// Recover a witness only after the search has reached a target.
+// A hole equal to n means the initial board was full.
+Transcript recover(int n, const vector<State>& q, const vector<Jump>& jumps) {
+    vector<int> path;
+    int id = int(q.size()) - 1;
+    while (q[id].parent != -1) {
+        path.push_back(q[id].move);
+        id = q[id].parent;
+    }
+    int hole = 0;
+    while (hole < n && (q[id].mask & bit(hole))) ++hole;
+    string moves;
+    for (auto it = path.rbegin(); it != path.rend(); ++it) {
+        const Jump& j = jumps[*it];
+        if (j.kind == '-') {
+            moves += 'J';
+            for (int v : {j.x, j.y, j.z}) moves += char('a' + v);
+        } else {
+            moves += j.kind;
+            if (j.kind == 'S') moves += char('a' + j.z);
+            if (j.kind == 'R') moves += char('a' + j.x);
+        }
+    }
+    return {hole, moves.empty() ? "-" : moves};
+}
 
 template<class Predicate>
 int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
-            Predicate fits, vector<int>& missing) {
+            Predicate fits, vector<int>& missing,
+            vector<Transcript>* proofs = nullptr) {
     const int n = int(tree.size()), full = bit(n)-1, p = n, g = n+1;
     Graph adj = tree;
     adj[0].push_back(p);
@@ -66,7 +96,7 @@ int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
         for (int x : adj[y]) for (int z : adj[y]) if (x != z) {
             char kind = x == g ? 'F' : x == p ? 'S' :
                         z == g ? 'E' : z == p ? 'R' : '-';
-            jumps.push_back({(bit(x)|bit(y)) & full, bit(z) & full, kind});
+            jumps.push_back({(bit(x)|bit(y)) & full, bit(z) & full, kind, x, y, z});
         }
     }
     vector<bool> wanted(full+1);
@@ -85,13 +115,15 @@ int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
     // can be reset to the occupations needed for the next jump.
     vector<array<vector<Cost>,4>> labels(full+1);
     vector<State> queue;
-    auto add = [&](int mask, int stage, Cost c) {
+    if (proofs) proofs->resize(full+1);
+    auto add = [&](int mask, int stage, Cost c, int parent = -1, int move = -1) {
         if (!fits(c,0) && !fits(c,1)) return;
         auto& prev = labels[mask][stage];
         for (Cost old : prev) if (old.covers(c)) return;
         prev.push_back(c);
-        queue.push_back({mask,stage,c});
+        queue.push_back({mask,stage,c,parent,move});
         if (stage == 0 && wanted[mask] && fits(c,mask & 1)) {
+            if (proofs) (*proofs)[mask] = recover(n,queue,jumps);
             wanted[mask] = false;
             --todo;
         }
@@ -99,8 +131,11 @@ int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
     add(full,0,{0,0,0});
     if (alternative) for (int i = 0; i < n; ++i) add(full^bit(i),1,{0,0,0});
     for (size_t i = 0; todo && i < queue.size(); ++i) {
-        auto [s,stage,c] = queue[i];
-        for (auto [take,land,k] : jumps) {
+        int s = queue[i].mask, stage = queue[i].stage;
+        Cost c = queue[i].cost;
+        for (int j = 0; j < int(jumps.size()); ++j) {
+            int take = jumps[j].take, land = jumps[j].land;
+            char k = jumps[j].kind;
             if ((s & take) != take || (s & land)) continue;
             int next = stage;
             if (k != '-') {
@@ -113,7 +148,7 @@ int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
                 }
             }
             add(s ^ take ^ land, next, {c.l+(k=='F'||k=='E'),
-                c.b+(k=='S'||k=='R'), c.out+(k=='E'||k=='R')});
+                c.b+(k=='S'||k=='R'), c.out+(k=='E'||k=='R')}, int(i), j);
         }
     }
     if (!original) throw runtime_error("no admissible target");
@@ -121,7 +156,7 @@ int explore(const Graph& tree, bool alternative, bool keep_leaves, int target,
     return original;
 }
 
-int verify(const Graph& tree, bool alternative) {
+int verify(const Graph& tree, bool alternative, vector<Transcript>* proofs = nullptr) {
     const int n = int(tree.size());
     auto fits = [&](Cost a, int z) {
         if (a.out > n) return false;
@@ -133,7 +168,7 @@ int verify(const Graph& tree, bool alternative) {
         return a.l <= fib[n] && a.b <= fib[n-1];
     };
     vector<int> missing;
-    int original = explore(tree,alternative,true,-1,fits,missing);
+    int original = explore(tree,alternative,true,-1,fits,missing,proofs);
     if (!missing.empty()) throw runtime_error("missing target");
     return original;
 }
@@ -213,8 +248,24 @@ void small_branches() {
     cout << "branch bounds OK" << endl;
 }
 
-int main() {
-    small_branches();
+void emit(const string& code, const Graph& tree) {
+    vector<Transcript> full, alt;
+    int n = int(tree.size());
+    verify(tree,false,&full);
+    if (n >= 8) verify(tree,true,&alt);
+    for (int t = 0; t < int(full.size()); ++t) {
+        if (full[t].moves.empty()) continue;
+        const auto& other = n >= 8 ? alt[t] : full[t];
+        if (full[t].hole != n || other.moves.empty()) throw runtime_error("incomplete transcript");
+        cout << code << ' ' << t << ' ' << other.hole << ' ' << full[t].moves
+             << ' ' << other.moves << '\n';
+    }
+}
+
+int main(int argc, char** argv) {
+    bool certificates = argc == 2 && string(argv[1]) == "--certificates";
+    if (argc != 1 && !certificates) throw runtime_error("expected --certificates or no argument");
+    if (!certificates) small_branches();
     for (int i = 2; i <= limit; ++i) fib[i] = fib[i-1] + fib[i-2];
     set<string> codes{"()"};
     for (int n = 1; n <= limit; ++n) {
@@ -222,13 +273,17 @@ int main() {
         set<string> next;
         for (const auto& s : codes) {
             auto tree = decode(s);
-            count += verify(tree,false);
-            if (n >= 8) verify(tree,true);
-            if (n == 12) strict_test(s,tree);
+            if (certificates) {
+                emit(s,tree);
+            } else {
+                count += verify(tree,false);
+                if (n >= 8) verify(tree,true);
+                if (n == 12) strict_test(s,tree);
+            }
             if (n < limit) for (int i = 0; i < n; ++i)
                 next.insert(encode(tree,0,-1,i));
         }
-        cout << n << " trees " << codes.size() << " targets " << count << endl;
+        if (!certificates) cout << n << " trees " << codes.size() << " targets " << count << endl;
         codes.swap(next);
     }
 }

@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[115件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[118件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全102モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全104モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、下記の再生で出力されるモジュール名を Git 管理下の Lean ファイル一覧と突き合わせる。新しいファイルがビルドから漏れた場合も差分として検出する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -30,7 +30,7 @@ $$
 
 `ed_bits` は十分大きい n で分子が正であることも証明する。[Maximum](EdgeLoss/Maximum.lean) の `maximum_theta` は同じ構成で k を ⌊n/100⌋ に増やし、可能な最大損失が Θ(n) となることを示す。原稿の定理1の三つの結論を含む。
 
-**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)、[手順の検査と実際の跳躍との対応](TreeReplay.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
+**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)、[手順の検査と実際の跳躍との対応](TreeReplay.md)、[全 51,637 組での追試と四つの境界例](TreeCertificates.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
 
 ### 続編の証明と形式化の境界
 
