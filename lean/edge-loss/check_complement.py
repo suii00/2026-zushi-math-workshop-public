@@ -3,6 +3,10 @@ from collections import Counter, defaultdict
 from functools import cache
 from itertools import combinations, permutations
 from random import Random
+from sys import argv
+
+
+THROUGH = __name__ == '__main__' and argv[1:] == ['--through']
 
 
 def prepare(adj, independent, hole, stats, seed=0):
@@ -69,9 +73,15 @@ def prepare(adj, independent, hole, stats, seed=0):
         return children
 
     def sweep(m, d, children):
-        while len(parts[d]) == 1:
-            nxt = choose(children[d])
-            jump(nxt, d, m)
+        while True:
+            u = label[d]
+            options = [w for w in children[d] if label[w] == u]
+            if len(parts[d]) != 1:
+                if not THROUGH or not options:
+                    break
+                stats['through'] += 1
+            nxt = choose(options)
+            jump(nxt, u, m)
             opened.add(d)
             m, d = nxt, choose(children[nxt])
         u = label[d]
@@ -181,6 +191,8 @@ def prepare(adj, independent, hole, stats, seed=0):
         pairs = [(c, z) for c in singles for z in adj[c] & singles if c < z]
         assert len(pairs) <= 1
         if pairs:
+            if THROUGH:
+                assert d == root and hole in M
             c, z = pairs[0]
             spent.add(fill(c))
             m = fill(z)
@@ -206,6 +218,11 @@ def prepare(adj, independent, hole, stats, seed=0):
     assert (C & pegs) == J | pending.keys()
     assert len(pending) == len(set(pending.values()))
     assert all(c in adj[m] for c, m in pending.items())
+    if THROUGH:
+        assert set(pending.values()) <= M - pegs
+        assert len(M) == len(pegs & M) + len(pending) + len(spent)
+        assert len(spent) <= int(hole in M)
+        assert not any(adj[x] & C & pegs for x in pegs & C)
     while True:
         free = [(c, x) for c in pending for x in adj[c] & M & pegs]
         if not free:
@@ -277,6 +294,8 @@ def exhaustive(n):
                 assert estimate == len(M) - len(X) - match(C, J)
                 tight += optimum == goal
     print(n, graphs, sets, cases, tight, flush=True)
+    if THROUGH:
+        print("steps", stats['through'], "exceptions", stats['edge'], flush=True)
 
 
 def sample(seed, stats):

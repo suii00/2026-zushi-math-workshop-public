@@ -158,3 +158,5 @@
 'EdgeLoss.CoverMatch.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.CoverMatch.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.CoverMatch.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Through.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Through.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
