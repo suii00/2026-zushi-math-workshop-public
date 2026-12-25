@@ -22,6 +22,8 @@ $$
 $$
 特に $D$ が対数の定数倍でも (1) の上界と同じになる。第5節では [形の例外数の相対式](RareShape.md)の適用範囲も広げる。
 
+[二本以上の盤の個数](PairCases.md)で、同型を除く場合の (1) を相対誤差の評価に進めた。
+
 ## 1　どの程度まで数えればよいか
 
 $\varphi=(1+\sqrt5)/2,\ L=\log_\varphi n,\ \lambda=\log_\varphi\sqrt5,\ t=\lceil L+\lambda\rceil-L-\lambda$ とし、二進エントロピーを $H_2$ として
