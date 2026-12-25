@@ -20,6 +20,8 @@
 
 [Helleloid ほか, Graph pegging numbers, 補題 2.1](https://arxiv.org/pdf/0804.1095#page=3) は目標からの距離 $d$ に対する $\varphi^{-d}$ の和の単調性を示す。[Levavi, 補題 5.1・定理 5.2](https://arxiv.org/pdf/1103.0516#page=10) の $F_{h+3}-1$ は無限分岐木で全点を各々射程に入れる最小配置である。[Kreh (2024), 定義 1・定理 1](https://hilpub.uni-hildesheim.de/server/api/core/bitstreams/07e85a55-88c5-4977-827a-c31bc92faf9e/content#page=224) は pagoda function で最小終局駒数を下から抑える。
 
+[Levavi、補題 3.1、p.5](https://arxiv.org/pdf/1103.0516#page=5) は木の一点に一度届けるには、その点に向かう手だけを使えばよいことを述べている。[切断点での補給](Service.md)は手の中心ごとの費用と複数回の取り出しを含む。
+
 特に [Gualà–Leucci–Natale–Tauraso (2016), 定理 1 と §3.2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol049-fun2016/LIPIcs.FUN.2016.18/LIPIcs.FUN.2016.18.pdf#page=10) は、目標への到達について手の順序を外した整数計画を正当化している。任意の三つ組を扱える。到達の一般整数判定を新規とは主張しない。頂点重みとの対応、複数回の取り出しへの書き換え、終局の完全一致に移せない理由は[補足](Army.md)に記す。
 
 ## 既存記録への反映と限界
