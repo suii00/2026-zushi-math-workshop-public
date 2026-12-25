@@ -150,3 +150,6 @@
 'EdgeLoss.Profile.profile_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Profile.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Profile.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.AssignedScore.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.AssignedScore.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.AssignedScore.two' depends on axioms: [propext, Classical.choice, Quot.sound]

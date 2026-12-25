@@ -38,6 +38,7 @@ public import EdgeLoss.Projection
 public import EdgeLoss.Routes
 public import EdgeLoss.TwoCentres
 public import EdgeLoss.Profile
+public import EdgeLoss.AssignedScore
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -192,3 +193,6 @@ public import EdgeLoss.Profile
 #print axioms EdgeLoss.Profile.profile_concave
 #print axioms EdgeLoss.Profile.limits
 #print axioms EdgeLoss.Profile.cancellation
+#print axioms EdgeLoss.AssignedScore.finish
+#print axioms EdgeLoss.AssignedScore.double
+#print axioms EdgeLoss.AssignedScore.two
