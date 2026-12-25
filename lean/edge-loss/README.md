@@ -64,6 +64,8 @@ $$
 - [Uniform](EdgeLoss/Uniform.lean) と [Phase](EdgeLoss/Phase.lean) は、黄金比の対数からのずれを評価する。道の長さを切り上げる境目は、実際の頻度の剰余の振動を示すには足りない。[Parry](EdgeLoss/Parry.lean) の跳び返しで遠方の駒を処理すると、大きな k にも進める。
 - [CliqueLoss](EdgeLoss/CliqueLoss.lean) は $M_n\ge\lfloor\max(n-19,0)/9\rfloor$ を全ての n で保証する。[Tight](EdgeLoss/Tight.lean) は片側 $3p$ 本の枝と十分長い道を持つ特定の盤で、指定した一辺の損失が正確に $2p-1$ であることを示す。係数 $1/9$ の[先行する手証明](../../research-round-13/edge-deletion-exact.md)は道を付けない別の盤を使う。
 
+[原典と近接する結果](PriorSolitaire.md)では線グラフや到達の整数計画を含めて既報と照合した。[取り出しの順序と最小費用](Army.md)は同じ駒数の要求をまとめる場合と順次取り出す場合を結び付ける。終局の完全一致にはこの判定を使えない。
+
 [先端まで駒を届ける問題](Delivery.md)では、任意の配置から始め、途中で先端を占有すれば成功とする。辺削除の頻度とは初期配置も成功条件も異なる。
 
 - 補給点の全てが入口につながる場合、[Cone](EdgeLoss/Cone.lean) がフィボナッチ数とマッチング数による必要十分条件を与える。[Pagoda](EdgeLoss/Pagoda.lean) と [Minimal](EdgeLoss/Minimal.lean) は、単調な非負の頂点重みを全て使っても届くかどうか判定できない例と、その型での最小性を示す。

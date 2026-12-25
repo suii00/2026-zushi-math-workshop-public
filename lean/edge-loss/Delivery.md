@@ -196,6 +196,7 @@ $$
 
 - [Helleloid ほか、補題2.1、p.3](https://arxiv.org/pdf/0804.1095#page=3) の距離重みの単調性は既知。[Bell–Hirschberg–Guerrero-García、式(8)・(9)、p.9](https://ics.uci.edu/~dhirschb/pubs/solitaire.pdf#page=9) にも、軍隊を前進させるためのフィボナッチ下界がある。
 - [Levavi、補題5.1・定理5.2、pp.10–11](https://arxiv.org/pdf/1103.0516#page=10) の無限分岐木で全点を射程に入れる最小配置は $F_{h+3}-1$。完全グラフで入口込みの駒数を数えると同じ式が出る。本稿の問いでは配置と目標を先に与える。
+- [Gualà ほか、定理1と §3.2](https://drops.dagstuhl.de/storage/00lipics/lipics-vol049-fun2016/LIPIcs.FUN.2016.18/LIPIcs.FUN.2016.18.pdf#page=10) は到達の一般整数判定を与えた。[任意の順序で繰り返し取り出す場合](Army.md)も同じ考えで扱える。ここでは特定のグラフで整数判定を二つの数値まで簡約する。
 - [Avis–Deza、要旨と§1](https://cgm.cs.mcgill.ca/~avis/doc/avis/AD00a.pdf#page=1) は分数化した跳躍と重み不等式の関係を扱う。本稿の §2 では、特定の盤面族の一回到達について全ての非負重みの検査を二条件に還元し、実際の到達との差を占有点上のマッチングで説明する。論文名中の cone は線形不等式の錐を指す。
 
 この組合せの到達判定、十二頂点の最小性、接続密度による補正値は照合範囲で同じ記述を確認できなかった。引用網と未索引資料の調査は尽くしていない。
