@@ -44,6 +44,7 @@ public import EdgeLoss.CoverMatch
 public import EdgeLoss.Through
 public import EdgeLoss.Isolated
 public import EdgeLoss.Slope
+public import EdgeLoss.DenseTarget
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -213,3 +214,6 @@ public import EdgeLoss.Slope
 #print axioms EdgeLoss.Slope.outside_credit
 #print axioms EdgeLoss.Slope.layer_bound
 #print axioms EdgeLoss.Slope.slope_limit
+#print axioms EdgeLoss.DenseTarget.finish
+#print axioms EdgeLoss.DenseTarget.schedule
+#print axioms EdgeLoss.DenseTarget.supply

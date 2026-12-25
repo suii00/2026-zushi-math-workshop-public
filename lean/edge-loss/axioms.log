@@ -165,3 +165,6 @@
 'EdgeLoss.Slope.outside_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Slope.layer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Slope.slope_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.DenseTarget.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.DenseTarget.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.DenseTarget.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
