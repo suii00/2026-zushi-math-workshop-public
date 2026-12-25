@@ -1,5 +1,5 @@
 // Two plays scored against one independent set, in a matched tree.
-// See Mixed.md. No bipartiteness is assumed in this program.
+// See Mixed.md and BeyondCover.md. No bipartiteness is assumed.
 #include <algorithm>
 #include <array>
 #include <iostream>
@@ -106,8 +106,12 @@ const Scripts& scripts(int k,Mode mode){
 }
 
 
-// Each finite entry bounds 9 * (sum of two scores) - 4 * vertex count.
+// Lower bounds on 9 * (sum of two scores) - 4 * vertex count,
+// plus 48 for each tree matching edge within the complement.
+// Count each such edge at its endpoint nearer the root.
 // A rank-one array is a sum of a row and a column in the max-plus sense.
+constexpr int COUPLE=48;
+bool general=false;
 constexpr int scale=9,cutoff=40,cap=40,units=4;
 struct Rank{
     array<array<int,D>,2>a;
@@ -214,6 +218,10 @@ void direct(const Table& a,const vector<int>& kids){
     array<int,N> cells;cells.fill(none);
     for(auto& x:lists[0])for(auto& y:lists[1]){
         int z=scale*(x.value+y.value)-units;
+        if(!a.odd && a.tag && T[kids[0]].tag){
+            check(general && T[kids[0]].odd);
+            z+=COUPLE;
+        }
         bool ok=true;
         for(int i=0;i<k;i++){
             int d=T[kids[i]].cells[x.child[i]*D+y.child[i]];
@@ -250,6 +258,7 @@ Table joint(int q,const vector<int>& kids,Mode mode=Branch){
         Rank z;
         for(auto&rec:scripts(k,mode)[q]){
             int u=mode==Loop?0:scale*rec.value;
+            if(mode!=Loop&&!p&&q&&T[kids[0]].tag)u+=COUPLE/2;
             bool legal=true;
             int pos[2]={u,u};
             for(int i=0;i<k;i++){
@@ -289,37 +298,43 @@ int loop(vector<int> v){
     return mem[v];
 }
 
-// Root x outside the independent set and its matched leaf u inside it.
+// Root x (type q) and its matched leaf u (type l).
 // In either play we may start with x vacant or with u vacant.
-int root_score(const vector<int>& kids){
+int root_score(int q,int l,const vector<int>& kids){
+    int award=l?-2:1;
     int answer=none;
     for(int first:{0,1})for(int second:{0,1}){
-        // zero: x (C) hole, leaf u added as first child. one: leaf u (I) hole.
+        // zero: x hole, leaf u added as first child. one: leaf u hole.
         vector<Record> good[2];
         for(int s:{0,1}){
             int fl=s?second:first;
             int k=kids.size();
-            for(auto r:scripts(k+1-fl,fl?Branch:Root)[1]){
+            for(auto r:scripts(k+1-fl,fl?Branch:Root)[q]){
                 int z=r.value;
                 if(fl){
-                    if(r.top==code("U"))++z;
+                    if(r.top==code("U"))z+=award;
+                    else if(r.top==code("U")+W&&l&&!q)z+=award+2;
                     else if(r.top==code("UD")){}
-                    else if(r.top==code("UD")+W)z+=2;
+                    else if(r.top==code("UD")+W&&q&&!l)z+=2;
                     else continue;
                 }else{
-                    int b=r.child[0];if(b>=W)continue;
-                    if(b==0||b==code("SR"))++z;
+                    int b=r.child[0];
+                    if(b>=W){
+                        if(!l||q||(b!=W&&b!=code("SR")+W))continue;
+                        z+=2;b-=W;
+                    }
+                    if(b==0||b==code("SR"))z+=award;
                     else if(b!=code("S"))continue;
                     for(int i=0;i<k;i++)r.child[i]=r.child[i+1];
                 }
                 bool ok=true;
-                for(int i=0;i<k;i++)if(r.child[i]>=W&&T[kids[i]].tag)ok=false;
+                for(int i=0;i<k;i++)if(r.child[i]>=W&&T[kids[i]].tag==q)ok=false;
                 if(!ok)continue;
                 r.value=z;good[s].push_back(r);
             }
         }
         for(auto a:good[0])for(auto b:good[1]){
-            int z=scale*(a.value+b.value)-2*units;
+            int z=scale*(a.value+b.value)-2*units+(q&&l?COUPLE:0);
             bool ok=true;
             for(int i=0;i<int(kids.size());i++){
                 int d=T[kids[i]].cells[a.child[i]*D+b.child[i]];
@@ -332,21 +347,26 @@ int root_score(const vector<int>& kids){
     return answer;
 }
 void verify_roots(){
-    vector<int> e=pool[0][1];e.insert(e.end(),pool[0][0].begin(),pool[0][0].end());
-    int cnt=0,pairs=0,min1=1000,min2=1000,min0=root_score({});
-    check(min0>=-6);
-    for(int x:e){
-        cnt++;
-        int a=root_score({x});
-        check(a>=-6);min1=min(min1,a);
-        if(loop({x})>=0)continue;
-        for(int y:e)if(x<=y&&loop({y})<0&&loop({x,y})<0){
-            pairs++;
-            int b=root_score({x,y});
-            check(b>=-6);min2=min(min2,b);
+    for(int q:{0,1})for(int l:{0,1}){
+        if((!q&&!l)||(!general&&l))continue;
+        vector<int> e=pool[0][1];
+        if(q)e.insert(e.end(),pool[0][0].begin(),pool[0][0].end());
+        int cnt=0,pairs=0,min1=1000,min2=1000,min0=root_score(q,l,{});
+        for(int x:e){
+            cnt++;
+            int a=root_score(q,l,{x});
+            min1=min(min1,a);
+            if(loop({x})>=0)continue;
+            for(int y:e)if(x<=y&&loop({y})<0&&loop({x,y})<0){
+                pairs++;
+                int b=root_score(q,l,{x,y});
+                min2=min(min2,b);
+            }
         }
+        check(min0>=-6 && min1>=-6 && min2>=-6);
+        if(general)cout<<q<<" "<<l<<" ";
+        cout<<"root cases 1 "<<cnt<<" "<<pairs<<" minima "<<min0<<" "<<min1<<" "<<min2<<endl;
     }
-    cout<<"root cases 1 "<<cnt<<" "<<pairs<<" minima "<<min0<<" "<<min1<<" "<<min2<<endl;
 }
 void run(){
     for(int q:{0,1})ins(joint(q,{}),{});
@@ -358,6 +378,7 @@ void run(){
         // branch the sole odd child is matched to the branch root.
         for(int q:{0,1}){
             auto odd=pool[1][1-q],even=pool[0][1];
+            if(q&&general)odd.insert(odd.end(),pool[1][1].begin(),pool[1][1].end());
             if(q)even.insert(even.end(),pool[0][0].begin(),pool[0][0].end());
             auto test=[&](vector<int> v){
                 auto k=v;k.push_back(-q-1);
@@ -388,6 +409,8 @@ void run(){
     }
     verify_roots();
 }
-int main(){
+int main(int argc,char** argv){
+    general=argc==2 && string(argv[1])=="--general";
+    check(argc==1 || general);
     run();
 }
