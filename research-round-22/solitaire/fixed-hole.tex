@@ -1,0 +1,970 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,tikz,hyperref}
+\renewcommand{\rmdefault}{lmr}
+\definecolor{ink}{HTML}{133653}
+\definecolor{link}{HTML}{006B65}
+\definecolor{cedar}{HTML}{AC4029}
+\definecolor{pale}{HTML}{F1F7F6}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=ink,citecolor=link,
+ pdftitle={A one-third theorem for fool's solitaire},pdfauthor={Zushi workshop research notes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ED}{\operatorname{ED}}
+\newcommand{\ph}{\varphi}
+\newcommand{\lbl}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\subsect}[1]{\subsection[#1]{\color{ink}#1}}
+\newcommand{\jump}[3]{(#1,#2,#3)}
+\pagestyle{myheadings}
+\markright{\small\upshape\textbf{Fool's solitaire}\quad\textcolor{link}{A prescribed initial hole}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\bfseries\color{link} ZUSHI WORKSHOP RESEARCH NOTES \hfill GRAPH GAMES / 13}
+\par\smallskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}A one-third theorem for fool's solitaire\par}
+\smallskip
+\noindent{\large A sharp bound with a prescribed initial hole\par}
+\medskip
+\noindent{\small December 2026 \quad$\cdot$\quad AI-generated research draft for independent review}
+\bigskip
+
+\tikzset{p/.style={circle,draw=ink,thick,fill=ink,minimum size=6pt,inner sep=0pt},
+ o/.style={circle,draw=cedar,very thick,fill=white,minimum size=7pt,inner sep=0pt},
+ edge/.style={draw=ink!80,line width=.9pt}}
+
+\noindent\textbf{Abstract.}
+Given any connected graph of order at least two, place a peg on every
+vertex except one prescribed vertex. We prove that legal jumps can be
+continued to a terminal position retaining at least one third of the
+independence number. A tree of order five attains equality. The key is
+to match some vacant target vertices to nearby pegs. We can count each
+of these holes at the same rate as a peg, even when pairs of the assigned
+pegs are adjacent. We also classify equality for the bound in terms of
+one colour class of a bipartite graph. A short table of plays verifies the
+small cases by hand.
+
+\sect{The choice of the first hole}
+
+A jump $(a,b,c)$ along two edges $ab,bc$ replaces pegs at $a,b$ and a
+hole at $c$ by holes at $a,b$ and a peg at $c$. An edge $ac$ is allowed.
+All graphs here are finite, simple and undirected. Play ends when no
+jump is possible. Let $F_h(G)$ be the largest number of pegs at the end
+of a play starting with just $h$ vacant. Write $F(G)=\max_h F_h(G)$
+and let $\alpha(G)$ denote the independence number.
+
+\begin{theorem}\label{main}
+If $G$ is connected of order at least two, then for every $h\in V(G)$,
+\[
+                   \left\lceil\alpha(G)/3\right\rceil
+                      \le F_h(G)\le\alpha(G).
+\]
+The coefficient $1/3$ is best possible.
+\end{theorem}
+
+The upper bound follows from a useful observation \cite[Theorem 2.1]{br}.
+In a connected graph with at least one hole, the terminal sets are exactly
+the independent sets. If a component of the occupied graph has at least
+two vertices, a peg on its boundary has both a neighbouring peg and
+a neighbouring hole.
+
+The figure shows the obstruction to raising the lower bound. With the
+marked hole the first jump must come from one of the two leaves on the
+left. The next jump leaves two adjacent pegs. Opening the other centre allows two
+pegs to survive.
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm]
+\foreach \k/\a/\b/\c/\d/\e in
+ {0/p/p/p/o/p,1/o/p/o/p/p,2/o/p/p/o/o,3/p/o/o/o/o}{
+ \begin{scope}[xshift=\k*38mm]
+ \draw[edge] (0,.6)--(1,0)--(0,-.6) (1,0)--(2,0)--(3,0);
+ \node[\a] at (0,.6) {}; \node[\b] at (0,-.6) {};
+ \node[\c] at (1,0) {}; \node[\d] at (2,0) {}; \node[\e] at (3,0) {};
+ \ifnum\k<3 \draw[->,thick,link] (3.5,0)--(4.25,0); \fi
+ \end{scope}
+}
+\end{tikzpicture}
+
+{\small\color{ink}A sharp example. Solid vertices carry pegs. The three leaves form a maximum independent set.}
+\end{center}
+
+\newpage
+\lbl{The open question.}
+Problem 2 of the REGS list \cite{regs} asks for a nontrivial lower bound
+and, more specifically, whether $2F(G)\ge\alpha(G)$. Theorem~\ref{main}
+gives a universal lower bound. The freedom to choose the first hole
+could still yield the conjectured factor $1/2$. Even an estimate within
+one peg of $\alpha(G)$ is known under extra assumptions, for example for
+a traceable bipartite graph of order at least four
+\cite[Lemma 3.5]{lw}. That result concerns $F$. Throughout this paper
+the initial hole is prescribed. The restriction on the order matters
+as the one-vertex board starts empty.
+
+\lbl{A stronger statement about positions.}
+For a set $U$ of occupied vertices, let $f_G(U)$ be the maximum number
+of pegs attainable at termination. A position need not have arisen
+from a single hole. We allow several connected components, requiring
+that each component of order at least two have a hole. A full singleton
+can always be left alone. Thus a terminal position is still independent.
+
+\begin{theorem}[Counting assigned holes]\label{state}
+Partition $U$ into $Y$ and $X$. Choose a set $H$ of holes such that
+$Y\cup H$ is independent. Match every vertex of $H$ to a distinct
+neighbour in $X$. Suppose that the edges within $X$ are pairwise
+vertex-disjoint and both ends of each such edge are matched. Then
+\[
+                            3f_G(U)\ \ge\ |Y|+|H|.
+\]
+\end{theorem}
+
+A peg matched to a hole will be called \emph{assigned}. We call an
+edge within $X$ a \emph{pair}, reserving \emph{matching} for the edges
+from $X$ to $H$. The graph outside $Y\cup H\cup X$ can have arbitrary
+edges. This distinction lets us ignore almost all vacant vertices.
+
+\lbl{Plan of the proof.}
+Starting with a maximum independent set $M$, we open the components
+of its complement. A jump can leave a hole in $M$, but it also leaves
+a peg that can be assigned to the hole. The last two such pegs in a
+component may be adjacent. This accounts for the pairs in
+Theorem~\ref{state}.
+
+To prove the position theorem we first treat bipartite graphs, where
+we can switch which colour class we try to keep. A strict version for
+one hole allows a component to pay for a jump involving an external
+peg. We next open components that are still full by using holes outside
+the three sets. Finally we deal with the pairs. Jumping along a pair
+opens two holes. Keeping just one of these holes available for a later
+assignment pays for the operation.
+
+\lbl{Notation.}
+All subgraphs used as boards are induced unless specified otherwise.
+A jump inside such a board is legal on the whole graph whenever the
+occupancies agree on that board. To combine terminal plays one must
+also check independence across the boundaries. The next lemma allows
+play outside a finished part even if some of its pegs are used again.
+
+\sect{Two elementary ways to protect pegs}
+
+\begin{lemma}\label{iso}
+From any position one can finish with at least as many pegs as there
+are isolated vertices of its occupied graph.
+\end{lemma}
+
+\begin{proof}
+Mark a set $I$ of isolated pegs. Suppose a peg $b$ outside $I$ is next
+to a hole $a$ with no marked neighbour. We can increase the number
+of marks by one. If $b$ has a neighbouring peg $t$, jump $(t,b,a)$.
+Now the roles of $a,b$ are reversed and the same rule applies.
+The marks stay isolated. Each step removes a peg, so eventually the
+peg on this edge is isolated and we mark it.
+
+Choose any legal jump $(a,b,c)$. If $c$ has no marked neighbour, the
+marks remain isolated. Otherwise take a marked neighbour $i$ and
+play $(i,c,b)$. Only $a,i$ have disappeared from the original position.
+The peg $b$ and the hole $a$ are clear of all remaining marks.
+By the preceding argument we can recover the missing mark.
+Repeating this procedure finishes the play.
+\end{proof}
+
+\begin{lemma}\label{score}
+On a bipartite graph with parts $M,C$, let $Y,X$ be the occupied
+vertices of $M,C$, respectively. If $r$ pegs in $X$ are matched to
+holes in $M$, then
+\[
+                            f_G(Y\cup X)\ge |Y|-|X|+r.
+\]
+\end{lemma}
+
+\begin{proof}
+As long as an assigned peg $b$ has a neighbouring peg, jump that
+neighbour over $b$ into its assigned hole. This removes $b$, preserves
+$|Y|$ and leaves all other assignments intact. At the end, every
+remaining assigned peg is isolated.
+
+Let $q$ count pegs of $C$ with an occupied neighbour. We now have
+$|Y|-q$ at least the claimed bound. We maintain this inequality in
+blocks of at most three jumps. Try a legal $(a,b,c)$. If $c$ has no
+neighbouring peg afterwards, $q$ drops by at least one and $|Y|$
+drops by at most one. Otherwise jump $(i,c,b)$ with a neighbouring
+peg $i$. Only $a,i$ have disappeared.
+If $b\in M$, then $a$ was counted in $q$ and $i$ is the only loss
+from $M$. If $b\in C$ and is now isolated, $b$ drops out of $q$,
+paying for $a$. In the remaining case play $(j,b,a)$ with any
+neighbouring peg $j$. The net loss from the original position is
+$i,b,j$, of which only $j$ lies in $M$, and $b$ drops out of $q$.
+In each case the bound survives. Continuing until no jump remains
+proves the lemma.
+\end{proof}
+
+\sect{The two statements proved together}
+
+We prove Theorem~\ref{state} together with a strict inequality on
+smaller bipartite boards. For a graph with a specified bipartition we
+will use $m_D=|V(D)\cap M|$ for any subgraph $D$, and $m=m_G$.
+The class $M$ need not be a maximum independent set.
+
+\begin{proposition}\label{strict}
+For every connected bipartite graph $G$ of order at least two with
+parts $M,C$, we have $3F_h(G)\ge m$. Equality holds precisely when
+$m=3$ and one of the following occurs.
+\begin{enumerate}
+\item $G$ is the tree in Section~1 and $h$ is its centre of degree two.
+\item $G$ is a six-vertex path and $h$ is the second vertex from either end.
+\end{enumerate}
+\end{proposition}
+
+\lbl{Induction order.}
+Let $P(p)$ denote Theorem~\ref{state} for at most $p$ pegs and $Q(p)$
+denote Proposition~\ref{strict} for at most $p$ vertices. The assertion
+$P(0)$ is immediate and $Q(1)$ is vacuous. For $p\ge1$ the next
+three sections establish the implications
+\[
+ \begin{aligned}
+ P(p-1),\ Q(p)&\ \Longrightarrow\ P(p),\\
+ P(p),\ Q(p)&\ \Longrightarrow\ Q(p+1).
+ \end{aligned}
+\]
+In particular the first implication uses a statement about one-hole
+boards with at most $p-1$ pegs.
+
+\lbl{Checking the small boards by hand.}
+Suppose $M=\{1,2,3\}$ and the other class consists of the next
+one, two or three integers. With just vertex $4$ on the other side we
+have a star and at least two pegs survive. The table covers the rest.
+We write $ij$ for an edge and $ijk$ for a jump. A column entry
+$h\colon u,v$ specifies the hole followed by jumps in order.
+The last column gives the terminal sets in the same order. A dash
+marks a hole for which only one peg can survive.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Edges & Plays up to symmetry & Survivors\\
+\midrule
+$14,15,24,34$ & $1\colon\text{--}\quad 2\colon142\quad 4\colon514,241\quad5\colon415$
+ & $-,235,13,235$\\
+$14,15,24,35$ & $1\colon241,514\quad 2\colon142,351\quad4\colon514,241$
+ & $34,12,13$\\
+$14,15,24,25,34$ & $1\colon241,152\quad 3\colon143,251$
+ & $23,13$\\
+ & $4\colon514,241\quad 5\colon415,251$ & $13,13$\\
+\midrule
+$14,15,16,24,34$ & $1\colon241,514,342\quad 2\colon142$ & $26,2356$\\
+$14,15,16,24,35$ & $1\colon241,514\quad 2\colon142,351,615$ & $346,25$\\
+ & $4\colon514,241,614\quad6\colon416,351,615$ & $34,25$\\
+$14,15,24,26,35$ & $1\colon351,415,624\quad 2\colon\text{--}\quad 3\colon153,241$
+ & $45,-,136$\\
+\midrule
+$14,15,16,24,25,34$ & $1\colon341,514,425\quad 2\colon342,514,425$ & $56,56$\\
+ & $3\colon243,152$ & $236$\\
+$14,15,16,24,25,36$ & $1\colon241,152,361\quad2\colon142,251,614$ & $12,34$\\
+ & $3\colon163,241,152\quad 4\colon524,142,361$ & $23,12$\\
+ & $6\colon416,251,614$ & $34$\\
+$14,15,24,26,35,36$ & $1\colon241,362,153$ & $23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For five vertices the two trees are immediate. Any cycle gives a
+square with an extra vertex joined to one or both opposite contacts.
+The third board thus allows also the extra edge $35$, since its
+survivors lie in one class.
+
+For six vertices the three trees follow by taking a path or a vertex
+of degree three. In the latter case the other two vertices on its
+side are leaves, attached to the same or to different neighbours.
+If a six-cycle is present, the last row works even with chords.
+Otherwise take a square in any remaining graph. The remaining two
+vertices, one in each class, can be pendant at two of its vertices.
+This gives the first board below the last midrule. If the two vertices
+outside the square are adjacent, just one can touch the square, since
+otherwise we have a six-cycle. This gives the penultimate board,
+possibly with $26$, which does not affect any of its displayed plays
+or their terminal sets. Finally, if the two are nonadjacent and one
+has two contacts, we have a complete bipartite graph with parts of
+sizes two and three plus a leaf, or a six-cycle. The former is just the
+penultimate board with $26$, after relabelling.
+
+For the first dash, play begins with $241$ up to symmetry, then
+$514$, leaving just $3,4$ adjacent. For the other dash the only start
+is $142$, then $624,351$ in either order, leaving $1,4$ adjacent.
+Thus both dashes give exactly one survivor.
+
+In particular
+the holes giving just one survivor in either exceptional graph are
+pairwise nonadjacent. On any board covered by $Q(p)$ with $m=3$,
+we can therefore get two survivors by choosing the hole at a specified
+vertex or one of its neighbours.
+
+\sect{Opening full components}\label{open}
+
+Assume $P(p-1)$ and $Q(p)$. Take the sets $Y,X,H$ of
+Theorem~\ref{state}, with $p$ pegs. Call $m=|Y|+|H|$ the target.
+Consider
+\[
+                            D=G[Y\cup X\cup H].
+\]
+In this section a \emph{full component} means a connected component
+$B$ of $D$ with at least two vertices, all occupied. Such a component
+touches neither $H$ nor outside pegs. All its $X$-pegs are unassigned,
+so it is bipartite with classes $Y\cap B$ and $X\cap B$. In particular
+it has no pairs. We identify subgraphs with their vertex sets in
+intersections.
+
+Suppose a full component exists. It has a neighbour $z$ in $G$ outside
+$D$, necessarily a hole. We will open one or two components, then
+apply $P(p-1)$. Each new assignment below uses an actual edge. A peg
+removed from $Y$ can become a counted hole by moving its vertex to $H$.
+
+\subsect{A shared hole}
+
+If two full components $B_1,B_2$ touch the same hole $z$, choose
+$v_i\in B_i$ adjacent to $z$ and $s_i$ adjacent to $v_i$ in $B_i$.
+If either $v_i$ lies in $X$, give it index 2. Play
+\[
+                         (s_1,v_1,z),\quad(v_2,z,v_1).
+\]
+Only $s_1,v_2$ disappear. If $v_2\in X$, its loss is free and, if
+$s_1\in Y$, we assign $v_1$ to the new hole $s_1$. If both $v_i$
+lie in $Y$, the loss of $s_1$ is free and we assign $s_2$ to $v_2$.
+The target is unchanged, so induction suffices.
+
+We can now assume that no hole touches two full components. Fix one
+full component $B$, a neighbouring hole $z$ and $N=B\cap N_G(z)$.
+
+\lbl{Removing a finished component.}
+In some cases we settle $r$ independent pegs in $B$ and remove $B$
+and every original outside hole adjacent to it. We return $z$ to a
+hole or explicitly retain it, keeping the settled pegs clear of
+all remaining vertices. No hole of $H$ is removed. If we spend an
+outside peg, delete it from $Y$ or $X$ and drop any hole to which
+it was assigned from $H$, leaving that hole on the board. Thus
+each spent peg costs at most one unit of target. Any surviving pair
+retains both assignments.
+
+Every other component of $D$ remains intact as a vertex set.
+A component with a hole keeps one, and other full components retain
+their original neighbouring holes by the no-sharing assumption.
+Thus no nontrivial component of the remaining board is full, subject
+to checking any retained vertices of $B$ and $z$. If the remaining
+target is $m'$ it suffices to have $3r+m'\ge m$.
+
+\subsect{No peg outside the component touches the hole}
+
+Suppose $z$ has no occupied neighbour outside $B$.
+
+If $v\in N\cap Y$, choose an internal neighbour $s$ of $v$ and play
+$(s,v,z)$. If another $X$-peg $x$ touches $z$, play $(x,z,v)$.
+This spends only the unassigned $s,x$. Otherwise put $z$ into $X$
+and assign it to $v$. It has no remaining neighbour in $X$. In
+either case the target is preserved.
+
+It remains to consider $N\subseteq X$. Choose $v\in N$ and an internal
+neighbour $s\in Y$. Play $(s,v,z)$. If there is a second $x\in N$,
+play $(x,z,v)$ and assign $v$ to $s$. If $N=\{v\}$ but $s$ had another
+neighbour in $B$, put $z$ into $X$ and assign that other neighbour
+to $s$. Again the target is preserved.
+
+If neither alternative is available for any $s$, then $B$ is a star
+centred at $v$. For one leaf we can interchange the two colours in
+$B$ at no cost and use the first case. For $d\ge2$ leaves settle
+the $d-1$ remaining leaves after $(s,v,z)$ and remove the component
+as above, retaining $z$ in $X$. It has no occupied neighbour, including
+among the settled leaves. Since $3(d-1)\ge d$, induction applies.
+
+\subsect{Using a peg from outside}
+
+Now $z$ touches a peg $u$ outside $B$. Choose $v\in N$ and an
+internal neighbour $s$ of $v$. The two jumps
+\[
+                        (s,v,z),\qquad(u,z,v)
+\]
+leave $B$ with just $s$ vacant and spend one outside peg.
+Write $b=|Y\cap B|$. By $Q(p)$ we can settle $r$ pegs in $B$ with
+$3r\ge b+1$, unless $b=3$ and $s$ is an exceptional hole. This
+proves the claim whenever some choice avoids the exception.
+
+If every choice is exceptional, the classification in
+Proposition~\ref{strict} leaves only the two rows of the following
+table. In the tree, $v$ is the leaf attached to the centre of degree
+two. On the path we may have both endpoints as contacts. In both
+rows an initial hole at $v$ gives at least two survivors.
+If any outside neighbour $u$ of $z$ has an occupied neighbour $t$,
+play $(t,u,z),(v,z,u)$. This creates exactly that hole at $v$
+while spending only $t$, so the claim follows.
+
+Otherwise the outside neighbours in question are isolated pegs. Choose
+one of them, $u$. Use the indicated moves in the order shown.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Component and contacts & Jumps & Survivors\\
+\midrule
+$v-a-b'-c$, extra leaf $d$ at $b'$ & $(a,v,z),(c,b',a)$ & $d,z$\\
+$N=\{v\}$ & $(u,z,v),(a,v,z)$ &\\
+\addlinespace
+$v-a-b'-c-d-e$ & $(a,v,z),(c,b',a),(e,d,c)$ & $c,z$\\
+$N=\{v\}$ or $\{v,e\}$ & $(u,z,v),(a,v,z)$ &\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+If a second outside peg $w$ touches $z$, finish with $(w,z,v)$.
+Two pegs in $B$ suffice since $6\ge b+2$. If there is only $u$,
+settle the survivor in $B$ but keep the vertices $v,z$ on the board.
+Neither touches the settled peg. Put $v$ into $H$ regardless of its
+old colour, put $z$ into $X$ and match them. The hole $v$ has no
+other remaining neighbour in $Y\cup H$, and $z$ has no remaining
+occupied neighbour. This restores the unit spent on $u$ and the
+settled peg pays for $b=3$. This completes all cases with a full
+component.
+
+\sect{The remaining components}\label{assigned}
+
+We continue with $P(p)$ when $D=G[Y\cup X\cup H]$ has no nontrivial
+full component. We work entirely inside $D$. At the end the surviving
+pegs will be independent in $G$ as well. We may discard full
+singletons, keeping their pegs. This costs at most one unit of target
+per peg kept. Thus we suppose that each remaining component has a hole.
+
+\subsect{Which pegs can be left unassigned?}
+
+Consider all maximum matchings between $X$ and $H$, each of which
+covers $H$. Let $X_0$ consist of the pegs left out of at least one
+such matching. Put
+\[
+ X_1=X\setminus X_0,\qquad H_0=H\cap N_D(X_0),\qquad H_1=H\setminus H_0 .
+\]
+Every maximum matching matches $H_0$ into $X_0$ and gives a bijection
+of $X_1$ with $H_1$. Indeed, start at unmatched pegs and follow
+alternating paths, using unmatched edges towards $H$ and matched
+edges towards $X$. The reachable pegs are precisely $X_0$. Flipping a
+path leaves its final peg unmatched, and the converse follows by
+taking the symmetric difference with a matching omitting that peg.
+The reachable holes are precisely $H_0$, proving the assertion.
+
+If an endpoint $c$ of a pair $cd$ belongs to $X_0$, leave $c$
+unassigned while keeping every other pair endpoint assigned.
+To do this, start with the given matching and flip just the path
+ending at $c$. The other endpoint of the path was originally
+unmatched, so it is no pair endpoint. With $d$ assigned to $h_d$,
+play $(c,d,h_d)$. Transfer $h_d$ from $H$ to $Y$. The target is
+preserved and all remaining pairs still have assignments. Thus
+$P(p-1)$ applies. We may assume all pairs are within $X_1$.
+
+If, in some maximum matching, $y\in Y$ has both an unassigned
+neighbour $x$ and an assigned neighbour $x'$ matched to $h'$,
+play $(y,x',h')$. Assign $x$ to $y$, exchanging $y,h'$ between
+$Y,H$. This preserves the target and all surviving pairs satisfy
+the hypotheses. Again $P(p-1)$ applies. We assume this is impossible
+for every maximum matching.
+
+\lbl{The neighbours in $Y$ of a peg in $X_0$ are leaves of $D$.}
+Fix a matching omitting $x\in X_0$. In the occupied component of $x$,
+all $X$-pegs are unassigned. Indeed, assignment status propagates
+through $Y$ by the preceding paragraph, and an unassigned peg lies
+on no pair. The component must touch a hole of $H$, which is matched
+outside the component. Change the partner of this hole to a neighbouring
+peg within the component. If there were two or more $X$-pegs there, we
+would now have both kinds at the same $Y$-vertex. Thus $x$ is the
+only $X$-peg in its occupied component. Its neighbours in $Y$ are
+leaves since $Y\cup H$ is independent.
+
+\subsect{Using the leaves}
+
+Every peg of $X_0$ has a neighbour in $H_0$. Conversely every hole of
+$H_0$ has at least two neighbours in $X_0$. Leave one unassigned.
+The peg currently matched to the hole is a second one, since exchanging
+the partners can leave it unassigned.
+
+In the next three cases, a leaf means a neighbour in $Y$ of a peg
+in $X_0$. We return all of $H$ to holes, lose one peg in $Y$, and
+empty one or two vertices of $X_0$. One of the emptied vertices,
+say $v$, retains at least one occupied leaf.
+\begin{enumerate}
+\item If $x\in X_0$ has leaves $y,y'$, take a neighbouring hole $h$
+and another neighbour $x'\in X_0$ of $h$. Play
+\[
+                 (y,x,h),\quad(x',h,x),\quad(y',x,y).
+\]
+Take $v=x$, which retains $y$.
+\item Suppose $x_i,x_j\in X_0$ have leaves $y_i,y_j$ and a common
+neighbour $h\in H_0$. Play
+\[
+                         (y_i,x_i,h),\quad(x_j,h,x_i).
+\]
+Take $v=x_j$.
+\item Suppose $x_i,x_j$ have leaves $y_i,y_j$ and there is a path
+$x_i,h_i,z,h_j,x_j$ with $h_i,h_j\in H_0$ and $z\in X_0$. Play
+\[
+                 (y_i,x_i,h_i),\quad(h_i,z,h_j),\quad(x_j,h_j,z).
+\]
+Again take $v=x_j$.
+\end{enumerate}
+In each case choose a maximum matching omitting one of the emptied
+$X_0$-pegs. Thus at most one matched hole loses its assignment.
+Drop that hole from the target, keeping it vacant on the board.
+Remove $v$ and all its $t\ge1$ occupied leaves, setting the leaves
+aside as survivors. Every vertex outside the removed part that touches
+it is vacant, so each remaining component still has a hole. The
+reduction in target is at most $2+t\le3t$. The surviving pair
+endpoints in $X_1$ retain assignments. This proves the claim by
+$P(p-1)$.
+
+If none of these cases applies, write $s$ for the number of
+$X_0$-pegs with one leaf and $q$ for the number with none. For each
+peg with one leaf choose a neighbouring hole in $H_0$ and then a
+different $X_0$-peg adjacent to that hole. The chosen pegs have no
+leaves and are distinct, by cases 2 and 3. Thus
+\[
+                        s\le q,\qquad s+|H_0|\le 2s+q\le3q .
+\]
+
+\subsect{Reversing the colours}
+
+Remove the $s$ leaves from $Y$ to obtain $Y_1$.
+Consider the induced board on $Y_1\cup X_1\cup H_1$, and put
+$y=|Y_1|$, $x=|X_1|=|H_1|$. Write $e$ for the number of pairs.
+For each pair $cd$, in either order, play $(c,d,h_d)$ with $h_d$
+the hole matched to $d$. The triples of vertices are disjoint.
+
+Omit each now vacant $c$ from the board. Keep each $d$ as a hole.
+The remaining board is bipartite, with $y+e$ pegs on the
+$Y_1\cup H_1$ side and $x-2e$ on the other. All $x-2e$ pegs retain
+assignments, so every nontrivial component has a hole.
+If $t$ is the maximum number of survivors here, Lemma~\ref{score}
+in its two orientations gives
+\[
+              t\ge y+e,\qquad
+              t\ge (x-2e)-(y+e)+e=x-y-2e.
+\]
+For the second inequality we match the new pegs at $h_d$ to the
+holes at $d$. Taking twice the first bound plus the second gives
+$3t\ge y+x$. The two plays may differ.
+
+Realize these $t$ survivors. All are isolated on the original board.
+Indeed, $X_0$ touches only $H_0$ and its own leaves, and the omitted
+vertices $c$ stay empty. The $q$ leafless pegs of $X_0$ are also
+isolated. Lemma~\ref{iso} now gives
+\[
+                   3f_G(U)\ge 3(t+q)\ge y+x+s+|H_0|=m .
+\]
+This completes the induction step for $P(p)$.
+
+\sect{Strictness for a bipartite board}\label{bip}
+
+We prove $Q(p+1)$ using $P(p)$ and $Q(p)$. Take a connected bipartite
+board of order $p+1$ with parts $M,C$. Write $m=|M|$.
+For a position on a subboard $D$, a play retaining $r$ pegs has
+\emph{surplus} $3r-m_D$. By $P(p)$, if all but $j$ holes on the
+$M$ side can be matched to distinct occupied neighbours, we can
+obtain surplus at least $-j$. This applies whenever each nontrivial
+component has a hole and the number of pegs is at most $p$. In
+particular, starting with just $h$ vacant gives nonnegative surplus.
+If $m$ is not divisible by three, this is strict by integrality.
+For $m=3$, interchange the classes if $|C|\ge4$ to obtain at least
+two survivors. Smaller $C$ was treated in Section~3.
+
+We can therefore assume $m\ge6$ is divisible by three. We will split
+the board into induced parts, leaving their separating vertices vacant.
+Every omitted $M$-vertex costs one unit of surplus, while a singleton
+peg left in place contributes two or three. Whenever we use $Q(p)$
+to prescribe one hole on a smaller connected board, the surplus is
+positive unless its $M$-class has size three and the hole is exceptional.
+
+\subsect{Branches at a hole}
+
+Suppose that at least two full connected subboards $D_i$ of order
+at least two touch a hole $z$, with no edges between them. Choose
+a contact $v_i$ at $z$ and an internal neighbour $s_i$ of $v_i$.
+We can return $z$ vacant with total surplus at least two on these
+subboards, before charging for $z$.
+
+For two subboards use
+\[
+                     (s_1,v_1,z),\quad(v_2,z,v_1).
+\]
+This opens $s_1$ and $v_2$. If neither $m_{D_i}$ equals three,
+we get at least one unit on each side. Otherwise the subboard with
+three can be put first or second and the neighbour chosen to get
+at least three units there, by $Q(p)$.
+
+For three subboards make the same two jumps and immediately follow
+with
+\[
+                    (s_3,v_3,z),\quad(v_1,z,v_3).
+\]
+The holes are now $s_1,v_1$ on the first board, $v_2$ on the second
+and $s_3$ on the third. The first loses at most one unit by $P(p)$
+since its holes are adjacent. If some class size is three we can
+place its board second or third and obtain at least three units on it.
+Otherwise the last two give at least one unit each. The first can
+have negative surplus only if $m_{D_1}\equiv1\pmod3$, so avoid this
+residue there if possible. If all three sizes have that residue then
+the last two boards give at least two units each.
+
+Any larger number of subboards can be partitioned into groups of two
+and three. Each group restores $z$ to a hole. Other pegs touching $z$
+do not obstruct these plays.
+
+\subsect{The components at the initial hole}
+
+If $G-h$ consists only of singletons, the initial position is terminal
+and the surplus is positive. If at least two components have order
+at least two, the preceding argument pays for omitting $h$ and leaves
+a positive surplus. All singleton pegs are kept.
+
+Suppose there is just one nontrivial component $D$ and $q$ singletons.
+If $q\ge2$, choose a singleton $u$, a contact $v$ in $D$ at $h$
+and an internal neighbour $s$ of $v$. Play $(s,v,h),(u,h,v)$.
+The holes $u,h$ outside $D$ cost one unit together, another singleton
+gives at least two units and $D$ has one hole. Thus $q\le1$ remains.
+
+\subsect{When the hole lies on a cycle}
+
+If $h$ has two neighbours in $D$, take a cycle through $h$.
+For $h\in M$ write its initial segment as $h,x,y$ and put $r=h$.
+For $h\in C$ use $h,y,x,r$. In both cases $x\in C$ and $y,r$ are
+distinct vertices in $M$. Start with $(y,x,h)$ or $(x,y,h)$,
+respectively. The holes are $x,y$. In $G-x$ the component $A$
+containing $h$ contains both $y$ and $r$, by the rest of the cycle.
+
+If at least two other nontrivial components occur, handle them at
+$x$ as above and finish separately on $A$ with its one hole.
+If there are none, any singleton gives a positive surplus, and in the
+absence of singletons $m_A=m\ge6$ so $Q(p)$ suffices. In either
+case leaving $x$ empty costs nothing.
+
+Let $B$ be the only other nontrivial component. Choose $v\in B$
+adjacent to $x$, $s\in B$ adjacent to $v$, and $w\in A$ adjacent to
+$r$. The following alternatives both restore $x$ vacant.
+\[
+\begin{array}{c|c|c}
+ \text{jumps} & \text{holes on } A & \text{hole on }B\\ \hline
+ (w,r,x),\ (v,x,r)&y,w&v\\
+ (s,v,x),\ (r,x,v)&y,r&s
+\end{array}
+\]
+On $A$ the surplus is at least $-1$ by $P(p)$. In the second row
+we can match $r$ to $w$. If $y,r$ have distinct representatives
+among their neighbours in $A$, choose $w$ accordingly and both
+rows give nonnegative surplus on $A$. On $B$ obtain at least three
+units if $m_B=3$ by choosing the row, and at least one unit otherwise.
+
+Only the following obstruction remains. There are no singleton
+components in $G-x$, we have $m_B\equiv2\pmod3$, and the
+neighbourhoods of $y,r$ in $A$ are both the same singleton $\{w\}$.
+We may suppose every choice of cycle and direction gives this
+obstruction, since otherwise we change the first jump.
+
+\lbl{If $h\in C$.}
+Here $w=h$. For any other neighbour $u$ of $h$ in $D$, take a simple
+path in $D$ from $y$ to $u$. Its first step must be to $x$.
+Apply the obstruction to the cycle using this path. The next vertex
+has only $x,h$ as neighbours, so it is $u$. Thus $A$ is a star
+centred at $h$, including any singleton of $G-h$. We have
+$m_A=m-m_B\equiv1\pmod3$ and $m_A\ge2$, hence $m_A\ge4$.
+Use the first row. All $m_A-1$ pegs of $A$ are now isolated,
+giving positive surplus.
+
+\lbl{If $h\in M$.}
+Here $r=h$ has just two neighbours, $x,w$. We may reverse the cycle
+and interchange $x,w$. Any simple path from $x$ to $w$ avoiding $h$
+has length two, since its first internal vertex has only $x,w$ as
+neighbours. Consequently every component of $G-\{x,w\}$ touching
+both vertices is a single common neighbour, including $h,y$.
+On each side there is exactly one further component, by applying the
+obstruction to $G-x$ and $G-w$. These two components $B,B'$ touch
+only $x$ and only $w$, respectively. Choose contacts $v\in B$ and
+$v'\in B'$. Restart with
+\[
+              (v',w,h),\quad(x,h,w),\quad(w,y,x),\quad(v,x,h).
+\]
+This leaves $x,w$ vacant and a single peg at $h$ on the four-cycle,
+giving one unit of surplus there. Each of $B,B'$ has one hole and
+all other common neighbours keep their pegs. This settles the cycle
+case.
+
+\subsect{One contact and the hole in the counted class}
+
+Here $h\in M$. Write $x\in C$ for the unique contact in $D$.
+The component of $h$ in $G-x$ consists of $h$ with its possible
+leaf $a$. Let $l$ count the other nontrivial components of $G-x$.
+Every remaining singleton lies in $M$.
+
+If $l=0$, take two of the $m-1$ leaves at $x$ other than $h$,
+say $u,v$. Play $(u,x,h)$ and, if $q=1$, continue with
+$(a,h,x),(v,x,u)$. At least $m-2$ pegs remain independently.
+If $l\ge1$, choose a contact $y$ in one component $B$ at $x$ and
+play $(y,x,h)$. Thus $B$ has one hole and $x$ is vacant.
+\begin{itemize}
+\item For $q=0$, the peg $h$ contributes two units. If $l=1$
+we are done, and for $l\ge3$ handle the remaining components
+in groups at $x$. If $l=2$, take the contact $v$ of the other
+component and its internal neighbour $s$. Play $(s,v,x),(h,x,v)$.
+The holes in the two components are $y$ and $s$. We can choose
+the roles initially, so the argument for two branches gives at
+least two units. Omitting $h$ costs one.
+\item For $q=1$ and $l\ge2$, handle $\{h,a\}$ and the other $l-1$
+components in groups at $x$. For $l=1$, if there is a singleton $u$
+outside $\{h,a\}$ and $B$, play $(a,h,x),(u,x,h)$. The surplus at
+$h$ pays for $u$ with a unit left.
+\end{itemize}
+
+In the last case $G-x$ consists of $\{h,a\}$ and $B$, where
+$m_B=m-1\ge5$. Choose a path $y,s,t$ in $B$, with $y$ or $t$
+having another neighbour besides $s$ if possible. Such a two-edge
+path exists since there is another vertex of $M$ in $B$.
+After $(y,x,h)$ play
+\[
+                        (t,s,y),\quad(a,h,x),\quad(y,x,h).
+\]
+The peg at $h$ contributes two units. The holes in $B$ are $y,s,t$.
+If either of the two $M$-holes has an occupied neighbour, $P(p)$
+gives surplus at least $-1$ there. Otherwise no such path was possible
+with that extra neighbour, so $y$ and all other neighbours of $s$
+are leaves. In that star we keep $m_B-2$ pegs, which also suffices.
+
+\subsect{One contact and the hole in the opposite class}
+
+Here $h\in C$. Write $y\in M$ for the unique contact. In $G-y$ we again have
+$h$ with its possible leaf $a$. Let $l$ count the other nontrivial
+components. The remaining singletons belong to $C$, hence $l\ge1$
+since $m\ge6$. Choose a contact $x$ at $y$ in one component $L$ and
+play $(x,y,h)$. The hole in $L$ is $x$.
+\begin{itemize}
+\item For $q=0$ retain $h$ if $l=1$ or $l\ge3$, handling any
+remaining components in groups at $y$. If $l=2$ use $(s,v,y),(h,y,v)$
+with the contact $v$ of the second component and its internal
+neighbour $s$. As before, choose the roles to give a combined
+surplus at least two. Only $y$ costs a unit.
+\item For $q=1$ and $l\ge2$, include $\{h,a\}$ in the groupings at
+$y$. If $q=l=1$ and there is an additional singleton $u$, restart
+with $(u,y,h)$ and use the two-branch argument for $\{h,a\}$ and
+$L$. Again only $y$ costs a unit.
+\end{itemize}
+
+Suppose $q=l=1$ with no additional singleton. If $y$ has another
+neighbour $w$ in $L$, choose a neighbour $t$ of $w$ in $L$. After
+$(x,y,h)$ play $(t,w,y),(h,y,w)$. This leaves $a$ occupied.
+The two holes in $L$ are $x,t$, and $t$ can be matched to $w$,
+so $L$ gives nonnegative surplus. The two units from $a$ pay for $y$.
+
+Otherwise $a,h,y,x$ form a path meeting the rest of the graph only
+at $x$. Start with
+\[
+                          (x,y,h),\quad(a,h,y).
+\]
+Leaving $x$ vacant and retaining $y$ gives one unit on the path.
+If $L-x$ has no nontrivial components, keep all its pegs. If it has
+at least two, use the branch argument at $x$.
+
+Let $B$ be its only nontrivial component. Take $v$ in $B$ adjacent
+to $x$ and $s$ adjacent to $v$ inside $B$. Continue with
+\[
+                          (s,v,x),\quad(x,y,h).
+\]
+We now retain $h$ instead of $y$, still giving one unit on the path.
+The holes $v,s$ give surplus at least $-1$ in $B$. Any singleton
+of $L-x$ suffices to finish, as does any other neighbour of $v$
+in $B$ since it can be matched to $v$.
+
+Finally let $L-x=B$ and let $v$ be a leaf of $B$. The graph $B-v$
+is connected with one hole $s$ and $m_{B-v}=m-3\ge3$. If its surplus
+is positive, it pays for $v$. Otherwise $Q(p)$ implies $m_{B-v}=3$.
+Since $s\in C$, the five-vertex exception is excluded. Write the path
+$B-v$ as $b,s,c,d,e,g$ in order. With $s,v$ empty, play
+\[
+                          (d,c,s),\quad(b,s,v),\quad(g,e,d).
+\]
+The independent pegs $h,v,d$ give positive surplus for $m=6$.
+Any additional edges at $x$ are harmless because $x$ stays vacant.
+
+This proves $Q(p+1)$ and completes the simultaneous induction.
+
+\sect{From one hole to assigned holes}\label{prepare}
+
+We return to an arbitrary connected graph $G$ of order at least two,
+a prescribed hole $h$, and an independent set $M$. Write
+$C=V(G)\setminus M$. We will reach a position satisfying
+Theorem~\ref{state} with $Y\cup H=M$. The task is to reduce the
+edges among the occupied vertices of $C$ while assigning every hole
+created in $M$.
+
+\subsect{Moving a hole down a tree}
+
+Call each component of $G[C]$ a block in this section, including
+singletons. Contract each block to a vertex, keeping each vertex
+of $M$ separate. Take a spanning tree, choosing a particular original
+edge for each tree edge. Initially root it at the block or vertex
+containing $h$. A block opens when an operation first leaves a hole in it,
+including an initial hole. Temporary holes filled during the same
+operation do not count. Our aim is to open every nonsingleton block.
+
+Retain the path from each unopened nonsingleton block up to its
+nearest opened ancestor, or to the initial root if it lies in $M$.
+Only retained edges require work. Once the root is a block, this
+set of edges only shrinks. For an opened block $D$, each two-edge
+descent in the retained tree takes the form
+\[
+                      c\ \text{---}\ j\ \text{---}\ u,
+                  \qquad c\in D,\quad j\in M,\quad u\in E,
+\]
+where $E$ is a child block of $j$. Call it a branch at $c$. All
+branches through the same $j$ use the same vertex $c$. Beyond $j$
+they have disjoint subtrees.
+
+\lbl{Sending a hole.}
+If $j$ is a hole, choose a retained descent starting with $E$ and
+stop at the first nonsingleton block. The path in the original board
+has the form
+\[
+                 j=j_1,s_1,j_2,\ldots,s_{k-1},j_k,u',v',
+\]
+where each $s_i$ is a singleton block and $v'$ is an internal
+neighbour of the entry $u'$ in the last block. When the vertices below
+$j$ are full we can play
+\[
+         (j_2,s_1,j_1),\ldots,(j_k,s_{k-1},j_{k-1}),(v',u',j_k).
+\]
+All vertices of $M$ on the path are filled. The traversed blocks
+open with one hole each, except for two adjacent holes in the last.
+A retained descent cannot run into an already opened block, since
+there the retained paths from below would stop.
+
+If $h\in M$ and there is a nonsingleton block, send its hole in this
+way. Reroot at the first block on that descent, reversing only the
+first edge, so we can still use branches through $h$. If there is
+no nonsingleton block and $h\in M$, assign any neighbour to $h$
+and we are done. If $h\in C$, the root is already open.
+
+\subsect{Processing all branches of an opened block}
+
+We process each opened block once. While doing so, defer the processing
+of any newly opened blocks. Active vertices of the current block are
+those still bearing branches. The vertex $j$ of a pending branch
+and the path to the next unopened nonsingleton below it are full
+at the start of an operation. Indeed, sending a hole restores every
+vertex of $M$ on the descent. Blocks it opens cut off all work beyond
+them from the current block. We leave a hole in $M$ only when the
+last branch at its attachment has been used.
+
+\lbl{Two branches at a vacant $c$.}
+Let the first branch be $c,j,u$. Play $(u,j,c)$.
+If the other branch uses $j'\ne j$, play $(j',c,j)$ and send the
+hole at $j'$ down that branch. This restores the hole at $c$ and
+opens the first child block with the single hole $u$.
+If both use $j$, send the hole at $j$ down the second branch.
+Now play $(c,j,u)$, restoring the first subtree to full occupancy.
+Send the hole at $j$ down that first branch as well. Here we regard
+the temporary hole at $u$ as part of the operation and mark the
+first subtree opened only on the last descent. The two descents
+below $j$ are disjoint, so the restored subtree is available.
+In both cases the two branches are discharged and $c$ is again empty.
+
+\lbl{Priority rules.}
+Repeat the first applicable rule, working in the current block.
+\begin{enumerate}
+\item If an active peg $c$ has a neighbouring hole $b$ in the block,
+choose a branch through $j$ at $c$, play $(j,c,b)$, and send the
+hole at $j$ down that branch. Process the remaining branches at $c$
+two at a time. If one $c,j',u'$ is left, play
+$(u',j',c),(b,c,j')$. This exhausts the branches at $c$ and
+leaves it vacant.
+\item If an active hole $c$ has a neighbouring peg $b$ in the block,
+process its branches two at a time, using the same two final jumps
+for a leftover branch. Here $b$ is inactive by the first rule.
+\item Otherwise make any available jump inside the block.
+\end{enumerate}
+A branch used for a single jump into $c$ opens the next block at
+one hole, unless we send a hole down the branch as in the two-branch
+operation. Every completed rule leaves at least one hole in the
+current block. The process terminates since each jump decreases
+the total number of pegs.
+
+\lbl{A useful invariant.}
+At the ends of complete operations no new edge has arisen between
+active holes. The first two rules exhaust the branches at $c$.
+Any new hole at $b$ in the second rule is inactive. In an internal
+jump $(a,b,c)$, the peg at $b$ had a neighbouring hole, so $b$
+was inactive. If $a$ was active, it had no neighbouring hole by
+the first rule. No new branch is ever added. Thus the only edge that
+can remain between active holes is the edge joining the two holes
+with which the block may have opened.
+
+\subsect{The last branches}
+
+When the rules stop, the occupied set inside the block is independent.
+Indeed, the block is connected and has a hole, and the third rule
+cannot apply. Any remaining active vertex $c$ is a hole. An active
+peg would have a neighbouring hole in a nonsingleton block and could
+never occur at this stage in a singleton block. No such $c$ has an
+occupied neighbour in the block.
+
+Discharge branches two at a time wherever possible. At every vertex
+$c$ still bearing a single branch $c,j,u$, play
+\[
+                                 (u,j,c).
+\]
+Keep $c$ and assign it to $j$. Do this even if two such vertices are
+adjacent. There can be at most one resulting pair in the block, and
+both ends have assignments. The child block at $u$ is opened with
+one hole. The new holes $j$ are distinct and will never be used again,
+since at their respective attachments no branch remains.
+
+Process the newly opened blocks in turn, including any singletons
+traversed on a descent. Each is processed just once. If any unopened
+nonsingleton block remained, the path to its nearest opened ancestor
+would still require a branch there. Thus only singleton blocks can
+remain untouched.
+
+At the end, let $Y,X$ be the occupied sets in $M,C$ respectively
+and $H=M\setminus Y$. The only possible edges within $X$ are the
+pairs above, as different blocks have no edges between them.
+Every hole of $H$ has its assignment. Consequently
+\[
+                           3 F_h(G)\ \ge\ 3 f_G(Y\cup X)
+                              \ \ge\ |M|.
+\]
+Taking $M$ maximum proves Theorem~\ref{main}.
+
+\sect{Further questions}
+
+The five-vertex tree also limits what one can obtain from
+Theorem~\ref{state} alone. In its starting position take $Y$ to be
+the three leaves and $X$ the occupied centre. With $H$ empty all
+hypotheses hold and the bound is exact, even with $Y$ maximum.
+A proof of the half conjecture could use the freedom to select $h$
+to impose additional conditions on the positions reached. It would
+also be interesting to determine how small $F_h(G)/\alpha(G)$ can
+be on graphs of large independence number.
+
+\lbl{Verification and scope.}
+The accompanying program \texttt{check\_single\_sharp.py} independently checks
+the small base cases by exact recursion on all $1{,}329$ labelled
+board and hole choices in Section~3. The proof needs no computer
+calculation.
+This draft was developed with AI assistance and awaits independent
+human review. We make no claim of priority.
+
+\begin{thebibliography}{9}
+\bibitem{br} R.~A. Beeler and T.~K. Rodriguez.
+\href{https://doi.org/10.2140/involve.2012.5.473}{Fool's solitaire on graphs}.
+\emph{Involve} \textbf{5} (2012), 473--480.
+\bibitem{regs} R.~Beeler, presented by T.~Mahoney.
+\href{https://dwest.web.illinois.edu/regs/foolsol.html}{Fool's (Peg) Solitaire}.
+REGS 2013, Problem 2.
+\bibitem{lw} S.~Loeb and J.~Wise.
+\href{https://arxiv.org/abs/1402.7105}{Fool's solitaire on joins and
+Cartesian products of graphs}. arXiv:1402.7105 (2014).
+\end{thebibliography}
+\end{document}
