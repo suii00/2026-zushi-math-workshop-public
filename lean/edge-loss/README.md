@@ -12,10 +12,16 @@ lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 
 カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全121モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
-[自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、下記の再生で出力されるモジュール名を Git 管理下の Lean ファイル一覧と突き合わせる。新しいファイルがビルドから漏れた場合も差分として検出する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
+[自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、全モジュールを一件ずつ再生する。新しいファイルがビルドから漏れると、対応するオブジェクトを読み込めず検査が失敗する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
 ~~~sh
 LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss
+~~~
+
+一括再生では LeanChecker が対象ごとのタスクをまとめて起動する。CI では同時に保持する環境を減らすため、Git 管理下のファイルから対象を選び、[同じ検査関数を一件ずつ呼ぶ](replay_one.lean)。入口の `EdgeLoss` も単独で再生する。各プロセスが成功後に出力した名前と対象一覧を照合する。手元で一件だけ試すには次を実行する。
+
+~~~sh
+REPLAY_MODULE=EdgeLoss.DenseTarget lake env lean -s65536 -DwarningAsError=true replay_one.lean
 ~~~
 
 [固定した二つの損失幅での振動](AllExponent.md)の第6節では、個数比の漸近式を仮定し、[集積区間と収束判定](EdgeLoss/Profile.lean)を証明した。以下の主定理とは仮定の範囲が異なる。

@@ -136,10 +136,13 @@ jobs:
           if [[ $stack = unlimited || $stack -ge 65536 ]]; then
             ulimit -Ss 65536
           fi
-          lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss \
-            | tee "$RUNNER_TEMP/replay.log"
-          # LeanChecker discovers .olean files. A source omitted from the build has none.
           git ls-files -- EdgeLoss.lean 'EdgeLoss/*.lean' \
             | sed 's/\.lean$//; s#/#.#g' | LC_ALL=C sort > "$RUNNER_TEMP/expected"
-          sed -n 's/^replaying //p' "$RUNNER_TEMP/replay.log" \
+          grep -Fxq EdgeLoss "$RUNNER_TEMP/expected"
+          # LeanChecker treats EdgeLoss as a prefix. Replay exactly one module per process.
+          while IFS= read -r name; do
+            echo "Checking $name"
+            REPLAY_MODULE="$name" lake env lean -s65536 -DwarningAsError=true replay_one.lean </dev/null
+          done < "$RUNNER_TEMP/expected" | tee "$RUNNER_TEMP/replay.log"
+          sed -n 's/^replayed //p' "$RUNNER_TEMP/replay.log" \
             | LC_ALL=C sort | diff -u "$RUNNER_TEMP/expected" -
