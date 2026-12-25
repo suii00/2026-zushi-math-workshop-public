@@ -1,4 +1,5 @@
 // Two-colour transfer proof for bipartite graphs with a perfect matching.
+// See Paired.md for the original run and FixedPair.md for --fixed.
 // c++ -O3 -std=c++20 -Wall -Wextra -pedantic check_paired.cpp -o check_paired
 #include <algorithm>
 #include <array>
@@ -11,8 +12,9 @@
 #include <vector>
 using namespace std;
 
-constexpr int W=11, D=2*W, N=D*D, none=-100;
-const array<string,W> words={"","S","U","SR","UR","SD","UD","URU","SS","URUR","SRU"};
+bool fixed_hole=false;
+constexpr int W=14, D=2*W, N=D*D, none=-100;
+const array<string,W> words={"","S","U","SR","UR","SD","UD","URU","SS","URUR","SRU","SU","US","SUR"};
 
 void check(bool b){
     if(!b)throw runtime_error("failed finite check");
@@ -20,7 +22,8 @@ void check(bool b){
 
 int code(const string& s){
     auto i=find(words.begin(),words.end(),s);
-    return i==words.end()?-1:int(i-words.begin());
+    if(i==words.end() || (!fixed_hole && i>=words.begin()+11))return -1;
+    return int(i-words.begin());
 }
 
 enum Mode { Branch, Loop, Root };
@@ -112,7 +115,7 @@ struct Table {
     explicit Table(int parity):odd(parity){cells.fill(none);}
     int get(int i,int j)const{return cells[i*D+j];}
     void update(int pos,int value){
-        if(value>=-4)cells[pos]=max(cells[pos],min(value,4+odd));
+        if(value>=(fixed_hole?-6:-4))cells[pos]=max(cells[pos],min(value,4+odd));
     }
     bool above(const Table& b)const{
         for(int i=0;i<N;i++)if(cells[i]<b.cells[i])return false;
@@ -249,9 +252,44 @@ void dump(){
     }
 }
 
+// A hole outside the matching gives the root one even child.
+// Otherwise keep its odd child, plus at most two even children.
+void fixed_roots(){
+    array<int,4> cases{},low{};
+    auto test=[&](vector<int> kids,int row){
+        int score=combine(kids,Root).cells[0];
+        int bound=row==0?-1:-2;
+        check(score>=bound);
+        ++cases[row];
+        low[row]+=score==bound;
+    };
+    for(int x:family[0])test({x},0);
+    for(int u:family[1]){
+        test({u},1);
+        for(int x:family[0])if(!closed({x})){
+            test({u,x},2);
+            for(int y:family[0])if(y>=x && !closed({y}) && !closed({x,y}))
+                test({u,x,y},3);
+        }
+    }
+    for(int i=0;i<4;++i)
+        cout<<"row "<<i<<" cases "<<cases[i]<<" at bound "<<low[i]<<endl;
+}
+
 int main(int argc,char** argv){
-    check(argc==1 || (argc==2 && string(argv[1])=="--tables"));
+    int next=1;
+    if(next<argc && string(argv[next])=="--fixed"){
+        fixed_hole=true;
+        ++next;
+    }
+    bool show=next<argc && string(argv[next])=="--tables";
+    check(argc==next+int(show));
     close_families();
+    if(fixed_hole){
+        fixed_roots();
+        if(show)dump();
+        return 0;
+    }
     // The root is an endpoint of a penultimate matching pair. There
     // are one or two actual arms at it and one arbitrary continuation.
     int leaf=save(combine({}));
@@ -276,5 +314,5 @@ int main(int argc,char** argv){
         test({save(combine({t,arm}))});
     }
     cout<<"root cases "<<tests<<" direct scripts "<<extra<<endl;
-    if(argc==2)dump();
+    if(show)dump();
 }

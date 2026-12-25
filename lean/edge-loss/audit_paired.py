@@ -10,6 +10,10 @@ import sys
 PARENT,OUTSIDE=-1,-2
 WORDS={'','S','U','SR','UR','SD','UD','URU','SS','URUR','SRU','URD'}
 stats=Counter()
+fixed_hole='--fixed' in sys.argv[1:]
+if fixed_hole:
+    WORDS.remove('URD')
+    WORDS.update(('SU','US','SUR'))
 
 @cache
 def size(t):return 1+sum(size(x) for x in t)
@@ -106,7 +110,7 @@ def replay(t,side,mode,top,score,moves,pairs):
 
 @cache
 def solve(t,side,mode='branch'):
-    sub=[solve(u,1-side,'arm' if mode=='root' and u==((),) else 'branch') for u in t]
+    sub=[solve(u,1-side,'arm' if not fixed_hole and mode=='root' and u==((),) else 'branch') for u in t]
     best={}
     local='branch' if mode=='arm' else mode
     for top,kids,val,neighbor,history in rules(len(t),local)[side]:
@@ -174,7 +178,44 @@ def test_loops(even,tables):
     triples=[(u,v,w) for u,v,w in combinations_with_replacement(single,3)
              if {(u,v),(u,w),(v,w)}<=pairs]
     assert all(closes(q) for q in triples)
-    assert (len(single),len(pairs),len(triples))==(37,14,19)
+    target=(27,18,30) if fixed_hole else (37,14,19)
+    assert (len(single),len(pairs),len(triples))==target
+    return single,pairs
+
+def example():
+    # Whole-board search on the first case that motivated the extra words.
+    parents=(0,0,2,3,4,5,6,7,8,9,10,11,12,12,14,9,16,17,18,19,20,19,22)
+    n=1+len(parents)
+    adj=[set() for _ in range(n)]
+    color=[0]
+    for v,u in enumerate(parents,1):
+        adj[u].add(v)
+        adj[v].add(u)
+        color.append(1-color[u])
+    triples=[(a,b,c) for b in range(n) for a,c in permutations(sorted(adj[b]),2)]
+    @cache
+    def match(vertices):
+        if not vertices:return 0
+        x=max(vertices)
+        left=vertices-{x}
+        return max([match(left)]+[1+match(left-{y}) for y in adj[x]&left])
+    start=frozenset(range(1,n))
+    queue=[start]
+    seen={start}
+    results=[-n,-n]
+    for state in queue:
+        for j in range(2):
+            side={i for i in range(n) if color[i]==j}
+            val=2*len(state&side)-len(state)+match(state^side)
+            results[j]=max(results[j],val)
+        for a,b,c in triples:
+            if {a,b}<=state and c not in state:
+                after=state^{a,b,c}
+                if after not in seen:
+                    seen.add(after)
+                    queue.append(after)
+    assert len(seen)==20570 and results==[8,4]
+    print('example',len(seen),results,flush=True)
 
 def main(content):
     tables={}
@@ -192,10 +233,24 @@ def main(content):
             assert 2*(a[x][0]+b[y][0])-size(t)>=int(lower)
             tables[t][x,y]=int(lower)
             stats['bounds']+=1
-    assert (len(even),len(odd))==(79,99)
+    assert (len(even),len(odd))==((37,52) if fixed_hole else (79,99))
     print('representative bounds',dict(stats),flush=True)
-    test_loops(even,tables)
+    single,pairs=test_loops(even,tables)
     print('closed scripts',dict(stats),flush=True)
+    if fixed_hole:
+        example()
+        # An unmatched hole contributes one extra vertex. In that case
+        # size(t)//2 counts the matching edges in the sole child.
+        def test(t,loss):
+            assert total(t,'root')>=-loss
+            stats['roots']+=1
+        for t in even:test((t,),0)
+        for u in odd:
+            test((u,),1)
+            for x in single:test((u,x),1)
+            for x,y in sorted(pairs):test((u,x,y),1)
+        print('fixed roots',dict(stats),flush=True)
+        return
     e=((),)
     for t in even:
         for root in [((),t),((e,),t),((e,e),t),((t,),),((t,e),)]:
@@ -207,5 +262,7 @@ def main(content):
 
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Run without -O')
-    stream=sys.stdin.read() if len(sys.argv)==1 else Path(sys.argv[1]).read_text()
+    files=[name for name in sys.argv[1:] if name!='--fixed']
+    assert len(files)<=1
+    stream=sys.stdin.read() if not files else Path(files[0]).read_text()
     main(stream.splitlines())

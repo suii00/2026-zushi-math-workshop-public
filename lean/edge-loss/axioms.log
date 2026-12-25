@@ -130,3 +130,6 @@
 'EdgeLoss.Complement.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Complement.covered_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Complement.odd_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.PairClosure.Rules.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.PairClosure.same_hole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.PairClosure.near_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]

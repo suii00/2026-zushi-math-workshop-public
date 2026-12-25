@@ -31,6 +31,7 @@ public import EdgeLoss.TreeBoundary
 public import EdgeLoss.ArmBarrier
 public import EdgeLoss.Complement
 public import EdgeLoss.MatchedGain
+public import EdgeLoss.PairClosure
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -165,3 +166,6 @@ public import EdgeLoss.MatchedGain
 #print axioms EdgeLoss.Complement.score_bound
 #print axioms EdgeLoss.Complement.covered_score
 #print axioms EdgeLoss.Complement.odd_deletion
+#print axioms EdgeLoss.PairClosure.Rules.all
+#print axioms EdgeLoss.PairClosure.same_hole
+#print axioms EdgeLoss.PairClosure.near_bipartite
