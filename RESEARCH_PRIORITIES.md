@@ -2,7 +2,15 @@
 
 2026年12月25日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
 
-## 1　問題13　道があと一歩短いとき
+## 1　問題13　指数の極限を決める一成分と半分予想
+
+第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
+
+1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を閉路がある場合に調べる。木については[既知の上界](lean/edge-loss/TreeCost.md)に近付く族を探す。
+2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二つで、外した辺の両組が同じ成分の目標交換に干渉する場合を調べる。
+3. [偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して損失辺数の分布を再点検し、黄金比と分布の続編を独立の英語稿にする。
+
+### 第22巡までの経緯と当時の問い
 
 [一辺を消すときの頻度](research-round-21/solitaire/README.md)で、損失幅 $k$ は固定したままにする。非同型数の比について
 

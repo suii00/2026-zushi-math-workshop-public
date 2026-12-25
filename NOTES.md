@@ -1,5 +1,38 @@
 # 研究の再開記録
 
+## 2026-12-25　第22巡　問題13　一辺を消したときの指数と初期穴の下界
+
+前回の公開時点は `1dcd0d3`。引き続き二頂点以上の有限単純連結盤を扱い、辺削除では削除後も連結とする。個数は指定しない限り同型を除く。$\mathrm{ED}_k(n)$ は、一辺を消して最大終局駒数 $F$ を $k$ 以上減らせる $n$ 点の盤数。該当辺が何本あっても盤を一回ずつ数える。
+
+**最初に読む成果。** [二駒の指数](lean/edge-loss/Save6.md)は一駒からの差が 6、[三駒](lean/edge-loss/Seventeen.md)は 11 となった。二駒で予想を確認した直後に、同じ差で増える予想を十七点の木が破った。幅をさらに増やすと、[一成分の手数で決まる定数](lean/edge-loss/Slope.md) $\gamma\in[5/2,5]$ が現れる。特に[二変数の定理](lean/edge-loss/Joint.md)は $k\to\infty,\ k=o(n)$ なら
+$$
+ \log_2\bigl(\mathrm{ED}_k(n)/\mathrm{ED}_1(n)\bigr)
+                      =-(\gamma+o(1))kn
+$$
+を与える。固定した $k$ での誤差を流用せず、取り除いた層と残った成分の両方を評価した。
+
+### 追試と訂正の順序
+
+| 記録 | どこを確かめるか |
+|---|---|
+| `2f0d135`、`29dea73`、`31a8798`、`2fa2cd7` | [全域木と最大独立集合の同時選択](lean/edge-loss/Save6.md)と[二種類の典型形](lean/edge-loss/Rigidity2.md)。木にない辺が目標交換を妨げる。深さの総和の最小性を使い、別実装で交換と合法手を再生した。 |
+| `532e2ca`、`be8c349` | **前巡の訂正。** [十九点の反例](lean/edge-loss/EvenPair.md)では偶数長でも遠端への入口が二本とも損失を生む。旧 `0e80015` の二本ちょうどの確率と分散の該当部分は使わず、[必須点を含めた式と適用する位相](lean/edge-loss/ForcedPair.md)を使う。一駒全体の振動の指数は変わらない。 |
+| `ad50a9d`、`ff5ffbe`、`6a54ee0` | [一点挿入](lean/edge-loss/Inserted2.md)から[二駒損失辺を二本以上持つ盤の係数](lean/edge-loss/PairCases.md)へ。主項は $\mathrm{ED}_2(n-1)/2$、[標識付きの場合](lean/edge-loss/PairMoments.md)にはさらに $n$ が掛かる。 |
+| `3404261`、`66f7692`、`11371cf` | [三駒の上界](lean/edge-loss/Save11.md)と十七点の木を照合する。[二つの分岐点](lean/edge-loss/TwoCentres.md)を使うと、全ての固定 $k\ge3$ で指数差 $6(k-1)$ を棄却できる。 |
+| `77d8040`、`7b2b700`、`bdf1c79`、`6332547`、`43b3f93` | [固定幅での不足と損失の対応](lean/edge-loss/AllK.md)、[有限頭部への帰着](lean/edge-loss/HeadBound.md)、[振動が消える条件](lean/edge-loss/AllExponent.md)、[相対近似](lean/edge-loss/AllRelative.md)。有限計算への帰着と各幅での数値の決定を区別する。 |
+| `c24f4ad`、`ad962cc`、`118556c`、`ca2068a` | [四角形の枝](lean/edge-loss/SquareFan.md)が[各成分十二点まで](lean/edge-loss/SmallFans.md)では十分大きい幅で最良。成分制限を外すと、[層の初期重みを加える比較](lean/edge-loss/Slope.md)が利く。 |
+| `e7726ab`、`92da85c` | [一辺を消して増える駒数](lean/edge-loss/Reverse.md)は九点以上で最大二駒。該当する盤の頻度については、[頭部の最適化](lean/edge-loss/ReverseCut.md)を有限個の候補に帰着した。 |
+| `9522ff0`、`0edb3fe`、`2c15b18`、`f45f623` | 原問の半分下界 $2F\ge\alpha$ は全二部盤を含め、最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら成立する。[独立検査](lean/edge-loss/AuditOneGap.md)の範囲を確認する。 |
+| `20e422e`、`add8c32` | [どの初期穴からでも独立数の三分の一](lean/edge-loss/PairThird.md)。五点の木で最良。[英語稿](output/pdf/fixed-hole.pdf)では小分類も手で証明した。[原稿から手順を読む検算](research-round-22/solitaire/README.md)と全手探索の両方がある。 |
+
+### 検証の境界と再開点
+
+[Lean の検証手順](lean/edge-loss/README.md)で全121モジュールを再生し、主要170件の依存公理を照合した。`38868db` の[木の手順の再生](lean/edge-loss/TreeReplay.md)、`bbd6d09` の[密な部分での指定集合への到達](lean/edge-loss/DenseTarget.md)、層の漸化式と上下からの収束を含む。個数の定理全体や半分下界全体の形式化は未了。[自動検証](.github/workflows/verify.yml)の主要手順はローカルで確認した。GitHub 上の Linux 実行結果は未確認。第21巡の `scripts/check_review.py` は16件通過した。これは第22巡の検算件数ではない。
+
+[原典の調査](lean/edge-loss/PriorSolitaire.md)では類似の到達問題や線グラフ上の結果を分けた。研究と検算は AI による。人の査読と優先権の確認は残る。第22巡で独立に読める英語稿にしたのは指定穴の下界である。黄金比の漸近理論と損失辺数分布の続編は各証明を整理してから原稿にする。
+
+**次の問い。** $\gamma=5$ と同値な $5d(A,x)\le |A|$ を閉路のある一成分で調べる。頭部の規模を広げる前に、[木の手数](lean/edge-loss/TreeCost.md)で使う操作の組と、付け足した辺で終局の独立性が失われる条件を照合する。原問では被覆数とマッチング数の差が二つの場合を優先する。指定穴で三分の一になる一般盤の分類、辺削除で二駒増える盤の個数の上界、木に限った極限定数の改善には検討中の候補がある。再検証と公開版への統合が済むまで本記録の確定結果には含めない。
+
 ## 2026-12-25　問題13　黄金比の次の振動から、個数と損失辺の本数分布まで
 
 **最も重視する結果**は、一駒以上を失う連結盤の[全ての形での振動](lean/edge-loss/Oscillation.md)と、これを[個数の相対誤差と本数分布の全変動距離がともに $O(n^{-1/2})$ となる式](lean/edge-loss/AllPhases.md)まで強めたことである。削除後も連結な場合を扱う。ほぼ全ての損失盤で該当する辺は一本だが、本数の分散は $n/(8\log_\varphi n)$ に漸近する列を持つ。近道の位置と、遠端で独立数まで届くための費用を、一つの数え上げから読み取れることに価値がある。
