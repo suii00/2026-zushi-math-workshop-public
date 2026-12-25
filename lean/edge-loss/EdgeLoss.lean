@@ -30,6 +30,7 @@ public import EdgeLoss.TreeCoverage
 public import EdgeLoss.TreeBoundary
 public import EdgeLoss.ArmBarrier
 public import EdgeLoss.Complement
+public import EdgeLoss.MatchedGain
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -159,3 +160,8 @@ public import EdgeLoss.Complement
 #print axioms EdgeLoss.Complement.penalty_bounds
 #print axioms EdgeLoss.Complement.reuse
 #print axioms EdgeLoss.Complement.after_preparation
+#print axioms EdgeLoss.Complement.gain_matching
+#print axioms EdgeLoss.Complement.transfer
+#print axioms EdgeLoss.Complement.score_bound
+#print axioms EdgeLoss.Complement.covered_score
+#print axioms EdgeLoss.Complement.odd_deletion

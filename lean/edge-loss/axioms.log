@@ -125,3 +125,8 @@
 'EdgeLoss.Complement.penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Complement.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Complement.after_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.gain_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.covered_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.odd_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
