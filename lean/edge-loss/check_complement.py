@@ -6,6 +6,7 @@ from random import Random
 from sys import argv
 
 
+KEEP_PAIRS = __name__ == '__main__' and argv[1:] == ['--keep-pairs']
 THROUGH = __name__ == '__main__' and argv[1:] == ['--through']
 
 
@@ -190,7 +191,9 @@ def prepare(adj, independent, hole, stats, seed=0):
         singles = {c for c in active if branches[c]}
         pairs = [(c, z) for c in singles for z in adj[c] & singles if c < z]
         assert len(pairs) <= 1
-        if pairs:
+        if pairs and KEEP_PAIRS:
+            stats['kept'] += 1
+        if pairs and not KEEP_PAIRS:
             if THROUGH:
                 assert d == root and hole in M
             c, z = pairs[0]
@@ -213,6 +216,14 @@ def prepare(adj, independent, hole, stats, seed=0):
     assert all(len(parts[owner[x]]) == 1 for x in isolated)
     J.update(isolated)
     X.update(isolated)
+    if KEEP_PAIRS:
+        assert C & pegs == X == J | pending.keys()
+        assert set(pending.values()) == M - pegs
+        assert len(pending) == len(set(pending.values()))
+        assert all(c in adj[m] for c, m in pending.items())
+        assert all(len(adj[x] & X) <= 1 for x in X)
+        assert not any(adj[x] & X for x in J)
+        return pegs, J, X
     assert not any(adj[x] & X for x in X)
     assert J <= X <= C
     assert (C & pegs) == J | pending.keys()
@@ -287,6 +298,12 @@ def exhaustive(n):
             for h in V:
                 cases += 1
                 pegs, J, X = prepare(adj, M, h, stats, mask + h)
+                if KEEP_PAIRS:
+                    optimum = best(allbits ^ (1 << h))
+                    val = best(bits(pegs))
+                    assert len(M) <= 3 * val <= 3 * optimum
+                    tight += 3 * val == len(M)
+                    continue
                 estimate = len(pegs & M) - len(J) - match(C, J)
                 goal = len(M) - bound
                 optimum = best(allbits ^ (1 << h))
