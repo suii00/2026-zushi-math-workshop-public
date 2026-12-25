@@ -6,7 +6,7 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を一般の有閉路グラフで調べる。単閉路グラフでは[閉路上の根・$k\in\{3,4,5\}$ 全域と主要な無限族](lean/edge-loss/UnicyclicCost.md)が解決済みであり、残る $k\ge 6$ の閉路外根（`p_empL` が $\mathcal T_{270}$ 未覆）を双方向記憶や対向辺課金で閉じる。木については[既知の上界](lean/edge-loss/TreeCost.md)に近付く族を探す。
+1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を閉路が二つ以上の連結グラフ（$\beta_1\ge2$）で調べる。単閉路グラフ（$\beta_1=1$）では[全域での上界](lean/edge-loss/UnicyclicAll.md)と[五点の四角形の枝を除く $5d\le |A|-1$ の等号分類](lean/edge-loss/UnicyclicSharp.md)が解決済みである一方、$\beta_1=2$ では茎を共有する二つの四角形の枝からなる十五点の等号例（$5d=|A|=15$）が現れるため、まず二閉路成分での上界または超過の有無を特定する。木については[既知の上界](lean/edge-loss/TreeCost.md)に近付く頭部族を探す。
 2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二つで、外した辺の両組が同じ成分の目標交換に干渉する場合を調べる。
 3. [偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して損失辺数の分布を再点検し、黄金比と分布の続編を独立の英語稿にする。
 
