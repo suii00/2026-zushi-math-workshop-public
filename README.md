@@ -37,7 +37,7 @@ Lean の版と Mathlib の要否は証明ごとに異なります。[第17巡の
 
 [![検証状況](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/suii00/2026-zushi-math-workshop-public/actions/workflows/verify.yml)
 
-[GitHub Actions](.github/workflows/verify.yml) では、上の3例、第21巡と続編の有限検査、[枝の重みの Lean 検証](research-round-21/solitaire/Branch.lean)、[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。[辺削除の主定理](lean/edge-loss/README.md)には Mathlib が必要で、別途ローカルで検証します。全資料の再現や新規性の確認は対象外です。
+[GitHub Actions](.github/workflows/verify.yml) では、上の3例、第21巡と続編の有限検査、[枝の重みの Lean 検証](research-round-21/solitaire/Branch.lean)、[問題10の計算例](output/open-math-os/problem10/example.py)、第17巡と問題10の Mathlib を使わない Lean 証明、問題02・04の証書 ZIP、[Markdown の相対リンク](scripts/check_publication.py)を検査します。[辺削除の Lean プロジェクト](lean/edge-loss/README.md)には Mathlib を使う専用ジョブを設け、警告をエラーとするビルド、依存公理の記録との照合、全モジュールの証明の再生を行います。全資料の再現や新規性の確認は対象外です。
 
 ## 問題一覧
 

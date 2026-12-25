@@ -76,3 +76,66 @@ jobs:
         run: |
           cd output/open-math-os/problem10
           sh verify.sh | tail -n +2 | diff -u <(tail -n +2 lean.log) -
+
+  edge-loss:
+    name: EdgeLoss (Lean 4.37.0-rc1 and Mathlib)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean/edge-loss
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          version=4.37.0-rc1
+          test "$(<lean-toolchain)" = "leanprover/lean4:v$version"
+          asset="lean-$version-linux.tar.zst"
+          archive="$RUNNER_TEMP/$asset"
+          prefix="$RUNNER_TEMP/lean"
+          curl --fail --silent --show-error --location --proto '=https' --retry 3 \
+            "https://github.com/leanprover/lean4/releases/download/v$version/$asset" -o "$archive"
+          digest=2e1bbb832870bb81b7131cb70b13aec2cc7ed9f22e2bdbb236b86076ae20382d
+          echo "$digest  $archive" | sha256sum --check -
+          mkdir "$prefix"
+          tar --zstd -xf "$archive" --strip-components=1 -C "$prefix"
+          rm -- "$archive"
+          echo "$prefix/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache for the locked dependencies
+        run: |
+          lean --version
+          lake --version
+          df -h . /dev/shm
+          # Keep compressed archives off the SSD when tmpfs has room.
+          scratch="$RUNNER_TEMP"
+          if (( $(df -k --output=avail /dev/shm | tail -1) >= 3 * 1024 * 1024 )); then
+            scratch=/dev/shm
+          fi
+          MATHLIB_CACHE_DIR=$(mktemp -d "$scratch/edge-loss.XXXXXXXX")
+          export MATHLIB_CACHE_DIR
+          lake exe cache get --cache-from=master
+          lake exe cache clean!
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          df -h .
+      - name: Build EdgeLoss with warnings as errors
+        run: lake --fail-level=warning build
+      - name: Compare the EdgeLoss axiom report
+        run: lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
+      - name: Replay every tracked EdgeLoss module
+        run: |
+          stack=$(ulimit -Hs)
+          if [[ $stack = unlimited || $stack -ge 65536 ]]; then
+            ulimit -Ss 65536
+          fi
+          lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss \
+            | tee "$RUNNER_TEMP/replay.log"
+          # LeanChecker discovers .olean files. A source omitted from the build has none.
+          git ls-files -- EdgeLoss.lean 'EdgeLoss/*.lean' \
+            | sed 's/\.lean$//; s#/#.#g' | LC_ALL=C sort > "$RUNNER_TEMP/expected"
+          sed -n 's/^replaying //p' "$RUNNER_TEMP/replay.log" \
+            | LC_ALL=C sort | diff -u "$RUNNER_TEMP/expected" -
