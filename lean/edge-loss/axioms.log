@@ -142,3 +142,5 @@
 'EdgeLoss.ThreeLifts.tail_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.ThreeLifts.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Projection.remove_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Routes.prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Routes.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]

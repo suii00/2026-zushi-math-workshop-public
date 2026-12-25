@@ -35,6 +35,7 @@ public import EdgeLoss.PairClosure
 public import EdgeLoss.Transfers
 public import EdgeLoss.ThreeLifts
 public import EdgeLoss.Projection
+public import EdgeLoss.Routes
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -181,3 +182,5 @@ public import EdgeLoss.Projection
 #print axioms EdgeLoss.ThreeLifts.tail_forward
 #print axioms EdgeLoss.ThreeLifts.propagate
 #print axioms EdgeLoss.Projection.remove_pair
+#print axioms EdgeLoss.Routes.prices
+#print axioms EdgeLoss.Routes.preserve
