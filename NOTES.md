@@ -10,7 +10,7 @@
 |---|---|
 | `019386e`、`c3cefed`、`f612af0`、`b75ea04`、`3b47844` | 二ハブの例だけでは盤数を指数的に過小評価する。[五点の道](lean/edge-loss/Fork.md)から出発し、[必須点の同時削除の反例](lean/edge-loss/Forced.md)を避けて[全域木を選ぶ証明](lean/edge-loss/LeafTree.md)と[低次数部の決定](lean/edge-loss/Rigidity.md)に進む。 |
 | `f46945d`、`9c939c7`、`d7351ad`、`18c64b0`、`bcfbdf9` | [整数境界](lean/edge-loss/Boundary.md)では二通りの長さが競う。遠端の独立数を一つに固定せず、[最小交差数との同時分布](lean/edge-loss/Relative.md)を使う。追加後も届かない盤に同じ形の定理を再適用した。 |
-| `d83528b`、`4e1421d`、`24e0f46`、`0e80015` | 接続数を小さく固定しても独立数が一増える項に負ける。[三本以上の確率](lean/edge-loss/Peaks.md)、[分散](lean/edge-loss/Flux.md)、[正規分布の境目](lean/edge-loss/Critical.md)、[内部の弦の分類](lean/edge-loss/Chord.md)の順に読む。 |
+| `d83528b`、`4e1421d`、`24e0f46`、`0e80015` | 接続数を小さく固定しても独立数が一増える項に負ける。[三本以上の確率](lean/edge-loss/Peaks.md)、[分散](lean/edge-loss/Flux.md)、[正規分布の境目](lean/edge-loss/Critical.md)、[内部の弦の分類](lean/edge-loss/Chord.md)の順に読む。最後の旧版は[入口の見落とし](lean/edge-loss/EvenPair.md)を訂正した。 |
 | `9fd048a`、`5a963c7`、`fbfdd23`、`2936726`、`578a813` | [損失が二駒以上の割合](lean/edge-loss/Save4.md)は $2^{-4n+o(n)}$ 以下。[六倍の木](lean/edge-loss/Six.md)から $2^{-6n+o(n)}$ 以上。[発散する損失](lean/edge-loss/Sublinear.md)には別に一様な評価がある。 |
 | `5e3f6b1`、`3800007`、`7b101eb`、`c2f4dba` | 原問では[全連結盤の下界](lean/edge-loss/General.md)、[直径四の既報の訂正](lean/edge-loss/DiameterFour.md)、[被覆数三の分類](lean/edge-loss/Three.md)、[二部グラフでの線形の改善](lean/edge-loss/Linear.md)を得た。一般の半分予想は残る。 |
 
