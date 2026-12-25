@@ -49,6 +49,7 @@ $$
 - [二駒不足の形別の相対近似](Relative2.md)では、木の形だけを取り出すと六点少ない一駒不足の盤とほぼ一対一になる。二駒以上を失える盤は、二駒以上不足する盤の $n\log_\varphi n+O(n)$ 倍である。
 - [二駒損失の典型的な端部は二種類](Rigidity2.md)で、どちらでも損失はちょうど二駒となる。[二駒での指数六の決定](Save6.md)は [従来の指数四の上界](Save4.md)を強めた。手証明と C++ の有限検査による。[深さの和の最小性による交換の補題](MinDepth.md)は Lean で証明し、深さの条件を一段緩めた反例も調べた。[二つの補給費用の定数項までの上界](Prices6.md)では要求語の評価を入力とする整数の帰納を形式化した。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
 - [一辺削除で増える幅を二駒に抑える](Reverse.md)比較と、[小さくした二目標から元の盤に戻す](TargetRepair.md)部分は [Lean](EdgeLoss/TargetRepair.lean) で検証した。
+- **[最大独立集合に二つずつ隣点を持つ盤での半分下界](TwoNeighbours.md)** では、補集合を覆うマッチングがあれば、奇閉路があっても同じ目標への二手順で足りる。
 - **[全ての連結二部グラフで半分下界](Half.md)**（二点以上）。二つの最大独立集合を狙う手証明と C++20 の帰納の検査であり、得点から実際の終局を得る部分には [Lean の証明](AssignedScore.md)もある。
 - 原問では[全連結盤の下界](General.md)に使う応答と費用評価を [Incident](EdgeLoss/Incident.lean) で検証した。[初期穴を指定した下界](Complement.md)では準備後の手順と費用を [Complement](EdgeLoss/Complement.lean) で扱う。森を使う準備と[二部での線形の改善](Linear.md)、続く[全ての連結二部グラフで $4F\ge\alpha+1$ を示す証明](Thirds.md)は手証明である。[実際の跳躍を再生する検査](ReplayBip.md)で二つの二部手順を照合した。[二つの部の得点の和](Paired.md)を使うと $3F\ge\alpha+1$ が成り立ち、完全マッチングがあれば半分に届く。手証明と [有限表の検査](check_paired.cpp)を使い、[別実装](audit_paired.py)で代表木の跳躍列を再生した。[初期穴をどこに置いても得られる下界](FixedPair.md)と、[子の個数を問わない帰納と得点の形式化](EdgeLoss/PairClosure.lean)もある。[途中の得点の強化](Deficiency.md)では、相手側の全点でも組にできない駒を利用した。[5 対 1 の重み付きの評価](Weighted.md)で片方の部が最大独立集合なら半分に届く。[その部に穴を指定した場合](WeightedFixed.md)も部の差が二以上なら同じ。[奇閉路に当たる点を除く拡張](MatchedGain.md)では、途中の得点を元の盤での終局に引き継ぐ部分を [Lean](EdgeLoss/MatchedGain.lean) で示した。
 
