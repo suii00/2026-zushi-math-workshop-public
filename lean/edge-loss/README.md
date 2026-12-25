@@ -8,7 +8,7 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[103件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[104件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
 カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全97モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 

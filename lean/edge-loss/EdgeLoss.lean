@@ -127,3 +127,4 @@ public import EdgeLoss.WeightedParry
 #print axioms EdgeLoss.Branch.branch
 #print axioms EdgeLoss.Branch.unary
 #print axioms EdgeLoss.ReadTwo.read_two
+#print axioms EdgeLoss.set_core_local
