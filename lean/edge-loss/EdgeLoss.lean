@@ -22,6 +22,7 @@ public import EdgeLoss.TipForest
 public import EdgeLoss.TreeWords
 public import EdgeLoss.TwoVisits
 public import EdgeLoss.WeightedParry
+public import EdgeLoss.MinDepth
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -128,3 +129,5 @@ public import EdgeLoss.WeightedParry
 #print axioms EdgeLoss.Branch.unary
 #print axioms EdgeLoss.ReadTwo.read_two
 #print axioms EdgeLoss.set_core_local
+#print axioms EdgeLoss.MinDepth.exists_optimal
+#print axioms EdgeLoss.MinDepth.Optimal.shield

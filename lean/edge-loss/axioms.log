@@ -102,3 +102,5 @@
 'EdgeLoss.Branch.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.ReadTwo.read_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.set_core_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MinDepth.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MinDepth.Optimal.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
