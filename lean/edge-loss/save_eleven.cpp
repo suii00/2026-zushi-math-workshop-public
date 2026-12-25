@@ -693,6 +693,168 @@ void report(int n) {
         cout << " " << attempts[n][row] << "/" << swaps[n][row] << "/" << extra[n][row];
     cout << endl;
 }
+// For the last 19 vertices of a path, add one final tie breaker:
+// maximise the depth sum of the selected vertices. Keep the tree
+// for depth tests even when legal jumps may use extra graph edges.
+int branches[5]{};
+bool later(Search& d,const Graph& g, int m, int depthLimit, int c, int left) {
+    ++branches[left];
+    const int n=d.n;
+    vector<int> depth(n), candidates;
+    for (int i = 1; i < n; ++i) depth[i] = depth[ix(g[i])] + 1;
+    vector<int> eligible;
+    for (int i = n-1; i > 0; --i) if (!(m & bit(i)) && depth[i] >= depthLimit) {
+        int x = ix(g[i]);
+        if (!(m & bit(x)) && pc(g[x]) == 2-(x==0)) {
+            if (depth[x] < depthLimit || !(m & bit(ix(g[x])))) continue;
+        }
+        eligible.push_back(i);
+        candidates.push_back(bit(i));
+    }
+    for (int i : eligible) for (int j : eligible)
+        if (j < i && !(g[i] & bit(j))) candidates.push_back(bit(i) | bit(j));
+
+    // A larger independent set contradicts maximality. A tie must
+    // retain every leaf and improve the extremal choice of marks.
+    auto cmp=[&](int j){
+        if(pc(j)!=pc(m)) return pc(j)>pc(m);
+        int degree=0,delta=0;
+        for(int i=0;i<n;i++){
+            int q=((j>>i)&1)-((m>>i)&1);
+            int children=pc(g[i])-(i!=0);
+            if(!children&&q)return false;
+            degree+=children*q;
+            delta+=depth[i]*q;
+        }
+        return degree?degree>0:delta>0;
+    };
+    vector<int> good(n), bad(n);
+    vector<pair<int,int>> best;
+    auto chord = [&](int i, int j) {
+        if (good[i] & bit(j)) return true;
+        if (bad[i] & bit(j)) return false;
+        auto h = d.g;
+        link(h, i, j);
+        bool yes = Search(h).subset(m, ready, c);
+        auto& table = yes ? good : bad;
+        table[i] |= bit(j);
+        table[j] |= bit(i);
+        return yes;
+    };
+
+    for (int add : candidates) {
+        int allowed = m;
+        for (int t = add; t; t &= t-1) allowed &= ~g[ix(t)];
+        if (pc(allowed)+pc(add) < pc(m)-2) continue;
+        for (int old = allowed; ; old = (old-1) & allowed) {
+            int j = old | add;
+            if (cmp(j) || (pc(j) >= pc(m)-2 && d.reach(j, ready, c))) {
+                bool ok = true;
+                // If this candidate does not settle the case, at least
+                // one edge in its blocker list must be present.
+                vector<pair<int,int>> blocked;
+                auto check=[&](int a,int b){
+                    if(d.g[a]&bit(b))return false;
+                    if(chord(a,b))return true;
+                    if(!left)return false;
+                    blocked.emplace_back(min(a,b),max(a,b));
+                    return blocked.size()<=3;
+                };
+                for (int t = add; t && ok; t &= t-1) {
+                    int y = ix(t), x = ix(g[y]);
+                    // Internal edges invalidating the new independent set.
+                    for (int v = j ^ bit(y); v && ok; v &= v-1)
+                        if(depth[ix(v)]>=depth[x])ok = check(y, ix(v));
+                    if (!(m & bit(x)) && pc(g[x]) == 2-(x==0)) {
+                        // Also test every possible internal obstacle to q -> x.
+                        int q = ix(g[x]);
+                        for (int v = m ^ bit(q); v && ok; v &= v-1) {
+                            int j=ix(v);
+                            if(depth[j]<depth[q])continue;
+                            if(pc(g[q])==1+(q!=0) && depth[j]==depth[q] &&
+                               pc(g[j])>(j!=0))continue;
+                            ok=check(x,j);
+                        }
+                    }
+                }
+                if(ok){
+                    if(blocked.empty())return true;
+                    if(best.empty()||blocked.size()<best.size())best=blocked;
+                }
+            }
+            if (!old) break;
+        }
+    }
+    if(best.empty())return false;
+    for(auto [a,b]:best){
+        auto h=d.g;
+        link(h,a,b);
+        Search f(h);
+        if(!f.subset(m,ready,c)&&!later(f,g,m,depthLimit,c,left-1))return false;
+    }
+    return true;
+}
+
+
+
+// A single extra leaf at any of the 18 internal path vertices.
+// All other path targets already meet the budget with the leaf idle.
+void checkTwig() {
+    verify_order();
+    const string path=string(19,'(')+string(19,')');
+    Search p(decode(path));
+    vector<int> goals;
+    p.targets([&](int m) {
+        if(!shortWord(p,m) && !p.subset(m,ready,power(2)+lambda(m)))
+            goals.push_back(m);
+    });
+    cout<<"extend "<<goals.size()<<endl;
+    for(int h=17;h>=0;--h) {
+        const string tree=path.substr(0,h+1)+"()"+path.substr(h+1);
+        Search d(decode(tree));
+        int tested=0,changed=0;
+        for(int target:goals) if(!(target&bit(h))) {
+            int m=(target&(bit(h+1)-1)) | bit(h+1) | ((target&-bit(h+1))<<1);
+            for(int row:{0,2,3,4,5}) {
+                ++tested;
+                int c=power(max(1,row)+1)+lambda(m);
+                if(d.subset(m,ready,c))break;
+                require(later(d,d.g,m,row+1,c,4) || forced(d,m,row+1,c) ||
+                        delayed(d,m,row+1,c));
+                ++changed;
+            }
+        }
+        cout<<h<<" "<<tested<<" "<<changed<<endl;
+    }
+}
+
+void checkPath() {
+    verify_order();
+    const string path=string(19,'(')+string(19,')');
+    Search d(decode(path));
+    int count=0, shortCount=0;
+    int visited[8]{}, changed[8]{};
+    d.targets([&](int m) {
+        ++count;
+        if(shortWord(d,m)) {++shortCount;return;}
+        for(int row:{0,2,3,4,5,6,7}) {
+            ++visited[row];
+            int c=power(max(1,row))+lambda(m);
+            if(d.subset(m,ready,c))return;
+            if(row==7 || !later(d,d.g,m,row+1,c,4)){
+                cerr<<"failed "<<row<<" "<<m<<endl;
+                require(false);
+            }
+            ++changed[row];
+        }
+    });
+    cout<<"path "<<count<<" "<<shortCount<<endl;
+    for(int row:{0,2,3,4,5,6,7})cout<<row<<" "<<visited[row]<<" "<<changed[row]<<endl;
+    cout<<"depth";
+    for(int i=4;i>=0;--i)cout<<" "<<branches[i];
+    cout<<endl;
+}
+
 } // namespace
 
 // The three runs partition reduced trees by size. All later
@@ -700,6 +862,8 @@ void report(int n) {
 int main(int argc,char** argv) {
     require(argc==2);
     string run=argv[1];
+    if(run=="path"){checkPath();return 0;}
+    if(run=="twig"){checkTwig();return 0;}
     require(run=="direct" || run=="21" || run=="22-27");
     bool directRun=run=="direct";
     verify_order();
