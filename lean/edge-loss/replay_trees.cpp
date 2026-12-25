@@ -262,9 +262,12 @@ void emit(const string& code, const Graph& tree) {
     }
 }
 
+#include "check_four.hpp"
+
 int main(int argc, char** argv) {
+    if (argc == 2 && string(argv[1]) == "--four") return four::run();
     bool certificates = argc == 2 && string(argv[1]) == "--certificates";
-    if (argc != 1 && !certificates) throw runtime_error("expected --certificates or no argument");
+    if (argc != 1 && !certificates) throw runtime_error("expected --certificates, --four or no argument");
     if (!certificates) small_branches();
     for (int i = 2; i <= limit; ++i) fib[i] = fib[i-1] + fib[i-2];
     set<string> codes{"()"};
