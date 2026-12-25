@@ -38,6 +38,7 @@ $$
 
 - [全位相の個数と本数分布](AllPhases.md)は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
+- **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。
 - **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限であり、$[5/2,5]$ に入る。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。
 - [根を除いた各成分が十二点以下なら](SmallFans.md)、十分大きな $k$ で正規化費用を最大にするのは四角形の枝 $k+1$ 本だけ。次点は $1/\varphi$ 倍。
 - [頂点境界で切り離して不足を比較](CutSpacing.md)すると、$\frac52 k-O(\log k)\le-\log_\varphi\Theta_k\le5k+4$。個数への適用では $n$ の後に $k$ を大きくする。
