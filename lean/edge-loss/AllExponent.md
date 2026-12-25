@@ -233,6 +233,8 @@ $$
 
 [個数の相対近似](AllRelative.md)により、(1) の $O_k(B_n)$ は $O_k((\log n)^2)$ に、(8) の誤差は $O_k((\log n)^2/n)$ に縮まる。一駒での最大費用の直接の確認も同稿にある。
 
+[一点か二点を取り去る補題](Spacing.md)により $\delta\ge k-j$ かつ (9) の右端は $-(k-j)$ 以下である。
+
 ## 6　Lean で確認した集積区間と収束条件
 
 [Profile.lean](EdgeLoss/Profile.lean) では、実数列 $u(n)$ について
