@@ -42,6 +42,7 @@ public import EdgeLoss.AssignedScore
 public import EdgeLoss.TargetRepair
 public import EdgeLoss.CoverMatch
 public import EdgeLoss.Through
+public import EdgeLoss.Isolated
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -206,3 +207,5 @@ public import EdgeLoss.Through
 #print axioms EdgeLoss.CoverMatch.necessary
 #print axioms EdgeLoss.Through.play
 #print axioms EdgeLoss.Through.reduce
+#print axioms EdgeLoss.Isolated.recover
+#print axioms EdgeLoss.Isolated.finish
