@@ -16,7 +16,7 @@ $$
 
 1. [十分長い道での指定辺の損失](lean/edge-loss/EdgeLoss/Tight.lean)は片側 $3p$ 本の枝なら $2p-1$。[完全グラフに接続した場合](lean/edge-loss/Exact.md)は[奇数個の内部頂点](lean/edge-loss/OddExact.md)も含め、任意の正の内部頂点数で削除後の厳密値が決まった。[密な遠端](lean/edge-loss/Dense.md)でも二条件は線形の余裕があっても足りない。[接続先の外部近傍を使う第三条件](lean/edge-loss/Third.md)を加えると、最小次数が線形なら切断条件の大きさに比例する余裕で足りる。
 2. [道の終局を指定する](lean/edge-loss/Targets.md)ときも、補給側と入口だけが埋まった初期配置では、先端への到達半径の補正と接続密度の境目 $1/\varphi$ は変わらない。満杯の道の場合は、遠端を使い終えた後の占有隣点数が多ければ、指定した最大独立集合に戻せる。
-3. [二つのハブを持つ一族](lean/edge-loss/Profile.md)では、全ての枝数・葉数と道の偶奇を合わせても、非同型数の剰余が約 0.348 の幅で振動する。一駒なら[五点の道への近道](lean/edge-loss/Fork.md)でこの剰余を一律に 9 上げられる。[葉を選べる全域木](lean/edge-loss/LeafTree.md)と[二種類の補給費用](lean/edge-loss/TreeWords.md)で全ての盤に同じ上界を得た。二駒以上では [$6k$ 点の木](lean/edge-loss/Six.md)でより強い下界がある。[一駒を省き目標を交換する証明](lean/edge-loss/Save4.md)で四段を節約できた。$k=2$ の条件付き割合の二進対数は $-6n+o(n)$ 以上 $-4n+o(n)$ 以下である。[十二点以下の任意の頭部](lean/edge-loss/Head12.md)では下界を超えない。十三点以上で同じ費用を超える枝があるか、木の外の辺による交換の障害も含めて調べる。
+3. [二つのハブを持つ一族](lean/edge-loss/Profile.md)では、全ての枝数・葉数と道の偶奇を合わせても、非同型数の剰余が約 0.348 の幅で振動する。一駒なら[五点の道への近道](lean/edge-loss/Fork.md)でこの剰余を一律に 9 上げられる。[葉を選べる全域木](lean/edge-loss/LeafTree.md)と[二種類の補給費用](lean/edge-loss/TreeWords.md)で全ての盤に同じ上界を得た。二駒以上では [$6k$ 点の木](lean/edge-loss/Six.md)でより強い下界がある。[深さの和を最小にする全域木](lean/edge-loss/Save6.md)で $k=2$ の条件付き割合の二進対数は $-6n+o(n)$ と決まった。二駒で等号に近い端部を分類し、[六点ずつの木](lean/edge-loss/Six.md)と[二つの四角形](lean/edge-loss/TwoSquares.md)以外が同じ指数に届くかを調べる。三駒以上で一駒増すたびに六段ずつ節約できるかも未解決である。
 
 原問に向かう別の道もある。[一点を除くと森になる場合](review/apex.md)を起点に、二点を除くと森になる場合のうち、まず二点が隣り合い、残る木に両者の隣点がある場合を考える。同時に空ける必要がある穴がどこかを分類する。[頂点追加の反例](sprint-p13-newproof/sprint_report.md)により、終局の交わりが空という情報だけでは不十分である。
 
