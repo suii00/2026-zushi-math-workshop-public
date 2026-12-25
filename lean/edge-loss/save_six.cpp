@@ -235,6 +235,18 @@ void endCase(Search& d, int m) {
     auto& row = stats[n];
     ++row.targets;
     if (d.subset(m, ready, power(n-12)+lambda(m))) return;
+#ifdef LIST_EXCHANGES
+    auto emit = [&](auto&& self, int v) -> void {
+        cerr << '(';
+        for (int u = v+1; u < n; ++u)
+            if (d.g[v] & bit(u)) self(self,u);
+        cerr << ')';
+    };
+    emit(emit,0);
+    cerr << ' ';
+    for (int u = 0; u < n; ++u) cerr << ((m>>u)&1);
+    cerr << ' ' << pc(d.g[0]) << '\n';
+#endif
     int count = exchange(d, m, 5);
     if (count == 1) ++row.single;
     else if (count == 2) ++row.twice;
