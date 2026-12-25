@@ -139,3 +139,5 @@
 'EdgeLoss.TreeReplay.Children.seq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.TreeReplay.Children.sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.TreeReplay.Children.transfer_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ThreeLifts.tail_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ThreeLifts.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
