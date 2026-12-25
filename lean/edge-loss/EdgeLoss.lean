@@ -29,6 +29,7 @@ public import EdgeLoss.Skew
 public import EdgeLoss.TreeCoverage
 public import EdgeLoss.TreeBoundary
 public import EdgeLoss.ArmBarrier
+public import EdgeLoss.Complement
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -155,3 +156,6 @@ public import EdgeLoss.ArmBarrier
 #print axioms EdgeLoss.ArmBarrier.barrier
 #print axioms EdgeLoss.ArmBarrier.growth
 #print axioms EdgeLoss.ArmBarrier.allocation
+#print axioms EdgeLoss.Complement.penalty_bounds
+#print axioms EdgeLoss.Complement.reuse
+#print axioms EdgeLoss.Complement.after_preparation

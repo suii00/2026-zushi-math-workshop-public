@@ -122,3 +122,6 @@
 'EdgeLoss.ArmBarrier.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.ArmBarrier.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.ArmBarrier.allocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.penalty_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Complement.after_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]

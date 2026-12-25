@@ -36,7 +36,7 @@ $$
 
 [日本語の解説と追試](research-round-21/solitaire/README.md) · [日本語PDF](output/pdf/edge-loss-ja.pdf) · [図を操作できる日本語HTML](output/html/edge-loss-ja.html) · [英語原稿・図は5ページ](output/pdf/edge-loss.pdf) · [先行研究との比較](research-round-21/solitaire/literature.md)
 
-ワークショップの原問は、隣り合わないように置ける最大個数の半分を必ず残せるか、というものです。今回、[一点を消すと森になる全ての連結盤](review/trees.md)で証明を得ました（2頂点以上）。[英文証明](review/apex.md)は全木の結果を使います。また、$n$ 点のどんな連結盤でも $n\ge2$ なら [少なくとも $2\alpha-n+1$ 駒残す方法](lean/edge-loss/General.md)が分かりました。これで $3\alpha+2\ge2n$ なら半分に届きます。さらに、最大独立集合の外側の $\tau=n-\alpha$ 点も互いに隣り合わなければ、[少なくとも $\alpha-\lfloor(3\tau+1)/4\rfloor$ 駒](lean/edge-loss/Linear.md)を残せます。全ての連結盤で半分に届くかは未解決です。
+ワークショップの原問は、隣り合わないように置ける最大個数の半分を必ず残せるか、というものです。今回、[一点を消すと森になる全ての連結盤](review/trees.md)で証明を得ました（2頂点以上）。[英文証明](review/apex.md)は全木の結果を使います。また、$n$ 点のどんな連結盤でも $n\ge2$ なら [少なくとも $2\alpha-n+1$ 駒残す方法](lean/edge-loss/General.md)が分かりました。これで $3\alpha+2\ge2n$ なら半分に届きます。さらに、最大独立集合の外側の $\tau=n-\alpha$ 点も互いに隣り合わなければ、[少なくとも $\alpha-\lfloor(3\tau+1)/4\rfloor$ 駒](lean/edge-loss/Linear.md)を残せます。一方、最大独立集合を除いた残りのグラフの独立数が $\beta$ なら、[どこを初期穴にしても少なくとも $\alpha-2\beta$ 駒](lean/edge-loss/Complement.md)残せます。全ての連結盤で半分に届くかは未解決です。
 
 ## 01　全部の山を半分にすると勝てる
 
