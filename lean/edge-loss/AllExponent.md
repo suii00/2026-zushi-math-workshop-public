@@ -229,7 +229,7 @@ $$
 $$
  \Theta_2=\varphi^{-9},\qquad \Theta_3=\varphi^{-14}
 $$
-と分かる。また $k\ge3$ では、[枝を束ねた木](FansFull.md)の第二の必要条件を [有限化の下界](HeadBound.md)と同じく適用すれば $\Theta_k\ge\varphi^{2-\lceil16k/3\rceil}$ を得る。$k=4$ 以降の値と、(9) が正の長さを持つ例の有無は未決定である。
+と分かる。また $k\ge3$ では、[枝を束ねた木](FansFull.md)の第二の必要条件を [有限化の下界](HeadBound.md)と同じく適用すれば $\Theta_k\ge\varphi^{2-\lceil16k/3\rceil}$ を得る。$k=4$ 以降の値と、(9) が正の長さを持つ例の有無は未決定である。ただし[特定の頭部の費用](ShortPrice.md)には単数以外のものもある。
 
 [個数の相対近似](AllRelative.md)により、(1) の $O_k(B_n)$ は $O_k((\log n)^2)$ に、(8) の誤差は $O_k((\log n)^2/n)$ に縮まる。一駒での最大費用の直接の確認も同稿にある。
 
