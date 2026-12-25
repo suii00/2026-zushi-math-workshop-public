@@ -24,6 +24,8 @@ public import EdgeLoss.TwoVisits
 public import EdgeLoss.WeightedParry
 public import EdgeLoss.MinDepth
 public import EdgeLoss.TreeLift
+public import EdgeLoss.SaveSix
+public import EdgeLoss.Skew
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -138,3 +140,6 @@ public import EdgeLoss.TreeLift
 #print axioms EdgeLoss.TreeReplay.Realizes.child
 #print axioms EdgeLoss.TreeReplay.Children.lift
 #print axioms EdgeLoss.TreeReplay.Children.append
+#print axioms EdgeLoss.SaveSix.weight_lift
+#print axioms EdgeLoss.SaveSix.Plan.prices
+#print axioms EdgeLoss.TreeWords.Lifted.linear

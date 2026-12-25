@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[112件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[115件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全100モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全102モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 ~~~sh
 LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss
@@ -33,7 +33,7 @@ $$
 ### 続編の証明と形式化の境界
 
 - [全位相の個数と本数分布](AllPhases.md)は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。
-- [二駒での指数六の決定](Save6.md)は [従来の指数四の上界](Save4.md)を強めた。手証明と C++ の有限検査による。[深さの和の最小性による交換の補題](MinDepth.md)は Lean で証明し、深さの条件を一段緩めた反例も調べた。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
+- [二駒での指数六の決定](Save6.md)は [従来の指数四の上界](Save4.md)を強めた。手証明と C++ の有限検査による。[深さの和の最小性による交換の補題](MinDepth.md)は Lean で証明し、深さの条件を一段緩めた反例も調べた。[二つの補給費用の定数項までの上界](Prices6.md)では要求語の評価を入力とする整数の帰納を形式化した。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
 - 原問では[全連結盤の下界](General.md)に使う応答と費用評価を [Incident](EdgeLoss/Incident.lean) で検証した。森を使う準備と[二部での線形の改善](Linear.md)は手証明である。
 
 ## 典型的な形
