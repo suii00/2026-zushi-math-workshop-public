@@ -193,11 +193,20 @@ int save(Table t){t.factor();T.push_back(t);return T.size()-1;}
 
 
 
-enum Labels{A,B,Y,J,K,L,V,X,types};
+enum Labels{A,B,Y,J,K,L,V,X,
+#ifdef CHECK_GAP
+    O,
+#endif
+    types};
 int role(int q,int){return q==A||q==J||q==V?0:1;}
-int charge(int q){return role(q,0)?0:2;}
+int charge(int q){
+#ifdef CHECK_GAP
+    if(q==O)return -10;
+#endif
+    return role(q,0)?0:2;
+}
 vector<int> P[types];
-string name(int q){return string(1,"ABYJKLVX"[q]);}
+string name(int q){return string(1,"ABYJKLVXO"[q]);}
 long long tested[types][5],triples[types],retained;
 int leafA,leafC,arm;
 // Cache the maximisation over all children except the first.
@@ -508,7 +517,7 @@ void roots(){
     }
     cout<<"alternative root "<<alternative<<endl;
 }
-int main(){
+void induction(){
     square();
     for(int round=1;;round++){
         size_t last=T.size();
@@ -525,6 +534,10 @@ int main(){
         process(A,collect({B}),Y);
         process(Y,collect({A,B}),A);
         process(B,collect({A,B}),J);
+#ifdef CHECK_GAP
+        process(O,collect({A,B}));
+        process(B,collect({A,B}),O);
+#endif
         if(T.size()!=last)continue;
         cout<<"rounds "<<round<<" adopted "<<retained<<" by split "<<split_tables<<endl;
         long long n=0;
@@ -536,5 +549,11 @@ int main(){
         cout<<"inputs "<<n<<endl;
         break;
     }
+}
+
+#ifndef CHECK_GAP
+int main(){
+    induction();
     roots();
 }
+#endif
