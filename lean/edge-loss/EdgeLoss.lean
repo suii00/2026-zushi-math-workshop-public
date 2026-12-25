@@ -23,6 +23,7 @@ public import EdgeLoss.TreeWords
 public import EdgeLoss.TwoVisits
 public import EdgeLoss.WeightedParry
 public import EdgeLoss.MinDepth
+public import EdgeLoss.TreeLift
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -131,3 +132,9 @@ public import EdgeLoss.MinDepth
 #print axioms EdgeLoss.set_core_local
 #print axioms EdgeLoss.MinDepth.exists_optimal
 #print axioms EdgeLoss.MinDepth.Optimal.shield
+#print axioms EdgeLoss.TreeReplay.verify_sound
+#print axioms EdgeLoss.TreeReplay.Realizes.finish
+#print axioms EdgeLoss.TreeReplay.Children.empty
+#print axioms EdgeLoss.TreeReplay.Realizes.child
+#print axioms EdgeLoss.TreeReplay.Children.lift
+#print axioms EdgeLoss.TreeReplay.Children.append

@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[106件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[112件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全98モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全100モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 ~~~sh
 LEAN_NUM_THREADS=2 lake env lean -s65536 --run "$(lean --print-prefix)/src/lean/LeanChecker.lean" --verbose EdgeLoss
@@ -28,7 +28,7 @@ $$
 
 `ed_bits` は十分大きい n で分子が正であることも証明する。[Maximum](EdgeLoss/Maximum.lean) の `maximum_theta` は同じ構成で k を ⌊n/100⌋ に増やし、可能な最大損失が Θ(n) となることを示す。原稿の定理1の三つの結論を含む。
 
-**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
+**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)、[手順の検査と実際の跳躍との対応](TreeReplay.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
 
 ### 続編の証明と形式化の境界
 
