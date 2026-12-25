@@ -211,7 +211,7 @@ struct Tree{
     int q,p,n;
     array<array<Row,D>,2> a{};
     Tree()=default;
-    Tree(int q0,const vector<int>& u,Mode mode=Branch):q(q0),p(mode!=Loop),n(0){
+    Tree(int q0,const vector<int>& u,Mode mode=Branch,bool require_cross=false):q(q0),p(mode!=Loop),n(0){
         bool inserted=mode==Branch&&u.size()==5;
         int k=inserted?3:int(u.size());
         vector<int> vars;
@@ -225,7 +225,7 @@ struct Tree{
         for(int s:{0,1}){
             int w=wt(q,s);
             for(auto& r:scripts(k,mode)[s]){
-                if(inserted && s==q){
+                if((inserted || require_cross) && s==q){
                     bool cross=words[r.top%W].find_first_of("UD")!=string::npos;
                     for(int i=0;i<k;i++)if(words[r.child[i]%W].find_first_of("SR")!=string::npos)cross=true;
                     if(!cross)continue;
@@ -354,10 +354,12 @@ bool loop(vector<int> u){
     }
     return cache.at(u);
 }
+void fixed_regular(int q, const vector<int>& kids);
 int inputs[2]={};
 void test(int q,vector<int> kids){
     auto t=Tree(q,kids);
     ++inputs[q];
+    fixed_regular(q,kids);
     check(verify(t.n,[&](const Domain& d){return t.restriction(d).covered();}));
 }
 int counts[2][6]={};
@@ -461,8 +463,121 @@ void roots(){
         cout<<"roots "<<q<<" "<<total<<endl;
     }
 }
+
+// Fixed hole of the favoured colour, as in WeightedFixed.md.
+// The root h has orientation 0. When q=1, compute a branch at its
+// child and combine it with the other child of h, which is a leaf.
+int fixed_regular_count[2]={};
+Tree at_hole(int q,const vector<int>& kids,bool crossing=false){
+    if(!q)return Tree(q,kids,Root);
+    auto child=Tree(1,kids,Branch,crossing);
+    Tree out;out.n=child.n;out.q=0;out.p=0;
+    for(int s:{0,1})for(auto& r:scripts(2,Root)[s]){
+        int other=T[leaf[1]].v[1-s][r.child[0]];
+        if(other==none)continue;
+        for(auto& f:child.a[1-s][r.child[1]].terms)
+            out.a[s][0].insert(add(f,K((4*r.value-1+other)*wt(0,s))));
+    }
+    return out;
+}
+
+bool reaches(const Tree& t,int bound){
+    return verify(t.n,[&](const Domain& d){return t.restriction(d).reaches(bound);});
+}
+void fixed_regular(int q,const vector<int>& kids){
+    if(kids.empty() || !T[kids[0]].p)return;
+    if(kids[0]==1-q){
+        // Profiles 0 and 1 demand a script with empty top word.
+        // Thus a nonleaf cannot be covered by them.
+        check(T[kids[0]].v[0][0]!=none && !T[kids[0]].variable);
+        return;
+    }
+    ++fixed_regular_count[q];
+    check(reaches(at_hole(q,kids),-16));
+}
+
+int fixed_special_count[2][6]={};
+int fixed_value(int q,vector<int> v){
+    static map<vector<int>,int> values;
+    v.insert(v.begin(),leaf[1-q]);
+    if(!values.count(v)){
+        auto t=at_hole(q,v);
+        int gain=12;
+        while(gain>=-16 && !reaches(t,gain))gain-=4;
+        // A failed test gives no numerical bound.
+        values[v]=(gain>=-16?gain:none);
+    }
+    return values.at(v);
+}
+
+int pair_value(int x,int y){
+    static map<pair<int,int>,int> values;
+    auto key=make_pair(x,y);
+    if(!values.count(key)){
+        auto t=Tree(1-T[x].q,{x,y},Loop);
+        int gain=0;
+        while(gain>=-28 && !reaches(t,gain))gain-=4;
+        values[key]=(gain>=-28?gain:none);
+    }
+    return values.at(key);
+}
+
+void fixed_special(int q,const vector<int>& v){
+    int k=int(v.size());
+    ++fixed_special_count[q][k];
+    if(k>2)for(int i=0;i<k;i++)for(int j=i+1;j<k;j++){
+        auto w=v;
+        w.erase(w.begin()+j);
+        w.erase(w.begin()+i);
+        if(pair_value(v[i],v[j])+fixed_value(q,w)>=-16)return;
+    }
+    if(k<=3){check(fixed_value(q,v)>=-16);return;}
+    // The only remaining case has five copies of profile 19 at the
+    // child. Insert two of them as in the five-child test above.
+    check(q==1 && k==5 && v==vector<int>(5,19));
+    check(reaches(at_hole(1,{leaf[0],19,19,19},true),-16));
+}
+
+void fixed_roots(){
+    int external=0;
+    for(int x:F[1][0]){
+        check(reaches(Tree(0,{x},Root),2));
+        ++external;
+    }
+    check(reaches(Tree(0,{leaf[1]},Root),-16));
+    check(reaches(Tree(0,{leaf[1],arm[1]},Root),-20));
+    for(int q:{0,1}){
+        int keep=q?1:2;
+        for(int k=keep;k<=5;k++){
+            auto go=[&](auto self,vector<int> v)->void{
+                if(int(v.size())==k){fixed_special(q,v);return;}
+                for(int i:F[1-q][0]){
+                    if(!v.empty() && i<v.back())continue;
+                    auto u=v;u.push_back(i);
+                    bool reduced=true;
+                    // No subset of size <= k-keep can close. For a
+                    // prefix it suffices to test subsets using i.
+                    int n=int(u.size());
+                    for(int b=1<<(n-1);b<(1<<n)&&reduced;b++){
+                        vector<int> w;
+                        for(int j=0;j<n;j++)if(b>>j&1)w.push_back(u[j]);
+                        if(int(w.size())<=k-keep && loop(w))reduced=false;
+                    }
+                    if(reduced)self(self,u);
+                }
+            };
+            go(go,{});
+        }
+        cout<<"fixed orientation "<<q<<" regular "<<fixed_regular_count[q]<<" special";
+        for(int k=keep;k<=5;k++)cout<<" "<<fixed_special_count[q][k];
+        cout<<endl;
+    }
+    cout<<"fixed external "<<external<<endl;
+}
+
 int main(){
     load();
-    countcases();
     roots();
+    countcases();
+    fixed_roots();
 }

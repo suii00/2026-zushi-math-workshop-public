@@ -77,20 +77,38 @@ def scores(adj):
 
     jumps=[((1<<i)|(1<<v),1<<j)
            for v,ns in enumerate(adj) for i,j in permutations(ns,2)]
-    todo=[full^(1<<v) for v in range(n)]
-    seen=set(todo)
-    a=b=-n
-    for p in todo:
+    @cache
+    def best(p):
         d=(left&p).bit_count()-(right&p).bit_count()
-        a=max(a,d+matching(right&p,left&~p))
-        b=max(b,-d+matching(left&p,right&~p))
+        a=d+matching(right&p,left&~p)
+        b=-d+matching(left&p,right&~p)
         for take,put in jumps:
             if p&take==take and not p&put:
-                q=p^take^put
-                if q not in seen:
-                    todo.append(q)
-                    seen.add(q)
-    return min(a,b),max(a,b),len(seen)
+                x,y=best(p^take^put)
+                a=max(a,x)
+                b=max(b,y)
+        return a,b
+
+    fixed=[]
+    a=b=-n
+    for h in range(n):
+        x,y=best(full^(1<<h))
+        a,b=max(a,x),max(b,y)
+        u,v=(x,y) if left>>h&1 else (y,x)
+        score=5*u+v-3*(n//2)
+        fixed.append(score)
+        if n==4 and len(adj[h])==2:
+            assert score==-5
+        else:
+            assert score>=-4
+        if score==-4:
+            assert n in (8,12) and max(map(len,adj))==2
+            assert (u,v)==(n//4-1,n//4+1)
+            def end_dist(prev,z):
+                return 1+max((end_dist(z,w) for w in adj[z] if w!=prev),default=0)
+            assert sorted(end_dist(h,z) for z in adj[h])==[n//2-1,n//2]
+    return min(a,b),max(a,b),best.cache_info().currsize,fixed
+
 
 
 if __name__=='__main__':
@@ -100,16 +118,18 @@ if __name__=='__main__':
         seen=set()
         tight=Counter()
         states=0
+        gaps=Counter()
         for adj in generate(k):
             name=key(adj)
             if name in seen:
                 continue
             seen.add(name)
-            a,b,n=scores(adj)
+            a,b,n,fixed=scores(adj)
+            gaps.update(fixed)
             states+=n
             assert a+b>=k
             assert 5*a+b>=3*k-2
             if a+b==k:
                 assert b-a<=1
                 tight[a,b]+=1
-        print(k,len(seen),states,dict(tight),flush=True)
+        print(k,len(seen),states,dict(tight),sum(gaps.values()),min(gaps),gaps[-4],flush=True)
