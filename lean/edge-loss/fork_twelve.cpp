@@ -749,7 +749,7 @@ bool bridgeForced(int p,int q,int m,int row){
 using E=pair<int,int>;
 using Clause=vector<E>;
 struct Goal { int m,row,c; vector<Clause> clauses; };
-template<class Func> vector<Clause> options(Func reach, const Graph& g, int m,int limit){
+template<class Func> vector<Clause> options(Func reach, const Graph& g, int m,int limit,bool leaves=false){
     int n=int(g.size());
     vector<int> dep(n), elig, adds;
     for(int i=1;i<n;i++)dep[i]=dep[ix(g[i])]+1;
@@ -787,6 +787,7 @@ template<class Func> vector<Clause> options(Func reach, const Graph& g, int m,in
                 auto check=[&](int a,int b){blocked.emplace_back(min(a,b),max(a,b));};
                 for(int t=add;t;t&=t-1) {
                     int y=ix(t),x=ix(g[y]);
+                    if(leaves)check(y,n);
                     for(int v=j^bit(y);v;v&=v-1) {
                         int z=ix(v);
                         if(dep[z]<dep[x])continue;
@@ -796,6 +797,7 @@ template<class Func> vector<Clause> options(Func reach, const Graph& g, int m,in
                     }
                     if(!(m&bit(x))&&pc(g[x])==2-(x==0)){
                         int q=ix(g[x]);
+                        if(leaves)check(x,n);
                         for(int v=m^bit(q);v;v&=v-1){
                             int z=ix(v);
                             if(dep[z]<dep[q])continue;
@@ -842,6 +844,100 @@ vector<State> restore(string code,int m,int left) {
     }
     return ans;
 }
+// For the last 19 vertices of a longest path, allow any number of
+// additional leaves. See Caterpillar12.md. A virtual extra leaf
+// adjacent to x is represented by the pair (x,19).
+using LeafCase = tuple<int,int,int>;  // power, row, path target
+void caterpillar(){
+    const auto g=decode(arm(19));
+    Search d(g);
+    map<LeafCase,vector<Clause>> tasks;
+    int initial=0;
+    d.targets([&](int m){
+        ++initial;
+        if(shortWord(d,m))return;
+        for(int k=3;k<=7;k++){
+            int c=power(k)+lambda(m);
+            if(d.subset(m,ready,c))return;
+            require(k<7);
+            // k=1+A+max(0,r-1) with A>=2.
+            for(int r=0;r<=k-2;r++)if(r!=1)
+                tasks[{k,r,m}]=options([&](int j){return d.reach(j,ready,c);},g,m,r+1,true);
+        }
+    });
+    map<E,vector<LeafCase>> jobs;
+    for(const auto&[t,clauses]:tasks){
+        auto [k,r,m]=t;
+        for(const auto& cl:clauses)for(auto e:cl)jobs[e].push_back(t);
+        // Each actual unselected parent is itself a possible
+        // endpoint of the edge to a marked additional leaf.
+        for(int z=0;z<18;z++)if(!(m&bit(z)))jobs[{z,19}].push_back(t);
+    }
+    map<LeafCase,vector<E>> bad;
+    int count=0;
+    for(auto&[e,ids]:jobs){
+        Graph h=g;
+        if(e.second==19)h.emplace_back(0);
+        link(h,e.first,e.second);
+        Search f(h);
+        sort(ids.begin(),ids.end());
+        ids.erase(unique(ids.begin(),ids.end()),ids.end());
+        for(auto t:ids){
+            auto [k,r,m]=t;
+            int goal=e.second==19?m|bit(19):m;
+            if(!f.subset(goal,ready,power(k)+lambda(m)))bad[t].push_back(e);
+        }
+        count+=int(ids.size());
+    }
+    cout<<"path "<<initial<<" tasks "<<tasks.size()<<" graphs "<<jobs.size()
+        <<" probes "<<count<<endl;
+    int sets=0,choices=0,treesChecked=0,direct=0;
+    for(const auto&[t,clauses]:tasks){
+        auto [k,r,m]=t;
+        auto covered=[&](int endpoints){
+            for(const auto& cl:clauses){
+                bool blocked=false;
+                for(auto e:cl)if(find(bad[t].begin(),bad[t].end(),e)!=bad[t].end()){
+                    if(e.second!=19 || (endpoints&bit(e.first)))blocked=true;
+                }
+                if(!blocked)return true;
+            }
+            return false;
+        };
+        if(covered(bit(19)-1))continue;
+        ++sets;
+        int a=k-1-max(0,r-1);
+        require(a==2 || a==3);
+        int possible=0;
+        for(auto e:bad[t])if(e.second==19)possible|=bit(e.first);
+        auto check=[&](int x,int y,int z){
+            ++choices;
+            // A leaf under i is at depth i+1. An obstructing
+            // endpoint must be at i, i+1 or i+2.
+            int loc=bit(x)|bit(y)|(z<0?0:bit(z));
+            if(covered(loc|(loc<<1)|(loc<<2)))return;
+            ++treesChecked;
+            string s=arm(19);
+            int goal=m;
+            for(int p:{z,y,x})if(p>=0){
+                require(!(goal&bit(p)));
+                s.insert(p+1,"()");
+                goal=(goal&(bit(p+1)-1))|bit(p+1)|((goal&-bit(p+1))<<1);
+            }
+            Search f(decode(s));
+            int c=power(k)+lambda(goal);
+            if(f.subset(goal,ready,c)){++direct;return;}
+            require(later(f,f.g,goal,r+1,c,4)||forced(f,goal,r+1,c)||delayed(f,goal,r+1,c));
+        };
+        for(int i=possible;i;i&=i-1)
+            for(int j=i;j;j&=j-1)
+                if(a==2)check(ix(i),ix(j),-1);
+                else for(int v=j;v;v&=v-1)check(ix(i),ix(j),ix(v));
+    }
+    cout<<"remaining "<<sets<<" placements "<<choices<<" trees "<<treesChecked
+        <<" direct "<<direct<<endl;
+}
+
 using TaskMap = map<pair<string,int>,vector<int>>;
 TaskMap pending;
 int stats[32][6]{}, layered[4][3]{};
@@ -1010,6 +1106,7 @@ int main(int argc,char** argv){
     require(argc==2);
     string mode=argv[1];
     verify_order();
+    if(mode=="leaves"){caterpillar();return 0;}
     for(int n=1;n<=6;++n)generate(int(trees.size()),0,n-1,"",true);
     sideTrees.swap(trees);
     require(sideTrees.size()==37);
