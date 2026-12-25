@@ -43,6 +43,7 @@ public import EdgeLoss.TargetRepair
 public import EdgeLoss.CoverMatch
 public import EdgeLoss.Through
 public import EdgeLoss.Isolated
+public import EdgeLoss.Slope
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -209,3 +210,6 @@ public import EdgeLoss.Isolated
 #print axioms EdgeLoss.Through.reduce
 #print axioms EdgeLoss.Isolated.recover
 #print axioms EdgeLoss.Isolated.finish
+#print axioms EdgeLoss.Slope.outside_credit
+#print axioms EdgeLoss.Slope.layer_bound
+#print axioms EdgeLoss.Slope.slope_limit
