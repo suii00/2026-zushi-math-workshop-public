@@ -42,7 +42,7 @@ $$
 - [二駒以上を失う辺が二本以上ある確率](Unique2.md)は、一本以上ある盤の中でも指数的に小さい。固定した次数のモーメントも指数的に 1 に近づく。
 - [二駒不足の形別の相対近似](Relative2.md)では、木の形だけを取り出すと六点少ない一駒不足の盤とほぼ一対一になる。二駒以上を失える盤は、二駒以上不足する盤の $n\log_\varphi n+O(n)$ 倍である。
 - [二駒損失の典型的な端部は二種類](Rigidity2.md)で、どちらでも損失はちょうど二駒となる。[二駒での指数六の決定](Save6.md)は [従来の指数四の上界](Save4.md)を強めた。手証明と C++ の有限検査による。[深さの和の最小性による交換の補題](MinDepth.md)は Lean で証明し、深さの条件を一段緩めた反例も調べた。[二つの補給費用の定数項までの上界](Prices6.md)では要求語の評価を入力とする整数の帰納を形式化した。[FirstTail](EdgeLoss/FirstTail.lean) は二駒の条件付き頻度が最終的に $2^{-n}$ 以下になることを仮定して、二駒から最大損失までの一様な結論を検証する。35 駒以上についてはその仮定は不要である。
-- 原問では[全連結盤の下界](General.md)に使う応答と費用評価を [Incident](EdgeLoss/Incident.lean) で検証した。[初期穴を指定した下界](Complement.md)では準備後の手順と費用を [Complement](EdgeLoss/Complement.lean) で扱う。森を使う準備と[二部での線形の改善](Linear.md)は手証明である。
+- 原問では[全連結盤の下界](General.md)に使う応答と費用評価を [Incident](EdgeLoss/Incident.lean) で検証した。[初期穴を指定した下界](Complement.md)では準備後の手順と費用を [Complement](EdgeLoss/Complement.lean) で扱う。森を使う準備と[二部での線形の改善](Linear.md)、続く[全ての連結二部グラフで $4F\ge\alpha+1$ を示す証明](Thirds.md)は手証明である。
 
 ## 典型的な形
 
