@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[146件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[149件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全112モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全113モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、下記の再生で出力されるモジュール名を Git 管理下の Lean ファイル一覧と突き合わせる。新しいファイルがビルドから漏れた場合も差分として検出する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -36,7 +36,7 @@ $$
 
 - [全位相の個数と本数分布](AllPhases.md)は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
-- [三駒以上を失う盤の上界](Save8.md)を[分岐点に付く葉を外す方法](Save9.md)と[短い要求を親に渡す方法](Save10.md)、さらに[枝どうしで駒を渡す方法](Save11.md)で強めた。[十七点の木による下界](Seventeen.md)と合わせると一駒以上失う盤の中で $2^{-11n+o(n)}$ である。二駒との指数差は 5 であり、六点ずつ増える予想には反例となる。[十九点の道を末端に持つ場合](Tail12.md)は、[葉が何枚付いても](Caterpillar12.md)条件付きで十二段まで進む。[末端で葉が二枚までなら](Fork12.md)腕の長さは任意でよい。[根からの最長の道の外に二十点以上ある場合](Height20.md)は、駒を省略せず十二段に届く。一般部は手証明で、二駒を省略できる場合の木の手順を C++ で検査した。[枝どうしの受渡しとその費用](EdgeLoss/Transfers.lean)を Lean で確認した。
+- [三駒以上を失う盤の上界](Save8.md)を[分岐点に付く葉を外す方法](Save9.md)と[短い要求を親に渡す方法](Save10.md)、さらに[枝どうしで駒を渡す方法](Save11.md)で強めた。[十七点の木による下界](Seventeen.md)と合わせると一駒以上失う盤の中で $2^{-11n+o(n)}$ である。二駒との指数差は 5 であり、六点ずつ増える予想には反例となる。[二か所で任意の偶数本の腕を束ねる](TwoCentres.md)と全ての固定 $k\ge3$ でこの予想を棄却できる。[Lean で 144 状態の遷移と不変式を確認した](EdgeLoss/TwoCentres.lean)。[十九点の道を末端に持つ場合](Tail12.md)は、[葉が何枚付いても](Caterpillar12.md)条件付きで十二段まで進む。[末端で葉が二枚までなら](Fork12.md)腕の長さは任意でよい。[根からの最長の道の外に二十点以上ある場合](Height20.md)は、駒を省略せず十二段に届く。一般部は手証明で、二駒を省略できる場合の木の手順を C++ で検査した。[枝どうしの受渡しとその費用](EdgeLoss/Transfers.lean)を Lean で確認した。
 - [有界な頭部と道での二駒不足の個数](PathPrice.md)には、持ち上げの等号が三段続いたときの[逆向きの手の制約](EdgeLoss/ThreeLifts.lean)を使う。[遠端に一辺を足しても一駒しか増えない条件](PairProjection.md)は実際の手順を道に沿って読み直し、[余分な往復を消す補題](EdgeLoss/Projection.lean)を Lean で確認した。[複数の最短路がある場合](Routes.md)は、要求を分けて使う道を切り替える。[満杯に戻す費用](EdgeLoss/Routes.lean)も Lean で確認した。
 - [任意の固定した損失幅](AllK.md)で $\mathrm{ED}_k(n)=(n\log_\varphi n+O_k(n))A_k(n)$。典型的な損失辺を消した盤の分布も、不足する盤の一様分布と全変動距離で比較できる。
 - [二駒以上失う辺が二本以上ある盤](PairCases.md)の同型類数は、一点小さくそのような辺が一本以上ある盤の個数の $1/2+O(1/\log n)$ 倍である。[標識付きでは係数がさらに $n$ 倍](PairMoments.md)であり、どちらも固定次数のモーメントと分散まで相対誤差で求められる。
