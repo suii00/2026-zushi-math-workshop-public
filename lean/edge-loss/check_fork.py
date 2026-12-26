@@ -71,8 +71,10 @@ def test():
                 two = size+ports >= fib(length+2)+4
                 print(length,size,ports,target,v,w,one,two,flush=True)
                 assert v == target - (not (one and two))
-                if size >= 4:
-                    assert w == target
+                # The large-core construction can fail on a triangle.
+                # These two even lengths miss the target for both port counts.
+                shortfall = int(size == 3 and length % 2 == 0)
+                assert w == target - shortfall
                 cases += 1
     assert (cases, total) == (65, 2898672)
     print("pairs:", cases, "positions:", total)

@@ -43,8 +43,8 @@
 Deleting an edge sometimes makes a peg game last longer. How often does this
 happen on a graph with $n$ vertices? The leading term in the logarithm of
 the probability comes from a path of length about $\log_\ph n$, where
-$\ph=(1+\sqrt5)/2$. We determine the next term. It oscillates, even after
-summing over all graphs and all choices of the deleted edge.
+$\ph=(1+\sqrt5)/2$. We determine the next term. It oscillates even when
+we count each graph with a qualifying deletion only once.
 
 \sect{The counting problem}
 A move $(a,b,c)$ uses three distinct vertices with edges $ab,bc$.
@@ -55,9 +55,10 @@ undirected. We play on connected graphs with at least two vertices.
 Every terminal set is independent. In fact, any occupied component of size
 at least two has an edge to a hole and admits a move across that edge.
 
-Beeler and Rodriguez \cite{br} asked for the fraction of isomorphism classes
-in which some edge deletion lowers $F$. We require connectivity on both
-sides of the deletion. Let $i(n)$ count all isomorphism classes and put
+Beeler and Rodriguez~\cite[\S5(ii)]{br} asked for the limiting fraction of
+isomorphism classes in which some deletion lowers $F$. They do not specify
+how to treat bridges. We require $G$ and $G-e$ to be connected.
+Let $i(n)$ count all isomorphism classes and put
 \begin{align*}
  \ED_1(n)&=\#\{G:\ G,G-e\text{ connected and }F(G)>F(G-e)
                           \text{ for some } e\},\\
@@ -296,7 +297,8 @@ that reaching $B$ requires
 \end{equation}
 
 \lbl{Using the extra edge.}
-Suppose $Q$ has minimum degree at least $N/4$ and the cut property for
+For sufficiently large $n$, suppose $Q$ has minimum degree at least $N/4$
+and the cut property for
 $b=\ce{10\sqrt{n\log_2 n}}$, with $N=n-O(\log n)$. Choose a target $I$
 of size $w$ in $Q$ respecting the path, $u\notin I$ and $v_0$ adjacent
 to $u$ in $Q$. Start at $t_1$ and play
