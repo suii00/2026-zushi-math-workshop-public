@@ -135,6 +135,7 @@ struct Meeting: Routing {
 };
 }
 
+#ifndef CHECK_CACTUS_MEETING
 int main() {
     Family f;
     if (check_cactus_all(f)) return 1;
@@ -151,3 +152,4 @@ int main() {
     for (const auto *b:{&f,&fork.g}) for (const auto &z:*b)
         if (!covers(m.g,z)) return 1;
 }
+#endif
