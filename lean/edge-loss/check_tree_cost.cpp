@@ -12,10 +12,18 @@
 
 namespace {
 using namespace std;
-constexpr int W = 16, S = 2*W, N = S+6, missing = -1000;
+#ifdef CHECK_TREE_OPTIMAL
+constexpr int W = 19, size_weight = 6, peg_weight = 31, floor_value = -99, cap = 50;
+#else
+constexpr int W = 16, size_weight = 1, peg_weight = 5, floor_value = -16, cap = 8;
+#endif
+constexpr int S = 2*W, N = S+6, missing = -1000;
 const array<string,W> words = {
     "", "D", "U", "DC", "DD", "DL", "DU", "UC",
-    "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC"
+    "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC",
+#ifdef CHECK_TREE_OPTIMAL
+    "DDD", "DUC", "DLL",
+#endif
 };
 const array<pair<string,string>,N-S> saved = {{
     {"D","U_"}, {"D","UC"}, {"D","UCU_"},
@@ -83,7 +91,7 @@ void build_rules() {
         left[i] = expand(words[i],10);
         right[i] = expand(words[i],6);
         for (char letter : words[i])
-            fee[i] += letter == 'U' ? -5 : letter == 'D' ? 0 : 5;
+            fee[i] += letter == 'U' ? -peg_weight : letter == 'D' ? 0 : peg_weight;
     }
     set<Triple> rules;
     for (int i = 0; i < W; ++i) for (int j = 0; j < W; ++j)
@@ -124,6 +132,7 @@ void build_rules() {
 
 struct Profile {
     int t = 0;
+    bool singleton = false;
     array<int,N> v;
     Profile() { v.fill(missing); }
     int total(int i, int j) const {
@@ -138,7 +147,7 @@ struct Profile {
         }
         for (int i = 0; i < N; ++i) {
             int scale = i < S ? 1 : 2;
-            v[i] = v[i] < -16*scale ? missing : min(v[i],8*scale);
+            v[i] = v[i] < floor_value*scale ? missing : min(v[i],cap*scale);
         }
     }
     // Existence of a word with integer corrected score >= 1.
@@ -156,8 +165,9 @@ struct Profile {
 Profile leaf() {
     Profile p;
     p.t = 1;
-    p.v[index_of("")] = p.v[index_of("DC")] = 1;
-    p.v[index_of("D")] = p.v[index_of("D_")] = -4;
+    p.singleton = true;
+    p.v[index_of("")] = p.v[index_of("DC")] = size_weight;
+    p.v[index_of("D")] = p.v[index_of("D_")] = size_weight-peg_weight;
     p.normalize();
     return p;
 }
@@ -165,7 +175,7 @@ Profile leaf() {
 Profile merge_at_root(const Profile &x, const Profile &y) {
     Profile z;
     z.t = x.t*(1-y.t);
-    int bonus = 5*x.t*y.t;
+    int bonus = peg_weight*x.t*y.t;
     for (auto [k,i,j] : single_rules) {
         if (x.v[i] == missing || y.v[j] == missing) continue;
         z.v[k] = max(z.v[k], x.v[i]+y.v[j]+bonus);
@@ -183,6 +193,9 @@ Profile merge_at_root(const Profile &x, const Profile &y) {
 
 bool weaker(const Profile &a, const Profile &b) {
     if (a.t != b.t) return false;
+#ifdef CHECK_TREE_OPTIMAL
+    if (a.singleton != b.singleton) return false;
+#endif
     for (int i = 0; i < N; ++i) if (a.v[i] > b.v[i]) return false;
     return true;
 }
@@ -190,14 +203,16 @@ bool covers(const vector<Profile> &set, const Profile &z) {
     return any_of(set.begin(),set.end(),[&](auto &p) {return weaker(p,z);});
 }
 
-vector<Profile> find_family() {
+vector<Profile> find_family(const vector<Profile> &seeds, bool allow_singleton) {
     struct Candidate : Profile { int born; };
-    vector<Candidate> current{{leaf(),0}};
+    vector<Candidate> current;
+    for (auto &p : seeds) current.push_back({p,0});
     for (int round = 0; ; ++round) {
         auto next = current;
         bool changed = false;
         for (auto &x : current) for (auto &y : current) {
             if (x.born != round && y.born != round) continue;
+            if (!allow_singleton && y.singleton) continue;
             auto z = merge_at_root(x,y);
             if (any_of(next.begin(),next.end(),[&](auto &p){return weaker(p,z);}))
                 continue;
@@ -211,9 +226,10 @@ vector<Profile> find_family() {
 }
 } // namespace
 
+#ifndef CHECK_TREE_OPTIMAL
 int main() {
     build_rules();
-    auto family = find_family();
+    auto family = find_family({leaf()},true);
     cout << "rules " << single_rules.size() << " " << double_rules.size() << '\n';
     if (!covers(family,leaf())) return 1;
     size_t forced = 0;
@@ -226,3 +242,4 @@ int main() {
     cout << "profiles " << family.size() << " forced " << forced
          << " ordered pairs " << family.size()*family.size() << '\n';
 }
+#endif

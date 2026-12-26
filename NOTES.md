@@ -4,9 +4,9 @@
 
 [同時極限の係数](lean/edge-loss/Joint.md)が 5 かはまだ未決。[一成分](lean/edge-loss/Slope.md)の $d=m+\alpha-n$ について、次まで進めた。
 
-- **閉路階数 2 まで。** [サボテン](lean/edge-loss/CactusTwo.md)、[θ 型の分岐点](lean/edge-loss/ThetaBranch.md)と[道の内点](lean/edge-loss/Theta.md)を合わせ、任意の根で $5d\le n$。[分岐点を共有する道が何本あっても](lean/edge-loss/ParallelPaths.md)同じ上界を得た。有限個の表を用いた帰納法で、位数制限はない。前巡の[十五点の手順](lean/edge-loss/UnicyclicSharp.md)の不合法な跳躍を訂正し、二盤の最適値と手順を再検査した。単閉路で $5d=n-1$ が無限に続くという記述は裏付けのある六つの位数までに限定した。
-- **等号。** [五点の節を二分木に沿って並べる](lean/edge-loss/BinarySquares.md)と無限族ができる。葉以外で二分岐以上を許し[任意に辺を追加](lean/edge-loss/SquareExtensions.md)しても指定した根で上界が成り立ち、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)は内部節ごとに分類できる。全ての連結盤を対象とする[十五点までの有限検査](lean/edge-loss/FifteenAll.md)では等号は五点の一例と十五点の二例。深さ優先木を固定して手に使う辺を限定すると[七点で失敗する](lean/edge-loss/FixedDFS.md)。
-- **係数。** [二本の枝](lean/edge-loss/BinaryFans.md)により $k\ge2$ で $-\log_\varphi\Theta_k$ の上界を偶数なら $5k-1$、奇数なら $5k+2-\log_\varphi 2$ とできる。小成分の最適解を無制限の頭部へ延ばせない。[木の構成](lean/edge-loss/BlockCost.md)から $5\le\gamma_{\rm tree}\le31/6$。
+- **閉路階数 2 まで。** [サボテン](lean/edge-loss/CactusTwo.md)、[θ 型の分岐点](lean/edge-loss/ThetaBranch.md)と[道の内点](lean/edge-loss/Theta.md)を合わせ、任意の根で $5d\le n$。[分岐点を共有する道が何本あっても](lean/edge-loss/ParallelPaths.md)同じ上界を得た。[各辺に六点以上を入れて細分したグラフ](lean/edge-loss/CactusEars.md)なら、元のグラフに制限を設けず厳密な不等式が成り立つ。有限個の表を用いた帰納法で、位数制限はない。前巡の[十五点の手順](lean/edge-loss/UnicyclicSharp.md)の不合法な跳躍を訂正し、二盤の最適値と手順を再検査した。単閉路で $5d=n-1$ が無限に続くという記述は裏付けのある六つの位数までに限定した。
+- **等号。** [五点の節を二分木に沿って並べる](lean/edge-loss/BinarySquares.md)と無限族ができる。葉以外で二分岐以上を許し[任意に辺を追加](lean/edge-loss/SquareExtensions.md)しても指定した根で上界が成り立ち、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)は内部節ごとに分類できる。[各節が四角形を含み独立数の和が保たれれば](lean/edge-loss/SquareFactor.md)、節間の辺と根の位置を任意にしても等号を分類できる。全ての連結盤を対象とする[十五点までの有限検査](lean/edge-loss/FifteenAll.md)では等号は五点の一例と十五点の二例。深さ優先木を固定して手に使う辺を限定すると[七点で失敗する](lean/edge-loss/FixedDFS.md)。
+- **係数。** [二本の枝](lean/edge-loss/BinaryFans.md)により $k\ge2$ で $-\log_\varphi\Theta_k$ の上界を偶数なら $5k-1$、奇数なら $5k+2-\log_\varphi 2$ とできる。小成分の最適解を無制限の頭部へ延ばせない。[木の構成](lean/edge-loss/BlockCost.md)と[木の手数超過の最適値](lean/edge-loss/TreeOptimal.md)から $\gamma_{\rm tree}=31/6$。$n$ 点の木での最大値は $\lfloor(6n-1)/31\rfloor$ なので、$5d=n-1$ に達する位数は $1,6,11,16,21,26$ に限る。
 
 検算は各リンク先にコマンド、検査範囲と期待値を付した。AI による証明と検査であり、ここで加えた主張の Lean 形式化、人による独立査読、新規性の確定は未了。次は閉路階数を制限せず手順を作れるよう、切断した辺を戻したときの終点の修正を調べる。原問の半分予想には[被覆数とマッチング数の差が二の場合](RESEARCH_PRIORITIES.md)が残る。
 
