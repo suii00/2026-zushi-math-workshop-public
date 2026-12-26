@@ -248,6 +248,15 @@ python3.12 -B check_strict_third.py
 * 第一種は 2,852,824 入力、12 巡で閉じ、表は 1,912 件、$e$ の最大値は 12。
 * 第二種は 57 段階目で 0 件となり、$h$ の最大値は 226。合成 6,571,077 入力、過去の計算による省略 137,817,397 入力である。第一種・第二種のうち新たに採用し直積で照合した合成表は延べ 95,368 件。直積と分解は単一手順の記録生成器を共有する。
 
+第二種で上記の段階をまたぐ省略を全て止めた追試も行った。
+
+~~~sh
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_RECHECK check_margin.cpp -o /tmp/recheck_margin
+/tmp/recheck_margin
+~~~
+
+両方の出力で `step` 行の `states`、`load`、および `products` と `cached` の和が 57 段階の全てで一致した。追試では最終段階までに 144,388,474 入力を直接処理し、`cached` は常に 0。直積との照合も同じ 95,368 件。両者は入力生成、同じ段階での被覆判定、第一種の省略を共有する。
+
 [独立した小さい盤の検算](check_neighbour_loss.py)は、全ての連結ラベルグラフ（二〜六点、27,475 盤）で初期穴を自由に選ぶ場合と、根の指定 164,030 件で (1) と上の整数評価を調べる。$3d+2=n$ は二点で 2 件、五点で 60 件であった。[根を除く手順の検算](check_strict_third.py)は一点も含め、二点以上の成分のある場合に $t_x=0$ で 118,428 件、$t_x=1$ で 45,582 件を調べた。これらの個数にはラベルの違いを含む。
 
 [Lean](EdgeLoss/Margin.lean) の `project`、`copies`、`jumps` は手順の射影と費用の和、`amplify` はコピーごとの不等式から定数を外す部分、`ratio`、`finite` は入力した評価からの帰結を検証する。`components` は成分ごとの手数と指定穴の下界を仮定し、`spare` は被覆と独立数の評価を仮定する。成分内の手順を U で始める部分は [StrictThird.component](EdgeLoss/StrictThird.lean) にある。[ビルドと公理の照合](README.md)を参照。

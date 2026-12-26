@@ -3,6 +3,12 @@
 #define CHECK_MARGIN
 #include "check_active.cpp"
 
+#ifdef MARGIN_RECHECK
+constexpr bool reuseContexts=false;
+#else
+constexpr bool reuseContexts=true;
+#endif
+
 using Grid=array<Kids,types>;
 constexpr int limit=64, width=12;
 Grid freeSet,returnSet;
@@ -418,7 +424,7 @@ void buildLayers(){
         todo.resize(T.size());
         for(auto& layer:live)for(int p=0;p<types;p++)for(int i:layer[p]){
             auto& v=lower[i];
-            for(int j:old[p])if(T[i].above(T[j]))v.push_back(j);
+            if(reuseContexts)for(int j:old[p])if(T[i].above(T[j]))v.push_back(j);
             sort(v.begin(),v.end(),[&](int a,int b){return todo[a].size()<todo[b].size();});
             if(v.size()>4)v.resize(4);
         }
@@ -435,7 +441,7 @@ void buildLayers(){
                     if(t<0)return;
                     check(x.size()<=4);
                     Context key{};
-                    bool cache=!x.empty()&&!(q==Q&&x.size()==1&&marks[x[0]].atom==1);
+                    bool cache=reuseContexts&&!x.empty()&&!(q==Q&&x.size()==1&&marks[x[0]].atom==1);
                     if(cache){
                         key[0]=q;
                         for(int j=0;j<int(x.size());j++)key[j+1]=x[j]+1;

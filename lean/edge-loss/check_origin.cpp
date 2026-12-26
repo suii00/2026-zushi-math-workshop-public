@@ -8,11 +8,12 @@ int main(){
     for(int q:{A,B}){
         map<int,int> hist;
         for(int i:P[q]){
-            int value=0;
+            int value=6*none;
             for(int k:{1,2,3}){
                 int z=direct(A,vector<int>(k,i),Loop).gain();
                 value=max(value,(6/k)*z);
             }
+            check(value>=0);
             // The omitted case has the upper edge unused in both plays.
             if(value<6)check(q==A&&T[i].cells[0]!=none);
             if(q==B)check(value>=12);
