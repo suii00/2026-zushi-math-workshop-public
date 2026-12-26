@@ -59,6 +59,7 @@ public import EdgeLoss.MarkedShift
 public import EdgeLoss.SecondShape
 public import EdgeLoss.CountVariance
 public import EdgeLoss.SelectEntropy
+public import EdgeLoss.EarSweep
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -297,3 +298,8 @@ public import EdgeLoss.SelectEntropy
 #print axioms EdgeLoss.SelectEntropy.exponential
 #print axioms EdgeLoss.SelectEntropy.selected
 #print axioms EdgeLoss.SelectEntropy.on_event
+#print axioms EdgeLoss.EarSweep.sweep
+#print axioms EdgeLoss.EarSweep.left
+#print axioms EdgeLoss.EarSweep.right
+#print axioms EdgeLoss.EarSweep.stable_iff_ends
+#print axioms EdgeLoss.EarSweep.compulsory

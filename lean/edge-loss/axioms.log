@@ -234,3 +234,8 @@
 'EdgeLoss.SelectEntropy.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.SelectEntropy.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.SelectEntropy.on_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.EarSweep.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.EarSweep.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.EarSweep.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.EarSweep.stable_iff_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.EarSweep.compulsory' depends on axioms: [propext, Classical.choice, Quot.sound]
