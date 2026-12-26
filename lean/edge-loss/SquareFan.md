@@ -29,7 +29,7 @@ $$
  \end{cases}}
  \tag{2}
 $$
-$k\ge19$ で [腕を束ねた木](FansFull.md) の $\varphi^{2-\lceil16k/3\rceil}$ を上回る。傾きが $16/3$ から 5 になる。全頭部での最適性は主張しない。
+$k\ge19$ で [腕を束ねた木](FansFull.md) の $\varphi^{2-\lceil16k/3\rceil}$ を上回る。傾きが $16/3$ から 5 になる。[二分木に沿う二本の枝](BinaryFans.md)により、$k\ge6$ ではこの族の最大値を上回れる。
 
 ## 1　五点だけで得る下界
 
