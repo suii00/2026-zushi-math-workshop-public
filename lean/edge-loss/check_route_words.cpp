@@ -1,0 +1,150 @@
+// Test all boundary words directly, including a second join over both
+// boundary vertices of a triangle or square. See CactusRoutes.md.
+#define CHECK_CACTUS_LOCAL
+#include "check_cactus_all.cpp"
+#include "cactus_route.hpp"
+#include <bit>
+#include <stdexcept>
+
+namespace {
+struct Board {
+    int n=0;
+    vector<pair<int,int>> edges;
+    vector<int> ends;
+
+    int path(int len) {
+        int x=n;
+        for (int i=1;i<len;++i) edges.emplace_back(x+i-1,x+i);
+        n+=len;
+        return x;
+    }
+
+    // Use the whole graph at every letter. The in-between closure has
+    // no dependence on the order in which the pieces were assembled.
+    Profile exact() const {
+        using Reach=vector<unsigned char>;
+        vector<vector<int>> adj(n);
+        const int full=(1<<n)-1;
+        int boundary=0;
+        for (int i:ends) boundary|=1<<i;
+        Reach stable(full+1,1);
+        for (auto [i,j]:edges) {
+            adj[i].push_back(j);
+            adj[j].push_back(i);
+            for (int s=0;s<=full;++s) if ((s>>i)&(s>>j)&1) stable[s]=0;
+        }
+        int alpha=0, without=0;
+        for (int s=0;s<=full;++s) if (stable[s]) {
+            int count=popcount(unsigned(s));
+            alpha=max(alpha,count);
+            if (!(boundary&s)) without=max(without,count);
+        }
+        vector<vector<int>> moves(full+1);
+        for (int s=0;s<=full;++s)
+            for (int j=0;j<n;++j) if ((s>>j)&1)
+                for (int i:adj[j]) if ((s>>i)&1)
+                    for (int k:adj[j]) if (!((s>>k)&1))
+                        moves[s].push_back(s^(1<<i)^(1<<j)^(1<<k));
+        vector<int> order;
+        for (int s=0;s<=full;++s) order.push_back(s);
+        sort(order.begin(),order.end(),[](int a,int b){
+            return popcount(unsigned(a))>popcount(unsigned(b));
+        });
+        auto close=[&](Reach &v) {
+            for (int s:order) if (v[s]) for (int t:moves[s]) v[t]=1;
+        };
+        map<string,Reach> at;
+        Reach initial(full+1);
+        initial[full]=1;
+        close(initial);
+        at[""]=initial;
+        Profile out;
+        out.t=min(1,alpha-without);
+        for (int i=0;i<W;++i) {
+            string p;
+            for (char c:words[i]) {
+                if (!at.contains(p+c)) {
+                    Reach v(full+1);
+                    for (int s=0;s<=full;++s) if (at.at(p)[s]) for (int x:ends) {
+                        int root=1<<x;
+                        if (c=='C' && !(s&root)) v[s|root]=1;
+                        if (!(s&root)) continue;
+                        if (c=='D') v[s^root]=1;
+                        for (int y:adj[x]) {
+                            int a=1<<y;
+                            if ((c=='U' && (s&a)) || (c=='L' && !(s&a))) v[s^root^a]=1;
+                        }
+                    }
+                    close(v);
+                    at[p+c]=std::move(v);
+                }
+                p+=c;
+            }
+            const auto &v=at.at(p);
+            for (int s=0;s<=full;++s) if (v[s] && stable[s]) {
+                int f=n+5*(popcount(unsigned(s))-alpha);
+                out.v[2*i]=max(out.v[2*i],f);
+                if (!(s&boundary)) out.v[2*i+1]=max(out.v[2*i+1],f);
+            }
+        }
+        out.normalize();
+        return out;
+    }
+};
+
+void compare(const Profile &lower,const Board &board) {
+    if (!weaker(lower,board.exact())) throw runtime_error("invalid boundary estimate");
+}
+} // namespace
+
+int main() {
+    (void)check_cactus_all; // This local test only needs the shared rules.
+    build_rules();
+    pair_rules();
+    OneVertex hub(false),half(true);
+    Corners corners;
+    Twin twin;
+    array<Profile,5> line;
+    for (int i=1;i<=4;++i) {
+        Board b;
+        b.ends={b.path(i)};
+        line[i]=b.exact();
+    }
+    int base=0,bridged=0,simultaneous=0;
+    auto attach=[&](const Board &b,const Profile &p) {
+        compare(p,b);
+        ++base;
+        if (b.n>=11) return;
+        Board v=b;
+        int x=v.path(1);
+        for (int i:b.ends) v.edges.emplace_back(i,x);
+        v.ends={x};
+        compare(merge_at_root(line[1],p),v);
+        ++bridged;
+        for (int r=1;r<=3 && v.n+r<=11;++r) {
+            Board w=v;
+            int y=w.path(r);
+            w.edges.emplace_back(x,y);
+            compare(hub.use(line[r],p),w);
+            ++simultaneous;
+        }
+    };
+    for (int i=1;i<=4;++i) for (int j=1;j<=4;++j) {
+        Board edge;
+        int x=edge.path(i),y=edge.path(j);
+        edge.ends={x,y};
+        edge.edges.emplace_back(x,y);
+        attach(edge,both(line[i],line[j]));
+        for (int k=1;k<=4 && i+j+k<=11;++k) {
+            Board square;
+            int a=square.path(i),v=square.path(k),b=square.path(j);
+            square.edges.emplace_back(a,v);
+            square.edges.emplace_back(v,b);
+            square.ends={a,b};
+            attach(square,corners.use(line[i],line[j],line[k]));
+            if (i==1) attach(square,half.use(line[k],line[j]));
+            if (i==1 && j==1) attach(square,twin(line[k]));
+        }
+    }
+    cout<<"boundary "<<base<<" joined "<<bridged<<" simultaneous "<<simultaneous<<'\n';
+}
