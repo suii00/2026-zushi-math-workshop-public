@@ -162,13 +162,14 @@ Family generate(const Family &paths, const Twin &twin, const Profile &h) {
 }
 } // namespace
 
-int main() {
+int check_cactus_ears(Family &f) {
     build_rules();
     const auto e = leaf(), h = six();
     const Twin twin;
     Family paths;
     for (auto p = e; !covers(paths,p); p = merge_at_root(e,p)) paths.push_back(p);
-    Family f = generate(paths,twin,h), branches, dropped;
+    f = generate(paths,twin,h);
+    Family branches, dropped;
     for (const auto &p : f) {
         add_ac(branches,twin(p));
         add_ac(dropped,drop_full(p));
@@ -214,4 +215,12 @@ int main() {
          << " zero_margin " << slack_zero << '\n';
     cout << "paths " << paths.size() << " square_branches " << branches.size()
          << " extra_cycle " << left.size()*f.size() << '\n';
+    return 0;
 }
+
+#ifndef CHECK_CACTUS_ALL
+int main() {
+    Family f;
+    return check_cactus_ears(f);
+}
+#endif
