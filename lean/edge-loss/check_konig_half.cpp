@@ -210,6 +210,8 @@ enum Labels{A,B,Y,J,K,L,V,X,
     Z,Q,Rt,Ds,
 #ifdef CHECK_ALTERNATING
     M,Qm,Ac,Qe,
+#elif defined(CHECK_ACTIVE)
+    M,Qm,Ym,Jm,Bm,Zm,Xm,Lm,Om,Id,Ar,Br,Zr,Jr,Yr,Lr,Xr,Qr,Or,Le,
 #endif
 #endif
     types};
@@ -218,6 +220,8 @@ int role(int q,int){
     if(q==Rt)return 0;
 #ifdef CHECK_ALTERNATING
     if(q==M||q==Ac)return 0;
+#elif defined(CHECK_ACTIVE)
+    if(q==M||q==Jm||q==Jr||q==Ar)return 0;
 #endif
 #endif
     return q==A||q==J||q==V?0:1;
@@ -228,6 +232,9 @@ int charge(int q){
 #ifdef CHECK_ALTERNATING
     if(q==O||q==Q||q==Qm)return -8;
     if(q==Qe)return -9;
+#elif defined(CHECK_ACTIVE)
+    if(q==Le)return -1;
+    if(q==O||q==Q||q==Qm||q==Om||q==Qr||q==Or)return -8;
 #else
     if(q==O||q==Q)return -9;
 #endif
@@ -244,7 +251,16 @@ int charge(int q){
 #endif
 }
 vector<int> P[types];
+#ifdef CHECK_ACTIVE
+string name(int q){
+    const string labels[types]={"A","B","Y","J","K","L","V","X","O","Z","Q","T","D",
+        "M","Qm","Ym","Jm","Bm","Zm","Xm","Lm","Om","Id",
+        "Ar","Br","Zr","Jr","Yr","Lr","Xr","Qr","Or","Le"};
+    return labels[q];
+}
+#else
 string name(int q){return string(1,"ABYJKLVXOZQTDMFGE"[q]);}
+#endif
 long long tested[types][5],triples[types],retained;
 int leafA,leafC,arm;
 // Cache the maximisation over all children except the first.
@@ -329,6 +345,8 @@ int loop(vector<int> x){
 Table split(int q,const vector<int>& x){
 #ifdef CHECK_ALTERNATING
     check((q==M||q==Ds)&&x.size()==4);
+#elif defined(CHECK_ACTIVE)
+    check((q==A||q==M||q==Ar||q==Z||q==Zr||q==Ds)&&x.size()==4);
 #elif defined(CHECK_WEIGHTED_GAP)
     check((q==A||q==K||q==Ds)&&x.size()==4);
 #else
@@ -406,7 +424,11 @@ void check_split(const Table& a,const vector<int>& x){
 // If an X is reserved for its parent, exchanging it with the
 // parent gives one extra point beyond the ordinary pair.
 void bonus(Table& u){
+#ifdef CHECK_ACTIVE
+    if(u.tag!=X&&u.tag!=Xm&&u.tag!=Xr)return;
+#else
     if(u.tag!=X)return;
+#endif
     for(int i=0;i<D;i++)for(int j=0;j<D;j++){
         int& v=u.cells[D*i+j];if(v!=none)v=min(cap,v+scoreScale*(i>=W)+scoreScale*(j>=W));
     }

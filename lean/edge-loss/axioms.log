@@ -191,3 +191,7 @@
 'EdgeLoss.Alternating.count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Alternating.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Alternating.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Active.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Active.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Active.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Active.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
