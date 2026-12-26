@@ -1,5 +1,15 @@
 # 研究の再開記録
 
+## 2026-12-26　第25巡　問題13　二閉路の上界、等号を保つ辺、指数の改善
+
+[同時極限の係数](lean/edge-loss/Joint.md)が 5 かはまだ未決。[一成分](lean/edge-loss/Slope.md)の $d=m+\alpha-n$ について、次まで進めた。
+
+- **閉路階数 2 まで。** [サボテン](lean/edge-loss/CactusTwo.md)、[θ 型の分岐点](lean/edge-loss/ThetaBranch.md)と[道の内点](lean/edge-loss/Theta.md)を合わせ、任意の根で $5d\le n$。[分岐点を共有する道が何本あっても](lean/edge-loss/ParallelPaths.md)同じ上界を得た。有限個の表を用いた帰納法で、位数制限はない。前巡の[十五点の手順](lean/edge-loss/UnicyclicSharp.md)の不合法な跳躍を訂正し、二盤の最適値と手順を再検査した。単閉路で $5d=n-1$ が無限に続くという記述は裏付けのある六つの位数までに限定した。
+- **等号。** [五点の節を二分木に沿って並べる](lean/edge-loss/BinarySquares.md)と無限族ができる。葉以外で二分岐以上を許し[任意に辺を追加](lean/edge-loss/SquareExtensions.md)しても指定した根で上界が成り立ち、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)は内部節ごとに分類できる。全ての連結盤を対象とする[十五点までの有限検査](lean/edge-loss/FifteenAll.md)では等号は五点の一例と十五点の二例。深さ優先木を固定して手に使う辺を限定すると[七点で失敗する](lean/edge-loss/FixedDFS.md)。
+- **係数。** [二本の枝](lean/edge-loss/BinaryFans.md)により $k\ge2$ で $-\log_\varphi\Theta_k$ の上界を偶数なら $5k-1$、奇数なら $5k+2-\log_\varphi 2$ とできる。小成分の最適解を無制限の頭部へ延ばせない。[木の構成](lean/edge-loss/BlockCost.md)から $5\le\gamma_{\rm tree}\le31/6$。
+
+検算は各リンク先にコマンド、検査範囲と期待値を付した。AI による証明と検査であり、ここで加えた主張の Lean 形式化、人による独立査読、新規性の確定は未了。次は閉路階数を制限せず手順を作れるよう、切断した辺を戻したときの終点の修正を調べる。原問の半分予想には[被覆数とマッチング数の差が二の場合](RESEARCH_PRIORITIES.md)が残る。
+
 ## 2026-12-25　第24巡　問題13　全単閉路グラフでの $5d(A,x)\le |A|$ の解決と等号分類・二閉路の境界
 
 [前巡で残った閉路長六以上の閉路外根](lean/edge-loss/UnicyclicCost.md)を含め、閉路をちょうど一つ持つ任意の有限単純連結グラフ $A$（$|V|=|E|=n\ge3$）と任意の指定点 $x\in V(A)$ に対して $5d(A,x)\le |A|$ を証明し、等号達成例の完全分類と二閉路（$\beta_1=2$）での新たな等号例を得た。

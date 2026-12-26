@@ -1,12 +1,12 @@
 # 次の研究で何を確かめるか
 
-2026年12月25日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
+2026年12月26日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
 
 ## 1　問題13　指数の極限を決める一成分と半分予想
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を閉路が二つ以上の連結グラフ（$\beta_1\ge2$）で調べる。単閉路グラフ（$\beta_1=1$）では[全域での上界](lean/edge-loss/UnicyclicAll.md)と[五点の四角形の枝を除く $5d\le |A|-1$ の等号分類](lean/edge-loss/UnicyclicSharp.md)が解決済みである一方、$\beta_1=2$ では茎を共有する二つの四角形の枝からなる十五点の等号例（$5d=|A|=15$）が現れるため、まず二閉路成分での上界または超過の有無を特定する。木については[既知の上界](lean/edge-loss/TreeCost.md)に近付く頭部族を探す。
+1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を任意の連結グラフで調べる。[単閉路](lean/edge-loss/UnicyclicSharp.md)と[閉路階数 2](lean/edge-loss/Theta.md)まで、また[十五点以下](lean/edge-loss/FifteenAll.md)では上界を確認した。次は閉路階数 3 以上で、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)の範囲を越えて終点の修正を扱う。[木に限った係数](lean/edge-loss/BlockCost.md)は $[5,31/6]$ にある。[二本の枝](lean/edge-loss/BinaryFans.md)を上回る頭部があるかも調べる。
 2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二つで、外した辺の両組が同じ成分の目標交換に干渉する場合を調べる。
 3. [偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して損失辺数の分布を再点検し、黄金比と分布の続編を独立の英語稿にする。
 
