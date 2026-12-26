@@ -1,8 +1,8 @@
 // Test all boundary words directly, including a second join over both
-// boundary vertices of a triangle or square. See CactusRoutes.md.
-#define CHECK_CACTUS_LOCAL
-#include "check_cactus_all.cpp"
-#include "cactus_route.hpp"
+// boundary vertices. See CactusRoutes.md and CactusFork.md.
+#define main check_cactus_fork_program
+#include "check_cactus_fork.cpp"
+#undef main
 #include <bit>
 #include <stdexcept>
 
@@ -11,6 +11,7 @@ struct Board {
     int n=0;
     vector<pair<int,int>> edges;
     vector<int> ends;
+    int apex=0; // forbidden bit in alpha, charged two moves when occupied
 
     int path(int len) {
         int x=n;
@@ -34,7 +35,7 @@ struct Board {
             for (int s=0;s<=full;++s) if ((s>>i)&(s>>j)&1) stable[s]=0;
         }
         int alpha=0, without=0;
-        for (int s=0;s<=full;++s) if (stable[s]) {
+        for (int s=0;s<=full;++s) if (stable[s] && !(s&apex)) {
             int count=popcount(unsigned(s));
             alpha=max(alpha,count);
             if (!(boundary&s)) without=max(without,count);
@@ -82,7 +83,7 @@ struct Board {
             }
             const auto &v=at.at(p);
             for (int s=0;s<=full;++s) if (v[s] && stable[s]) {
-                int f=n+5*(popcount(unsigned(s))-alpha);
+                int f=n+5*(int(popcount(unsigned(s)))-2*!!(s&apex)-alpha);
                 out.v[2*i]=max(out.v[2*i],f);
                 if (!(s&boundary)) out.v[2*i+1]=max(out.v[2*i+1],f);
             }
@@ -94,6 +95,31 @@ struct Board {
 
 void compare(const Profile &lower,const Board &board) {
     if (!weaker(lower,board.exact())) throw runtime_error("invalid boundary estimate");
+}
+
+// The optional contact is the first point of an even path. A single
+// apex is kept in the move graph and omitted only in the benchmark.
+void forks(const array<Profile,5> &line) {
+    int tested=0,joined=0;
+    for (int l:{1,3}) for (int r:{1,3}) {
+        const Arcs arms(l,r);
+        for (int i:{2,4}) for (int j:{2,4}) {
+            Board b;
+            int x=b.path(i),y=b.path(j),p=b.path(1),a=b.path(l),c=b.path(r);
+            b.apex=1<<p;
+            b.edges.insert(b.edges.end(),{{x,p},{y,p},{x,a},{y,c}});
+            b.ends={a+l-1,c+r-1};
+            const auto z=arms.use(line[i],line[j]);
+            compare(z,b);
+            ++tested;
+            int hub=b.path(1);
+            for (int v:b.ends) b.edges.emplace_back(hub,v);
+            b.ends={hub};
+            compare(merge_at_root(line[1],z),b);
+            ++joined;
+        }
+    }
+    cout<<"forks "<<tested<<" joined "<<joined<<'\n';
 }
 } // namespace
 
@@ -147,4 +173,5 @@ int main() {
         }
     }
     cout<<"boundary "<<base<<" joined "<<bridged<<" simultaneous "<<simultaneous<<'\n';
+    forks(line);
 }
