@@ -337,8 +337,11 @@ struct Four: Meeting {
     }
 };
 }
+#ifndef CHECK_CACTUS_FOUR_MARKS
 int main() {
     Family f;
     if (check_cactus_all(f)) return 1;
     return Four(f).verify_all()?0:1;
 }
+
+#endif

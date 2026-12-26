@@ -5,6 +5,7 @@
 #undef main
 #include "cactus_strip.hpp"
 #include "cactus_three_marks.hpp"
+#include "cactus_panel.hpp"
 #include <bit>
 #include <stdexcept>
 
@@ -244,4 +245,32 @@ int main() {
     five.edges={{0,1},{1,2},{0,3},{3,4},{4,1}};
     marks(five,five_marks());
     cout<<"three-mark blocks 5 joined 20"<<'\n';
+    // CactusOptional. A path with two or three attached rooted
+    // components. Test the exposed pair and the result of a root join.
+    int tested=0;
+    auto test=[&](int n,int i,int j,int k=-1) {
+        Panel p(n,i,j,k);
+        for (int a=1;a<=3;a++) for (int d=1;d<=3;d++) for (int c=1;c<=(k<0?1:3);c++) {
+            Board b;
+            b.path(n);
+            auto on=[&](int x,int r) {
+                if (r>1) b.edges.emplace_back(x,b.path(r-1));
+            };
+            on(i,a);
+            on(j,d);
+            if (k>=0) on(k,c);
+            b.ends={0,n-1};
+            auto v=p.use(line[a],line[d],k<0?nullptr:&line[c]);
+            compare(v,b);
+            int root=b.path(1);
+            for (int x:b.ends) b.edges.emplace_back(x,root);
+            b.ends={root};
+            compare(merge_at_root(line[1],v),b);
+            ++tested;
+        }
+    };
+    for (int n=4;n<=6;n++)
+        for (int i=0;i<n;i++) for (int j=i+1;j<n;j++) test(n,i,j);
+    test(5,0,2,4);
+    cout<<"paths "<<tested<<" joined "<<tested<<'\n';
 }
