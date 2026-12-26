@@ -26,6 +26,8 @@
 
 ## 既存記録への反映と限界
 
+独立数の集中、辺のビットを両端だけで読む積評価と、盤の選び方が平均に与える影響は[確率論の既報との照合](PriorWave.md)に分けた。
+
 [12 月 9 日の記録](../../problems/13-fools-solitaire/prior-art-2026-12-09.md)では総説を未入手とし、線グラフ論文を別ルールとして除き、Loeb–Wise の補題を「定理 3.5」と記した。上記の照合でそれぞれ更新した。同じ記録の「全グラフ」は各原典の連結・位数条件と併記する。総説 §7 p.39 には $\alpha-1$ 予想の著者を取り違えた箇所もあり、出典は Beeler–Rodriguez の予想 4.2 を直接使う。総説の記述によると Gray の修士論文では葉を付けた完全二部グラフ、Beeler–Gray (2016) では葉を付けた完全グラフを扱うが、その二点は二次資料の確認にとどまる。
 
 AI による調査で、人による査読は未了。[第21巡の調査](../../research-round-21/solitaire/literature.md)に加え、公開論文名、上記の別名、edge deletion、independence number、lower bound、pagoda、optimal pegging、solitaire army を組み合わせ、公開原稿と引用文献を調べた。辺削除幅の非有界性、該当する非同型盤の割合の漸近式、非自明な全連結盤での半分下界を解決した外部文献は照合範囲で確認できなかった。[Gray の修士論文](https://dc.etsu.edu/etd/2274/) と [Wise の博士論文](https://www.ideals.illinois.edu/items/95116) は要旨のみ。[Beeler–Gray (2022) の章](https://doi.org/10.1007/978-3-031-05375-7_12) 本文も未確認。一部の書誌検索は利用制限やタイムアウトがあり、優先権は確定していない。

@@ -58,6 +58,7 @@ public import EdgeLoss.Margin
 public import EdgeLoss.MarkedShift
 public import EdgeLoss.SecondShape
 public import EdgeLoss.CountVariance
+public import EdgeLoss.SelectEntropy
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -293,3 +294,6 @@ public import EdgeLoss.CountVariance
 #print axioms EdgeLoss.ReadTwo.variance
 #print axioms EdgeLoss.ReadTwo.selected
 #print axioms EdgeLoss.ReadTwo.selected_low
+#print axioms EdgeLoss.SelectEntropy.exponential
+#print axioms EdgeLoss.SelectEntropy.selected
+#print axioms EdgeLoss.SelectEntropy.on_event
