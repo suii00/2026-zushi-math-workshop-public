@@ -7,7 +7,7 @@
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
 1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を任意の連結グラフで調べる。[単閉路](lean/edge-loss/UnicyclicSharp.md)と[閉路階数 2](lean/edge-loss/Theta.md)まで、また[十五点以下](lean/edge-loss/FifteenAll.md)では上界を確認した。次は閉路階数 3 以上で、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)の範囲を越えて終点の修正を扱う。[木に限った係数](lean/edge-loss/TreeOptimal.md)は $31/6$ と決まった。[サボテンでの鋭い上界](lean/edge-loss/CactusRank.md) $31d\le6n+2\beta-1$ を、閉路が辺を共有する場合にも調べる。[二本の枝での指数上界 $5k-1$](lean/edge-loss/EvenFans.md)をさらに改善できるか、[サボテンで得た定数誤差](lean/edge-loss/CactusPrice.md)が一般の頭部でも得られるかを調べる。
-2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二でも[被覆側の二対が辺でつながる場合](lean/edge-loss/AdjacentGaps.md)は解決した。どう選んでも二対が離れる場合に根の変更と目標交換を両立できるか調べる。
+2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二でも[被覆側の二対が辺でつながる場合](lean/edge-loss/AdjacentGaps.md)は解決した。[橋だけの道で内点が次数二の場合](lean/edge-loss/BridgeGaps.md)と[共通隣点が四点削除後の最小被覆に入れる場合](lean/edge-loss/CommonCover.md)にも進んだ。共通隣点が必須の場合と、枝のある長い道での干渉を調べる。
 3. [偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して損失辺数の分布を再点検し、黄金比と分布の続編を独立の英語稿にする。
 
 ### 第22巡までの経緯と当時の問い
