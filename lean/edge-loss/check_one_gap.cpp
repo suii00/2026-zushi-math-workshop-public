@@ -791,7 +791,9 @@ void roots(){
     cout<<"core "<<by_core<<" flag "<<by_flag<<" triangle "<<by_triangle
         <<" triangle flag "<<by_triangle_flag<<endl;
 }
+#ifndef CHECK_ADJACENT_GAPS
 int main(){
     induction();
     roots();
 }
+#endif

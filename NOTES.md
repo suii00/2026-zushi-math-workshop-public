@@ -9,7 +9,7 @@
 - **等号。** [五点の節を二分木に沿って並べる](lean/edge-loss/BinarySquares.md)と $n\equiv5\pmod{10}$、[四本の腕を使う](lean/edge-loss/EvenSquares.md)と $n=50,60,70,\ldots$ で $5d=n$ となる。葉以外で二分岐以上を許し[任意に辺を追加](lean/edge-loss/SquareExtensions.md)しても指定した根で上界が成り立ち、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)は内部節ごとに分類できる。[各節が四角形を含み独立数の和が保たれれば](lean/edge-loss/SquareFactor.md)、節間の辺と根の位置を任意にしても等号を分類できる。全ての連結盤を対象とする[十五点までの有限検査](lean/edge-loss/FifteenAll.md)では等号は五点の一例と十五点の二例。深さ優先木を固定して手に使う辺を限定すると[七点で失敗する](lean/edge-loss/FixedDFS.md)。
 - **係数。** [二本の枝](lean/edge-loss/BinaryFans.md)により $k\ge2$ で $-\log_\varphi\Theta_k$ の上界を偶数なら $5k-1$、奇数なら $5k+2-\log_\varphi 2$ とできる。小成分の最適解を無制限の頭部へ延ばせない。[木の構成](lean/edge-loss/BlockCost.md)と[木の手数超過の最適値](lean/edge-loss/TreeOptimal.md)から $\gamma_{\rm tree}=31/6$。$n$ 点の木での最大値は $\lfloor(6n-1)/31\rfloor$ なので、$5d=n-1$ に達する位数は $1,6,11,16,21,26$ に限る。[最少削除点数と損失幅の比を指定した極限](lean/edge-loss/FeedbackSlope.md)は二成分の混合で記述できる。[サボテンで閉路数を $\beta$ とした鋭い上界](lean/edge-loss/CactusRank.md)は $31d\le6n+2\beta-1$。頭部をサボテンに限り閉路上限と幅の比が $b$ に近付くと、係数は $\max\{5,31/6-b/3\}$。
 
-検算は各リンク先にコマンド、検査範囲と期待値を付した。AI による証明と検査であり、ここで加えた主張の Lean 形式化、人による独立査読、新規性の確定は未了。次は閉路階数を制限せず手順を作れるよう、切断した辺を戻したときの終点の修正を調べる。原問の半分予想には[被覆数とマッチング数の差が二の場合](RESEARCH_PRIORITIES.md)が残る。
+検算は各リンク先にコマンド、検査範囲と期待値を付した。AI による証明と検査であり、ここで加えた主張の Lean 形式化、人による独立査読、新規性の確定は未了。次は閉路階数を制限せず手順を作れるよう、切断した辺を戻したときの終点の修正を調べる。原問の半分予想では、被覆数とマッチング数の差が二でも[被覆側の二対を一辺でつなげる場合](lean/edge-loss/AdjacentGaps.md)まで進んだ。二対が離れる場合を調べる。
 
 ## 2026-12-25　第24巡　問題13　全単閉路グラフでの $5d(A,x)\le |A|$ の解決と等号分類・二閉路の境界
 
