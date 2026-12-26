@@ -62,6 +62,12 @@ def inspect(n, edges, counts, stats, seed):
     assert 6*loss <= 4*tau+((2*nu-tau)//4-2 if tau > nu else 0)
     assert 16*loss <= 11*tau and 65*loss+10 <= 22*n
     assert 6*loss+(2 if tau > nu else 0) <= 4*tau and 3*loss+1 <= n
+    ordinary = 2*nu-tau
+    if tau > nu:
+        extra = max(0, (ordinary-60+559)//560)
+        assert 6*loss+2+extra <= 4*tau
+        if 3*alpha+extra >= 4*tau-4:
+            assert 2*loss <= alpha
     assert 17*loss+7 <= 6*n
     if 17*loss+7 == 6*n:
         assert n == 4 and all(len(row) == 2 for row in adj)
@@ -128,6 +134,15 @@ def inspect(n, edges, counts, stats, seed):
                 assert 6*d <= 4*tau+(nu-gap)//4
                 assert 16*d <= 11*tau and 65*d <= 22*n
                 assert 6*d <= 4*tau and 3*d <= n
+                forced = int(all(r in p for p in independent if len(p) == alpha))
+                assert 6*560*d+ordinary <= 4*560*tau
+                assert (3*4482+1)*d+2241*(1+forced) <= 4482*n
+                assert 3*d+2 <= 2*alpha and 3*d+2 <= n
+                if d > 0:
+                    assert 3*d+3 <= 2*alpha+forced
+                    assert 3*d < 2*tau
+                if 3*d+2 == n:
+                    counts["two spare", n] += 1
                 assert 4*d <= 3*tau and 17*d <= 6*n
                 counts["roots"] += 1
                 break

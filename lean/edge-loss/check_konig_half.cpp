@@ -110,7 +110,12 @@ const Scripts& scripts(int k,Mode mode){
 // Each finite entry bounds scoreScale * (sum of two scores) - total charge.
 // A rank-one array is a sum of a row and a column in the max-plus sense.
 #ifdef CHECK_THREE_SCORE
+#ifdef CHECK_MARGIN
+constexpr int scoreScale=3;
+int cutoff=9,cap=9;
+#else
 constexpr int scoreScale=3,cutoff=9,cap=9;
+#endif
 #else
 constexpr int scoreScale=2;
 #ifdef CHECK_WEIGHTED_GAP
@@ -323,7 +328,11 @@ Table go(int q,const vector<int>& x,Mode mode=Branch,bool complete=false){
             }
         }
         u.add(z);
+#ifdef CHECK_MARGIN
+        if(mode==Loop)return complete ? u.gain()>0 : u.gain()>=0;
+#else
         if(mode==Loop)return u.gain()>=0;
+#endif
         if(!complete&&mode==Branch)for(int t:P[q])if(u.above(T[t]))return true;
         return false;
     };

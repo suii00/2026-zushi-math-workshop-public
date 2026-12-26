@@ -47,17 +47,6 @@ def inspect(n, edges, stats):
         d = m+alpha-n
         if t:
             stats["mandatory"] += 1
-            cost = remainder = a_sum = 0
-            for comp in components(adj, vertices-{x}):
-                assert len(comp) >= 2
-                a = max(len(s) for k in range(len(comp)+1) for s in combinations(comp, k)
-                        if all(j not in adj[i] for i, j in combinations(s, 2)))
-                a_sum += a
-                f = fixed(adj, comp, adj[x] & comp)
-                assert 3*min(f) >= a
-                cost += len(comp)-max(f)
-                remainder += (2*a)//3
-            assert alpha == 1+a_sum and m <= cost and d <= remainder
         else:
             stats["optional"] += 1
             adj[n].add(x)
@@ -66,6 +55,33 @@ def inspect(n, edges, stats):
             adj[x].remove(n)
             adj[n].remove(x)
             assert 3*f >= alpha+1 and m <= n-f
+        # The same opening works without a forced root. A component
+        # of order one is left untouched. If all are singletons, use D.
+        cost = kept = a_sum = remainder = 0
+        nontrivial = False
+        for comp in components(adj, vertices-{x}):
+            if len(comp) == 1:
+                assert not t
+                kept += 1
+                a_sum += 1
+                continue
+            nontrivial = True
+            a = max(len(s) for k in range(len(comp)+1) for s in combinations(comp, k)
+                    if all(j not in adj[i] for i, j in combinations(s, 2)))
+            a_sum += a
+            remainder += (2*a)//3
+            f = fixed(adj, comp, adj[x] & comp)
+            assert 3*min(f) >= a
+            cost += len(comp)-max(f)
+            kept += max(f)
+        assert alpha == t+a_sum
+        if nontrivial:
+            assert m <= cost == n-1-kept and 3*d+3 <= 2*alpha+t
+            assert d <= remainder+t-1
+            stats["opening", t] += 1
+        else:
+            assert d == 0
+        assert n == 1 or 3*d+2 <= n
         assert 3*d+1+t <= 2*alpha
         assert 3*d <= 2*(n-alpha) and 3*d+1 <= n
         if 3*d+1 == n:

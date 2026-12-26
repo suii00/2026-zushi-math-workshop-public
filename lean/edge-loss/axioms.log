@@ -213,3 +213,5 @@
 'EdgeLoss.Margin.amplify' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Margin.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Margin.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Margin.components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Margin.spare' depends on axioms: [propext, Classical.choice, Quot.sound]

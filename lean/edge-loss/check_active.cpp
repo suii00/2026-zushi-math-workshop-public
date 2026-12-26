@@ -220,7 +220,7 @@ void test_pair(){
     cout<<"leaf exceptions "<<leaves<<endl;
     for(auto [v,c]:packs)cout<<"group "<<v<<" cases "<<c<<endl;
 }
-#ifndef CHECK_FIXED_HOLE
+#if !defined(CHECK_FIXED_HOLE) && !defined(CHECK_MARGIN)
 int main(){
     for(int i=0;i<=4;i++)stage(i);
 #ifdef CHECK_FORK

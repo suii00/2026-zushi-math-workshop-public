@@ -209,4 +209,30 @@ theorem ratio {C d n m τ t : ℤ} (hc : 0 ≤ C)
 theorem finite {D τ α b : ℤ} (score : 6*D+2+b ≤ 4*τ)
     (size : 3*α+b ≥ 4*τ-4) : 2*D ≤ α := by omega
 
+/-- With a nontrivial component after deleting the root, clear that
+component by a pair removal and keep every isolated vertex occupied.
+The cost estimate uses StrictThird.component on each nontrivial part.
+For an isolated part the inputs satisfy s = a = f = 1. -/
+theorem components {k n α t : ℕ} (s a f : ι → ℕ)
+    (size : n = 1+∑ i, s i) (ind : α = t+∑ i, a i)
+    (third : ∀ i, a i ≤ 3*f i) (fits : ∀ i, f i ≤ s i)
+    (cost : k ≤ ∑ i, (s i-f i)) :
+    3*(k+α)+3 ≤ 3*n+2*α+t := by
+  have h := sum_le_sum (s := univ) (fun i _ => third i)
+  rw [← mul_sum] at h
+  have hsum : (∑ i, (s i-f i)) + (∑ i, f i) = ∑ i, s i := by
+    rw [← sum_add_distrib]
+    exact sum_congr rfl (fun i _ => Nat.sub_add_cancel (fits i))
+  omega
+
+theorem spare {d n m τ : ℤ} (size : 2 ≤ n)
+    (margin : 6*560*d+m ≤ 4*560*τ) (matching : 2*d ≤ m+τ)
+    (third : 3*d+2 ≤ 2*(n-τ)) : 3*d+2 ≤ n := by
+  by_cases pos : d ≤ 0
+  · omega
+  have h : 3*d < 2*τ := by
+    by_contra! bad
+    linarith
+  omega
+
 end EdgeLoss.Margin

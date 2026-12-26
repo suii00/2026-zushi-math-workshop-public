@@ -272,3 +272,5 @@ public import EdgeLoss.Margin
 #print axioms EdgeLoss.Margin.amplify
 #print axioms EdgeLoss.Margin.ratio
 #print axioms EdgeLoss.Margin.finite
+#print axioms EdgeLoss.Margin.components
+#print axioms EdgeLoss.Margin.spare
