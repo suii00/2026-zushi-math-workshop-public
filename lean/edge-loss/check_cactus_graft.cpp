@@ -27,7 +27,7 @@ Profile single_fee(const Profile &p,int delta) {
 // The new family need not be good until its first ordinary parent.
 struct Routing {
     const Family &f;
-    Family g,declined;
+    Family g,declined,deep;
     bool generating=true;
     Cycles c;
     Ordinary ordinary_proof;
@@ -298,7 +298,7 @@ struct Routing {
         g=stems;
         for (const auto &p:fork) add_ac(g,p);
         for (const auto &p:f) add_ac(g,p);
-        Family deep=loaded(stems);
+        deep=loaded(stems);
         for (const auto &p:loaded(fork)) add_ac(deep,p);
         for (const auto &p:f) add_ac(deep,p);
 
@@ -340,6 +340,7 @@ struct Routing {
 };
 } // namespace
 
+#ifndef CHECK_CACTUS_GRAFT
 int main() {
     Family f;
     if (check_cactus_all(f)) return 1;
@@ -352,3 +353,4 @@ int main() {
     if (!stems.start()||!stems.close()||!stems.verify()||!fork.verify()) return 1;
     return Routing(f).verify(stems.extra,fork.g)?0:1;
 }
+#endif

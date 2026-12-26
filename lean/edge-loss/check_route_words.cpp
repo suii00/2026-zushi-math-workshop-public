@@ -1,5 +1,5 @@
 // Test all boundary words directly, including a second join over both
-// boundary vertices. See CactusRoutes, CactusFork and CactusGraft.
+// boundary vertices. See CactusRoutes, CactusFork, CactusGraft and CactusMeeting.
 #define main check_cactus_fork_program
 #include "check_cactus_fork.cpp"
 #undef main
@@ -120,6 +120,28 @@ void forks(const array<Profile,5> &line) {
             ++joined;
         }
     }
+    // CactusMeeting. The apex occupies the left boundary instead of
+    // the midpoint. The second input need not have bit zero.
+    const Arcs arch(1,1,true);
+    int bridges=0;
+    for (int i:{2,4}) for (int j:{1,2,3,4}) {
+        Board b;
+        int x=b.path(i),y=b.path(j),p=b.path(1),a=b.path(1),c=b.path(1);
+        b.apex=1<<p;
+        b.edges.insert(b.edges.end(),{{p,x},{x,a},{a,y},{y,c}});
+        b.ends={p,c};
+        auto z=arch.use(line[i],line[j]);
+        compare(z,b);
+        for (int r=1;r<=3;++r) {
+            Board v=b;
+            int hub=v.path(r);
+            for (int t:v.ends) v.edges.emplace_back(hub,t);
+            v.ends={hub};
+            compare(merge_at_root(line[r],z),v);
+            ++bridges;
+        }
+    }
+    cout<<"endpoint joins "<<bridges<<'\n';
     cout<<"forks "<<tested<<" joined "<<joined<<'\n';
 }
 } // namespace
