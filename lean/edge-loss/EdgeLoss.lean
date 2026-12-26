@@ -51,6 +51,7 @@ public import EdgeLoss.MatchedLeaves
 public import EdgeLoss.WeightedGap
 public import EdgeLoss.Alternating
 public import EdgeLoss.Active
+public import EdgeLoss.Fork
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -250,3 +251,7 @@ public import EdgeLoss.Active
 #print axioms EdgeLoss.Active.common
 #print axioms EdgeLoss.Active.ratio
 #print axioms EdgeLoss.Active.finite
+#print axioms EdgeLoss.Fork.separate
+#print axioms EdgeLoss.Fork.arm_edge
+#print axioms EdgeLoss.Fork.ratio
+#print axioms EdgeLoss.Fork.finite

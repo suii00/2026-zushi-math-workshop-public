@@ -346,7 +346,7 @@ Table split(int q,const vector<int>& x){
 #ifdef CHECK_ALTERNATING
     check((q==M||q==Ds)&&x.size()==4);
 #elif defined(CHECK_ACTIVE)
-    check((q==A||q==M||q==Ar||q==Z||q==Zr||q==Ds)&&x.size()==4);
+    check((q==A||q==M||q==Ar||q==Z||q==Zr||q==V||q==Ds)&&x.size()==4);
 #elif defined(CHECK_WEIGHTED_GAP)
     check((q==A||q==K||q==Ds)&&x.size()==4);
 #else

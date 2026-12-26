@@ -61,6 +61,7 @@ def inspect(n, edges, counts, stats, seed):
     assert 53*loss+6 <= 18*n
     assert 6*loss <= 4*tau+((2*nu-tau)//4-2 if tau > nu else 0)
     assert 16*loss <= 11*tau and 65*loss+10 <= 22*n
+    assert 6*loss+(2 if tau > nu else 0) <= 4*tau and 3*loss+1 <= n
     assert 17*loss+7 <= 6*n
     if 17*loss+7 == 6*n:
         assert n == 4 and all(len(row) == 2 for row in adj)
@@ -126,6 +127,7 @@ def inspect(n, edges, counts, stats, seed):
                 assert 6*d <= 4*tau+gap//2 and 53*d <= 18*n
                 assert 6*d <= 4*tau+(nu-gap)//4
                 assert 16*d <= 11*tau and 65*d <= 22*n
+                assert 6*d <= 4*tau and 3*d <= n
                 assert 4*d <= 3*tau and 17*d <= 6*n
                 counts["roots"] += 1
                 break

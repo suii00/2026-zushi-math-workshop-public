@@ -32,8 +32,17 @@ void stage(int step){
         process(Lm,collect({Bm}));
         process(Lr,collect({Br}));
         process(M,collect({Z}),Zr,Lm);
+#ifdef CHECK_FORK
+        if(step==5){
+            process(V,collect({Z}),Z,Z);
+            process(V,{},K);
+            process(K,collect({B}),V);
+            process(M,collect({Z}),K,Lm);
+        }
+#else
         process(Le,collect({Bm}));
         process(M,collect({Z}),Z,Le);
+#endif
         process(Ar,collect({Z}),Z,Lm);
         process(Ar,collect({Zr}),Zr,Lr);
         process(A,collect({Zm}),Zm,L);
@@ -214,6 +223,9 @@ void test_pair(){
 int main(){
 
     for(int i=0;i<=4;i++)stage(i);
+#ifdef CHECK_FORK
+    stage(5);
+#endif
     copies();
     test_pair();
 }

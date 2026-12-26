@@ -195,3 +195,7 @@
 'EdgeLoss.Active.common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Active.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Active.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Fork.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Fork.arm_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Fork.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Fork.finite' depends on axioms: [propext, Classical.choice, Quot.sound]

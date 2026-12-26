@@ -14,7 +14,7 @@ $$
  d(A,x)=m(A,x)+\alpha(A)-|A|,\quad
  \rho=\sup_{A,x}\frac{d(A,x)}{|A|},\qquad \gamma=1/\rho
 $$
-と置く。[二方向の交互道で得点を改善する方法](Active.md)により $65/22\le\gamma\le5$ である。
+と置く。[交互道と分岐を使う方法](ForkThird.md)により $3\le\gamma\le5$ である。
 
 **定理。** 正整数 $k=k(n)$ が $k\to\infty$、$k=o(n)$ を満たすとき
 $$
