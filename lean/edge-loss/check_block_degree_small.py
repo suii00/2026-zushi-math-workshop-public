@@ -1,4 +1,5 @@
-"""Check BlockDegree.md using induced subgraphs and actual occupations."""
+"""Check BlockDegree.md and BlockCharge.md on induced boards and occupations."""
+import argparse
 from collections import Counter
 from functools import cache
 from itertools import combinations, permutations
@@ -12,7 +13,7 @@ def bits(x):
         yield b
 
 
-def inspect(n, edges, counts):
+def inspect(n, edges, counts, general):
     full = (1 << n)-1
     adj = {u: 0 for u in bits(full)}
     for i, j in edges:
@@ -36,13 +37,25 @@ def inspect(n, edges, counts):
 
     if len(components(full)) != 1:
         return
-    for x in adj:
-        if adj[x].bit_count() <= 3:
-            continue
-        for part in range(1, full+1):
-            if not x & part and (adj[x] & part).bit_count() > 3:
-                if len(components(part)) == 1:
-                    return
+    high = sum(any((adj[x] & part).bit_count() > 3
+                   for part in components(full ^ x)) for x in adj)
+    if not general and high:
+        return
+
+    @cache
+    def charge(s):
+        return max((charge(s ^ x) + any((adj[x] & part).bit_count() >= 4
+                                        for part in components(s ^ x))
+                    for x in bits(s)), default=0)
+
+    budget = charge(full) if general else 0
+    if general:
+        rank = len(edges)-n+1
+        assert budget <= high and 3*budget <= rank and budget <= max(0, n-4)
+        counts["positive"] += budget > 0
+        counts["strict"] += budget < min(high, rank//3)
+        if len(edges) == n*(n-1)//2:
+            assert budget == max(0, n-4)
 
     counts["boards"] += 1
     counts["large degree"] += max(v.bit_count() for v in adj.values()) > 3
@@ -58,8 +71,8 @@ def inspect(n, edges, counts):
 
     for x in adj:
         k = 3 if adj[x].bit_count() == 1 else (
-            4 if len(components(full ^ x)) > 1 or adj[x].bit_count() == 3 else 5)
-        assert 3*(alpha[full]-play(full ^ x)) <= n+k
+            4 if len(components(full ^ x)) > 1 or adj[x].bit_count() >= 3 else 5)
+        assert 3*(alpha[full]-play(full ^ x)) <= n+2*budget+k
         counts["holes"] += 1
     play.cache_clear()
 
@@ -105,6 +118,14 @@ def inspect(n, edges, counts):
                     assert alpha[full]-alpha[full ^ x] == u*(1-v)
                     assert alpha[r]+alpha[q]-u*b-alpha[full] == b*(1-u)*(1-v)
                     assert alpha[d]+alpha[h]-a*v-alpha[full] == (a-u)*(1-v)
+                    if general:
+                        mx = d == x and (adj[x] & side).bit_count() >= 3
+                        my = q == y and (adj[y] & side).bit_count() >= 3
+                        assert charge(full) >= charge(q)+charge(r)+my
+                        assert charge(full) >= charge(d)+charge(h)+mx
+                        if d == x and q == y:
+                            assert charge(full) >= charge(side)+(mx or my)
+                            counts["both"] += mx and my
                     if side.bit_count() == 1:
                         assert not (u or v)
                         repair(x, x, side, y)
@@ -114,7 +135,7 @@ def inspect(n, edges, counts):
                         assert adj[z] & side
                         repair(x, z, side, 0)
                         if z == block:
-                            assert (adj[z] & side).bit_count() <= 2
+                            assert general or (adj[z] & side).bit_count() <= 2
                             for k in bits(adj[z] & side):
                                 t = alpha[side]-alpha[side ^ k]
                                 assert bit+t <= 1
@@ -123,15 +144,19 @@ def inspect(n, edges, counts):
                     counts["splits"] += 1
             assert found
     components.cache_clear()
+    charge.cache_clear()
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--general", action="store_true")
+    general = parser.parse_args().general
     counts = Counter()
     for n in range(2, 7):
         pairs = list(combinations(range(n), 2))
         for k in range(n-1, len(pairs)+1):
             for edges in combinations(pairs, k):
-                inspect(n, edges, counts)
+                inspect(n, edges, counts, general)
     print(dict(counts))
     # Five complete graphs joined only at a vertex of degree fifteen.
     edges = [e for i in range(1, 16, 3) for e in combinations([0, i, i+1, i+2], 2)]

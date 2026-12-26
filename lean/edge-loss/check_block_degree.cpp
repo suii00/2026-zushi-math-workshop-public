@@ -1,4 +1,4 @@
-// Finite induction for BlockDegree.md. Use the ordinary bridge generator
+// Finite induction for BlockDegree.md and BlockCharge.md. Use the ordinary bridge generator
 // without its scores, joint columns or restrictions on the order of joining.
 #define CHECK_TREE_OPTIMAL
 #include "check_tree_cost.cpp"
@@ -167,6 +167,15 @@ Bound pair_table(const Bound &p,int side,bool more,int r,int h) {
     return b;
 }
 
+// The actual weight can exceed the sum of the weights of disjoint
+// parts. A guaranteed increment and two more units cover all residues.
+Bound increase(Bound p,int a) {
+    p.rem=(p.rem+a)%3;
+    for (int &v:p.v) if (v!=missing) v+=a;
+    p.trim();
+    return p;
+}
+
 enum Kind {Leaf, Two, Three, Cut, Kinds};
 using Families=array<List,Kinds>;
 using Groups=array<array<array<List,3>,2>,2>;
@@ -174,31 +183,41 @@ struct Step {
     const Families &f;
     Families next;
     List non,all;
-    bool verify;
+    bool verify, general;
     long long counts[5]{};
-    explicit Step(const Families &input,bool final):f(input),next(input),verify(final) {
+    explicit Step(const Families &input,bool final,bool extend):
+        f(input),next(input),verify(final),general(extend) {
         for (int k:{Leaf,Three,Two,Cut}) for (const auto &p:f[k]) insert_lower(non,p);
         all=non;
         all.push_back(point());
     }
     void add(int kind,const Bound &p,int rule) {
-        ++counts[rule];
-        if (verify) check(contains_lower(f[kind],p));
-        else insert_lower(next[kind],p);
+        for (int j=0;j<(general?3:1);++j) {
+            ++counts[rule];
+            auto z=increase(p,j);
+            if (verify) check(contains_lower(f[kind],z));
+            else insert_lower(next[kind],z);
+        }
+    }
+    void credits(array<List,3> &choices,const Bound &p,int marked) const {
+        for (int j=0;j<(general?3:1);++j) {
+            auto z=increase(p,2*marked+j);
+            insert_lower(choices[z.rem],z);
+        }
     }
 
     // For each of the two possible sides, one neighbour in P suffices.
-    void pair_choices(Groups &extra,bool more_x,bool more_y) const {
+    void pair_choices(Groups &extra,int more_x,int more_y) const {
         for (int r:{0,1}) for (int h:{0,1}) {
             array<List,3> left,right;
             for (const auto &s:non) {
                 if (!(s.t && r) && (more_x || s.t+r==1)) {
                     auto p=pair_table(s,0,more_x,r,h);
-                    insert_lower(left[p.rem],p);
+                    credits(left,p,more_x==2 || more_y==2);
                 }
                 if (!(s.t && h) && (more_y || s.t+h==1)) {
                     auto p=pair_table(s,1,more_y,r,h);
-                    insert_lower(right[p.rem],p);
+                    credits(right,p,more_x==2 || more_y==2);
                 }
             }
             for (int w=0;w<3;++w)
@@ -219,21 +238,24 @@ struct Step {
             auto right=charge_root(link_roots(d,h),d.t);
             add(large_d?Cut:Two,best(left,right,0),2);
         }
-        for (int x=0;x<=!large_d;++x) for (int y=0;y<=!large_q;++y) {
+        // When D (resp. Q) is a singleton, the flag is the number of
+        // contacts minus one, capped at two. Otherwise no credit is taken.
+        int last=general?2:1;
+        for (int x=0;x<=(large_d?0:last);++x) for (int y=0;y<=(large_q?0:last);++y) {
             int kind=large_d?Cut:(x?Three:Two);
-            const auto &rs=f[large_d?Cut:(x?Two:Leaf)];
-            const auto &hs=f[large_q?Cut:(y?Two:Leaf)];
+            const auto &rs=f[large_d?Cut:(x==2?Three:(x?Two:Leaf))];
+            const auto &hs=f[large_q?Cut:(y==2?Three:(y?Two:Leaf))];
             Groups extra,left,right;
             if (!large_d && !large_q) pair_choices(extra,x,y);
             for (const auto &q:qs) for (const auto &r:rs) {
                 auto z=best(link_roots(r,empty_only(q)),shift(link_roots(r,q),-2),r.t);
-                insert_lower(left[q.t][r.t][z.rem],z);
+                credits(left[q.t][r.t],z,y==2);
             }
             for (const auto &d:ds) for (const auto &h:hs) {
                 auto t=link_roots(d,h);
                 for (int r=0;r<=d.t;++r) {
                     auto p=charge_root(t,(d.t-r)*(1-h.t));
-                    insert_lower(right[r][h.t][p.rem],p);
+                    credits(right[r][h.t],p,x==2);
                 }
             }
             for (int a:{0,1}) for (int r:{0,1}) for (int h=0;h<=a;++h)
@@ -259,7 +281,9 @@ struct Step {
 };
 } // namespace
 
-int main() {
+int main(int argc,char **argv) {
+    bool general=argc==2 && string(argv[1])=="--general";
+    if (argc!=1 && !general) return 2;
     bridges();
     short_paths();
     record(0); record(1);
@@ -267,7 +291,7 @@ int main() {
     int round=0;
     for (;;) {
         ++round;
-        Step step(f,false);
+        Step step(f,false,general);
         step.run();
         if (step.done()) break;
         f=std::move(step.next);
@@ -288,7 +312,7 @@ int main() {
     cout<<"\nD minima";
     for (int value:vacancy) cout<<" "<<value;
     check(point().good());
-    Step test(f,true);
+    Step test(f,true,general);
     test.run();
     cout<<"\nfinal checks";
     for (auto c:test.counts) cout<<" "<<c;
