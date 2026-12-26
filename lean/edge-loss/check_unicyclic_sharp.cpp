@@ -23,10 +23,18 @@
 
 namespace {
 using namespace std;
-constexpr int W = 16, S = 2 * W, N = S + 6, missing = -1000;
+#ifdef CHECK_CACTUS_EARS
+constexpr int W = 17;
+#else
+constexpr int W = 16;
+#endif
+constexpr int S = 2 * W, N = S + 6, missing = -1000;
 const array<string, W> words = {
     "", "D", "U", "DC", "DD", "DL", "DU", "UC",
-    "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC"
+    "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC",
+#ifdef CHECK_CACTUS_EARS
+    "DUC",
+#endif
 };
 const array<pair<string, string>, N - S> saved = {{
     {"D", "U_"}, {"D", "UC"}, {"D", "UCU_"},
@@ -536,7 +544,7 @@ tuple<int, int, int> verify_exact_graph(int n, const vector<pair<int, int>> &edg
 
 } // namespace
 
-int check_unicyclic_sharp(vector<Profile> &trees, vector<Profile> &unicyclic) {
+[[maybe_unused]] int check_unicyclic_sharp(vector<Profile> &trees, vector<Profile> &unicyclic) {
     build_rules();
     trees = find_tree_family();
     int T = static_cast<int>(trees.size());
@@ -990,7 +998,7 @@ int check_unicyclic_sharp(vector<Profile> &trees, vector<Profile> &unicyclic) {
     return 0;
 }
 
-#ifndef CHECK_CACTUS_TWO
+#if !defined(CHECK_CACTUS_TWO) && !defined(CHECK_CACTUS_EARS)
 int main() {
     vector<Profile> trees, unicyclic;
     return check_unicyclic_sharp(trees, unicyclic);
