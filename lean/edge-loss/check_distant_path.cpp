@@ -226,6 +226,7 @@ struct PathProof {
 };
 } // namespace
 
+#ifndef CHECK_LOOP_PATH
 int main() {
     Family f;
     if (check_cactus_all(f)) return 1;
@@ -237,3 +238,4 @@ int main() {
     PathProof proof(f,c.extra);
     return proof.start() && proof.close() ? 0 : 1;
 }
+#endif
