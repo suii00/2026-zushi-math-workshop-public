@@ -133,6 +133,9 @@ void build_rules() {
     double_rules.assign(pairs.begin(), pairs.end());
 }
 
+// The cactus verifier uses a wider range after checking these profiles.
+int negative_limit = 16;
+
 struct Profile {
     int t = 0;
     array<int, N> v;
@@ -149,7 +152,7 @@ struct Profile {
         }
         for (int i = 0; i < N; ++i) {
             int scale = i < S ? 1 : 2;
-            v[i] = v[i] < -16 * scale ? missing : min(v[i], 8 * scale);
+            v[i] = v[i] < -negative_limit * scale ? missing : min(v[i], 8 * scale);
         }
     }
     bool good1_single() const {
@@ -533,9 +536,9 @@ tuple<int, int, int> verify_exact_graph(int n, const vector<pair<int, int>> &edg
 
 } // namespace
 
-int main() {
+int check_unicyclic_sharp(vector<Profile> &trees, vector<Profile> &unicyclic) {
     build_rules();
-    auto trees = find_tree_family();
+    trees = find_tree_family();
     int T = static_cast<int>(trees.size());
     if (T != 270) return 1;
     const Profile &P1 = trees[0];
@@ -981,5 +984,15 @@ int main() {
     cout << "equality_graphs sq5=(" << a5 << "," << m5 << "," << p5 << ")"
          << " bicyclic15=(" << a15b << "," << m15b << "," << p15b << ")"
          << " tricyclic15=(" << a15t << "," << m15t << "," << p15t << ")\n";
+    unicyclic = std::move(U);
+    unicyclic.push_back(C4);
+    unicyclic.push_back(sqfan5);
     return 0;
 }
+
+#ifndef CHECK_CACTUS_TWO
+int main() {
+    vector<Profile> trees, unicyclic;
+    return check_unicyclic_sharp(trees, unicyclic);
+}
+#endif
