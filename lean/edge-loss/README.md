@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[180件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[185件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全123モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全124モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、全モジュールを一件ずつ再生する。新しいファイルがビルドから漏れると、対応するオブジェクトを読み込めず検査が失敗する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -46,7 +46,7 @@ $$
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
 - [密な部分で最後の駒の位置を全て指定する](DenseTarget.md)。任意の短い要求列の実行と合わせて [Lean](EdgeLoss/DenseTarget.lean) で検証した。
 - **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。
-- **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限であり、[独立集合の隣とマッチングを用いて $[13/5,5]$ に入る](NeighbourLoss.md)。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
+- **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限であり、[未被覆点も使う方法で $[83/30,5]$ に入る](MatchedLeaves.md)。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
 - [森にするために取り除く最少頂点数](Feedback.md)が $a$ なら $31d\le6n-1+62a$。特に $310a\le n+5$ の全ての盤で $5d\le n$ となる。[この点数を制限した頭部の極限](FeedbackSlope.md)は二種類までの成分の凸結合で表せる。$a=o(k)$ では木と同じ $31/6$ になる。
 - [十五点以下の全ての連結盤の有限検査](FifteenAll.md)では、五点の一例と十五点の二例だけが等号となる。
 - [五点の節に二つ以上の子を付け、さらに任意の辺を加えた場合](SquareExtensions.md)も、元の根で $5d\le n$ である。任意の独立集合を指定し、その部分集合に到達する手順を使う。さらに[この範囲で等号を保つ辺の全分類](SquareEquality.md)を得た。
@@ -76,6 +76,7 @@ $$
 - [マッチング辺に外から二点や三点を付ける場合](Absorb.md)は、両端が一度でも異なる占有になるかを調べ、元の途中得点を保って追加駒を消せる。
 - [二部盤で一方の側の三分の一に等しくなる指定穴を分類](SingleSharp.md)。[三分の一の英語稿](../../output/pdf/fixed-hole.pdf)第3節で六点以下の分類も手で示した。[読み方と追試](../../research-round-22/solitaire/README.md)。
 - [指定穴で独立集合の隣だけを使う下界](NeighbourLoss.md)は任意の独立集合 $P$ に対して $F_h\ge |P|-b(N(P))$。特に最大マッチング数を $\nu$ とすると $F_h\ge\alpha-\nu$。[Lean](EdgeLoss/NeighbourLoss.lean) は準備後の応答、Hall の定理からの帰着、指数の係数の算術を検証する。
+- [未被覆点を葉にする方法](MatchedLeaves.md)で $9(\alpha-F)\le5\nu+15t+3$。一成分では $9d\le5\nu+15t$。[Lean](EdgeLoss/MatchedLeaves.lean) は追加葉の割当てと数値の結合を検証する。
 - **[任意の連結盤、任意の指定穴で $3F_h\ge\alpha$](PairThird.md)**（二点以上）。指定穴では最良。割当を持つ駒どうしの辺が互いに端点を共有しない場合まで広げ、初期穴による一駒差を解消。
 - **[全ての連結盤で $3F\ge\alpha$](OneThird.md)**（二点以上）。指定穴でも $3F_h\ge\alpha-1$。途中局面で片側の駒と割当のある穴を合わせて三分の一を残す。盤全体の二部性は不要で、途中局面の係数は最良。
 - [二部盤の任意の局面で、片側の駒とそこに割り当てた穴の三分の一を残す](BipartiteState.md)。各成分に一穴あればよく、木の有限表を使わない。五点で等号。

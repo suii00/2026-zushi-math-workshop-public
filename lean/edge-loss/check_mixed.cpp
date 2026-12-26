@@ -1,5 +1,5 @@
 // Two plays scored against one independent set, in a matched tree.
-// See Mixed.md and BeyondCover.md. No bipartiteness is assumed.
+// See Mixed.md, BeyondCover.md and MatchedLeaves.md.
 #include <algorithm>
 #include <array>
 #include <iostream>
@@ -23,6 +23,7 @@ int code(const string& s){
     return i==words.end()?-1:int(i-words.begin());
 }
 
+bool leaves=false;
 enum Mode { Branch, Loop, Root };
 struct State {
     bool hole;
@@ -47,8 +48,8 @@ struct Generator {
     void stop(const State& s){
         // Only a leaf of the matched tree may use the empty word at the upper edge.
         if(mode==Branch && k!=0 && s.top.empty())return;
-        // A leaf child can only be the unique odd subtree. Put that first.
-        for(int i=1;i<k;i++)if(s.child[i].empty())return;
+        // Leaf slots: the odd child and, in the extended tree, the extra leaf.
+        for(int i=leaves?2:1;i<k;i++)if(s.child[i].empty())return;
         if(mode==Loop && !s.hole)return;
         for(int side:{0,1}){
             // Type 0 belongs to the target independent set. Type 1 is outside it.
@@ -110,7 +111,7 @@ const Scripts& scripts(int k,Mode mode){
 // plus 48 for each tree matching edge within the complement.
 // Count each such edge at its endpoint nearer the root.
 // A rank-one array is a sum of a row and a column in the max-plus sense.
-constexpr int COUPLE=48;
+constexpr int COUPLE=48,extra_credit=30;
 bool general=false;
 constexpr int scale=9,cutoff=40,cap=40,units=4;
 struct Rank{
@@ -119,7 +120,7 @@ struct Rank{
 };
 vector<Rank> R;
 struct Table{
-    int odd,tag;
+    int odd,tag; // parity on the matched tree, ignoring extra leaves
     array<int,N> cells;
     vector<int> decomp;
     Table(int p,int q):odd(p),tag(q){cells.fill(none);}
@@ -298,7 +299,8 @@ int loop(vector<int> v){
     return mem[v];
 }
 
-// Root x (type q) and its matched leaf u (type l).
+// Root x (type q) and its leaf u (type l). When u is an extra leaf,
+// the caller replaces the charge for a matched-tree vertex by its bonus.
 // In either play we may start with x vacant or with u vacant.
 int root_score(int q,int l,const vector<int>& kids){
     int award=l?-2:1;
@@ -309,7 +311,11 @@ int root_score(int q,int l,const vector<int>& kids){
         for(int s:{0,1}){
             int fl=s?second:first;
             int k=kids.size();
-            for(auto r:scripts(k+1-fl,fl?Branch:Root)[q]){
+            static map<array<int,4>,vector<Record>> cache;
+            auto key=array{q,l,k,fl};
+            auto [it,created]=cache.try_emplace(key);
+            auto &records=it->second;
+            if(created)for(auto r:scripts(k+1-fl,fl?Branch:Root)[q]){
                 int z=r.value;
                 if(fl){
                     if(r.top==code("U"))z+=award;
@@ -328,10 +334,22 @@ int root_score(int q,int l,const vector<int>& kids){
                     else if(b!=code("S"))continue;
                     for(int i=0;i<k;i++)r.child[i]=r.child[i+1];
                 }
+                r.value=z;records.push_back(r);
+            }
+            for(const auto&r:records){
                 bool ok=true;
-                for(int i=0;i<k;i++)if(r.child[i]>=W&&T[kids[i]].tag==q)ok=false;
+                for(int i=0;i<k&&ok;i++){
+                    int v=r.child[i];
+                    if(v>=W&&T[kids[i]].tag==q)ok=false;
+                    if(!leaves)continue;
+                    bool exists=false;
+                    for(int j=0;j<D;j++)if(T[kids[i]].cells[s?j*D+v:v*D+j]!=none){
+                        exists=true;break;
+                    }
+                    if(!exists)ok=false;
+                }
                 if(!ok)continue;
-                r.value=z;good[s].push_back(r);
+                good[s].push_back(r);
             }
         }
         for(auto a:good[0])for(auto b:good[1]){
@@ -343,6 +361,7 @@ int root_score(int q,int l,const vector<int>& kids){
                 z+=d;
             }
             if(ok)answer=max(answer,z);
+            if(leaves&&answer+extra_credit+units>=4)return answer;
         }
     }
     return answer;
@@ -386,8 +405,43 @@ void verify_roots(){
         cout<<"root cases 1 "<<cnt<<" "<<pairs<<" minima "<<min0<<" "<<min1<<" "<<min2<<endl;
     }
 }
+// Attach at most one extra leaf per target vertex. It contributes
+// 30 to the joint score and lies outside the matched vertex count.
+void leaf_checks(){
+    int cnt[4]={};
+    for(int p:{0,1})for(int i:pool[0][p]){
+        if(loop({i})>=0)++cnt[1];
+        else if(loop({i,i})>=0)++cnt[2];
+        else { check(loop({i,i,i})>=0); ++cnt[3]; }
+    }
+    cout<<"copies "<<cnt[1]<<" "<<cnt[2]<<" "<<cnt[3]<<endl;
+
+    // Use an extra leaf at the root. The matched child is still required.
+    vector<vector<int>> rest={{}};
+    auto &e=pool[0][1];
+    for(int i:e)if(loop({i})<0){
+        rest.push_back({i});
+        for(int j:e)if(i<=j&&loop({j})<0&&loop({i,j})<0)rest.push_back({i,j});
+    }
+    int n=0,lo=100;
+    for(int i:pool[1][1])for(auto r:rest){
+        r.insert(r.begin(),i);
+        int v=root_score(0,1,r)+extra_credit+units;
+        lo=min(lo,v);++n;
+    }
+    cout<<"extra root "<<rest.size()<<" "<<n<<" minimum "<<lo<<endl;
+    check(lo>=4);
+}
 void run(){
+    int extra=-1;
+    if(leaves){
+        Table v(0,1);
+        for(int i:{0,1,3,W,3+W})for(int j:{0,1,3,W,3+W})
+            v.cells[i*D+j]=extra_credit-2*scale*(int(i!=1)+int(j!=1));
+        extra=save(v);
+    }
     for(int q:{0,1})ins(joint(q,{}),{});
+    if(leaves)ins(joint(0,{extra}),{extra});
     set<vector<int>> done;
     for(int round=1;;round++){
         int last=int(T.size()),fct=0;
@@ -398,9 +452,15 @@ void run(){
             auto odd=pool[1][1-q],even=pool[0][1];
             if(q&&general)odd.insert(odd.end(),pool[1][1].begin(),pool[1][1].end());
             if(q)even.insert(even.end(),pool[0][0].begin(),pool[0][0].end());
-            auto test=[&](vector<int> v){
+            auto test0=[&](vector<int> v){
                 auto k=v;k.push_back(-q-1);
                 if(done.insert(k).second)ins(joint(q,v),v);
+            };
+            auto test=[&](vector<int> v){
+                test0(v);
+                if(!leaves||q)return;
+                v.insert(v.begin()+T[v[0]].odd,extra);
+                test0(v);
             };
             for(int i:odd)test({i});
             for(int i:even){
@@ -419,16 +479,17 @@ void run(){
             }
         }
         if(last==int(T.size())){
-            cout<<"rounds "<<round<<" inputs "<<done.size()+2<<" direct "<<T.size()<<" irreducible triples "<<fct<<endl;
+            cout<<"rounds "<<round<<" inputs "<<done.size()+2+leaves<<" direct "<<T.size()-leaves<<" irreducible triples "<<fct<<endl;
             for(int p:{0,1})cout<<(p?"odd":"even")<<" independent "<<pool[p][0].size()
                                  <<" complement "<<pool[p][1].size()<<endl;
             break;
         }
     }
-    verify_roots();
+    if(leaves)leaf_checks();else verify_roots();
 }
 int main(int argc,char** argv){
-    general=argc==2 && string(argv[1])=="--general";
+    leaves=argc==2 && string(argv[1])=="--leaves";
+    general=leaves || (argc==2 && string(argv[1])=="--general");
     check(argc==1 || general);
     run();
 }

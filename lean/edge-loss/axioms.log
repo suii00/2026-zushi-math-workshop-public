@@ -178,3 +178,8 @@
 'EdgeLoss.NeighbourLoss.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.NeighbourLoss.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.NeighbourLoss.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MatchedLeaves.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MatchedLeaves.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MatchedLeaves.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MatchedLeaves.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.MatchedLeaves.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
