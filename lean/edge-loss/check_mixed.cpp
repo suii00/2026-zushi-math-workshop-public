@@ -321,7 +321,8 @@ int root_score(int q,int l,const vector<int>& kids){
                     int b=r.child[0];
                     if(b>=W){
                         if(!l||q||(b!=W&&b!=code("SR")+W))continue;
-                        z+=2;b-=W;
+                        // Generator::stop already credited the reservation.
+                        b-=W;
                     }
                     if(b==0||b==code("SR"))z+=award;
                     else if(b!=code("S"))continue;
@@ -363,7 +364,24 @@ void verify_roots(){
                 min2=min(min2,b);
             }
         }
-        check(min0>=-6 && min1>=-6 && min2>=-6);
+        check(min1>=-6 && min2>=-6);
+        if(!q&&l){
+            // When the centre has no other child left, restore a minimal
+            // closed group. One child is covered by min1. For the edge
+            // alone, start at the leaf and score the occupied centre.
+            check(2*scale-2*units>=-6);
+            int n2=0,n3=0,lo2=1000,lo3=1000;
+            for(int i:e)if(loop({i})<0)for(int j:e)if(j>=i&&loop({j})<0){
+                if(loop({i,j})>=0){
+                    ++n2;lo2=min(lo2,root_score(q,l,{i,j}));continue;
+                }
+                for(int k:e)if(k>=j&&loop({k})<0&&loop({i,k})<0&&loop({j,k})<0){
+                    ++n3;lo3=min(lo3,root_score(q,l,{i,j,k}));
+                }
+            }
+            check(lo2>=-6 && lo3>=-6);
+            cout<<"restored "<<n2<<" "<<n3<<" minima "<<lo2<<" "<<lo3<<endl;
+        }else check(min0>=-6);
         if(general)cout<<q<<" "<<l<<" ";
         cout<<"root cases 1 "<<cnt<<" "<<pairs<<" minima "<<min0<<" "<<min1<<" "<<min2<<endl;
     }
