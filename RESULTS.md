@@ -38,7 +38,7 @@ $$
 
 **どの盤でこの係数が決まるのでしょう。** [根を一つ指定した連結グラフ](lean/edge-loss/Slope.md)に駒をすべて置きます。通常の跳躍のほかに根で四つの操作を許し、根を埋める操作だけを無料にします。独立な配置までの最少手数を $m$、このグラフの頂点数を $n$、独立数を $\alpha$ とすると、手数の超過は $d=m+\alpha-n$ です。$\gamma=5$ となる必要十分条件は、全ての盤と全ての根で $5d\le n$ が成り立つことです。一般の場合は未解決です。[二点以上なら任意の根で $3d+2\le n$](lean/edge-loss/Margin.md) まで分かりました。
 
-[閉路を一つだけ持つ全ての連結グラフ](lean/edge-loss/UnicyclicAll.md)で $5d\le n$ を証明し、[等号に達する単閉路盤は五点の四角形の枝に限られる一方、閉路が二つある十五点盤では新たな等号例が現れる](lean/edge-loss/UnicyclicSharp.md)ことも分かりました。[十五点以下で他に等号例がないこと](lean/edge-loss/FifteenAll.md)も有限検査で確認しました。
+[閉路を一つだけ持つ全ての連結グラフ](lean/edge-loss/UnicyclicAll.md)で $5d\le n$ を証明し、[等号に達する単閉路盤は五点の四角形の枝に限られる](lean/edge-loss/UnicyclicSharp.md)ことも分かりました。次に等号が現れるのは十五点です。二本の枝を支える幹に辺を一本加える前と後で、閉路階数が二から三に増えても同じ九手が使えます。[十五点以下で等号になるのは根を保つ同型を除き、この三例だけ](lean/edge-loss/FifteenAll.md)と有限検査で確認しました。
 
 [十五点の例を二分木に沿って拡張](lean/edge-loss/BinarySquares.md)すると、$10j+5$ 点で根付き同型を除き少なくとも $2^j$ 個の等号例が得られます。[辺を加えても等号を保つ条件](lean/edge-loss/SquareEquality.md)まで調べると、$j\ge1$ で少なくとも $2\cdot3^{j-1}$ 個に増えます。[中央の一点を四本の腕で共有する構成](lean/edge-loss/EvenSquares.md)と合わせると、50以上の全ての5の倍数で等号が起こります。[閉路が辺を共有しない場合の等号の点数](lean/edge-loss/CactusOrder.md)は、これと 5, 15, 25, 35, 45 点で尽きます。さらに、[点数と閉路数の上限を指定した場合にも、手数が $n-\alpha$ を何手まで超えるかを決定しました](lean/edge-loss/CactusParity.md)。[点数と閉路数をちょうど指定した場合の最大値](lean/edge-loss/CactusExact.md)も求めました。例えば五十点のサボテンでは、[閉路が八つある四本の腕の例だけが等号を達成します](lean/edge-loss/CactusUnique.md)。閉路数を十に指定すると最大超過は九に下がります。
 

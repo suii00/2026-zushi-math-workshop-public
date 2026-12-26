@@ -50,7 +50,7 @@ $$
 - **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。
 - **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限であり、[交互道と分岐を使うと $[3,5]$ に入る](ForkThird.md)。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
 - [森にするために取り除く最少頂点数](Feedback.md)が $a$ なら $31d\le6n-1+62a$。特に $310a\le n+5$ の全ての盤で $5d\le n$ となる。[この点数を制限した頭部の極限](FeedbackSlope.md)は二種類までの成分の凸結合で表せる。$a=o(k)$ では木と同じ $31/6$ になる。
-- [十五点以下の全ての連結盤の有限検査](FifteenAll.md)では、五点の一例と十五点の二例だけが等号となる。
+- [十五点以下の全ての連結盤の有限検査](FifteenAll.md)では、五点の一例と十五点の二例だけが等号となる。[三例の照合](check_fifteen.py)では十五点の九手を本文と C++ の両方の番号で再生する。
 - [五点の節に二つ以上の子を付け、さらに任意の辺を加えた場合](SquareExtensions.md)も、元の根で $5d\le n$ である。任意の独立集合を指定し、その部分集合に到達する手順を使う。さらに[この範囲で等号を保つ辺の全分類](SquareEquality.md)を得た。
 - [五点の四角形の枝で全点を重なりなく覆える場合](SquareFactor.md)は、独立数が頂点数の五分の三なら、節間の辺と根を自由にしても上界と等号の分類が成り立つ。
 - [独立集合の外の各点に、集合内の隣点を二つずつ重ならずに割り当てられる盤](StarCover.md)では、指定した集合の中だけに駒を残しても $d/n<7/39$ となる。[各クリークに独立な代表を指定し、残りが連結な分割](CliqueCover.md)では $6d\le n-2$。指定による手数の増分が点数に比例する例も得た。[代表のほかに独立な点を加えてつなぐ](CliqueLinks.md)と $5d\le n$ で、[等号は五点の一例に限る](CliqueRigidity.md)。[独立な点をクリークの互いに素な和に替えても](ClusterStars.md)上界は保たれる。
@@ -86,7 +86,7 @@ $$
 - [マッチングに入る目標の重みを増やす](Ninth.md)と $6d\le4\nu+5t$、有限盤では $29(\alpha-F)+10\le10n$。$t>0$ で $3\alpha\ge4\nu+5t-7$ なら半分を保証する。
 - [特別な対での長さ三の増加路を除く](Alternating.md)と $6d\le4(n-\alpha)+\lfloor t/2\rfloor$、有限盤では $53(\alpha-F)+6\le18n$。[Lean](EdgeLoss/Alternating.lean) では未被覆点の制約、追加の加点を使う対の個数と係数の計算を検証した。
 - [交互道が二方向から届く場合を区別する](Active.md)と $16d\le11(n-\alpha)$、有限盤では $65(\alpha-F)+10\le22n$。[Lean](EdgeLoss/Active.lean) ではマッチングの交換、同時に未被覆となる二点の共通隣点の補題、係数の算術を検証した。
-- **[通常の対の数に比例する余裕](Margin.md)** により $3+1/4482\le\gamma\le5$。根付き連結盤では $n\ge2$ なら $3d+2\le n$。[根での加点](Origin.md)により二点以上で $6\cdot560d+m+774\le4\cdot560\tau$。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
+- **[通常の対の数に比例する余裕](Margin.md)** により $3+1/4482\le\gamma\le5$。根付き連結盤では $n\ge2$ なら $3d+2\le n$。最小頂点被覆数を $\tau$、最大マッチング数を $\nu$ とすると、[根での加点](Origin.md)により二点以上で $6\cdot560d+(2\nu-\tau)+774\le4\cdot560\tau$。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
 - **[分岐を使う一般の上界](ForkThird.md)** は $6d\le4(n-\alpha)$、$3d\le n$、二点以上で $3(\alpha-F)+1\le n$。$3\alpha\ge4(n-\alpha)-4$ なら $2F\ge\alpha$。[Lean](EdgeLoss/Fork.lean) は異なる道での同時未被覆からの帰結と係数の算術を検証する。[根の位置を使う](StrictThird.md)と $3d+1\le n$。[Lean](EdgeLoss/StrictThird.lean) では葉の射影と成分内の手順も検証した。[一点に集めた盤での射影](EdgeLoss/Margin.lean)は、各成分の手数を合計しても全体の費用を超えないことを示す。
 - **[任意の連結盤、任意の指定穴で $3F_h\ge\alpha$](PairThird.md)**（二点以上）。指定穴では最良。[三駒差が出る最小の木](FixedHole.md)は八点。[穴を除くと二点以上の成分が二つ以上残る場合](CuttingHole.md)は $6(\alpha-F_h)\le4(n-\alpha)+4$ で、4 は最良。[葉と隣点を除くと分かれる場合](AdjacentCut.md)には葉を穴として $3(\alpha-F_h)\le n$。割当を持つ駒どうしの辺が互いに端点を共有しない場合まで広げ、初期穴による一駒差を解消。
 - **[全ての連結盤で $3F\ge\alpha$](OneThird.md)**（二点以上）。指定穴でも $3F_h\ge\alpha-1$。途中局面で片側の駒と割当のある穴を合わせて三分の一を残す。盤全体の二部性は不要で、途中局面の係数は最良。
