@@ -80,12 +80,14 @@ std::vector<Row> extend_graphs(int n,const std::vector<Row> &parents) {
 }
 
 struct Test {
+    int cuts[2]{},margins[2]{-100,-100},orders[2]{-100,-100};
     int cover=-100,size=-100,third=0,bad=0,free_tight=0;
     int size_tight=0,cover_tight=0,spread=0,extreme=0;
     void play(int n,const Row &g) {
         unsigned full=(1u<<n)-1;
         std::array<int,1<<limit> best{};
         int alpha=0;
+        unsigned possible=0;
         // Every nonempty proper occupation is terminal exactly when independent.
         // Process the peg counts in increasing order, so each jump has a known value.
         for (int k=1;k<n;++k) for (unsigned p=1;p<full;++p) {
@@ -102,6 +104,8 @@ struct Test {
             }
             if (!f) {
                 f=std::popcount(p);
+                if(f>alpha)possible=0;
+                if(f>=alpha)possible|=p;
                 alpha=std::max(alpha,f);
             }
             best[p]=f;
@@ -110,6 +114,26 @@ struct Test {
         for (int x=0;x<n;++x) {
             int f=best[full^(1u<<x)],d=alpha-f;
             top=std::max(top,f);
+            // Classify the nontrivial components after removing the hole.
+            unsigned unseen=full^(1u<<x);
+            int large=0,small=0;
+            while(unseen){
+                unsigned seen=1u<<take(unseen),todo=seen;
+                while(todo){
+                    unsigned add=g[take(todo)]&unseen;
+                    seen|=add;todo|=add;unseen^=add;
+                }
+                if(std::popcount(seen)>1)++large;else ++small;
+            }
+            if(large>=2){
+                bool stronger=large>=3||small||!(possible>>x&1);
+                int gap=6*d-4*(n-alpha),order=3*d-n;
+                if(gap>(stronger?2:4)||order>(stronger?0:1))
+                    throw std::runtime_error("cut vertex");
+                ++cuts[stronger];
+                margins[stronger]=std::max(margins[stronger],gap);
+                orders[stronger]=std::max(orders[stronger],order);
+            }
             if (3*f<alpha || 6*d>4*(n-alpha)+6 || 3*d>n+1)
                 throw std::runtime_error("fixed hole");
             cover=std::max(cover,6*d-4*(n-alpha));
@@ -139,6 +163,11 @@ int main() {
         std::cout<<n<<" graphs "<<graphs.size()<<" roots "<<graphs.size()*n
                  <<" max "<<t.cover<<" "<<t.size<<" tight "<<t.cover_tight<<" "<<t.size_tight
                  <<" third "<<t.third<<" below half "<<t.bad
-                 <<" free tight "<<t.free_tight<<" spread "<<t.spread<<" large "<<t.extreme<<std::endl;
+                 <<" free tight "<<t.free_tight<<" spread "<<t.spread<<" large "<<t.extreme;
+        for(int i:{0,1}){
+            std::cout<<" cut"<<i<<" "<<t.cuts[i];
+            if(t.cuts[i])std::cout<<" max "<<t.margins[i]<<" "<<t.orders[i];
+        }
+        std::cout<<std::endl;
     }
 }
