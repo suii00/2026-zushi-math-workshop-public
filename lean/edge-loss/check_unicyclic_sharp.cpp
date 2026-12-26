@@ -23,7 +23,9 @@
 
 namespace {
 using namespace std;
-#ifdef CHECK_CACTUS_EARS
+#ifdef CHECK_CACTUS_ORDER
+constexpr int W = 19;
+#elif defined(CHECK_CACTUS_EARS)
 constexpr int W = 17;
 #else
 constexpr int W = 16;
@@ -34,6 +36,9 @@ const array<string, W> words = {
     "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC",
 #ifdef CHECK_CACTUS_EARS
     "DUC",
+#endif
+#ifdef CHECK_CACTUS_ORDER
+    "DDD", "DLL",
 #endif
 };
 const array<pair<string, string>, N - S> saved = {{

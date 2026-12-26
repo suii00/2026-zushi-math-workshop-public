@@ -91,7 +91,7 @@ Family generate(const Family &paths, const Twin &twin, const Profile &h) {
 }
 } // namespace
 
-int check_cactus_ears(Family &f) {
+[[maybe_unused]] int check_cactus_ears(Family &f) {
     build_rules();
     const auto e = leaf(), h = six();
     const Twin twin;
