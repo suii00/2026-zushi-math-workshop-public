@@ -16,7 +16,7 @@
 
 [黄金比の次の振動の英語稿](output/pdf/oscillation.pdf)に全形を合わせる上下界の証明を収録した。[別実装の検査](research-round-25/solitaire/README.md)では、12 点の目標付き根付き木 34,382 組を検査した後で 16,888 型を得た。[損失辺の本数の英語稿](output/pdf/loss-counts.pdf)に全位相の分布と二本の確率の訂正をまとめた。[前向きの全手検査](research-round-25/solitaire/forward_even.cpp)でも 19 点の盤で二本を確認し、[近似式の計算](research-round-25/solitaire/loss_law.py)を十進の直接和と照合した。さらに[必須点の次数のずれ](lean/edge-loss/MarkedShift.md)を求めた。偶数長の内点で、二本の個数を不達盤数で割った比の誤差が $O((\log n)^4/n)$ となり、次数の境目での次の項が見える。[二項分布の評価](lean/edge-loss/EdgeLoss/MarkedShift.lean)は Lean で検証した。
 
-[共通隣点の小盤の訂正](lean/edge-loss/CommonTarget.md)。九点で追加辺を入れた後にも共通隣点が孤立するとした説明を直した。36 盤中、次数零は 4 盤。十点と十一点も含めて全 9,258 盤で最大独立集合に必須であることと指定したマッチングを検査した。半分下界に影響はない。
+[共通隣点の小盤の訂正](lean/edge-loss/CommonTarget.md)。九点で追加辺を入れた後にも共通隣点が孤立するとした説明を直した。36 盤中、次数零は 4 盤。十点と十一点も含めて全 9,258 盤で最大独立集合に必須であることと指定したマッチングを検査した。半分下界に影響はない。さらに[局所手の投影](lean/edge-loss/audit_gap_moves.cpp)を三点の手から再構成し、通常点の 24 条件で 36,934 記録を照合した。
 
 [被覆数の差による下界](lean/edge-loss/BeyondCover.md)の根での加点の重複を訂正した。枝の一組を戻す場合を再検査して定理を維持した。
 
