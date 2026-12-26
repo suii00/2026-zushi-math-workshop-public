@@ -60,6 +60,7 @@ public import EdgeLoss.SecondShape
 public import EdgeLoss.CountVariance
 public import EdgeLoss.SelectEntropy
 public import EdgeLoss.EarSweep
+public import EdgeLoss.StretchCover
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -303,3 +304,10 @@ public import EdgeLoss.EarSweep
 #print axioms EdgeLoss.EarSweep.right
 #print axioms EdgeLoss.EarSweep.stable_iff_ends
 #print axioms EdgeLoss.EarSweep.compulsory
+#print axioms EdgeLoss.StretchCover.grow_iff
+#print axioms EdgeLoss.StretchCover.parallel
+#print axioms EdgeLoss.StretchCover.partition
+#print axioms EdgeLoss.StretchCover.unique_child
+#print axioms EdgeLoss.StretchCover.sound
+#print axioms EdgeLoss.StretchCover.transfer
+#print axioms EdgeLoss.StretchCover.arm_cost
