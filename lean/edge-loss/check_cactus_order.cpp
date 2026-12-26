@@ -4,7 +4,11 @@
 #include "check_cactus_ears.cpp"
 
 namespace {
+#ifdef CHECK_CACTUS_UNIQUE
+constexpr int limit = 49;
+#else
 constexpr int limit = 40;
+#endif
 
 struct Bound {
     Profile p;
@@ -109,6 +113,10 @@ bool family(Bounds &f) {
     return true;
 }
 
+#ifdef CHECK_CACTUS_UNIQUE
+#include "cactus_contexts.hpp"
+#endif
+
 // A letter is 2*profile_id + bit. The bit marks a selected vertex
 // in a maximum independent set of the positive-weight cycle vertices.
 using Row = vector<int>;
@@ -119,7 +127,33 @@ struct Cycles {
     Bounds attachable;
     size_t probes = 0, short_rows = 0, checks = 0;
 
+#ifdef CHECK_CACTUS_UNIQUE
+    Contexts contexts;
+    Bounds optional, declined;
+    size_t shortcuts = 0;
+
+    explicit Cycles(const Bounds &family) : f(family), contexts(family) {}
+
+    bool enough(const Bound &z) const { return contexts.clean(z); }
+
+    // As in CactusParity.md, the ordinary opposite arm may force t=0
+    // before the arm containing the excluded vertex is attached.
+    bool joins_optional(const Bound &q) {
+        if (has(optional,q)) return true;
+        for (const auto &r : declined) if (below(q,r)) return false;
+        for (const auto &p : f) if (!p.p.t && p.n + q.n <= limit) {
+            if (!enough(merge(p,q))) {
+                declined.push_back(q);
+                return false;
+            }
+        }
+        keep(optional,q);
+        return true;
+    }
+#else
     explicit Cycles(const Bounds &family) : f(family), attachable(family) {}
+    bool enough(const Bound &z) const { return has(f,z); }
+#endif
 
     const Bound &at(int letter) const { return f[letter/2]; }
 
@@ -131,12 +165,12 @@ struct Cycles {
         return {lift_B(p.p,p.p.t),p.n};
     }
 
-    // Only test parents with total lower bound at most forty.
+    // Only test parents within the bound on total order.
     bool joins_any_parent(const Bound &q) {
         if (q.n >= limit || has(attachable,q)) return true;
         ++probes;
         for (const auto &p : f)
-            if (p.n + q.n <= limit && !has(f,merge(p,q))) return false;
+            if (p.n + q.n <= limit && !enough(merge(p,q))) return false;
         keep(attachable,q);
         return true;
     }
@@ -216,6 +250,15 @@ struct Cycles {
         if (chosen != opt || (t && ((u.front() | u.back()) & 1))) return true;
         ++short_rows;
         bool exchange = m == 3 && a && at(u[0]).p.t && at(u[1]).p.t && at(u[2]).p.t;
+#ifdef CHECK_CACTUS_UNIQUE
+        for (int i = 0; i < m; ++i) if (!(u[i] & 1)) {
+            if ((i+1 < m && (!a || arm(u,i+1,m-1,false).p.t) && joins_optional(arm(u,i,0,true))) ||
+                (i > 0 && (!a || arm(u,i-1,0,false).p.t) && joins_optional(arm(u,i,m-1,true)))) {
+                ++shortcuts;
+                return true;
+            }
+        }
+#endif
         Bounds single;
         vector<pair<Bound,Bound>> split;
         for (int i = 0; i < m; ++i) if (exchange || !(u[i] & 1)) {
@@ -234,7 +277,7 @@ struct Cycles {
             // number. Set t to the TRUE value even in the exchange case.
             auto use = [&](const Bound &q) {
                 z.p = max_v(z.p,q.p,t);
-                return has(f,z);
+                return enough(z);
             };
             bool done = false;
             for (const auto &q : single) if (use(merge(p,q))) {
@@ -267,6 +310,11 @@ struct Cycles {
     }
 
     bool check() {
+#ifdef CHECK_CACTUS_UNIQUE
+        if (!contexts.prepare() || !contexts.check()) return false;
+        for (size_t i = 0; i < f.size(); ++i)
+            if (!contexts.marked[i]) attachable.push_back(f[i]);
+#endif
         auto rows = pairs();
         vector<Row> following(2*f.size());
         for (const auto &u : rows) following[u[0]].push_back(u[1]);
@@ -288,7 +336,12 @@ struct Cycles {
              << " rows_by_entry_bit " << short_rows << " entry_checks " << checks << '\n';
         // Independently recheck the final family of right-hand inputs.
         for (const auto &q : attachable) for (const auto &p : f)
-            if (p.n + q.n <= limit && !has(f,merge(p,q))) return false;
+            if (p.n + q.n <= limit && !enough(merge(p,q))) return false;
+#ifdef CHECK_CACTUS_UNIQUE
+        cout << "optional_right " << optional.size() << " shortcuts " << shortcuts << '\n';
+        for (const auto &q : optional) for (const auto &p : f)
+            if (!p.p.t && p.n + q.n <= limit && !enough(merge(p,q))) return false;
+#endif
         return rows.empty();
     }
 };
