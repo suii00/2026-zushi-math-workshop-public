@@ -1,0 +1,164 @@
+// A certificate for 31 d <= 6 n + 2 beta - 1 on rooted cacti.
+#define CHECK_TREE_OPTIMAL
+#include "check_tree_cost.cpp"
+#include "cactus_twin.hpp"
+
+namespace {
+using Family = vector<Profile>;
+using Twin = TwinTable<31,14>;
+
+Profile drop_full(const Profile &p) {
+    Profile q;
+    q.t = p.t;
+    for (int i = 0; i < W; ++i)
+        if (p.v[2 * i + 1] != missing) q.v[2 * i] = q.v[2 * i + 1] = p.v[2 * i + 1];
+    assert(saved[5].first == "U_" && saved[5].second == "DL_");
+    if (p.v[S + 5] != missing) q.v[S + 5] = p.v[S + 5];
+    q.normalize();
+    return q;
+}
+
+Profile lift_B(const Profile &tb, int delta) {
+    Profile q;
+    q.t = tb.t - delta;
+    for (int i = 0; i < W; ++i) {
+        if (tb.v[2 * i + 1] != missing) {
+            q.v[2 * i + 1] = tb.v[2 * i + 1] + 31 * delta;
+            q.v[2 * i] = max(q.v[2 * i], q.v[2 * i + 1]);
+        }
+        if (tb.v[2 * i] != missing)
+            q.v[2 * i] = max(q.v[2 * i], tb.v[2 * i] - 62 + 31 * delta);
+    }
+    for (int k = S; k < N; ++k) {
+        if (tb.v[k] == missing) continue;
+        auto [a, b] = slots[k - S];
+        int loss = ((a % 2 == 0) ? 62 : 0) + ((b % 2 == 0) ? 62 : 0);
+        q.v[k] = max(q.v[k], tb.v[k] - loss + 62 * delta);
+    }
+    q.normalize();
+    return q;
+}
+
+Profile shift_v(const Profile &p, int delta) {
+    if (delta == 0) return p;
+    Profile q;
+    q.t = p.t;
+    for (int i = 0; i < N; ++i) {
+        int scale = i < S ? 1 : 2;
+        if (p.v[i] != missing) q.v[i] = p.v[i] + 31 * delta * scale;
+    }
+    q.normalize();
+    return q;
+}
+
+Profile max_v(const Profile &a, const Profile &b, int t_out) {
+    Profile z;
+    z.t = t_out;
+    for (int i = 0; i < N; ++i) z.v[i] = max(a.v[i], b.v[i]);
+    z.normalize();
+    return z;
+}
+
+void add_ac(vector<Profile> &vec, const Profile &p) {
+    if (any_of(vec.begin(), vec.end(), [&](auto &q) { return weaker(q, p); })) return;
+    erase_if(vec, [&](auto &q) { return weaker(p, q); });
+    vec.push_back(p);
+}
+
+// Add 2 for the cycle exactly once. The artificial excluded vertex is
+// a normal right input even when the underlying component was a single point.
+Profile count_cycle(Profile a) {
+    for (int i = 0; i < N; ++i)
+        if (a.v[i] != missing) a.v[i] += i < S ? 2 : 4;
+    a.singleton = false;
+    a.normalize();
+    return a;
+}
+} // namespace
+#include "cactus_intervals.hpp"
+
+namespace {
+// Add a cycle, sharing just the root. The long arc r is a nonempty path.
+Profile cycle(const Profile &p, const Profile &r) {
+    const auto e = leaf();
+    auto a = merge_at_root(merge_at_root(p,drop_full(e)),r);
+    auto b = merge_at_root(p,merge_at_root(e,r));
+    return count_cycle(max_v(shift_v(a,r.t),lift_B(b,p.t*r.t),0));
+}
+
+// Search only. Start with the star-first tree family, known to be
+// closed for ordinary bridges. The final verification does not assume this.
+Family generate(const Family &stars, const Family &paths, const Twin &twin) {
+    Family f = find_family(stars,false);
+    Family prev, branches, old_branches;
+    for (;;) {
+        Family g = f;
+        vector<bool> fresh;
+        for (const auto &p : f) {
+            fresh.push_back(!covers(prev,p));
+            if (fresh.back()) add_ac(branches,twin(p));
+        }
+        for (size_t i = 0; i < f.size(); ++i) {
+            const auto &p = f[i];
+            if (!prev.empty()) for (size_t j = 0; j < f.size(); ++j)
+                if ((fresh[i] || fresh[j]) && !f[j].singleton)
+                    add_ac(g,merge_at_root(p,f[j]));
+            for (const auto &q : branches)
+                if (fresh[i] || !covers(old_branches,q)) add_ac(g,merge_at_root(p,q));
+            if (fresh[i])
+                for (const auto &q : paths) add_ac(g,cycle(p,q));
+        }
+        if (all_of(g.begin(),g.end(),[&](const auto &p) { return covers(f,p); })) break;
+        prev = std::move(f);
+        f = std::move(g);
+        old_branches = branches;
+    }
+    // Two seeds found by the short-cycle search. These indices refer to
+    // this deterministic search order, not to an input file.
+    if (f.size() <= 817) return {};
+    Family more;
+    Cycles seed(f,{});
+    if (!seed.complete({1,398},0,&more) || !seed.complete({1634,1,1634},1,&more))
+        return {};
+    for (const auto &p : more) add_ac(f,p);
+    return f;
+}
+} // namespace
+
+int main() {
+    build_rules();
+    const auto e = leaf();
+    const Twin twin;
+    Family stars, paths;
+    for (auto p = e; !covers(stars,p); p = merge_at_root(p,e)) stars.push_back(p);
+    for (auto p = e; !covers(paths,p); p = merge_at_root(e,p)) paths.push_back(p);
+    const auto f = generate(stars,paths,twin);
+
+    // From here on, regard f as an arbitrary family of proposed bounds.
+    if (!covers(stars,e) || !covers(paths,e)) return 1;
+    for (const auto &p : stars)
+        if (!covers(stars,merge_at_root(p,e)) || !covers(f,p)) return 1;
+    for (const auto &p : paths)
+        if (!covers(paths,merge_at_root(e,p))) return 1;
+    Family right, branches;
+    for (const auto &p : f) {
+        if (!p.good() || p.singleton != (p.v[0] != missing)) return 1;
+        if (!p.singleton) right.push_back(p);
+        add_ac(branches,twin(p));
+    }
+    for (const auto &p : f) {
+        if (!covers(branches,twin(p))) return 1;
+        for (const auto &q : branches)
+            if (!covers(f,merge_at_root(p,q))) return 1;
+        for (const auto &q : paths)
+            if (!covers(f,cycle(p,q))) return 1;
+        for (const auto &q : right)
+            if (!covers(f,merge_at_root(p,q))) return 1;
+    }
+    cout << "rules " << single_rules.size() << ' ' << double_rules.size()
+         << " stars " << stars.size() << " paths " << paths.size() << '\n';
+    cout << "profiles " << f.size() << " ordered_pairs " << f.size()*right.size()
+         << " square_branches " << branches.size() << endl;
+    Cycles cycles(f,right);
+    return cycles.check() ? 0 : 1;
+}

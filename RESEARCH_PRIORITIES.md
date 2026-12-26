@@ -6,7 +6,7 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を任意の連結グラフで調べる。[単閉路](lean/edge-loss/UnicyclicSharp.md)と[閉路階数 2](lean/edge-loss/Theta.md)まで、また[十五点以下](lean/edge-loss/FifteenAll.md)では上界を確認した。次は閉路階数 3 以上で、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)の範囲を越えて終点の修正を扱う。[木に限った係数](lean/edge-loss/TreeOptimal.md)は $31/6$ と決まった。木の上界に対し、閉路を一つ増やすと必要な補正がどこまで増えるかを調べる。[二本の枝](lean/edge-loss/BinaryFans.md)を上回る頭部があるかも調べる。
+1. [同時に増やす場合の係数](lean/edge-loss/Joint.md)が 5 となるための[一成分の条件](lean/edge-loss/Slope.md) $5d(A,x)\le|A|$ を任意の連結グラフで調べる。[単閉路](lean/edge-loss/UnicyclicSharp.md)と[閉路階数 2](lean/edge-loss/Theta.md)まで、また[十五点以下](lean/edge-loss/FifteenAll.md)では上界を確認した。次は閉路階数 3 以上で、[等号を保つ追加辺](lean/edge-loss/SquareEquality.md)の範囲を越えて終点の修正を扱う。[木に限った係数](lean/edge-loss/TreeOptimal.md)は $31/6$ と決まった。[サボテンでの鋭い上界](lean/edge-loss/CactusRank.md) $31d\le6n+2\beta-1$ を、閉路が辺を共有する場合にも調べる。[二本の枝](lean/edge-loss/BinaryFans.md)を上回る頭部があるかも調べる。
 2. 最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)か[一](lean/edge-loss/OneGap.md)なら半分を残せる。差が二つで、外した辺の両組が同じ成分の目標交換に干渉する場合を調べる。
 3. [偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して損失辺数の分布を再点検し、黄金比と分布の続編を独立の英語稿にする。
 
