@@ -47,6 +47,7 @@ $$
 - [密な部分で最後の駒の位置を全て指定する](DenseTarget.md)。任意の短い要求列の実行と合わせて [Lean](EdgeLoss/DenseTarget.lean) で検証した。
 - **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。
 - **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限であり、$[5/2,5]$ に入る。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
+- [森にするために取り除く最少頂点数](Feedback.md)が $a$ なら $31d\le6n-1+62a$。特に $310a\le n+5$ の全ての盤で $5d\le n$ となる。
 - [十五点以下の全ての連結盤の有限検査](FifteenAll.md)では、五点の一例と十五点の二例だけが等号となる。
 - [五点の節に二つ以上の子を付け、さらに任意の辺を加えた場合](SquareExtensions.md)も、元の根で $5d\le n$ である。任意の独立集合を指定し、その部分集合に到達する手順を使う。さらに[この範囲で等号を保つ辺の全分類](SquareEquality.md)を得た。
 - [五点の四角形の枝で全点を重なりなく覆える場合](SquareFactor.md)は、独立数が頂点数の五分の三なら、節間の辺と根を自由にしても上界と等号の分類が成り立つ。
