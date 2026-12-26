@@ -22,6 +22,11 @@ const array<string,17> words = {
 };
 constexpr int W=17, N=22, missing=-1000000;
 array<int,W> fee;
+#ifdef CHECK_CLIQUE_LINKS
+constexpr int multiplier=5, cap=8;
+#else
+constexpr int multiplier=13, cap=40;
+#endif
 
 // Insert a two-letter identity just before or after a visible letter,
 // or at the packed start. Interior jumps between letters are unchanged.
@@ -74,7 +79,7 @@ void build_rules() {
         left[i] = expand(words[i],10);
         right[i] = expand(words[i],6);
         for (char letter : words[i])
-            fee[i] += letter == 'U' ? -13 : letter == 'D' ? 0 : 13;
+            fee[i] += letter == 'U' ? -multiplier : letter == 'D' ? 0 : multiplier;
     }
     set<Triple> rules;
     for (int i = 0; i < W; ++i) for (int j = 0; j < W; ++j)
@@ -128,7 +133,7 @@ Table add(const Table& x, const Table& y) {
         if (z[i]!=missing && z[j]!=missing) z[k]=max(z[k],z[i]+z[j]);
     }
     for (int k=0; k<N; ++k) {
-        int lim=k<W?40:80;
+        int lim=k<W?cap:2*cap;
         z[k]=z[k]<-2*lim?missing:min(z[k],lim);
     }
     return z;
@@ -147,6 +152,9 @@ int score(const Table& t) {
     return r;
 }
 
+#ifdef CHECK_CLIQUE_LINKS
+}
+#else
 enum State { B0, B1, B2, I0, I1 };
 const array<Triple,11> arcs = {{
     {B0,I0,B1}, {B1,I0,B2}, {B2,I0,B2},
@@ -215,3 +223,4 @@ int main() {
     cout << "rules " << single_rules.size() << ' ' << double_rules.size() << '\n';
     verify(find_family());
 }
+#endif
