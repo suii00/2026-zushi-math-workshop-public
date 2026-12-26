@@ -1,5 +1,6 @@
 // The theta case, with arbitrary trees attached to the core.
 // The proof reuses the kernel and certified unicyclic profiles.
+#ifndef CHECK_PARALLEL
 #include <stdexcept>
 #define main unicyclic_main
 #include "check_unicyclic_all.cpp"
@@ -11,6 +12,10 @@ using Family = vector<Profile>;
 void require(bool b) {
     if (!b) throw runtime_error("theta certificate failed");
 }
+
+#else
+namespace {
+#endif
 
 Profile two(const Profile &p, const Profile &q, const Profile &r) {
     auto z = merge_at_root(merge_at_root(p,q),r);
@@ -230,9 +235,11 @@ struct Theta {
     }
 };
 } // namespace
+#ifndef CHECK_PARALLEL
 int main() {
     Family u;
     require(verify_unicyclic_all(&u) == 0 && u.size() == 3912);
     auto trees = find_tree_family();
     Theta(trees,u).verify();
 }
+#endif

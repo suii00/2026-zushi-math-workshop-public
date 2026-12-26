@@ -49,10 +49,10 @@ def build(code):
                 edges.append((nodes[-1], v))
             nodes.append(v)
         paths.append(nodes)
-    stem, left, right, a, b = paths
+    stem, left, right, *arms = paths
     p = stem[-1]
     edges.extend(((p, left[0]), (p, right[0])))
-    for arm in (a, b):
+    for arm in arms:
         if not arm:
             edges.append((left[-1], right[-1]))
         else:
@@ -67,7 +67,7 @@ def audit(n, edges, paths, blocks):
         assert i != j and j not in adj[i]
         adj[i].add(j)
         adj[j].add(i)
-    assert len(edges) == n + 1
+    assert len(edges) == n + len(paths) - 4
 
     @cache
     def alpha(vs):
@@ -76,7 +76,7 @@ def audit(n, edges, paths, blocks):
         v = min(vs)
         return max(alpha(vs - {v}), 1 + alpha(vs - {v} - adj[v]))
 
-    stem, left, right, _, _ = paths
+    stem, left, right = paths[:3]
     p = stem[-1]
     g = frozenset(range(n)).difference(*(blocks[v] for v in stem[:-1]))
     b = blocks[p]

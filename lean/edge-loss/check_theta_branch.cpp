@@ -88,7 +88,7 @@ struct Search {
 };
 } // namespace
 
-int main() {
+static Family verify_branches(bool include_triangle) {
     build_rules();
     auto trees = find_tree_family();
     require(trees.size() == 270 && trees[0].v[0] == 1);
@@ -101,7 +101,12 @@ int main() {
     Cases cases(trees);
     Search search{{},{},trees};
     cases.generate([&](const Profile &p){ search.insert(p); });
+    auto triangle = max_v(
+        shift_v(merge_at_root(merge_at_root(leaf(),drop_full(leaf())),leaf()),1),
+        lift_B(merge_at_root(leaf(),merge_at_root(leaf(),leaf())),1),0);
+    if (include_triangle) search.insert(triangle);
     auto &fam = search.family;
+    if (include_triangle) require(covers(fam,triangle));
     require(!fam.empty());
     // Check the actual final family, including every ordered extension.
     for (size_t i = 1; i < trees.size(); ++i)
@@ -119,4 +124,11 @@ int main() {
          << " decorated " << cases.decorated << " bare " << cases.bare << '\n';
     cout << "profiles " << fam.size() << " strict " << strict
          << " stem pairs " << fam.size() * trees.size() << '\n';
+    return fam;
 }
+
+#ifndef CHECK_PARALLEL
+int main() {
+    verify_branches(false);
+}
+#endif
