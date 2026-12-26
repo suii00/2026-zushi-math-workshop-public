@@ -67,6 +67,6 @@ family 10
 
 ## 4　形式化と限界
 
-[Lean の証明](EdgeLoss/TargetRepair.lean)では、任意の配置での二条件から一手または二手で進む部分と、終局までの帰納が `repair`、初期穴を選べる実際の $F$ についての (1) が `adding` である。[環境準備](README.md)後に `lake --fail-level=warning build EdgeLoss.TargetRepair` で検証できる。九点以上の下界は手証明、八点以下で二駒に届かないことは有限検査である。
+[Lean の証明](EdgeLoss/TargetRepair.lean)では、任意の配置での二条件から一手または二手で進む部分と、終局までの帰納が `repair`、初期穴を選べる実際の $F$ についての (1) が `adding` である。[環境準備](README.md)後に `lake --fail-level=warning build EdgeLoss.TargetRepair` で検証できる。加えて [Lean 4.33.1 用の小プロジェクト](../solitaire-gain/README.md)では一辺削除の上界と、第2節の $a=b=1$ の九点での等号を確認した。九点以上の各点数での下界は手証明、八点以下で二駒に届かないことは有限検査である。
 
 原問の半分下界には[二部全域部分グラフからの比較](TargetRepair.md)で使う。二駒増える辺を持つ同型類数、複数の辺を一度に消すときの最良値はここでは決定していない。AI による研究である。[先行研究の調査](PriorSolitaire.md)と追加の検索ではこの増加幅の決定を確認できなかった。文献の網羅、人による査読、初出の確認は未了である。
