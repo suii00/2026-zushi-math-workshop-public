@@ -48,8 +48,10 @@ struct Intervals: Ordinary {
 };
 }
 
+#ifndef CHECK_CACTUS_WIDE
 int main() {
     Family f;
     if (check_cactus_all(f)) return 1;
     return Intervals(f).verify_six()?0:1;
 }
+#endif
