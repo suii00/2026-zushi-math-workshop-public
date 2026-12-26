@@ -38,7 +38,7 @@ $$
 
 `ed_bits` は十分大きい n で分子が正であることも証明する。[Maximum](EdgeLoss/Maximum.lean) の `maximum_theta` は同じ構成で k を ⌊n/100⌋ に増やし、可能な最大損失が Θ(n) となることを示す。原稿の定理1の三つの結論を含む。
 
-**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)、[手順の検査と実際の跳躍との対応](TreeReplay.md)、[全 51,637 組での追試と四つの境界例](TreeCertificates.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
+**続編の主結果。** [一駒以上失う全ての同型類での振動](Oscillation.md)（[英語稿](../../output/pdf/oscillation.pdf)）では、$k=1$ でこの $O(n)$ の項を周期関数で決定した。手証明と有限証明を含む。[全域木を選ぶ交換不等式](Forced.md)、[木に駒を送る帰納段階](TreeWords.md)、[手順の検査と実際の跳躍との対応](TreeReplay.md)、[全 51,637 組での追試と四つの境界例](TreeCertificates.md)などを Lean で確認した。$k\ge2$ については [六点ずつの木による下界](Six.md)がある。
 
 ### 続編の証明と形式化の境界
 

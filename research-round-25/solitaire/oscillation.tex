@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,tikz,graphicx,hyperref}
+\renewcommand{\rmdefault}{lmr}
+\definecolor{ink}{HTML}{19354B}
+\definecolor{teal}{HTML}{026C6C}
+\definecolor{rust}{HTML}{AD4228}
+\definecolor{light}{HTML}{D7DFE4}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal,
+ pdftitle={The oscillating second term in fool's solitaire},pdfauthor={Zushi workshop research notes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ED}{\operatorname{ED}}
+\newcommand{\ph}{\varphi}
+\newcommand{\Fb}{\mathcal F}
+\newcommand{\lbl}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\mini}[1]{\noindent\textsf{\bfseries\small\color{teal}#1}\par}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\newcommand{\inv}{\mathbf 1}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsf{Fool's solitaire}\quad\textcolor{teal}{The oscillating second term}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\mini{ZUSHI WORKSHOP \quad / \quad PROBLEM 13 \hfill RESEARCH NOTE \quad 25.1}
+\vspace{6pt}
+\noindent{\color{ink}\rule{\linewidth}{.7pt}}\par
+\vspace{6pt}
+\noindent{\huge\bfseries\color{ink}The oscillating second term\\[3pt]in fool's solitaire\par}
+\medskip
+\noindent{\small Zushi workshop research notes \hfill 26 December 2026}\par
+\medskip
+\noindent
+Deleting an edge sometimes makes a peg game last longer. How often does this
+happen on a graph with $n$ vertices? The leading term in the logarithm of
+the probability comes from a path of length about $\log_\ph n$, where
+$\ph=(1+\sqrt5)/2$. We determine the next term. It oscillates, even after
+summing over all graphs and all choices of the deleted edge.
+
+\sect{The counting problem}
+A move $(a,b,c)$ uses three distinct vertices with edges $ab,bc$.
+It replaces two pegs at $a,b$ and a hole at $c$ by two holes and a peg at $c$.
+Start with one hole of our choice. Write $F(G)$ for the largest number
+of pegs left when no move is possible. All graphs are finite, simple and
+undirected. We play on connected graphs with at least two vertices.
+Every terminal set is independent. In fact, any occupied component of size
+at least two has an edge to a hole and admits a move across that edge.
+
+Beeler and Rodriguez \cite{br} asked for the fraction of isomorphism classes
+in which some edge deletion lowers $F$. We require connectivity on both
+sides of the deletion. Let $i(n)$ count all isomorphism classes and put
+\begin{align*}
+ \ED_1(n)&=\#\{G:\ G,G-e\text{ connected and }F(G)>F(G-e)
+                          \text{ for some } e\},\\
+ A(n)&=\#\{H:\ H\text{ connected and }F(H)<\alpha(H)\}.
+\end{align*}
+Each graph of order $n$ counts once. Here $\alpha$ denotes the independence
+number. Both counts have the same oscillating correction, shown below.
+\begin{center}
+\includegraphics[width=.97\linewidth]{phase.pdf}
+\end{center}
+\noindent{\small\textbf{\color{ink}Figure 1.}
+The gain in bits per vertex as the distance to the next integer increases.
+The linear part begins when the number of neighbours allowed at the
+entrance reaches half the available vertices.}
+
+\newpage
+\sect{The second term}
+Write $L=\log_\ph n$, $\lambda=\log_\ph\sqrt5$, $X=L+\lambda$ and
+$t=\ce X-X$. With $0\log 0=0$, set
+\[
+ H(a)=-a\log_2 a-(1-a)\log_2(1-a),\qquad
+ f(t)=H\bigl(\min\{1/2,\ph^t-1\}\bigr)-t .
+\]
+\begin{theorem}\label{main}
+For $D(n)=\ED_1(n)$ or $A(n)$ we have, uniformly in the phase,
+\[
+ \log_2\frac{D(n)}{i(n)}
+   =-nL+n\bigl(-3-\lambda+f(t)\bigr)
+       +O\bigl(n^{3/4}(\log n)^2\bigr).
+\]
+The same formula holds with a connected denominator, and with labelled
+counts throughout. The set of limit points of
+$L+n^{-1}\log_2(D(n)/i(n))$ is
+$[-3-\lambda,-3-\lambda+\max f]$, approximately $[-4.67228,-4.32424]$.
+\end{theorem}
+We give a proof using a finite calculation for rooted trees of order at
+most twelve. The code and the precise tests appear with this note.
+The theorem refines the $O(n)$ error of the earlier workshop note \cite{first}
+for a loss of at least one peg. Larger prescribed losses require different
+local configurations.
+
+\lbl{Why the two counts agree at this scale.}
+Since $F(G)\le\alpha(G)\le\alpha(G-e)$, deletion of a losing edge
+leaves a graph counted by $A(n)$. Adding an edge to one representative
+of each class gives $\ED_1(n)\le n^2 A(n)$, also valid with labels.
+We prove a lower bound for $\ED_1$ and an upper bound for $A$.
+
+\lbl{Where the oscillation comes from.}
+Let $\Fb_0=0$, $\Fb_1=1$ and $\Fb_{i+2}=\Fb_{i+1}+\Fb_i$.
+Most of the vertices form a dense graph. A path to a small obstruction
+costs about $n$ bits of freedom per extra vertex. At the entrance to
+the path, choosing $c$ neighbours restores about $nH(c/n)$ bits.
+The binding constraint will have the form
+$n+c\lesssim\Fb_q$, where $q$ is an integer and the dense graph has
+$n-q-3$ vertices. The choice $q=\ce X$ lets the fraction $c/n$ go up to
+$\ph^t-1$ to first order. The entropy stops increasing at $1/2$.
+
+\lbl{The range of phases.}
+The function $f$ vanishes at both endpoints and is nonnegative.
+To see this, put $a=\ph^t-1$. On $0<a<1/2$ the sign of
+$f''(t)$ is the sign of
+$\ln((1-a)/a)-1/a-2/(1-a)$, which is negative.
+Beyond $t_0=\log_\ph(3/2)$ we have $f(t)=1-t$.
+The left derivative at $t_0$ is $-1$ and the derivative tends to infinity
+at zero. Rounding $\ph^{j-\lambda-u}$ to the nearest integer realizes
+each $0<u<1$ as a limiting phase. Continuity and compactness now give
+the last assertion once the estimate is proved.
+
+\lbl{Two counting conventions.}
+Burnside's formula gives $i(r)r!=2^{\bin r}(1+o(1))$.
+A permutation moving $j\ge2$ vertices moves at least
+$j(r-j)+\bin j-j/2$ unordered pairs. Invariance therefore costs at least
+$j(2r-j-2)/4$ independent bits. Summing the resulting probabilities against
+$r^j$ proves the assertion. Connectivity changes neither leading count,
+since the probability of disconnection is at most
+$\sum_{j=1}^{\fl{r/2}}\binom rj2^{-j(r-j)}=o(1)$.
+Divide the connected labelled count by $r!$ for a lower bound on classes.
+
+We also use $\log_2\binom rj=rH(j/r)+O(\log r)$, by taking the largest
+term of the binomial law with success probability $j/r$.
+Concavity and symmetry give $|H(a)-H(b)|\le H(|a-b|)$.
+
+\newpage
+\sect{Two operations in a dense set}\label{dense}
+Say that a set has the \emph{cut property} at $b$ if every two of its
+$b$-element subsets have an edge between them, allowing overlap.
+Throughout, $b$ is an integer at least five. Edges to vertices outside
+a set do not restrict jumps inside it.
+
+\begin{lemma}\label{local}
+Suppose a set has the cut property, contains at least two holes and
+each of its vertices has at least $6b$ occupied neighbours in it.
+We can set any one vertex to either state in at most two internal moves
+while leaving one other specified vertex untouched.
+\end{lemma}
+\begin{proof}
+Fill a hole using an edge among its occupied neighbours, omitting the
+protected vertex. To empty an occupied $v$, take a hole $h$ other than
+the protected vertex. Choose disjoint sets of $2b$ occupied neighbours
+of $v$ and $b$ of $h$, avoiding $v$ and the protected vertex.
+At least $b$ of the former meet the latter set. Take an edge $uw$ among
+those vertices, and a neighbour $a$ of $u$ in the latter set.
+Play $(u,a,h),(v,w,u)$.
+\end{proof}
+
+\begin{lemma}\label{end}
+Suppose a set has the cut property, contains at least one hole and
+each vertex has at least $20b$ occupied neighbours in the set.
+Internal moves can leave exactly the pegs of any prescribed nonempty
+subset $I$ of size at most $b$.
+\end{lemma}
+\begin{proof}
+Fill each hole of $I$ using an edge between occupied neighbours outside
+$I$. A move removes at most two neighbours of any vertex. Choose $v\in I$
+and put aside the other pegs of $I$. Every vertex still has at least
+$17b$ neighbours among the active pegs $W$. If $|W|$ is even, jump
+into a hole using two vertices of $W$ other than $v$, and update $W$.
+
+Take a hole $h$. By the cut property, choose a path $v,u,z,h$ with
+$u,z\in W\setminus\{v\}$. There is a Hamilton path from $h$ to $v$
+in the graph on $(W\cup\{h\})\setminus\{u,z\}$. Indeed, its minimum
+degree is at least $10b$. A longest such path has at least $2b+1$ vertices,
+by growing greedily from $h$ to $2b$ vertices avoiding $v$, then joining
+the last vertex to $v$ by an edge between their unused neighbours.
+Any remaining component has at least $b+1$ neighbours on the path,
+by the degree bound for components smaller than $b$, and the cut property
+otherwise. At least $b$ of these neighbours have successors. Choose two
+whose successors are joined. Detour through the component between these
+two neighbours, traverse the intervening segment backwards and take
+the edge to the later successor. This lengthens the path, a contradiction.
+
+Close the path with $v,u,z,h$. Number the cycle from $h=0$ to $2d-1$,
+so $v=2d-3$. Play $(2,1,0),(4,3,2),\ldots,(2d-2,2d-3,2d-4)$, then
+$(2d-1,0,1)$, then $(1,2,3),(3,4,5),\ldots$ until reaching $2d-3$.
+Only $v$ remains active.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=.91cm,y=.55cm,every node/.style={font=\small}]
+\foreach \r/\name in {0/{start},1/{after four},2/{after five},3/{finish}}{
+  \node[anchor=east,ink] at (-.6,-\r) {\name};
+  \draw[light,thick] (0,-\r)--(9,-\r);
+  \foreach \i in {0,...,9}{
+    \draw[ink,fill=white] (\i,-\r) circle [radius=2.6pt];}}
+\foreach \i in {0,...,9}{\node at (\i,.79) {$\i$};}
+\foreach \i in {1,...,9}{\fill[teal] (\i,0) circle [radius=2.8pt];}
+\foreach \i in {0,2,4,6,9}{\fill[teal] (\i,-1) circle [radius=2.8pt];}
+\foreach \i in {1,2,4,6}{\fill[teal] (\i,-2) circle [radius=2.8pt];}
+\fill[rust] (7,-3) circle [radius=2.8pt];
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{\color{ink}Figure 2.}
+The last operation on a cycle with $2d=10$. Vertices 9 and 0 are
+adjacent. The final three jumps carry the peg from 1 to $v=7$.}
+
+\newpage
+\sect{A construction with two short arms}\label{fork}
+Take a connected graph $Q$ on $N$ vertices, a nonempty $C\subseteq V(Q)$
+of size $c$, and a path $t_1,\ldots,t_\ell$ with $\ell\ge2$.
+Join $t_\ell$ to all of $C$ and $t_1$ to the middle vertex $d$ of
+$b_1,a_1,d,a_2,b_2$. Call this graph $H$. We will add a single edge $du$
+to obtain $G$.
+\begin{center}
+\begin{tikzpicture}[scale=.88, every node/.style={font=\small}, thick,
+  peg/.style={draw=ink,fill=white,circle,inner sep=2.3pt}]
+\draw[fill=teal!5,draw=teal!60] (10,0) ellipse (1.68 and 1.12);
+\node[teal] at (10.85,0) {$Q$};
+\draw[ink] (0,1.13)--(1.1,.66)--(2.2,0)--(1.1,-.66)--(0,-1.13);
+\draw[ink] (2.2,0)--(4.7,0) (6,0)--(7.2,0);
+\draw[ink,dotted] (4.7,0)--(6,0);
+\foreach \x/\y/\name/\dir in {0/1.13/b_1/left,1.1/.66/a_1/above,0/-1.13/b_2/left,1.1/-.66/a_2/below,2.2/0/d/below,3.45/0/t_1/below,4.7/0/t_2/below,6/0/t_{\ell-1}/below,7.2/0/t_\ell/below}{
+\node[peg,label=\dir:{$\name$}] at (\x,\y) {};}
+\foreach \y in {-.66,0,.66}{
+\draw[teal!80] (7.29,0)--(9,\y);
+\node[peg,draw=teal,fill=teal] at (9,\y) {};}
+\node[teal] at (9.46,0) {$C$};
+\draw[rust,dashed] (2.22,.08) .. controls (4,2.12) and (7,1.78) .. (10,.6);
+\node[peg,draw=rust,fill=rust,label=right:{$u$}] at (10,.6) {};
+\node[rust] at (5.5,1.04) {shortcut};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{\color{ink}Figure 3.}
+Only the dashed edge is deleted. The neighbours of $t_\ell$ in $Q$
+are shown in teal.}
+
+\lbl{The target.}
+Write $w=\alpha(Q)$ and $\delta=\ell\bmod 2$. Assume that when $\delta=0$
+some maximum independent set of $Q$ misses $C$, and when $\delta=1$
+all of them meet $C$. Then
+\[
+                 \alpha(H)=3+\fl{\ell/2}+w=:B.
+\]
+Equality forces $b_1,d,b_2$, exactly the even-indexed $t_i$, and a
+maximum independent set in $Q$. Indeed, omitting $d$ loses one on the
+two arms. Gaining one on an odd path would require $t_\ell$, losing
+one in $Q$. With $d$ chosen, $t_1$ is excluded and in the odd case
+$t_\ell$ is excluded as well. The remaining odd-order path has a unique
+maximum set.
+
+\lbl{An obstruction.}
+Give $t_i$ weight $\Fb_{\ell+4-i}$, each point of $C$ weight two and
+the rest of $Q$ weight one. Write $Z,Y$ for the weights at $t_1,t_2$,
+and $z=Z+Y$. Count $z$ for a peg at $d$. For each pair $(a_i,b_i)$
+use the following contribution instead of separate vertex weights.
+\[
+\begin{array}{c|rrrr}
+ \text{occupation}&00&10&01&11\\ \hline
+ \text{contribution}&0&Y&z+Y&z
+\end{array}
+\]
+The total never increases. Moves within one arm through $a_i$ preserve
+the weight. Crossing between arms costs $z$ and gains at most $2Y$.
+For $(a_i,d,t_1)$ the head loses at least $z-Y=Z$, and the reverse
+move also cannot increase the total. The move $(t_2,t_1,d)$ preserves
+weight. On the path use the Fibonacci recurrence, and at its far end
+use the weights $5,3,2,1$ on the last two sites, neighbours and
+other vertices, respectively. In $Q$ two pegs always outweigh or match
+one. This is a state-dependent variant of the weight argument for
+graph pegging \cite{weight}.
+
+\newpage
+\sect{Counting the lower bound}\label{lower}
+There is a compulsory initial cost. By the time the five-vertex head
+has changed, the weight is at most $3z-Z$ plus the full weight of the
+path and $Q$. A hole at $d$ or $b_i$ gives this immediately. For a hole
+at $a_i$ the first move comes from $a_{3-i}$ or $t_1$ over $d$,
+leaving head weight $2z+Y$ or $2z$. For an exterior hole the first
+change to the full head must be $(a_i,d,t_1)$ or $(d,t_1,t_2)$,
+each reducing the head weight by at least $Z$.
+
+The target head has weight $3z+2Y$. By telescoping the Fibonacci recurrence,
+the full path weighs $2Z+Y-5$ and the even sites weigh $Z-2-\delta$.
+The final pegs of $Q$ weigh at least $w+\delta$. Comparing totals shows
+that reaching $B$ requires
+\begin{equation}\label{threshold}
+                     N+c\ge Y+3+w=\Fb_{\ell+2}+3+w .
+\end{equation}
+
+\lbl{Using the extra edge.}
+Suppose $Q$ has minimum degree at least $N/4$ and the cut property for
+$b=\ce{10\sqrt{n\log_2 n}}$, with $N=n-O(\log n)$. Choose a target $I$
+of size $w$ in $Q$ respecting the path, $u\notin I$ and $v_0$ adjacent
+to $u$ in $Q$. Start at $t_1$ and play
+\[
+ (a_1,d,t_1),\quad(v_0,u,d),\quad(a_2,d,u),\quad(t_2,t_1,d).
+\]
+The head is complete, $t_1,t_2$ are empty, and only $v_0$ is empty in $Q$.
+Refill each even site from the next two sites in order of increasing index.
+For the last refill use a pair in $Q$ with middle vertex in $C$ if
+$\ell$ is even, or a peg of $C$ over $t_\ell$ if it is odd. We choose
+$v_0$ in advance to avoid this last peg or middle vertex.
+Lemma~\ref{end} now leaves exactly $I$ in $Q$, so $F(G)=B$.
+
+\lbl{Free choices.}
+Set $p=\ce X$, $\ell=p-2$, $N=n-p-3$ and
+$c=\min\{\fl{N/2},\Fb_p-N\}$. Then $c\to\infty$ by
+$\Fb_p=n\ph^t+O(n^{-1})$, and \eqref{threshold} fails.
+Plant a fixed independent set of size $w=\ce{4\log_2 N}$ in $Q$, choosing
+all remaining edges independently with probability $1/2$. The chance
+of another independent $w$-set is at most
+\[
+ \sum_{j=1}^{w}\binom wj\binom{N-w}j 2^{-j(w-j)-\bin j}
+ \le\sum_{j=1}^w\bigl(Nw\,2^{-(w-1)/2}\bigr)^j=o(1).
+\]
+The degree and cut conditions also hold with probability $1-o(1)$
+by a binomial tail bound and the empty-cut estimate on the next page.
+They imply connectivity. Require $C$ to contain precisely $\delta$
+planted points, chosen in advance. The logarithm of the number of choices
+is $n(f(t)+t)+O(\log^2 n)$ by the entropy estimate.
+With roles fixed, $G$ recovers both $Q$ and $C$. The planting costs
+$O(\log^2 n)$ bits. Since $\bin N-\bin n=-(p+3)n+O(\log^2 n)$,
+this proves the lower bound, dividing by at most $n!$ for classes.
+
+\newpage
+\sect{Isolating the difficult end}\label{depth}
+We turn to the upper bound for $A(n)$. Continue to use
+$b=\ce{10\sqrt{n\log_2 n}}$ and put $B_n=n^{3/4}(\log_2 n)^2$.
+A vertex of degree less than $n^{3/4}$ is low. Let $s$ count the low
+vertices and call the remaining set $K$ the core.
+
+Failure of the cut property produces disjoint sets of size $\fl{b/2}$
+with no edges between them. The labelled fraction is at most
+$n^b2^{-\fl{b/2}^2}=2^{-(25-o(1))n\log_2 n}$.
+For $s\ge\ce{10\log_2 n}$, choose that many low vertices and specify
+their neighbours off the chosen set in $2^{O(B_n)}$ ways.
+The fraction is at most $2^{-(10-o(1))n\log_2 n}$.
+Both errors are negligible even after multiplication by $n!$.
+
+With $s<10\log_2 n$ we may describe all edges incident with low
+vertices in $O(B_n)$ bits. For classes choose one representative of
+each core on $n-s$ vertices before listing those edges. Thus at fixed
+$s$ the logarithm of the fraction in either model is at most
+$-sn+O(B_n)$ by Section~2. We can discard $s>L+6$.
+Every vertex of $K$ has at least $n^{3/4}-s$ neighbours in $K$.
+Any maximum independent set $I$ has $|I|<b$ and meets $K$,
+since the low vertices and their neighbours cover only $o(n)$ vertices.
+
+\lbl{Shallow vertices can be set individually.}
+Measure depth from $K$. With two holes in the core we can set a
+vertex at depth $a$ using only that vertex, a shortest path to the core
+and core vertices. For a change, occupy the predecessor and set the
+second predecessor to the desired value of the vertex. Then jump
+toward the vertex to fill it or away from it to empty it. For depth
+one take both predecessors in $K$, protecting the first when setting
+the second. At depth at least two the second recursive call avoids
+the first predecessor. Apply Lemma~\ref{local} in the core.
+If only one core hole remains, jump into it over a core edge to make two.
+This gives bounds
+\[
+ M_0=2,\qquad M_1=5,\qquad M_a=M_{a-1}+M_{a-2}+2,\qquad
+ M_a+2\le 5\ph^a.
+\]
+At depth one a jump into the core also vacates a core vertex.
+
+If the largest depth $d$ is at most $2L/3$, start with one core hole,
+make two, then set all low vertices to $I$ in decreasing depth.
+The cost $O(1+s\ph^d)=o(n^{3/4})$ keeps the required degrees available,
+since each move removes at most two occupied neighbours.
+Lemma~\ref{end} finishes in $K$. Hence we may assume $d>2L/3$.
+At most $s-d<L/3+6$ layers of positive depth have more than one vertex.
+For large $n$ some depth $2\le j\le 2L/5$ contains just one vertex $v$.
+All shortest paths from deeper vertices to $K$ pass through $v$.
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.92cm,thick,every node/.style={font=\small}]
+\filldraw[draw=teal!60,fill=teal!5] (0,0) ellipse (1.25 and 1.08);
+\node[teal] at (-.3,0) {$K$};
+\draw[ink] (.84,0)--(1.95,0)--(3.1,0) (4.17,0)--(5.28,0);
+\draw[ink,dotted] (3.1,0)--(4.17,0);
+\draw[light] (1.95,0)--(3.1,.75) (4.17,-.7)--(5.28,0);
+\draw[teal] (5.28,0)--(6.4,.65)--(7.6,.65)--(8.8,.91)
+(7.6,.65)--(8.8,.21) (5.28,0)--(6.4,-.65)--(7.6,-.65);
+\foreach \x/\y in {.84/0,1.95/0,3.1/0,4.17/0,3.1/.75,4.17/-.7,6.4/.65,7.6/.65,8.8/.91,8.8/.21,6.4/-.65,7.6/-.65}{
+\draw[ink,fill=white] (\x,\y) circle [radius=2.65pt];}
+\draw[rust,dashed,thin] (5.28,-.96)--(5.28,1.08);
+\fill[rust] (5.28,0) circle [radius=3pt];
+\node[ink,above] at (.84,.1) {$u$};
+\node[rust,above right] at (5.28,0) {$v$};
+\node[rust] at (5.28,-1.22) {depth $j$};
+\node[teal] at (8.45,-.66) {$D$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{\color{ink}Figure 4.}
+A single vertex separates all deeper layers from the core. We will
+attach a tree on the far side to a path ending at $u$ in the core.}
+
+\newpage
+\sect{Making the leaves part of the target}\label{leaves}
+\begin{lemma}\label{leaf}
+For any connected graph and prescribed root $r$ there is a rooted
+spanning tree and a maximum independent set containing every childless
+vertex of the tree. If some maximum set omits $r$, ours can omit it too.
+\end{lemma}
+\begin{proof}
+We use induction on the order. Maintain an independent set $M$ and an
+undecided set $U$ with no edges between them, starting with $M$ empty
+and $U$ the whole graph. Preserve $|M|+\alpha(U)=\alpha(G)$. A vertex
+is forced if it belongs to every maximum independent set of $U$.
+We may discard any unforced vertex from $U$. We may also select a set of
+forced vertices into $M$, deleting them and their neighbours from $U$.
+Indeed a maximum set contains all those selected vertices, and any
+independent set in the remainder extends by them.
+
+Organize discarded vertices into paths. When selecting forced vertices,
+start a batch of singleton paths at their discarded neighbours, assigning
+each such path an adjacent newly selected parent. Start by selecting $r$
+if forced. Otherwise discard $r$ into a singleton path with fictitious
+parent $*$. Within a batch repeat either operation while possible:
+\begin{itemize}\setlength\itemsep{0pt}
+\item Join adjacent tips of two paths, reversing one and forgetting
+its parent. Never reverse the path starting at $r$.
+\item Extend a tip by discarding an adjacent unforced vertex from $U$.
+\end{itemize}
+Freeze the paths, select all remaining neighbours of the tips in $U$
+and process the resulting batch. When no paths remain to process,
+all frozen tips are mutually independent and have no neighbours in $U$.
+Indeed each batch exhausts the two operations and removes every
+neighbour of its tips still in $U$ before the next batch.
+
+For path $i$ with parent $a_i$ and tip $x_i$ put
+$A_i=\{a_i\}\cup(M\cap N(x_i))$. For any nonempty collection $J$,
+let $p$ be its earliest selected parent. Treat $*$ as an isolated
+forced point selected first, hence also in $M$, if used. Immediately before selecting $p$
+all tips $X=\{x_i:i\in J\}$ were undecided. Complete $M$ arbitrarily
+by a maximum set in the final $U$. Its restriction to the undecided
+set at that earlier stage was maximum. Remove $p$ and all neighbours
+of $X$ from this restriction, and add $X$. This omits the forced
+point $p$, so loses size. Thus $|\bigcup_{i\in J} A_i|>|J|$.
+
+Shrink each $A_i$ in turn to a pair containing $a_i$. By Hall's theorem
+there are distinct representatives of \emph{all} current sets avoiding
+$a_i$. Keep only this parent and the representative for $i$ in $A_i$.
+Every union involving $i$ still contains its representatives and $a_i$.
+The strict inequality persists, so the pairs are distinct and acyclic.
+Expand each pair along its path and delete $*$ if present. Each discarded
+nonroot has degree two in this forest and a discarded root has degree one.
+Include isolated selected vertices. For each remaining component of $U$,
+choose an edge out and use induction rooted at its inner end. Add the
+edge, the resulting tree and the selected vertices. Joining the forest
+components arbitrarily finishes the proof.
+\end{proof}
+
+\newpage
+\sect{Requests at the root}\label{requests}
+Return to the single vertex $v$ at depth $j$ in Section~\ref{depth}.
+The vertices of depth at least $j$ induce a connected graph $D$.
+Only $v$ has neighbours outside $D$. Keep $I$ fixed outside $D$.
+If these fixed points allow $v$, apply Lemma~\ref{leaf} to $D$ rooted
+at $v$. Otherwise apply it to each component of $D-v$, rooted at
+a neighbour of $v$, and join these roots to $v$. Replace the selection
+in $D$ by the one thus obtained. In either case it has maximum possible
+size with the outside fixed. In the latter case $v$ has a child since $d>j$.
+
+Adjoin a shortest path from $v$ to the core, ending at $u$, and
+root the resulting tree $T$ at $u$. It has order $d+1\le m\le s+1$. Its leaves, meaning childless
+vertices throughout, all belong to $I$. The following lemma measures what it will
+cost to realize $I\cap T$. Extra edges of the board cause no difficulty
+since every jump on the tree remains available.
+
+\begin{lemma}\label{word}
+Let $T$ be any rooted tree of order $m\ge12$, with an independent target
+containing all its childless vertices. Write $x$ for the root and $z$ for its target bit.
+Allow internal moves and four requests using a child $y$ and exterior
+vertices $p,g$ with edges $xp,pg$ as needed.
+\[
+\begin{array}{ccl@{\qquad}ccl}
+\toprule
+\mathrm F&(g,p,x)&\mbox{\normalfont fill the root}&
+\mathrm E&(x,p,g)&\mbox{\normalfont empty the root}\\
+\mathrm S&(p,x,y)&\mbox{\normalfont enter over the root}&
+\mathrm R&(y,x,p)&\mbox{\normalfont exit over the root}\\
+\bottomrule
+\end{array}
+\]
+Assume the required exterior states are provided each time. There is
+a sequence to the target starting full or with one hole. In the latter
+case the request word starts with $\mathrm{FS,SF,FF}$ or $\mathrm{FE}$.
+Writing $f,s_1,e,r$ for the four letter counts in order
+$\mathrm{F,S,E,R}$, the same word satisfies
+\[
+ 2f+s_1\le\Fb_{m-4}+1+z,\qquad
+ 3f+2s_1\le\Fb_{m-3}+2+z,\qquad e+r\le m .
+\]
+\end{lemma}
+\lbl{Lifting child words.}
+Complete one child subtree at a time. Its parent and grandparent are
+$x,p$. Each child F, S or E consumes $x$, so fill $x$
+first by F if vacant. Child F becomes S, child E becomes R, and child
+S is internal. A child R fills $x$ internally, so empty $x$ first
+by E if occupied. Finally use F or E if needed to leave $x$ in state $z$.
+Internal child moves can always be inserted at the prescribed places.
+
+For the induction start $x$ occupied. Only the first child may have a
+hole. The four allowed prefixes for that child lift respectively to
+$\mathrm{SF,FS,SF,SF}$, so the prefix condition persists.
+
+\newpage
+\sect{The two budgets}\label{budgets}
+\begin{proof}[Proof of Lemma~\ref{word}]
+Count reverse requests too, writing $A=f+e$ and $B=s_1+r$.
+We prove the stronger bounds
+\begin{equation}\label{strong}
+ A\le\Fb_{m-6}+z,\qquad B\le\Fb_{m-7}+1-z,\qquad e+r\le m.
+\end{equation}
+Use unprimed counts for the concatenation of child words and primes
+for the lifted word. Counting the changes of $x$ gives
+\[
+ s_1'=f,\quad r'=e,\quad
+ A'=A+B+z-1+2(e'-r),\quad B'=A .
+\]
+Unless the word consists solely of R's, $e'\le r$. Indeed each run
+of R's requires an E before every R after its first, and at most one
+extra for starting or ending the whole word. For only R's, including
+the empty word, $A'=r+1-z$ and $B'=0$. Always $e'+r'\le e+r+1$.
+
+Prove simultaneously that for every $m$ a full start can attain
+$A\le\Fb_m,\ B\le\Fb_{m-1}$ and $e+r\le m$, with both counts zero
+at $m=1$. The finite tests below cover $m\le12$ and give these extra bounds:
+\[
+\begin{array}{clcc}
+\toprule
+m&\text{allowed start}& A & A+B\\\midrule
+1\text{--}11&\text{full}&\le2m&\le7m/2\\
+1\text{--}7&\text{full}&\le3m/5&\le m\\
+8\text{--}11&\text{full or one hole with prefix}&\le3m/5&\le m\\
+\bottomrule
+\end{array}
+\]
+Take $m\ge13$. The exceptional case of only R's gives $A'\le m\le
+\Fb_{m-6}$ and suffices for both claims. Otherwise $A'\le A+B+z-1$.
+For children starting full of total order $a>0$, the respective sums
+are at most $\Fb_a,\Fb_{a-1}$. To combine sizes $i,j\ge2$ use
+$\Fb_i+\Fb_j\le\Fb_{i+j}$ and $\Fb_{i-1}+\Fb_{j-1}\le\Fb_{i+j-1}$.
+Singletons contribute zero. Taking $a=m-1$ proves the full-start claim.
+
+For \eqref{strong} process a largest child of order $k$ first. Only this
+child may use a hole. Put $a=m-1-k$. If $k\ge12$, its target bit
+is at most $1-z$, so by induction and the full-start claim for the rest,
+\[
+ A\le\Fb_{k+a-6}+1-z,\qquad A+B\le\Fb_{k+a-5}+1.
+\]
+Indeed for $a>0$ the increases in the Fibonacci terms from $a=0$
+are at least $\Fb_a$ and $\Fb_{a+1}$, by summing consecutive terms.
+Lifting gives \eqref{strong}.
+
+For $k\le11$ and $m\ge16$ take all children full. The table gives
+$A\le2(m-1)\le\Fb_{m-7}$ and $A+B\le7(m-1)/2\le\Fb_{m-6}$.
+For $13\le m\le15$ and $k\le11$, every other child has order at most
+seven, giving $A\le3(m-1)/5\le\Fb_{m-7}$ and $A+B\le m-1\le\Fb_{m-6}$.
+Lift once more. Finally $2A+B$ and $3A+2B$ give the stated bounds.
+\end{proof}
+
+\newpage
+\sect{The finite test and the dense remainder}\label{finite}
+For reproducibility, the test for the first twelve sizes uses just
+the root bit and two sets of words, for a full start and a one-hole
+start. Form every multiset of previously obtained types of total size
+$m-1$, keeping the size as part of the type. Require target bit one
+at a leaf and forbid two adjacent ones. Try every order and concatenate
+one word per child, then lift by Section~\ref{requests}. Use all children
+full for a full start. For one hole choose either the root or a single
+child subtree to contain it. Allow the empty concatenation. Equal types
+can be merged because this construction consults only those data.
+
+\lbl{Optional operations.}
+For one-hole words only, include the following additional candidates.
+The checks apply to their full costs.
+\begin{itemize}\setlength\itemsep{1pt}
+\item For the empty word allow FE if $z=0$ and SFRF if $z=1$.
+In the latter case there must be a child, since a lone empty root
+requires a request. Use the same vacant child for S and R.
+\item To a word equal to F, S or SS append EF if $z=1$, FE otherwise.
+\item Only when testing the bounds at the current top level, allow EF
+after an initial F or FE after an initial S. In either case this restores
+the root before the rest of the word.
+\end{itemize}
+Impose the prefix test on a one-hole candidate when checking the bounds.
+A descendant already included in a lifted word can use any prefix
+because its parent supplies the required states. The numbers of types are
+\[
+ 1,\ 1,\ 3,\ 7,\ 18,\ 44,\ 114,\ 297,\ 796,\ 2167,\ 6008,\ 16888.
+\]
+All tests in Section~\ref{budgets} succeed. At order twelve, three types
+require equality in both of the first two bounds in \eqref{strong}
+among the tested candidates.
+
+\lbl{An adequate exterior.}
+Return to $T$ rooted at $u$. Put $Q=K\setminus\{u\}$, $N=n-s-1$
+and $c=|N_G(u)\cap Q|$. We claim that $F(G)=\alpha(G)$ whenever
+\begin{equation}\label{adequate}
+ N\ge\Fb_{m-4}+\Delta,\quad N+c\ge\Fb_{m-3}+\Delta,\quad
+ \Delta=10000\, b n^{1/4}.
+\end{equation}
+Reserve $P\subset Q$ of size at most $\Delta/10$, leaving at least
+$2b$ neighbours of $u$ outside $P$ and giving every core vertex at
+least $100b$ neighbours in $P$. Indeed exclude $2b$ such neighbours
+first, then sample the rest with probability $500b/n^{3/4}$. For each
+core vertex at least $n^{3/4}/2$ neighbours are eligible. Its sampled
+degree $Y$ satisfies
+$\Pr(Y<100b)\le 2^{100b}\mathrm E[2^{-Y}]\le 2^{100b}e^{-125b}$.
+The expected size is at most half the bound, so a union bound suffices.
+
+\newpage
+\sect{Executing the word from one hole}\label{execute}
+\lbl{Forward requests.}
+Use $U=Q\setminus P$ for F and S. Call neighbours of $u$ in $U$ near
+and all others far. With $a$ near and $h$ far pegs, and $i,j'$ remaining
+requests F and S, respectively, maintain
+\[
+ D_1=a+h-2i-j'\ge3b,\qquad D_2=2a+h-3i-2j'\ge4b.
+\]
+These hold initially by \eqref{adequate} and Lemma~\ref{word}, since
+deleting $P$ costs at most $2|P|$ in either count. Every step below
+reduces the number of pegs in $U$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item When $a<b$ and a request remains, $D_1-D_2=i+j'-a>-b$,
+so $D_1\ge3b+1$ and $h\ge2b$. At least $b$ near holes are available.
+Fewer than $b$ far pegs miss all of them. Take an edge among the
+far pegs meeting a near hole, and jump into such a hole. This uses
+one unit of $D_1$ and preserves $D_2$.
+\item For $a\ge b$, satisfy S with any near peg. For F and $h\ge b$
+take a far peg over an adjacent near peg. Both counts stay unchanged.
+\item For F with $a\ge b$ and $h<b$, use two adjacent near pegs.
+Only $D_2$ decreases, by one, and $D_2=2D_1+i-h\ge4b+1$ beforehand.
+\end{itemize}
+
+\lbl{Reverse requests.}
+Use $P$ for E and R. If the tree starts full, put the initial hole
+in $P$. Otherwise the first request is forward and leaves a hole $w$
+in $U$. Among its neighbours in $P$ choose $a_0$ adjacent to two
+others $u_0,v_0$. This is possible since maximum degree one would give
+an independent set of size at least $b$. Play
+$(a_0,u_0,w),(w,v_0,a_0)$ to leave $w$ empty and make two holes in $P$.
+
+With just one hole in $P$, jump into it within $P$ to obtain two.
+For E fill a neighbour of $u$ in $P$ and empty an adjacent vertex
+in $P$, protecting the first. For R empty a neighbour of $u$ in $P$.
+Lemma~\ref{local} supplies these changes. Each R leaves at least one
+hole and all subsequent preparations use $P$ alone. There are at most
+$m=O(\log n)$ reverse requests, so every core vertex retains at least
+$90b$ occupied neighbours in $P$ throughout.
+
+\lbl{Finishing.}
+The tree has reached its target. Leave depths at least $j$ alone.
+Return $u$ to the core and reset all low vertices of depths $1,\ldots,j-1$, including
+the interior of the path from $u$ to $v$, in decreasing depth by Section~\ref{depth}. The cost
+$O(1+s\ph^j)=o(b)$ preserves at least $20b$ occupied core neighbours
+at every core vertex. There is still a core hole. Lemma~\ref{end}
+leaves exactly $I\cap K$ there, proving the claim.
+
+\newpage
+\sect{Counting the neighbours of the root}\label{finish}
+Suppose $G$ contributes to $A(n)$. Outside the discarded families of
+Section~\ref{depth}, the claim just proved forces a failure of at least
+one bound in \eqref{adequate}. Since $m\le s+1$, putting $q=s-2$ gives
+\[
+ n\le\Fb_{q-1}+O(\Delta)
+ \qquad\text{or}\qquad n+c\le\Fb_q+O(\Delta).
+\]
+For each $s,c$ choose a representative on $N=n-q-3$ vertices for $Q$,
+choose the $c$ neighbours of $u$ there, then specify all edges incident
+with the low vertices. This gives at most $i(N)\binom Nc 2^{O(B_n)}$
+classes. With labels replace $i(N)$ by $2^{\bin N}$ and absorb the
+choices of low vertices and root in the error.
+
+Put $\epsilon=\Delta/n$ and $z=q-X$. In either convention, dividing by
+the total count, taking logarithms to base two, dividing by $n$ and
+adding $L$ gives at most
+\[
+               -3-\lambda+H(c/N)-z+O(B_n/n).
+\]
+There are only polynomially many choices of $s,c$. By Binet's formula
+$\Fb_q=n\ph^z+O(1)$, and similarly for $q-1$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The first alternative gives $z\ge1-O(\epsilon)$, so
+$H(c/N)-z\le O(\epsilon)$.
+\item The second gives $z\ge-O(\epsilon)$ and
+$c/N\le\ph^z-1+O(\epsilon)$. If $z<0$ this gives
+$H(c/N)-z\le O(\epsilon\log n)$. If $z\ge1$ the difference is nonpositive.
+\item In the remaining case $0\le z<1$ the integer $q$ must equal
+$\ce X$, so $z=t$. The entropy estimate in Section~2 gives
+$H(c/N)-z\le f(t)+O(\epsilon\log n)$.
+\end{itemize}
+Since $f(t)\ge0$ and $\Delta\log n=O(B_n)$, this proves the upper bound
+uniformly across the integer transitions. Together with Section~\ref{lower}
+it completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+\lbl{Verification.}
+Run \texttt{supply13\_exact\_words.py} in \texttt{lean/edge-loss}
+with Python 3.12 and assertions enabled for Section~\ref{finite}.
+The companion guide describes additional checks. AI systems developed,
+tested and wrote these arguments. Human peer review and a complete formal
+proof remain open. We make no priority claim.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{br} R. A. Beeler and T. K. Rodriguez.
+\href{https://doi.org/10.2140/involve.2012.5.473}{Fool's solitaire on graphs}.
+\emph{Involve} 5 (2012), 473--480.
+\bibitem{weight} G. Helleloid, M. Khalid, D. P. Moulton and P. M. Wood.
+\href{https://arxiv.org/abs/0804.1095}{Graph pegging numbers}.
+\emph{Discrete Math.} 309 (2009), 1971--1985.
+\bibitem{first} Zushi workshop research notes.
+\href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/7d5f719/output/pdf/edge-loss.pdf}{When one edge matters in fool's solitaire}.
+Workshop note, round 21 (2026).
+\end{thebibliography}
+\endgroup
+
+\end{document}
