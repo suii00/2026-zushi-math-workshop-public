@@ -257,6 +257,31 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_RECHECK check_margin
 
 両方の出力で `step` 行の `states`、`load`、および `products` と `cached` の和が 57 段階の全てで一致した。追試では最終段階までに 144,388,474 入力を直接処理し、`cached` は常に 0。直積との照合も同じ 95,368 件。両者は入力生成、同じ段階での被覆判定、第一種の省略を共有する。
 
+**省略する入力ごとに証拠を取り直す。** さらに、第二種で過去の段階を参照して計算を省く直前に、今回の子を全部使って合成表を作り直した。次のどちらかを満たす同じ型の表を一つ探す。
+
+* 基本表の有限な全ての欄で、その値に 1 を加えた値以上になる。
+* 特別な記録を持たない第一種の表の有限な全ての欄で、その値以上になる。
+
+合成に使うのは同じ `product` で、途中の余裕の判定による打ち切りも残す。その出力を受けて証拠を選ぶ部分では `above` や `pays` を呼ばず、証拠に必要な欄と値を一覧にして一つずつ比較する。どちらにも該当しなければ検査は失敗する。前回当たった表を次に先に調べるので、両方を満たすときは先に当たった一方だけを数える。従って二種類の内訳には順序依存性がある。
+
+上記の二つの実行ファイルに次を加え、[照合器](audit_margin.py)で三つの実行記録を比較する。Python 3.12 の標準ライブラリを用いる。
+
+~~~sh
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_CHECK_SKIPS check_margin.cpp -o /tmp/margin_skips
+/tmp/check_margin > /tmp/margin_normal.log
+/tmp/recheck_margin > /tmp/margin_full.log
+/tmp/margin_skips > /tmp/margin_witness.log
+python3.12 -B audit_margin.py /tmp/margin_normal.log /tmp/margin_full.log /tmp/margin_witness.log
+~~~
+
+~~~text
+verified skips 137817397 paid 102590692 returned 35226705
+steps 57 total inputs 144388474 peak load 226
+normal products 6571077 normal skips 137817397
+~~~
+
+照合したのは第一種までの出力、各段階の表数・累積入力数・最大負荷、終端と直積による照合件数である。第三の実行では省略予定の入力も一件ずつ証拠を確認してから `cached` に数えた。これで第二種の省略に対する直接の追試を得た。入力生成、合成表を作る処理や第一種そのものの正しさには引き続き手証明と共通の実装を使う。
+
 [独立した小さい盤の検算](check_neighbour_loss.py)は、全ての連結ラベルグラフ（二〜六点、27,475 盤）で初期穴を自由に選ぶ場合と、根の指定 164,030 件で (1) と上の整数評価を調べる。$3d+2=n$ は二点で 2 件、五点で 60 件であった。[根を除く手順の検算](check_strict_third.py)は一点も含め、二点以上の成分のある場合に $t_x=0$ で 118,428 件、$t_x=1$ で 45,582 件を調べた。これらの個数にはラベルの違いを含む。
 
 [Lean](EdgeLoss/Margin.lean) の `project`、`copies`、`jumps` は手順の射影と費用の和、`amplify` はコピーごとの不等式から定数を外す部分、`ratio`、`finite` は入力した評価からの帰結を検証する。`components` は成分ごとの手数と指定穴の下界を仮定し、`spare` は被覆と独立数の評価を仮定する。成分内の手順を U で始める部分は [StrictThird.component](EdgeLoss/StrictThird.lean) にある。[ビルドと公理の照合](README.md)を参照。

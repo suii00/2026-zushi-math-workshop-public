@@ -3,6 +3,10 @@
 #define CHECK_MARGIN
 #include "check_active.cpp"
 
+#if defined(MARGIN_RECHECK) && defined(MARGIN_CHECK_SKIPS)
+#error "Choose either a full replay or a check of each proposed skip"
+#endif
+
 #ifdef MARGIN_RECHECK
 constexpr bool reuseContexts=false;
 #else
@@ -407,9 +411,59 @@ int advanceMark(int q,int s,int i,const Kids& x){
     return 0;
 }
 
+#ifdef MARGIN_CHECK_SKIPS
+// Every skipped product needs a witness *for the current children*.
+// Compare directly with finite cells. Do not use pays(), above(), the
+// dominance of an earlier input, or the coarser counts of the next layer.
+struct Witness{
+    int increment;
+    vector<pair<int,int>> required;
+    Witness(int i,int gain):increment(gain){
+        for(int j=0;j<N;j++)if(T[i].cells[j]!=none)
+            required.emplace_back(j,T[i].cells[j]+gain);
+        check(!required.empty());
+    }
+    bool fits(const Table& z)const{
+        for(auto [j,bound]:required)if(z.cells[j]<bound)return false;
+        return true;
+    }
+};
+array<vector<Witness>,types> witnesses;
+long long paidSkips,freeSkips;
+void prepareWitnesses(){
+    for(int q=0;q<types;q++){
+        for(int i:P[q]){
+            check(T[i].tag==q);
+            witnesses[q].emplace_back(i,1);
+        }
+        for(int i:returnSet[q]){
+            check(T[i].tag==q&&!marks[i].atom&&!marks[i].run);
+            witnesses[q].emplace_back(i,0);
+        }
+    }
+}
+void verifySkip(int q,int i,Kids x){
+    x.insert(x.begin(),i);
+    auto z=product(q,x);
+    check(z.tag==q);
+    auto& choices=witnesses[q];
+    for(auto& w:choices)if(w.fits(z)){
+        if(w.increment)++paidSkips;
+        else ++freeSkips;
+        // Try the last successful witness first next time.
+        if(&w!=&choices.front())swap(w,choices.front());
+        return;
+    }
+    throw runtime_error("skipped input has no direct witness");
+}
+#endif
+
 using Context=array<int,5>;
 using Layer=array<Grid,25>;
 void buildLayers(){
+#ifdef MARGIN_CHECK_SKIPS
+    prepareWitnesses();
+#endif
     Layer live;
     load.resize(T.size());
     for(int q=0;q<types;q++)live[0][q]=P[q];
@@ -447,6 +501,9 @@ void buildLayers(){
                         for(int j=0;j<int(x.size());j++)key[j+1]=x[j]+1;
                         for(int k:lower[i]){
                             if(!binary_search(todo[k].begin(),todo[k].end(),key)){
+#ifdef MARGIN_CHECK_SKIPS
+                                verifySkip(q,i,x);
+#endif
                                 ++saved;
                                 return;
                             }
@@ -520,6 +577,10 @@ void buildLayers(){
         size_t count=0;
         for(auto& f:live)for(auto& v:f)count+=v.size();
         cout<<"step "<<step<<" states "<<count<<" products "<<work<<" cached "<<saved<<" load "<<maxLoad<<endl;
+#ifdef MARGIN_CHECK_SKIPS
+        check(paidSkips+freeSkips==saved);
+        if(!count)cout<<"witnesses "<<paidSkips<<" "<<freeSkips<<endl;
+#endif
         if(!count){check(maxLoad<=226);return;}
     }
     check(false);
