@@ -1,0 +1,634 @@
+{
+  "project": "Paper 1 — Sum Permutation Classification",
+  "tag": "sum-permutation-classification",
+  "headline": "SumPerm.classification_iff_ncard",
+  "source_modules": [
+    "SumPerm/Defs.lean",
+    "SumPerm/Interval.lean",
+    "SumPerm/Reflection.lean",
+    "SumPerm/TwoMatching.lean",
+    "SumPerm/Main.lean"
+  ],
+  "definitions": [
+    {
+      "module": "SumPerm.Defs",
+      "file": "Definitions/Def_SumPerm_Defs.lean",
+      "declarations": [
+        "SumPerm.HasUniqueInDyadic",
+        "SumPerm.HasUniqueSumPerm",
+        "SumPerm.IsCanonicalPrefix",
+        "SumPerm.IsCanonicalPrefix.insert_next",
+        "SumPerm.IsCanonicalPrefix.singleton_two",
+        "SumPerm.IsCanonicalSeq",
+        "SumPerm.IsCanonicalSeq.pow_two",
+        "SumPerm.IsCanonicalSet",
+        "SumPerm.IsSumPerm"
+      ]
+    },
+    {
+      "module": "SumPerm.Reflection",
+      "file": "Definitions/Def_SumPerm_Reflection.lean",
+      "declarations": [
+        "SumPerm.pasteReflection"
+      ]
+    },
+    {
+      "module": "SumPerm.TwoMatching",
+      "file": "Definitions/Def_SumPerm_TwoMatching.lean",
+      "declarations": [
+        "SumPerm.extendFix",
+        "SumPerm.extendSwap"
+      ]
+    },
+    {
+      "module": "SumPerm.Main",
+      "file": "Definitions/Def_SumPerm_Main.lean",
+      "declarations": [
+        "SumPerm.canonicalPrefixOf",
+        "SumPerm.canonicalRestrictions",
+        "SumPerm.exists_canonicalPrefix",
+        "SumPerm.sumMatrix"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "SumPerm.canonicalPrefix_inter_le",
+      "module": "SumPerm.Interval",
+      "source_lines": [
+        53,
+        89
+      ],
+      "proof_lines": 31,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalPrefix_inter_le.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalPrefix_inter_le.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.le_two_mul",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.IsCanonicalSeq.two_mul_sub_one_le"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalPrefix_unique",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        236,
+        294
+      ],
+      "proof_lines": 54,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalPrefix_unique.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalPrefix_unique.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.ge_two_of_mem",
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalPrefix.max_mem",
+        "SumPerm.IsCanonicalPrefix.two_mem",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalSeq_unique_in_dyadic",
+      "module": "SumPerm.Interval",
+      "source_lines": [
+        5,
+        31
+      ],
+      "proof_lines": 23,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalSeq_unique_in_dyadic.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalSeq_unique_in_dyadic.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.exists_gt",
+        "SumPerm.IsCanonicalSeq.ge_add_two",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.le_two_mul",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.IsCanonicalSeq.two_mul_sub_one_le"
+      ]
+    },
+    {
+      "name": "SumPerm.det_sumMatrix_eq_sign",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        69,
+        101
+      ],
+      "proof_lines": 28,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_det_sumMatrix_eq_sign.lean",
+      "solution_file": "Solutions/Sol_SumPerm_det_sumMatrix_eq_sign.lean",
+      "node_dependencies": [],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.hasUniqueInDyadic_iff_ncard",
+      "module": "SumPerm.Defs",
+      "source_lines": [
+        55,
+        75
+      ],
+      "proof_lines": 19,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_hasUniqueInDyadic_iff_ncard.lean",
+      "solution_file": "Solutions/Sol_SumPerm_hasUniqueInDyadic_iff_ncard.lean",
+      "node_dependencies": [],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.involution_sign_eq_neg_one_pow",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        114,
+        193
+      ],
+      "proof_lines": 73,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_involution_sign_eq_neg_one_pow.lean",
+      "solution_file": "Solutions/Sol_SumPerm_involution_sign_eq_neg_one_pow.lean",
+      "node_dependencies": [],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.isCanonicalSet_iff_sdiff",
+      "module": "SumPerm.Defs",
+      "source_lines": [
+        124,
+        147
+      ],
+      "proof_lines": 22,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_isCanonicalSet_iff_sdiff.lean",
+      "solution_file": "Solutions/Sol_SumPerm_isCanonicalSet_iff_sdiff.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.one_not_mem_range"
+      ]
+    },
+    {
+      "name": "SumPerm.reflection_forced_on_upper",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        73,
+        153
+      ],
+      "proof_lines": 75,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_reflection_forced_on_upper.lean",
+      "solution_file": "Solutions/Sol_SumPerm_reflection_forced_on_upper.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.isSumPerm_symm"
+      ]
+    },
+    {
+      "name": "SumPerm.uniqueSumPerm_involution",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        306,
+        313
+      ],
+      "proof_lines": 4,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_uniqueSumPerm_involution.lean",
+      "solution_file": "Solutions/Sol_SumPerm_uniqueSumPerm_involution.lean",
+      "node_dependencies": [],
+      "inline_helpers": [
+        "SumPerm.isSumPerm_symm"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalRestrictions_bijOn",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        314,
+        374
+      ],
+      "proof_lines": 57,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalRestrictions_bijOn.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalRestrictions_bijOn.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_unique",
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.ge_two_of_mem",
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalPrefix.max_mem",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.IsCanonicalSeq.two_mul_sub_one_le",
+        "SumPerm.canonicalPrefixOf_eq",
+        "SumPerm.canonicalPrefixOf_spec"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalSet_imp_uniqueInDyadic",
+      "module": "SumPerm.Interval",
+      "source_lines": [
+        33,
+        51
+      ],
+      "proof_lines": 16,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalSet_imp_uniqueInDyadic.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalSet_imp_uniqueInDyadic.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.det_sumMatrix_eq_neg_one_pow",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        195,
+        217
+      ],
+      "proof_lines": 15,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_det_sumMatrix_eq_neg_one_pow.lean",
+      "solution_file": "Solutions/Sol_SumPerm_det_sumMatrix_eq_neg_one_pow.lean",
+      "node_dependencies": [
+        "SumPerm.det_sumMatrix_eq_sign",
+        "SumPerm.involution_sign_eq_neg_one_pow",
+        "SumPerm.uniqueSumPerm_involution"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.reflection_unique",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        155,
+        257
+      ],
+      "proof_lines": 96,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_reflection_unique.lean",
+      "solution_file": "Solutions/Sol_SumPerm_reflection_unique.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_inter_le",
+        "SumPerm.reflection_forced_on_upper"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.ge_two_of_mem",
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalPrefix.max_mem",
+        "SumPerm.IsCanonicalPrefix.two_mem",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.isSumPerm_congr",
+        "SumPerm.isSumPerm_symm",
+        "SumPerm.pasteReflection_isSumPerm",
+        "SumPerm.pasteReflection_val_ge",
+        "SumPerm.pasteReflection_val_lt"
+      ]
+    },
+    {
+      "name": "SumPerm.uniqueInDyadic_imp_canonicalSet",
+      "module": "SumPerm.Interval",
+      "source_lines": [
+        91,
+        174
+      ],
+      "proof_lines": 80,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_uniqueInDyadic_imp_canonicalSet.lean",
+      "solution_file": "Solutions/Sol_SumPerm_uniqueInDyadic_imp_canonicalSet.lean",
+      "node_dependencies": [
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.exists_gt",
+        "SumPerm.IsCanonicalSeq.ge_add_two",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.le_two_mul",
+        "SumPerm.IsCanonicalSeq.lt_succ"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalRestrictions_ncard",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        376,
+        385
+      ],
+      "proof_lines": 6,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalRestrictions_ncard.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalRestrictions_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalRestrictions_bijOn"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.canonicalSet_imp_uniqueSumPerm",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        276,
+        304
+      ],
+      "proof_lines": 25,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalSet_imp_uniqueSumPerm.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalSet_imp_uniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff",
+        "SumPerm.reflection_unique"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.IsCanonicalSeq.two_mul_sub_one_le"
+      ]
+    },
+    {
+      "name": "SumPerm.reflection_structure",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        315,
+        339
+      ],
+      "proof_lines": 15,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_reflection_structure.lean",
+      "solution_file": "Solutions/Sol_SumPerm_reflection_structure.lean",
+      "node_dependencies": [
+        "SumPerm.reflection_unique"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.ge_two_of_mem",
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalPrefix.max_mem",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.isSumPerm_congr",
+        "SumPerm.pasteReflection_isSumPerm",
+        "SumPerm.pasteReflection_val_ge",
+        "SumPerm.pasteReflection_val_lt"
+      ]
+    },
+    {
+      "name": "SumPerm.two_matchings_of_extra",
+      "module": "SumPerm.TwoMatching",
+      "source_lines": [
+        151,
+        204
+      ],
+      "proof_lines": 48,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_two_matchings_of_extra.lean",
+      "solution_file": "Solutions/Sol_SumPerm_two_matchings_of_extra.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_inter_le",
+        "SumPerm.reflection_forced_on_upper",
+        "SumPerm.reflection_unique"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.ge_two_of_mem",
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalPrefix.max_mem",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.extendFix_isSumPerm",
+        "SumPerm.extendFix_last",
+        "SumPerm.extendSwap_isSumPerm",
+        "SumPerm.extendSwap_last",
+        "SumPerm.isSumPerm_congr",
+        "SumPerm.reflection_last_val"
+      ]
+    },
+    {
+      "name": "SumPerm.canonicalSet_reflection_recursion",
+      "module": "SumPerm.Reflection",
+      "source_lines": [
+        341,
+        358
+      ],
+      "proof_lines": 8,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_canonicalSet_reflection_recursion.lean",
+      "solution_file": "Solutions/Sol_SumPerm_canonicalSet_reflection_recursion.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "inline_helpers": [
+        "SumPerm.pasteReflection_isSumPerm",
+        "SumPerm.pasteReflection_val_ge",
+        "SumPerm.pasteReflection_val_lt"
+      ]
+    },
+    {
+      "name": "SumPerm.det_sumMatrix_pm_one",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        103,
+        110
+      ],
+      "proof_lines": 4,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_det_sumMatrix_pm_one.lean",
+      "solution_file": "Solutions/Sol_SumPerm_det_sumMatrix_pm_one.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.det_sumMatrix_eq_sign"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.pow_two_add_one_hasUniqueSumPerm",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        44,
+        59
+      ],
+      "proof_lines": 11,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_pow_two_add_one_hasUniqueSumPerm.lean",
+      "solution_file": "Solutions/Sol_SumPerm_pow_two_add_one_hasUniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.pow_two_hasUniqueSumPerm",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        29,
+        42
+      ],
+      "proof_lines": 10,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_pow_two_hasUniqueSumPerm.lean",
+      "solution_file": "Solutions/Sol_SumPerm_pow_two_hasUniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.uniqueSumPerm_prefix",
+      "module": "SumPerm.TwoMatching",
+      "source_lines": [
+        206,
+        329
+      ],
+      "proof_lines": 120,
+      "paper_target": false,
+      "theorem_file": "Theorems/Thm_SumPerm_uniqueSumPerm_prefix.lean",
+      "solution_file": "Solutions/Sol_SumPerm_uniqueSumPerm_prefix.lean",
+      "node_dependencies": [
+        "SumPerm.two_matchings_of_extra"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalPrefix.le_max",
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.isSumPerm_congr"
+      ]
+    },
+    {
+      "name": "SumPerm.uniqueSumPerm_imp_uniqueInDyadic",
+      "module": "SumPerm.TwoMatching",
+      "source_lines": [
+        331,
+        349
+      ],
+      "proof_lines": 16,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_uniqueSumPerm_imp_uniqueInDyadic.lean",
+      "solution_file": "Solutions/Sol_SumPerm_uniqueSumPerm_imp_uniqueInDyadic.lean",
+      "node_dependencies": [
+        "SumPerm.uniqueSumPerm_prefix"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two",
+        "SumPerm.IsCanonicalSeq.lt_succ",
+        "SumPerm.IsCanonicalSeq.strictMono",
+        "SumPerm.IsCanonicalSeq.two_mul_sub_one_le"
+      ]
+    },
+    {
+      "name": "SumPerm.classification_iff",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        6,
+        18
+      ],
+      "proof_lines": 3,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_classification_iff.lean",
+      "solution_file": "Solutions/Sol_SumPerm_classification_iff.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueInDyadic",
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.uniqueInDyadic_imp_canonicalSet",
+        "SumPerm.uniqueSumPerm_imp_uniqueInDyadic"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.uniqueSumPerm_imp_canonicalSet",
+      "module": "SumPerm.TwoMatching",
+      "source_lines": [
+        351,
+        355
+      ],
+      "proof_lines": 1,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_uniqueSumPerm_imp_canonicalSet.lean",
+      "solution_file": "Solutions/Sol_SumPerm_uniqueSumPerm_imp_canonicalSet.lean",
+      "node_dependencies": [
+        "SumPerm.uniqueInDyadic_imp_canonicalSet",
+        "SumPerm.uniqueSumPerm_imp_uniqueInDyadic"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.classification_iff_ncard",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        20,
+        25
+      ],
+      "proof_lines": 2,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_classification_iff_ncard.lean",
+      "solution_file": "Solutions/Sol_SumPerm_classification_iff_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.classification_iff",
+        "SumPerm.hasUniqueInDyadic_iff_ncard"
+      ],
+      "inline_helpers": []
+    },
+    {
+      "name": "SumPerm.goodRestrictions_bijOn",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        387,
+        408
+      ],
+      "proof_lines": 16,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_goodRestrictions_bijOn.lean",
+      "solution_file": "Solutions/Sol_SumPerm_goodRestrictions_bijOn.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalRestrictions_bijOn",
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.uniqueSumPerm_imp_canonicalSet"
+      ],
+      "inline_helpers": [
+        "SumPerm.IsCanonicalSeq.ge_two"
+      ]
+    },
+    {
+      "name": "SumPerm.goodRestrictions_ncard",
+      "module": "SumPerm.Main",
+      "source_lines": [
+        410,
+        420
+      ],
+      "proof_lines": 6,
+      "paper_target": true,
+      "theorem_file": "Theorems/Thm_SumPerm_goodRestrictions_ncard.lean",
+      "solution_file": "Solutions/Sol_SumPerm_goodRestrictions_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.goodRestrictions_bijOn"
+      ],
+      "inline_helpers": []
+    }
+  ],
+  "embedded_theorems": [
+    "SumPerm.IsCanonicalPrefix.insert_next",
+    "SumPerm.IsCanonicalPrefix.singleton_two",
+    "SumPerm.IsCanonicalSeq.pow_two",
+    "SumPerm.exists_canonicalPrefix"
+  ],
+  "unreachable_declarations": []
+}

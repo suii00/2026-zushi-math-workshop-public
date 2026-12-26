@@ -1,0 +1,8 @@
+.scratch/
+.skill/
+.ultramath/
+.prove2me-key.txt
+prove2me_workspace/
+verifiers/__pycache__/
+*.pyc
+smy4969ce-prove2me-bundle.tar.gz

@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Zpos}{\mathbb{Z}_{>0}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\per}{\operatorname{per}}
+
+\title{A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$}
+\author{Open Math OS Formalization Project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a subset $S \subseteq \Zpos$ and a positive integer $n$, consider permutations $\pi$ of $[n] = \{1,\dots,n\}$ such that $i + \pi(i) \in S$ for every $i \in [n]$.
+Z.-W.~Sun (2021) proved that there exists an involution with this property whenever $S = \{a_1 < a_2 < \cdots\}$ satisfies $a_1 = 2$ and $a_{k+1} \le 2a_k$, and that for $S = \{2^k : k \ge 1\}$ the permutation is unique for every $n$.
+We completely classify all sets $S \subseteq \Zpos$ for which the permutation is unique for every $n \ge 1$: this holds if and only if $|S \cap (n, 2n]| = 1$ for every $n \ge 1$, if and only if $S = \{a_1, a_2, \dots\} \cup T$ with $T \subseteq \{1\}$, $a_1 = 2$, and $a_{i+1} \in \{2a_i - 1, 2a_i\}$ for all $i \ge 1$.
+In particular, there are $2^{\aleph_0}$ such sets—including the new family $\{2^k + 1 : k \ge 0\}$—and their restrictions to $[2, 2N]$ biject with $(N, 2N]$ via the doubling tree $a \mapsto \{2a-1, 2a\}$, so there are exactly $N$ such restrictions for each $N \ge 1$.
+For every canonical set $S$, the unique permutation $\pi_n$ is an involution given by an explicit reflection recursion, and the $n \times n$ indicator matrix $A_n(S) = (\mathbf{1}_{i+j \in S})$ satisfies $\det A_n(S) = (-1)^{(n - F(n))/2} \in \{-1, 1\}$, where $F(n)$ is the number of fixed points of $\pi_n$.
+All numbered theorems, lemmas, propositions, and corollaries in this paper have been formally verified in Lean~4 without \texttt{sorry} or custom axioms.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $[n] := \{1, 2, \dots, n\}$. Given a target set $S \subseteq \Zpos$ and a positive integer $n$, we call a permutation $\pi \in S_n$ a \emph{sum-permutation} for $S$ on $[n]$ if
+\begin{equation}
+  i + \pi(i) \in S \qquad \text{for every } i \in [n].
+  \label{eq:sum-perm}
+\end{equation}
+Equivalently, $\pi$ corresponds to a perfect matching of the bipartite graph $B_n(S)$ on bipartition $[n] \sqcup [n]$ with an edge $(i, j)$ whenever $i + j \in S$, or to a nonzero term in the permanent $\per A_n(S)$ of the symmetric $(0,1)$-matrix $A_n(S) = (\mathbf{1}_{i+j \in S})_{1 \le i,j \le n}$.
+
+In a paper on combinatorial properties of permutations, Z.-W.~Sun~\cite{Sun2021} established two results closely related to~\eqref{eq:sum-perm}:
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Existence} (\cite[Theorem~1.1]{Sun2021}): for any strictly increasing integer sequence $2 = a_1 < a_2 < \cdots$ satisfying $a_{k+1} \le 2a_k$ for all $k \ge 1$, and for every $n \ge 1$, there \emph{exists} an involution $\pi \in S_n$ with $i + \pi(i) \in \{a_1, a_2, \dots\}$ for all $i \in [n]$.
+  \item \textbf{Uniqueness for powers of two} (\cite[Theorem~1.2]{Sun2021}): for $S = \{2^k : k \ge 1\}$, there is a \emph{unique} permutation $\pi_n \in S_n$ satisfying~\eqref{eq:sum-perm} for every $n \ge 1$, i.e., $\per A_n(S) = 1$. (Sun also noted in \cite[Corollary~1.3]{Sun2021} that $S = \{2^a - 1 : a \ge 1\}$ gives a unique permutation on $[2n]$ for every even size $2n$, though not for odd sizes.)
+\end{itemize}
+
+It is natural to ask which target sets $S \subseteq \Zpos$ enforce uniqueness of the sum-permutation for \emph{every} $n \ge 1$. Our main theorem gives a complete, elementary characterization.
+
+\begin{theorem}[Classification]
+\label{thm:classification}
+Let $S \subseteq \Zpos$. The following three statements are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $n \ge 1$, there is a \emph{unique} permutation $\pi \in S_n$ satisfying~\eqref{eq:sum-perm}.
+  \item For every $n \ge 1$, the dyadic interval $(n, 2n]$ contains exactly one element of $S$:
+  \begin{equation}
+    \bigl|\, S \cap (n, 2n] \,\bigr| = 1 \qquad \text{for all } n \ge 1.
+    \label{eq:dyadic}
+  \end{equation}
+  \item $S = \{a_1, a_2, a_3, \dots\} \cup T$, where $T \subseteq \{1\}$ and the sequence $(a_i)_{i \ge 1}$ satisfies
+  \begin{equation}
+    a_1 = 2, \qquad a_{i+1} \in \{2a_i - 1,\; 2a_i\} \quad \text{for all } i \ge 1.
+    \label{eq:canonical-rec}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Encoding each binary choice in~\eqref{eq:canonical-rec} by $\varepsilon_i \in \{0, 1\}$ via $a_{i+1} = 2a_i - \varepsilon_i$ shows that, modulo the irrelevant element $1$, the sets satisfying Theorem~\ref{thm:classification}(i) are in bijection with infinite binary words $\varepsilon_1 \varepsilon_2 \cdots \in \{0,1\}^{\N}$; hence there are $2^{\aleph_0}$ such sets.
+
+\begin{example}
+\label{ex:families}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Taking $\varepsilon_i \equiv 0$ gives $S = \{2^k : k \ge 1\} = \{2, 4, 8, 16, \dots\}$, recovering Sun's Theorem~1.2~\cite{Sun2021}.
+  \item Taking $\varepsilon_i \equiv 1$ gives the second extremal family
+  \[
+    S = \{2^k + 1 : k \ge 0\} = \{2, 3, 5, 9, 17, 33, \dots\},
+  \]
+  whose uniqueness for all $n \ge 1$ is a direct consequence of Theorem~\ref{thm:classification}.
+  \item Mixed binary words yield intermediate sets such as
+  $\{2, 3, 6, 11, 22, \dots\}$ and $\{2, 4, 7, 14, 27, \dots\}$.
+\end{enumerate}
+\end{example}
+
+Two structural ingredients drive the proof of Theorem~\ref{thm:classification}:
+\begin{enumerate}[leftmargin=2em]
+  \item The \emph{Reflection Lemma} (Lemma~\ref{lem:reflection}), showing that whenever $S \cap [2, 2n]$ is a canonical prefix ending at $a \in (n, 2n]$, every sum-permutation on $[n]$ is forced to act as the reflection $i \mapsto a - i$ on the upper block $[a - n, n]$ and restricts to the smaller instance $[1, a - n - 1]$. This yields an explicit reflection recursion and proves that $\pi_n$ is always an involution (Theorem~\ref{thm:recursion}) and that $\det A_n(S) = (-1)^{(n - F(n))/2} \in \{-1, 1\}$ (Corollary~\ref{cor:det}).
+  \item The \emph{Two-Matching Lemma} (Lemma~\ref{lem:two-matching}), showing that adding any non-canonical element from $\{2n - 1, 2n\}$ to a canonical prefix creates a second perfect matching by extending the canonical solution for $n - 1$ by the fixed point $n \mapsto n$ (when $2n$ is added) or extending the canonical solution for $n - 2$ by the transposition $(n - 1\;\;n)$ (when $2n - 1$ is added).
+\end{enumerate}
+
+Finally, in Section~\ref{sec:counting} we prove that the doubling relation $a \mapsto \{2a - 1, 2a\}$ organizes $\mathbb{Z}_{\ge 2}$ into a rooted binary tree in which every integer $m \ge 2$ appears once, and deduce that for every $N \ge 1$ there are \emph{exactly $N$} restrictions $S \cap [2, 2N]$ arising from sets $S$ satisfying Theorem~\ref{thm:classification}(i) (Proposition~\ref{prop:count}).
+
+\section{Preliminaries and Interval Structure}
+\label{sec:prelim}
+
+Because $2 \le i + j \le 2n$ for all $i, j \in [n]$, the set of sum-permutations of $[n]$ for $S$ depends only on $S \cap [2, 2n]$; in particular, whether $1 \in S$ has no effect on~\eqref{eq:sum-perm} or~\eqref{eq:dyadic}. Moreover, if $\pi \in S_n$ satisfies~\eqref{eq:sum-perm}, then so does $\pi^{-1}$, since $i + \pi^{-1}(i) = \pi^{-1}(i) + \pi(\pi^{-1}(i)) \in S$. Consequently, whenever the sum-permutation on $[n]$ is unique, it is automatically an involution ($\pi^{-1} = \pi$).
+
+\begin{definition}[Canonical sequences, sets, and prefixes]
+\label{def:canonical}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item A sequence $(a_i)_{i \ge 1}$ of integers is \emph{canonical} if $a_1 = 2$ and $a_{i+1} \in \{2a_i - 1, 2a_i\}$ for all $i \ge 1$.
+  \item A set $S \subseteq \Zpos$ is \emph{canonical} if $S = \{a_i : i \ge 1\} \cup T$ for some canonical sequence $(a_i)$ and some $T \subseteq \{1\}$; equivalently, $S \setminus \{1\} = \{a_i : i \ge 1\}$.
+  \item A finite set $P \subseteq \Zpos$ is a \emph{canonical prefix with maximum $m$} if there exist a canonical sequence $(a_i)_{i \ge 1}$ and an index $k \ge 1$ such that $a_k = m$ and $P = \{a_1, \dots, a_k\}$.
+\end{enumerate}
+\end{definition}
+
+For any canonical sequence $(a_i)_{i \ge 1}$, induction on $i$ gives $a_i \ge 2$, $a_{i+1} \ge 2a_i - 1 > a_i$ (so $(a_i)$ is strictly increasing), and $a_i \ge i + 1$ (so $(a_i)$ is unbounded). In particular, $1 \notin \{a_i : i \ge 1\}$.
+
+\begin{lemma}[Sufficiency of the canonical condition for~\eqref{eq:dyadic}]
+\label{lem:canon-to-dyadic}
+If $S \subseteq \Zpos$ is canonical, then $|S \cap (n, 2n]| = 1$ for every $n \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Write $S \setminus \{1\} = \{a_1 < a_2 < \cdots\}$ with $(a_i)$ canonical. Since $1 \notin (n, 2n]$ for $n \ge 1$, we have $S \cap (n, 2n] = \{a_i : i \ge 1\} \cap (n, 2n]$. Let $k \ge 1$ be the least index with $n < a_k$ (which exists because $(a_i)$ is unbounded).
+If $k = 1$, then $a_1 = 2 \le 2n$. If $k \ge 2$, minimality of $k$ gives $a_{k-1} \le n$, whence $a_k \le 2a_{k-1} \le 2n$.
+For any $i > k$, monotonicity and~\eqref{eq:canonical-rec} give
+\[
+  a_i \ge a_{k+1} \ge 2a_k - 1 \ge 2(n + 1) - 1 = 2n + 1 > 2n.
+\]
+Hence $S \cap (n, 2n] = \{a_k\}$.
+\end{proof}
+
+The exact same argument gives the truncation property for finite canonical prefixes, which we use in both Lemma~\ref{lem:reflection} and Lemma~\ref{lem:two-matching}.
+
+\begin{lemma}[Prefix truncation]
+\label{lem:trunc}
+Let $P$ be a canonical prefix with maximum $m$, and let $n' \ge 1$ satisfy $n' < m$. Then there exists $m' \in (n', 2n']$ such that $P \cap [2, 2n']$ is a canonical prefix with maximum $m'$.
+\end{lemma}
+
+\begin{proof}
+Write $P = \{a_1, \dots, a_k\}$ with $(a_i)$ canonical and $a_k = m$. Since $a_k = m > n'$, there is a least index $j \le k$ with $n' < a_j$. As in Lemma~\ref{lem:canon-to-dyadic}, $a_j \le 2n'$ (if $j = 1$ then $a_1 = 2 \le 2n'$; if $j \ge 2$ then $a_{j-1} \le n'$ so $a_j \le 2a_{j-1} \le 2n'$), while every $i > j$ satisfies $a_i \ge a_{j+1} \ge 2a_j - 1 \ge 2n' + 1 > 2n'$. Therefore $P \cap [2, 2n'] = \{a_1, \dots, a_j\}$ is a canonical prefix with maximum $m' := a_j \in (n', 2n']$.
+\end{proof}
+
+\section{Sufficiency, Reflection Recursion, and Determinants}
+\label{sec:sufficiency}
+
+\begin{lemma}[Reflection Lemma]
+\label{lem:reflection}
+Let $n \ge 1$, let $P$ be a canonical prefix with maximum $a$ satisfying $n < a \le 2n$, and let $S \subseteq \Zpos$ satisfy $S \cap [2, 2n] = P$. Then there is a unique permutation $\pi \in S_n$ satisfying~\eqref{eq:sum-perm}. Moreover, if $n \ge 2$, then $\pi$ acts by the reflection $\pi(i) = a - i$ on $[a - n, n]$ and restricts to the unique sum-permutation for $P$ on $[1, a - n - 1]$.
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $n \ge 1$. Since $S \cap [2, 2n] = P \subseteq [2, 2n]$, a permutation $\pi \in S_n$ satisfies~\eqref{eq:sum-perm} for $S$ if and only if it satisfies~\eqref{eq:sum-perm} for $P$.
+
+For $n = 1$, we have $1 < a \le 2$, so $a = 2$ and $P = \{2\}$. The identity permutation is the unique element of $S_1$, and $1 + 1 = 2 \in P$.
+
+Now assume $n \ge 2$, and write $P = \{a_1 < \dots < a_k\}$ with $a_k = a$. Since $a_1 = 2 \le n < a_k$, we have $k \ge 2$; put $b := a_{k-1}$ and write $a = 2b - \varepsilon$ with $\varepsilon \in \{0, 1\}$. Because $2b - 1 \le a \le 2n$ and $b, n$ are integers, we have $b \le n$. Moreover, $a$ is the unique element of $P$ strictly larger than $b$. Set $\ell := a - n$ and $n' := \ell - 1 = a - n - 1$; then $1 \le \ell \le a - b = b - \varepsilon \le n$ and $0 \le n' \le n - 1$.
+
+\emph{Existence.} If $n' = 0$, the reflection $\pi(i) = a - i$ on $[1, n]$ satisfies $i + \pi(i) = a \in P$. If $n' \ge 1$, then $n' < n < a$, so by Lemma~\ref{lem:trunc} the set $P' := P \cap [2, 2n']$ is a canonical prefix with maximum in $(n', 2n']$. By the induction hypothesis, there is a sum-permutation $\pi' \in S_{n'}$ for $P$. Defining $\pi \in S_n$ by
+\[
+  \pi(i) := \begin{cases}
+    \pi'(i), & 1 \le i \le n', \\
+    a - i,   & \ell \le i \le n,
+  \end{cases}
+\]
+gives a bijection $[n] \to [n]$ satisfying $i + \pi(i) \in P$ for every $i \in [n]$.
+
+\emph{Uniqueness.} Let $\pi \in S_n$ be any sum-permutation for $P$.
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Step 1 (rows $[b, n]$):} For any $i \in [b, n]$, we have $b + 1 \le i + \pi(i) \in P$, hence $i + \pi(i) = a$, i.e., $\pi(i) = a - i$.
+  \item \emph{Step 2 (columns $[b + 1, n]$):} For any $v \in [b + 1, n]$, applying~\eqref{eq:sum-perm} to $\pi^{-1}$ gives $b + 2 \le \pi^{-1}(v) + v \in P$, hence $\pi^{-1}(v) = a - v$. Equivalently, for every $i \in [\ell, a - b - 1]$ (setting $v := a - i \in [b + 1, n]$), we obtain $\pi(i) = a - i$.
+  \item \emph{Step 3 (the full block $[\ell, n]$):} If $\varepsilon = 0$, then $a - b - 1 = b - 1$, so Steps~1 and~2 cover all of $[\ell, n]$. If $\varepsilon = 1$, then $a - b - 1 = b - 2$, leaving only $i = b - 1$ (note $b \ge 2$ and $\ell \le b - 1$). Considering column $v = b$, we have $b + 1 \le \pi^{-1}(b) + b \in P$, which forces $\pi^{-1}(b) + b = a = 2b - 1$, hence $\pi^{-1}(b) = b - 1$, i.e., $\pi(b - 1) = b = a - (b - 1)$. Thus in both cases $\pi(i) = a - i$ for all $i \in [\ell, n]$.
+\end{itemize}
+
+Because $\pi$ maps $[\ell, n]$ bijectively onto $[\ell, n]$ (and the same holds for $\pi^{-1}$, since $\pi^{-1}$ is also a sum-permutation for $P$), $\pi$ restricts to a bijection $\pi|_{[1,n']} \in S_{n'}$ satisfying~\eqref{eq:sum-perm} for $P$. If $n' = 0$ this determines $\pi$ completely; if $n' \ge 1$ the induction hypothesis gives uniqueness of $\pi|_{[1,n']}$, hence uniqueness of $\pi$.
+\end{proof}
+
+\begin{theorem}[Sufficiency, reflection recursion, and involution property]
+\label{thm:recursion}
+Let $S \subseteq \Zpos$ be canonical. For every $n \ge 1$, let $a$ be the unique element of $S \cap (n, 2n]$. Then there is a unique sum-permutation $\pi_n \in S_n$ for $S$. It is an involution ($\pi_n^{-1} = \pi_n$) and satisfies the reflection recursion
+\begin{equation}
+  \pi_n(i) = a - i \quad (a - n \le i \le n), \qquad
+  \pi_n|_{[1,\, a - n - 1]} = \pi_{a - n - 1},
+  \label{eq:recursion}
+\end{equation}
+where the second part is empty when $a = n + 1$.
+\end{theorem}
+
+\begin{proof}
+Write $S \setminus \{1\} = \{a_1 < a_2 < \cdots\}$. By Lemma~\ref{lem:canon-to-dyadic}, $S \cap (n, 2n] = \{a_k\}$ for a unique $k \ge 1$, and as in the proof of Lemma~\ref{lem:canon-to-dyadic} we have $S \cap [2, 2n] = \{a_1, \dots, a_k\}$, a canonical prefix with maximum $a = a_k \in (n, 2n]$. Lemma~\ref{lem:reflection} therefore yields the existence, uniqueness, and reflection recursion~\eqref{eq:recursion}. Since $\pi_n^{-1}$ also satisfies~\eqref{eq:sum-perm}, uniqueness forces $\pi_n^{-1} = \pi_n$.
+\end{proof}
+
+\begin{corollary}[Determinant of the sum-indicator matrix]
+\label{cor:det}
+Let $S \subseteq \Zpos$ and $n \ge 1$. Suppose $\pi_n \in S_n$ is the unique sum-permutation for $S$ on $[n]$, and let $F(n) := |\{i \in [n] : \pi_n(i) = i\}|$ be the number of fixed points of $\pi_n$. Then $n - F(n)$ is even and the integer indicator matrix $A_n(S) = (\mathbf{1}_{i+j \in S})_{1 \le i,j \le n}$ satisfies
+\begin{equation}
+  \det A_n(S) = \sgn(\pi_n) = (-1)^{(n - F(n))/2} \in \{-1, 1\}.
+  \label{eq:det}
+\end{equation}
+In particular,~\eqref{eq:det} holds for every canonical set $S$ and every $n \ge 1$.
+\end{corollary}
+
+\begin{proof}
+By the Leibniz expansion,
+\[
+  \det A_n(S) = \sum_{\sigma \in S_n} \sgn(\sigma) \prod_{i=1}^n (A_n(S))_{\sigma(i), i}.
+\]
+For each $\sigma \in S_n$, the product $\prod_{i=1}^n (A_n(S))_{\sigma(i), i}$ equals $1$ if $\sigma$ satisfies~\eqref{eq:sum-perm} and $0$ otherwise. Since $\pi_n$ is the unique solution of~\eqref{eq:sum-perm}, every term $\sigma \ne \pi_n$ vanishes and $\det A_n(S) = \sgn(\pi_n)$.
+
+Moreover, $\pi_n$ is an involution ($\pi_n^2 = \mathrm{id}$). For any involution $\pi$ on a finite set with $M = |\{x : \pi(x) \ne x\}|$ moved points, strong induction on $M$ shows that $M$ is even and $\sgn(\pi) = (-1)^{M/2}$: if $M = 0$ then $\pi = \mathrm{id}$ and $\sgn(\pi) = 1 = (-1)^0$; if $M > 0$, choose $a$ with $b := \pi(a) \ne a$, and set $\sigma := (a\;\;b) \circ \pi$, which is an involution with $M - 2$ moved points and $\sgn(\pi) = -\sgn(\sigma)$. Applying this to $\pi_n$ with $M = n - F(n)$ yields~\eqref{eq:det}.
+\end{proof}
+
+\section{Necessity: The Two-Matching Lemma}
+\label{sec:necessity}
+
+\begin{lemma}[Two-Matching Lemma]
+\label{lem:two-matching}
+Let $n \ge 2$, let $P$ be a canonical prefix with maximum $a \in (n, 2n]$, and let $E \subseteq \{2n - 1, 2n\} \setminus P$. If $E \ne \emptyset$, then $P \cup E$ admits at least two distinct sum-permutations on $[n]$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:reflection} (applied to $S = P$), $P$ has a unique sum-permutation $\pi_1 \in S_n$, which is also a sum-permutation for $P \cup E$ and satisfies $\pi_1(n) = a - n$. We construct a second sum-permutation $\pi_2 \in S_n$ for $P \cup E$ with $\pi_2(n) \ne \pi_1(n)$.
+
+\emph{Case 1: $2n \in E$.} Since $1 \le n - 1 < n < a$, Lemma~\ref{lem:trunc} implies that $P' := P \cap [2, 2(n - 1)]$ is a canonical prefix with maximum in $(n - 1, 2(n - 1)]$. By Lemma~\ref{lem:reflection} applied at $n - 1$, there exists a sum-permutation $\pi' \in S_{n-1}$ for $P' \subseteq P$. Define $\pi_2 \in S_n$ by $\pi_2(i) := \pi'(i)$ for $1 \le i \le n - 1$ and $\pi_2(n) := n$. Then all sums $i + \pi_2(i)$ lie in $P \cup \{2n\} \subseteq P \cup E$. Since $2n \in E$ and $E \cap P = \emptyset$ while $a \in P$, we have $a \ne 2n$, so $\pi_1(n) = a - n \ne n = \pi_2(n)$ and thus $\pi_1 \ne \pi_2$.
+
+\emph{Case 2: $2n \notin E$.} Then $2n - 1 \in E$. If $n = 2$, let $\pi_2 := (1\;\;2) \in S_2$; if $n \ge 3$, then $1 \le n - 2 < n < a$, so Lemma~\ref{lem:trunc} and Lemma~\ref{lem:reflection} give a sum-permutation $\pi'' \in S_{n-2}$ for $P'' := P \cap [2, 2(n - 2)] \subseteq P$, and we define $\pi_2 \in S_n$ by $\pi_2(i) := \pi''(i)$ for $1 \le i \le n - 2$, $\pi_2(n - 1) := n$, and $\pi_2(n) := n - 1$. In both subcases all sums $i + \pi_2(i)$ lie in $P \cup \{2n - 1\} \subseteq P \cup E$. Since $2n - 1 \in E$ and $a \in P$, we have $a \ne 2n - 1$, so $\pi_1(n) = a - n \ne n - 1 = \pi_2(n)$ and thus $\pi_1 \ne \pi_2$.
+\end{proof}
+
+\begin{theorem}[Necessity]
+\label{thm:necessity}
+Let $S \subseteq \Zpos$. If $S$ satisfies Theorem~\ref{thm:classification}\textup{(i)}, then for every $n \ge 1$ the set $S \cap [2, 2n]$ is a canonical prefix with maximum in $(n, 2n]$. Consequently, $S$ satisfies~\eqref{eq:dyadic}.
+\end{theorem}
+
+\begin{proof}
+We first prove by induction on $n \ge 1$ the statement
+\[
+  C(n): \quad S \cap [2, 2n] \text{ is a canonical prefix with maximum in } (n, 2n].
+\]
+For $n = 1$, the unique permutation on $[1]$ forces $1 + 1 = 2 \in S$, so $S \cap [2, 2] = \{2\}$, which is a canonical prefix with maximum $2 \in (1, 2]$.
+
+For the inductive step $C(n - 1) \Rightarrow C(n)$ with $n \ge 2$, let $P := S \cap [2, 2n - 2]$. By $C(n - 1)$, $P$ is a canonical prefix with maximum $a' \in (n - 1, 2n - 2]$. Note that $S \cap [2, 2n] = P \cup (S \cap \{2n - 1, 2n\})$. We consider two cases.
+
+\emph{Case 1: $a' > n$.} Put $E := S \cap \{2n - 1, 2n\} \subseteq \{2n - 1, 2n\} \setminus P$. Then $S \cap [2, 2n] = P \cup E$ with $a' \in (n, 2n]$. If $E \ne \emptyset$, Lemma~\ref{lem:two-matching} produces two distinct sum-permutations on $[n]$ for $P \cup E$, hence for $S$, contradicting Theorem~\ref{thm:classification}(i). Therefore $E = \emptyset$ and $S \cap [2, 2n] = P$, establishing $C(n)$.
+
+\emph{Case 2: $a' \le n$.} Since $a' > n - 1$, we have $a' = n$. We first show that
+\begin{equation}
+  S \cap \{2n - 1, 2n\} \ne \emptyset.
+  \label{eq:nonempty-top}
+\end{equation}
+Indeed, let $\pi \in S_n$ be the sum-permutation on $[n]$ given by Theorem~\ref{thm:classification}(i), and put $s := n + \pi(n) \in S$. Then $n + 1 \le s \le 2n$. Since $P = S \cap [2, 2n - 2]$ has maximum $a' = n$, we have $S \cap [n + 1, 2n - 2] = \emptyset$, so $s \in S \cap \{2n - 1, 2n\}$, proving~\eqref{eq:nonempty-top}.
+
+Choose an element $a \in S \cap \{2n - 1, 2n\}$ and set $P_n := P \cup \{a\}$. Because $a' = n$, we have $a \in \{2a' - 1, 2a'\}$, so $P_n$ is a canonical prefix with maximum $a \in (n, 2n]$ and $P_n \subseteq S \cap [2, 2n]$. Setting $E := (S \cap \{2n - 1, 2n\}) \setminus \{a\} \subseteq \{2n - 1, 2n\} \setminus P_n$, we have $S \cap [2, 2n] = P_n \cup E$. By Lemma~\ref{lem:two-matching} and uniqueness at $n$, $E = \emptyset$, so $S \cap [2, 2n] = P_n$, establishing $C(n)$.
+
+Finally, we deduce~\eqref{eq:dyadic}: for any $n \ge 1$, $C(n)$ writes $S \cap [2, 2n] = \{a_1 < \dots < a_k\}$ with $(a_i)$ canonical and $a_k \in (n, 2n]$. Clearly $a_k \in S \cap (n, 2n]$. Any element $x \in S \cap (n, 2n]$ lies in $S \cap [2, 2n]$, so $x = a_i$ for some $i \le k$; if $i < k$, then $2a_i - 1 \le a_{i+1} \le a_k \le 2n$, forcing $a_i \le n$, a contradiction. Thus $S \cap (n, 2n] = \{a_k\}$.
+\end{proof}
+
+\section{Interval Characterization and Proof of Theorem~\ref{thm:classification}}
+\label{sec:interval}
+
+\begin{proposition}[Interval condition implies canonical]
+\label{prop:dyadic-to-canon}
+Let $S \subseteq \Zpos$. If $|S \cap (n, 2n]| = 1$ for every $n \ge 1$, then $S$ is canonical.
+\end{proposition}
+
+\begin{proof}
+For each $m \ge 1$, let $f(m)$ denote the unique element of $S \cap (m, 2m]$. Define $(a_i)_{i \ge 1}$ recursively by $a_1 := 2$ and $a_{i+1} := f(a_i)$. For $m = 1$, $S \cap (1, 2] = \{2\}$ gives $a_1 = 2 \in S$, and inductively $a_i \in S$ and $a_i \ge 2$ for every $i \ge 1$.
+
+We verify~\eqref{eq:canonical-rec}. Fix $i \ge 1$; then $a_i \ge 2$, so $a_i - 1 \ge 1$. Since $a_i \in S \cap (a_i - 1, 2a_i - 2]$, uniqueness gives $f(a_i - 1) = a_i$. Now $a_{i+1} = f(a_i) \in S$ satisfies $a_i < a_{i+1} \le 2a_i$. If $a_{i+1} \le 2a_i - 2$, then $a_{i+1} \in S \cap (a_i - 1, 2a_i - 2]$ would force $a_{i+1} = f(a_i - 1) = a_i$, impossible. Hence $a_{i+1} \in \{2a_i - 1, 2a_i\}$, so $(a_i)$ is canonical.
+
+It remains to show $S \setminus \{1\} = \{a_i : i \ge 1\}$. Clearly $\{a_i : i \ge 1\} \subseteq S \setminus \{1\}$ because $a_i \in S$ and $a_i \ge 2$. Conversely, let $x \in S \setminus \{1\}$. Since $S \subseteq \Zpos$, we have $x \ge 2$. If $x = 2$, then $x = a_1$. If $x \ge 3$, let $j \ge 2$ be the least index with $x \le a_j$ (possible because $(a_i)$ is unbounded and $a_1 = 2 < x$). Minimality of $j$ gives $a_{j-1} < x$, while $x \le a_j \le 2a_{j-1}$. Thus $x \in S \cap (a_{j-1}, 2a_{j-1}]$, forcing $x = f(a_{j-1}) = a_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+The implication \textup{(iii)} $\Rightarrow$ \textup{(i)} is Theorem~\ref{thm:recursion}; \textup{(i)} $\Rightarrow$ \textup{(ii)} is Theorem~\ref{thm:necessity}; \textup{(ii)} $\Rightarrow$ \textup{(iii)} is Proposition~\ref{prop:dyadic-to-canon}; and \textup{(iii)} $\Rightarrow$ \textup{(ii)} is Lemma~\ref{lem:canon-to-dyadic}.
+\end{proof}
+
+\section{Counting Canonical Restrictions via the Doubling Tree}
+\label{sec:counting}
+
+\begin{proposition}[Doubling tree and exact count of restrictions]
+\label{prop:count}
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every integer $m \ge 2$ is the maximum of a \emph{unique} canonical prefix $P(m)$.
+  \item For every $N \ge 1$, the set of restrictions
+  \[
+    \mathcal{R}_N := \bigl\{\, S \cap [2, 2N] : S \subseteq \Zpos \text{ satisfies Theorem~\ref{thm:classification}\textup{(i)}} \,\bigr\}
+  \]
+  is in bijection with the interval $(N, 2N]$ via $m \mapsto P(m)$, and consequently $|\mathcal{R}_N| = N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(a)} For existence, we argue by strong induction on $m \ge 2$. For $m = 2$, $P = \{2\}$ is a canonical prefix with maximum $2$. For $m \ge 3$, put $p := \lfloor (m + 1)/2 \rfloor$; then $2 \le p < m$ and $m \in \{2p - 1, 2p\}$. By the induction hypothesis, $p$ is the maximum of a canonical prefix $P'$, and $P' \cup \{m\}$ is a canonical prefix with maximum $m$.
+
+For uniqueness, suppose $P_1$ and $P_2$ are canonical prefixes with maximum $m$. If $m = 2$, both equal $\{2\}$. If $m \ge 3$, write $P_r = \{a^{(r)}_1, \dots, a^{(r)}_{k_r}\}$ with $a^{(r)}_{k_r} = m$ ($r = 1, 2$). Since $a^{(r)}_1 = 2 < m$, we have $k_r \ge 2$, and the predecessor $p_r := a^{(r)}_{k_r - 1}$ satisfies $m \in \{2p_r - 1, 2p_r\}$, which uniquely determines $p_1 = p_2 = \lfloor (m + 1)/2 \rfloor < m$. Moreover, $P_r \setminus \{m\}$ is a canonical prefix with maximum $p_r$. By strong induction, $P_1 \setminus \{m\} = P_2 \setminus \{m\}$, hence $P_1 = P_2$.
+
+\textup{(b)} By Theorem~\ref{thm:classification}, $\mathcal{R}_N = \{S \cap [2, 2N] : S \text{ is canonical}\}$. If $S$ is canonical, then as in Theorem~\ref{thm:recursion} the restriction $S \cap [2, 2N]$ is a canonical prefix whose maximum $m$ lies in $(N, 2N]$; by part~\textup{(a)}, $S \cap [2, 2N] = P(m)$. Conversely, if $m \in (N, 2N]$ (so $m \ge 2$) and $P(m) = \{a_1, \dots, a_k\}$ for a canonical sequence $(a_i)$ with $a_k = m$, then $S := \{a_i : i \ge 1\}$ is canonical and satisfies $a_{k+1} \ge 2m - 1 \ge 2N + 1 > 2N$, so $S \cap [2, 2N] = P(m) \in \mathcal{R}_N$. Thus $\mathcal{R}_N = \{P(m) : m \in (N, 2N]\}$. Finally, $m \mapsto P(m)$ is injective because $m = \max P(m)$, yielding $|\mathcal{R}_N| = |(N, 2N]| = N$.
+\end{proof}
+
+\section{Formal Verification in Lean~4 and Computational Checks}
+\label{sec:verification}
+
+Every theorem, lemma, proposition, and corollary in Sections~\ref{sec:intro}--\ref{sec:counting} has been formally mechanized in Lean~4 (v4.35.0, Mathlib) across five acyclic modules under \texttt{SumPerm/}:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Module & Formalized Results \\
+\midrule
+\texttt{SumPerm/Defs.lean}        & Definitions~\ref{def:canonical} and \eqref{eq:sum-perm}--\eqref{eq:canonical-rec}; equivalence with \texttt{Set.ncard} \\
+\texttt{SumPerm/Interval.lean}    & Lemma~\ref{lem:canon-to-dyadic}, Lemma~\ref{lem:trunc}, Proposition~\ref{prop:dyadic-to-canon} \\
+\texttt{SumPerm/Reflection.lean}  & Lemma~\ref{lem:reflection}, Theorem~\ref{thm:recursion} (existence, uniqueness, involution) \\
+\texttt{SumPerm/TwoMatching.lean} & Lemma~\ref{lem:two-matching}, Theorem~\ref{thm:necessity} \\
+\texttt{SumPerm/Main.lean}        & Theorem~\ref{thm:classification}, Example~\ref{ex:families}(a)--(b), Corollary~\ref{cor:det}, Proposition~\ref{prop:count} \\
+\bottomrule
+\end{tabular}
+\end{center}
+All five modules compile cleanly with zero errors, zero warnings, zero \texttt{sorry}s, and depend only on Lean's standard foundational axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+Independently, the pure-Python verification scripts \texttt{verifiers/m6\_sumperm\_verify.py} and \texttt{verifiers/m6\_sumperm\_recursion\_all256.py} exhaustively confirm the classification on $[2, 2N]$ for $N \in \{10, 11, 12\}$, check uniqueness and the reflection recursion~\eqref{eq:recursion} through $n \le 60$ for all $2^8$ length-$8$ binary patterns (each periodically extended to an infinite word), check Lemma~\ref{lem:two-matching} through $n \le 25$, and confirm the restriction count $|\mathcal{R}_N| = N$ for $N \le 40$.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
