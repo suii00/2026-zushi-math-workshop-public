@@ -219,6 +219,7 @@ struct Families{
     }
 };
 }
+#ifndef CHECK_INTERNAL_GAPS
 int main(){
     induction();
     alternating::Families f;
@@ -226,3 +227,4 @@ int main(){
     f.generate();
     f.root();
 }
+#endif
