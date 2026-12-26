@@ -154,7 +154,9 @@ void test(){
     other_edge(h,rest);
 }
 }
+#ifndef CHECK_THREE_PAIR_HUB
 int main(){
     induction();
     three_gaps::test();
 }
+#endif
