@@ -107,12 +107,17 @@ const Scripts& scripts(int k,Mode mode){
     return cache.at(key);
 }
 
-// Each finite entry bounds 2 * (sum of two scores) - total charge.
+// Each finite entry bounds scoreScale * (sum of two scores) - total charge.
 // A rank-one array is a sum of a row and a column in the max-plus sense.
+#ifdef CHECK_THREE_SCORE
+constexpr int scoreScale=3,cutoff=9,cap=9;
+#else
+constexpr int scoreScale=2;
 #ifdef CHECK_WEIGHTED_GAP
 constexpr int cutoff=6,cap=6;
 #else
 constexpr int cutoff=6,cap=10;
+#endif
 #endif
 struct Rank{
     array<array<int,D>,2>a;
@@ -212,7 +217,11 @@ int role(int q,int){
     return q==A||q==J||q==V?0:1;
 }
 int charge(int q){
-#ifdef CHECK_WEIGHTED_GAP
+#ifdef CHECK_THREE_SCORE
+    if(q==Rt)return 6;
+    if(q==O||q==Q)return -9;
+    return role(q,0)?0:2;
+#elif defined(CHECK_WEIGHTED_GAP)
     if(q==Rt)return 4;
     if(q==O||q==Q)return -6;
     return role(q,0)?0:1;
@@ -240,7 +249,7 @@ const vector<Term>& tail(int q,int s,const vector<int>& r){
     int t=role(q,s),k=r.size()/2;
     array<int,N> best;best.fill(none);
     for(auto& rec:scripts(k,Branch)[t]){
-        int z=2*rec.value-(s?0:charge(q));bool ok=true;
+        int z=scoreScale*rec.value-(s?0:charge(q));bool ok=true;
         for(int j=1;j<k;j++){
             int a=rec.child[j],d=R[r[2*j]].a[1-s][a];
             if(d==none||(a>=W&&t==role(r[2*j+1],1-s))){ok=false;break;}
@@ -276,7 +285,7 @@ Table go(int q,const vector<int>& x,Mode mode=Branch,bool complete=false){
                 continue;
             }
             for(auto& rec:scripts(k,mode)[t]){
-                int w=mode==Loop?0:2*rec.value-(s==0?charge(q):0);
+                int w=mode==Loop?0:scoreScale*rec.value-(s==0?charge(q):0);
                 bool ok=true;
                 for(int l=0;l<k;l++){
                     int v=rec.child[l],d=R[r[l]].a[1-s][v];
@@ -348,7 +357,7 @@ Table direct(int q,const vector<int>& kids,Mode mode=Branch){
     }
     array<int,N> cells;cells.fill(none);
     for(auto& x:lists[0])for(auto& y:lists[1]){
-        int z=mode==Loop?0:2*(x.value+y.value)-charge(a.tag);
+        int z=mode==Loop?0:scoreScale*(x.value+y.value)-charge(a.tag);
         bool ok=true;
         for(int i=0;i<k;i++){
             int d=T[kids[i]].cells[y.child[i]*D+x.child[i]];
@@ -386,14 +395,16 @@ void check_split(const Table& a,const vector<int>& x){
 void bonus(Table& u){
     if(u.tag!=X)return;
     for(int i=0;i<D;i++)for(int j=0;j<D;j++){
-        int& v=u.cells[D*i+j];if(v!=none)v=min(cap,v+2*(i>=W)+2*(j>=W));
+        int& v=u.cells[D*i+j];if(v!=none)v=min(cap,v+scoreScale*(i>=W)+scoreScale*(j>=W));
     }
 }
 int split_tables;
 void add(int q,vector<int> x){
+#ifndef CHECK_THREE_SCORE
     static set<vector<int>> done;
     auto y=x;y.push_back(-q-1);
     if(!done.insert(y).second)return;
+#endif
     check(x.size()<=4);++tested[q][x.size()];
     Table z=x.size()==4?split(q,x):go(q,x);
     bonus(z);
@@ -412,10 +423,23 @@ vector<int> collect(initializer_list<int> labels){
 // There may also be a required child and a distinguished second child.
 // The anchor is permanent, unless another child can play the same role.
 void process(int q,vector<int> all,int anchor=-1,int extra=-1){
+#ifdef CHECK_THREE_SCORE
+    // Each signature has one fixed family of optional children.
+    // Old products were already covered, even if some representatives
+    // have since been replaced by weaker ones.
+    static map<array<int,3>,int> bound;
+    auto& mark=bound[{q,anchor,extra}];
+    int lo=mark;
+    mark=int(T.size());
+#else
+    constexpr int lo=0;
+#endif
     vector<int> loose;vector<pair<int,int>> pairs;
     auto ready=[&](vector<int> x){
+        bool fresh=!lo||any_of(x.begin(),x.end(),[&](int j){return j>=lo;});
+        if(!fresh&&extra<0)return;
         if(extra>=0){
-            for(int t:P[extra]){auto y=x;y.insert(y.begin(),t);add(q,y);}
+            for(int t:P[extra])if(fresh||t>=lo){auto y=x;y.insert(y.begin(),t);add(q,y);}
         }else add(q,x);
     };
     if(anchor<0)ready({});
@@ -478,7 +502,7 @@ void square(){
     Table u=go(A,{leafC,save(go(B,{leafA}))});
     Table v=go(A,{save(go(B,{arm}))});
     for(int j=0;j<N;j++){
-        if(bare.cells[j]!=none)bare.cells[j]+=4-charge(A);
+        if(bare.cells[j]!=none)bare.cells[j]+=2*scoreScale-charge(A);
         bare.cells[j]=max({bare.cells[j],u.cells[j],v.cells[j]});
     }
     // Both plays want A. A diagonal bound permits at least one

@@ -14,7 +14,7 @@ $$
  d(A,x)=m(A,x)+\alpha(A)-|A|,\quad
  \rho=\sup_{A,x}\frac{d(A,x)}{|A|},\qquad \gamma=1/\rho
 $$
-と置く。[未被覆点を下に送る方法](WeightedGap.md)により $17/6\le\gamma\le5$ である。
+と置く。[未被覆点を下に送り、目標ごとに重みを付ける方法](Ninth.md)により $29/10\le\gamma\le5$ である。
 
 **定理。** 正整数 $k=k(n)$ が $k\to\infty$、$k=o(n)$ を満たすとき
 $$
