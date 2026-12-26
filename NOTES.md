@@ -16,6 +16,8 @@
 
 [黄金比の次の振動の英語稿](output/pdf/oscillation.pdf)に全形を合わせる上下界の証明を収録した。[別実装の検査](research-round-25/solitaire/README.md)では、12 点の目標付き根付き木 34,382 組を検査した後で 16,888 型を得た。[損失辺の本数の英語稿](output/pdf/loss-counts.pdf)に全位相の分布と二本の確率の訂正をまとめた。[前向きの全手検査](research-round-25/solitaire/forward_even.cpp)でも 19 点の盤で二本を確認し、[近似式の計算](research-round-25/solitaire/loss_law.py)を十進の直接和と照合した。さらに[必須点の次数のずれ](lean/edge-loss/MarkedShift.md)を求めた。偶数長の内点で、二本の個数を不達盤数で割った比の誤差が $O((\log n)^4/n)$ となり、次数の境目での次の項が見える。[二項分布の評価](lean/edge-loss/EdgeLoss/MarkedShift.lean)は Lean で検証した。
 
+[共通隣点の小盤の訂正](lean/edge-loss/CommonTarget.md)。九点で追加辺を入れた後にも共通隣点が孤立するとした説明を直した。36 盤中、次数零は 4 盤。十点と十一点も含めて全 9,258 盤で最大独立集合に必須であることと指定したマッチングを検査した。半分下界に影響はない。
+
 [被覆数の差による下界](lean/edge-loss/BeyondCover.md)の根での加点の重複を訂正した。枝の一組を戻す場合を再検査して定理を維持した。
 
 検算は各リンク先にコマンド、検査範囲と期待値を付した。AI による証明と検査であり、[最大値公式の算術部分](lean/edge-loss/EdgeLoss/CactusRank.lean)を Lean で検証した。有限表を含む全体の形式化、人による独立査読、新規性の確定は未了。次は閉路階数を制限せず手順を作れるよう、切断した辺を戻したときの終点の修正を調べる。原問の半分予想では、被覆数とマッチング数の差が二でも[被覆側の二対を一辺でつなげる場合](lean/edge-loss/AdjacentGaps.md)まで進んだ。[橋だけの道で離れ、内点の次数が二の場合](lean/edge-loss/BridgeGaps.md)も、内点が $k$ 個なら $2F\ge\alpha+\max\{0,\lfloor k/2\rfloor-4\}$。[共通隣点を四点削除後の最小被覆に含められる場合](lean/edge-loss/CommonCover.md)には、枝分かれや弦も許せる。[その点が必須の場合](lean/edge-loss/CommonTarget.md)も解けた。[二対の距離が三なら](lean/edge-loss/ThreeGaps.md)中央の辺をマッチングに使えるかで分ける。道の内点間にマッチング辺がないとき、[被覆される内点が二点続く場合](lean/edge-loss/Transverse.md)に続き、[未被覆点が交互に現れる場合](lean/edge-loss/Alternate.md)も解けた。[最短路上で内部のマッチング辺を最大にする](lean/edge-loss/InternalGaps.md)と二対の距離が六以下なら半分を残せる。さらに道上の被覆点を最大にして未被覆点が残る場合も距離を問わない。さらに[反例ならどこで切っても両側の手順がつながらないこと](lean/edge-loss/AllTwoGaps.md)を四段階の帰納に使い、差が二の全例で半分下界を得た。次は差が三で、三対を結ぶ道の分岐点を扱う。

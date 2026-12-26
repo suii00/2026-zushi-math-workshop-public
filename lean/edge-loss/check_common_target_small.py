@@ -11,9 +11,9 @@ def family(kind):
     base = set(combinations(range(4), 2)) | set(combinations(range(5, 9), 2))
     base.update({(3, 4), (4, 5)})
     free = [(i, 4) for i in range(3)] + [(4, i) for i in range(6, 9)]
-    if kind == "isolated":
+    if kind == "base":
         n, alpha = 9, 3
-    elif kind == "two isolated":
+    elif kind == "leaf":
         n, alpha = 10, 4
         base.add((3, 9))
         # Avoid a perfect matching using 3--9 and a second edge to c on the left.
@@ -27,6 +27,13 @@ def family(kind):
     at, size, pair = tables(n)
     out = at[2] | at[3] | at[5] | at[6]
     count = Counter()
+    degrees = Counter()
+    left = set(range(n)) - {2, 3, 5, 6}
+    witness = {(0, 1), (7, 8)}
+    if n == 11:
+        witness.add((9, 10))
+    assert len(set().union(*witness)) == 2*len(witness) == 2*(len(left)-alpha)
+    assert all(set(e) <= left for e in witness)
     for mask in range(1 << len(free)):
         edges = base | {e for i, e in enumerate(free) if mask >> i & 1}
         valid = (1 << (1 << n)) - 1
@@ -36,13 +43,20 @@ def family(kind):
             continue
         assert not any(valid & s for s in size[alpha+1:])
         assert not (valid & size[alpha] & ~out & ~at[4])
+        assert witness <= edges
+        h = {e for e in edges if set(e) <= left}
+        degrees[sum(4 in e for e in h)] += 1
         verify(n, edges, count)
     assert count["graphs"] == count["gap two"] > 0
-    print(kind, count["graphs"], count["separated only"], count["tight"])
+    assert degrees == {9: {0: 4, 1: 16, 2: 16},
+                       10: {0: 2, 1: 4},
+                       11: {1: 1024, 2: 4096, 3: 4096}}[n]
+    print(kind, count["graphs"], count["separated only"], count["tight"],
+          "degrees of c in H", sorted(degrees.items()))
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions must be enabled")
-    for name in ("isolated", "two isolated", "matched"):
+    for name in ("base", "leaf", "path"):
         family(name)
