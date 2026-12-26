@@ -174,3 +174,7 @@
 'EdgeLoss.CactusRank.parity_sharp_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.CactusRank.target_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.CactusRank.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.NeighbourLoss.after_reuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.NeighbourLoss.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.NeighbourLoss.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.NeighbourLoss.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

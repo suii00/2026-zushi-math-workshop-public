@@ -1,0 +1,128 @@
+"""Test the open-neighbourhood estimate on labelled and rooted boards."""
+from collections import Counter
+from functools import cache
+from itertools import combinations, permutations
+
+from check_complement import prepare
+from check_small_fans import tables, masks
+
+
+def inspect(n, edges, counts, stats, seed):
+    v = set(range(n))
+    adj = [set() for _ in v]
+    at, size, pair = tables(n)
+    stable = (1 << (1 << n))-1
+    for i, j in edges:
+        adj[i].add(j)
+        adj[j].add(i)
+        stable &= ~pair[i, j]
+    seen = {0}
+    for _ in v:
+        seen.update(set().union(*(adj[i] for i in seen)))
+    if seen != v:
+        return
+    counts["graphs"] += 1
+    full = (1 << n)-1
+    independent = [frozenset(masks(s)) for s in masks(stable)]
+    alpha = max(map(len, independent))
+    moves = [(1 << i | 1 << j, 1 << k) for j in v for i, k in permutations(adj[j], 2)]
+
+    @cache
+    def best(s):
+        return max((best(s ^ a ^ b) for a, b in moves if s & (a | b) == a),
+                   default=s.bit_count())
+
+    @cache
+    def matching(u, marked):
+        if not u:
+            return 0
+        i = min(u)
+        return max([matching(u-{i}, marked)] +
+                   [1+matching(u-{i, j}, marked) for j in u & adj[i]
+                    if i in marked or j in marked])
+
+    @cache
+    def penalty(b):
+        return max(len(x)+matching(b, x) for x in independent if x <= b)
+
+    whole = frozenset(v)
+    nu = matching(whole, whole)
+    fixed = [best(full ^ (1 << h)) for h in v]
+    assert min(fixed) >= alpha-nu
+    loss = alpha-max(fixed)
+    assert 13*loss+3 <= 5*n
+    assert 2*loss <= alpha+5*(n-alpha-nu)
+    for p in independent:
+        b = frozenset().union(*(adj[i] for i in p))
+        bound = len(p)-penalty(b)
+        assert len(p)-len(b) <= bound <= min(fixed)
+        counts["independent"] += 1
+        counts["holes"] += n
+        if n <= 5:
+            for h in v:
+                pegs, j, x = prepare(adj, p, h, stats, seed+h)
+                assert x-j <= b
+                keep = pegs-(j & b)
+                assert all(not (adj[i] & keep) for i in keep)
+                charge = matching(b, frozenset(j & b))
+                score = len(pegs & p)-len(j & b)-charge
+                assert score == len(p)-len(x & b)-charge
+                assert bound <= score <= best(sum(1 << i for i in pegs)) <= fixed[h]
+                counts["replays"] += 1
+
+    # Compare the maximum deficiency against an independently optimized matching.
+    for m in independent:
+        if len(m) != alpha:
+            continue
+        cover = whole-m
+
+        @cache
+        def cross(y, z):
+            if not y:
+                return 0
+            a = min(y)
+            return max([cross(y-{a}, z)] +
+                       [1+cross(y-{a}, z-{c}) for c in adj[a] & z])
+
+        rank = cross(m, cover)
+        diff = max(len(p)-len(set().union(*(adj[i] for i in p)))
+                   for p in independent if p <= m)
+        assert alpha-rank == diff <= min(fixed)
+        counts["rank below matching"] += rank < nu
+        counts["maximum"] += 1
+
+    # All roots, with a direct distance computation using four external actions.
+    inner = [(at[i] & at[j] & ~at[k], (1 << k)-(1 << i)-(1 << j))
+             for j in v for i, k in permutations(adj[j], 2)]
+    gap = n-alpha-nu
+    for r in v:
+        paid = inner+[(at[r], -(1 << r))]
+        for j in adj[r]:
+            paid.append((at[r] & at[j], -(1 << r)-(1 << j)))
+            paid.append((at[r] & ~at[j], (1 << j)-(1 << r)))
+        reached = 1 << full
+        for depth in range(n+1):
+            reached |= (reached & ~at[r]) << (1 << r)
+            if reached & stable:
+                d = depth+alpha-n
+                assert d <= alpha-fixed[r] <= nu
+                assert 3*d <= 2*alpha and 2*d <= alpha+5*gap and 13*d <= 5*n
+                counts["roots"] += 1
+                break
+            prev = reached
+            for src, step in paid:
+                s = prev & src
+                reached |= s << step if step > 0 else s >> -step
+        else:
+            raise AssertionError("no terminal")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled.")
+    results, detail = Counter(), Counter()
+    for order in range(2, 7):
+        pairs = list(combinations(range(order), 2))
+        for mask in range(1 << len(pairs)):
+            inspect(order, [pairs[i] for i in masks(mask)], results, detail, mask)
+    print(dict(results))
