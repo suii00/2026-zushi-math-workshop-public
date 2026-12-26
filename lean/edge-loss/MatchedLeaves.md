@@ -20,7 +20,7 @@ $$
 $$
                           \boxed{83/30\le\gamma\le5}.
 $$
-上端は[五点の例](SquareSupply.md)による。$t=0$ の盤だけなら $19d\le5n$ である。
+上端は[五点の例](SquareSupply.md)による。下端をさらに $17/6$ に上げる方法は[続稿](WeightedGap.md)を参照。$t=0$ の盤だけなら $19d\le5n$ である。
 
 ## 2　指定点も含む木を作る
 

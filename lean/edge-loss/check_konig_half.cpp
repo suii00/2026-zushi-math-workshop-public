@@ -109,7 +109,11 @@ const Scripts& scripts(int k,Mode mode){
 
 // Each finite entry bounds 2 * (sum of two scores) - total charge.
 // A rank-one array is a sum of a row and a column in the max-plus sense.
+#ifdef CHECK_WEIGHTED_GAP
+constexpr int cutoff=6,cap=6;
+#else
 constexpr int cutoff=6,cap=10;
+#endif
 struct Rank{
     array<array<int,D>,2>a;
     Rank(){for(auto& x:a)x.fill(none);}
@@ -197,16 +201,30 @@ enum Labels{A,B,Y,J,K,L,V,X,
 #ifdef CHECK_GAP
     O,
 #endif
+#ifdef CHECK_WEIGHTED_GAP
+    Z,Q,Rt,Ds,
+#endif
     types};
-int role(int q,int){return q==A||q==J||q==V?0:1;}
+int role(int q,int){
+#ifdef CHECK_WEIGHTED_GAP
+    if(q==Rt)return 0;
+#endif
+    return q==A||q==J||q==V?0:1;
+}
 int charge(int q){
+#ifdef CHECK_WEIGHTED_GAP
+    if(q==Rt)return 4;
+    if(q==O||q==Q)return -6;
+    return role(q,0)?0:1;
+#else
 #ifdef CHECK_GAP
     if(q==O)return -10;
 #endif
     return role(q,0)?0:2;
+#endif
 }
 vector<int> P[types];
-string name(int q){return string(1,"ABYJKLVXO"[q]);}
+string name(int q){return string(1,"ABYJKLVXOZQTD"[q]);}
 long long tested[types][5],triples[types],retained;
 int leafA,leafC,arm;
 // Cache the maximisation over all children except the first.
@@ -289,7 +307,11 @@ int loop(vector<int> x){
 // With four children, use a nonempty proper subset at the first
 // vacancy. Its gain may be negative, and is added to the other part.
 Table split(int q,const vector<int>& x){
+#ifdef CHECK_WEIGHTED_GAP
+    check((q==A||q==K||q==Ds)&&x.size()==4);
+#else
     check((q==A||q==K)&&x.size()==4);
+#endif
     Table a(q);
     for(int mask=1;mask<15;mask++){
         vector<int> h,t;
@@ -456,14 +478,19 @@ void square(){
     Table u=go(A,{leafC,save(go(B,{leafA}))});
     Table v=go(A,{save(go(B,{arm}))});
     for(int j=0;j<N;j++){
-        if(bare.cells[j]!=none)bare.cells[j]+=2;
+        if(bare.cells[j]!=none)bare.cells[j]+=4-charge(A);
         bare.cells[j]=max({bare.cells[j],u.cells[j],v.cells[j]});
     }
     // Both plays want A. A diagonal bound permits at least one
     // of its two plays to attain at least the mean.
     for(int i=0;i<D;i++)if(bare.cells[i*D+i]!=none)
     for(int j=0;j<D;j++)if(bare.cells[j*D+j]!=none){
-        int z=bare.cells[i*D+i]+bare.cells[j*D+j];check(z%2==0);
+        int z=bare.cells[i*D+i]+bare.cells[j*D+j];
+#ifdef CHECK_WEIGHTED_GAP
+        if(z%2)--z; // round the mean down
+#else
+        check(z%2==0);
+#endif
         bare.cells[i*D+j]=max(bare.cells[i*D+j],z/2);
     }
     P[A].push_back(save(bare));

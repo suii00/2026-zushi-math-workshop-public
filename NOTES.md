@@ -2,7 +2,7 @@
 
 ## 2026-12-26　第25巡　問題13　サボテンの上界、等号を保つ辺、指数の改善
 
-[同時極限の係数](lean/edge-loss/Joint.md)が 5 かはまだ未決。[独立集合の隣だけで抑える方法](lean/edge-loss/NeighbourLoss.md)で全ての初期穴で $F_h\ge\alpha-\nu$ を証明した。同じ成分を複数つなぐと $2d\le\alpha+5t$ も得られ、一般の係数の下限を $13/5$ に改善した。さらに[未被覆点を木に付ける方法](lean/edge-loss/MatchedLeaves.md)により $9d\le5\nu+15t$ と下限 $83/30$ を得た。一辺削除の損失も $\lfloor(5n-3)/13\rfloor$ と $\lfloor(30n+6)/83\rfloor$ の小さい方以下。[一成分](lean/edge-loss/Slope.md)の $d=m+\alpha-n$ について、次まで進めた。
+[同時極限の係数](lean/edge-loss/Joint.md)が 5 かはまだ未決。[独立集合の隣だけで抑える方法](lean/edge-loss/NeighbourLoss.md)で全ての初期穴で $F_h\ge\alpha-\nu$ を証明した。同じ成分を複数つなぐと $2d\le\alpha+5t$ も得られ、一般の係数の下限を $13/5$ に改善した。さらに[未被覆点を木に付ける方法](lean/edge-loss/MatchedLeaves.md)により $9d\le5\nu+15t$ と下限 $83/30$ を得た。[未被覆点を下に送る方法](lean/edge-loss/WeightedGap.md)でさらに $4d\le3(n-\alpha)$ と下限 $17/6$ を得た。一辺削除の損失も $\lfloor(6n-7)/17\rfloor$ 以下。[一成分](lean/edge-loss/Slope.md)の $d=m+\alpha-n$ について、次まで進めた。
 
 - **閉路階数 2 まで。** [サボテン](lean/edge-loss/CactusTwo.md)、[θ 型の分岐点](lean/edge-loss/ThetaBranch.md)と[道の内点](lean/edge-loss/Theta.md)を合わせ、任意の根で $5d\le n$。[分岐点を共有する道が何本あっても](lean/edge-loss/ParallelPaths.md)同じ上界を得た。[各辺に六点以上を入れて細分したグラフ](lean/edge-loss/CactusEars.md)なら、元のグラフに制限を設けず厳密な不等式が成り立つ。有限個の表を用いた帰納法で、位数制限はない。前巡の[十五点の手順](lean/edge-loss/UnicyclicSharp.md)の不合法な跳躍を訂正し、二盤の最適値と手順を再検査した。単閉路で $5d=n-1$ が無限に続くという記述を訂正し、[最大位数 36](lean/edge-loss/CactusRank.md) を証明した。
 - **閉路数を制限しない範囲。** [任意のサボテン](lean/edge-loss/CactusAll.md)で $5d\le n$ と八通りの巡回組を示した。等号には根が葉で全ての最大独立集合に入ることが必要。[サボテンの森に一点を加えた場合](lean/edge-loss/CactusApex.md)にも、根がその点か[橋だけを何本か渡った先](lean/edge-loss/CactusStems.md)、または[閉路上でもその点の隣点など](lean/edge-loss/CactusCross.md)なら $5d\le n$。追加点が独立数に必須でないときは、[根のある閉路を先に通る場合](lean/edge-loss/CactusEntry.md)も加わった。[途中の閉路で片方の弧が七辺以上なら複数の閉路](lean/edge-loss/CactusCorridor.md)を通れる。[森にするための最少削除点数](lean/edge-loss/Feedback.md)が $a$ なら一般の連結盤で $31d\le6n-1+62a$。[独立集合外の各点に二隣点ずつ割り当てられる場合](lean/edge-loss/StarCover.md)には $d/n<7/39$。[クリークの代表と残りの単独の点が独立で、代表を取り除いても連結な場合](lean/edge-loss/CliqueLinks.md)は $5d\le n$、[等号は五点だけ](lean/edge-loss/CliqueRigidity.md)。[代表を固定しないクリークを介した結合](lean/edge-loss/ClusterStars.md)にも上界が延びた。
@@ -41,7 +41,7 @@
 
 前回の公開時点は `1dcd0d3`。引き続き二頂点以上の有限単純連結盤を扱い、辺削除では削除後も連結とする。個数は指定しない限り同型を除く。$\mathrm{ED}_k(n)$ は、一辺を消して最大終局駒数 $F$ を $k$ 以上減らせる $n$ 点の盤数。該当辺が何本あっても盤を一回ずつ数える。
 
-**最初に読む成果。** [二駒の指数](lean/edge-loss/Save6.md)は一駒からの差が 6、[三駒](lean/edge-loss/Seventeen.md)は 11 となった。二駒で予想を確認した直後に、同じ差で増える予想を十七点の木が破った。幅をさらに増やすと、[一成分の手数で決まる定数](lean/edge-loss/Slope.md) $\gamma\in[5/2,5]$ が現れる。[下限は後に $83/30$ に改善した](lean/edge-loss/MatchedLeaves.md)。特に[二変数の定理](lean/edge-loss/Joint.md)は $k\to\infty,\ k=o(n)$ なら
+**最初に読む成果。** [二駒の指数](lean/edge-loss/Save6.md)は一駒からの差が 6、[三駒](lean/edge-loss/Seventeen.md)は 11 となった。二駒で予想を確認した直後に、同じ差で増える予想を十七点の木が破った。幅をさらに増やすと、[一成分の手数で決まる定数](lean/edge-loss/Slope.md) $\gamma\in[5/2,5]$ が現れる。[下限は後に $17/6$ に改善した](lean/edge-loss/WeightedGap.md)。特に[二変数の定理](lean/edge-loss/Joint.md)は $k\to\infty,\ k=o(n)$ なら
 $$
  \log_2\bigl(\mathrm{ED}_k(n)/\mathrm{ED}_1(n)\bigr)
                       =-(\gamma+o(1))kn

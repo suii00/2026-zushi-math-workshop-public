@@ -183,3 +183,7 @@
 'EdgeLoss.MatchedLeaves.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.MatchedLeaves.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.MatchedLeaves.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.WeightedGap.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.WeightedGap.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.WeightedGap.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.WeightedGap.copies' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -53,6 +53,12 @@ def inspect(n, edges, counts, stats, seed):
     assert 13*loss+3 <= 5*n
     assert 9*loss <= 5*nu+15*(n-alpha-nu)+3 and 83*loss <= 30*n+6
     assert 2*loss <= alpha+5*(n-alpha-nu)
+    tau = n-alpha
+    assert 4*loss+(4 if tau > nu else 1) <= 3*tau
+    assert 17*loss+7 <= 6*n
+    if 17*loss+7 == 6*n:
+        assert n == 4 and all(len(row) == 2 for row in adj)
+        counts["weighted equality"] += 1
     for p in independent:
         b = frozenset().union(*(adj[i] for i in p))
         bound = len(p)-penalty(b)
@@ -110,6 +116,7 @@ def inspect(n, edges, counts, stats, seed):
                 assert 3*d <= 2*alpha and 2*d <= alpha+5*gap and 13*d <= 5*n
                 assert 9*d <= 5*nu+15*gap and 83*d <= 30*n
                 assert 19*d <= 5*n+35*gap
+                assert 4*d <= 3*tau and 17*d <= 6*n
                 counts["roots"] += 1
                 break
             prev = reached

@@ -48,6 +48,7 @@ public import EdgeLoss.DenseTarget
 public import EdgeLoss.CactusRank
 public import EdgeLoss.NeighbourLoss
 public import EdgeLoss.MatchedLeaves
+public import EdgeLoss.WeightedGap
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -235,3 +236,7 @@ public import EdgeLoss.MatchedLeaves
 #print axioms EdgeLoss.MatchedLeaves.ratio
 #print axioms EdgeLoss.MatchedLeaves.sparse
 #print axioms EdgeLoss.MatchedLeaves.finite
+#print axioms EdgeLoss.WeightedGap.descend
+#print axioms EdgeLoss.WeightedGap.finite
+#print axioms EdgeLoss.WeightedGap.half
+#print axioms EdgeLoss.WeightedGap.copies
