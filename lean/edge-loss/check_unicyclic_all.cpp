@@ -332,7 +332,7 @@ vector<Profile> close_under_stems(const vector<Profile> &init,
 
 } // namespace
 
-int main() {
+static int verify_unicyclic_all(vector<Profile> *out) {
     build_rules();
     auto trees = find_tree_family();
     int T = static_cast<int>(trees.size());
@@ -582,6 +582,7 @@ int main() {
             stem_pairs++;
         }
 
+    if (out) *out = U;
     cout << "cycle_root df_set=" << df_set.size()
          << " L_set=" << L_set.size()
          << " pairs=" << cycle_root_pairs << '\n';
@@ -592,4 +593,8 @@ int main() {
          << " base_checks=" << base_checks
          << " stem_pairs=" << stem_pairs << '\n';
     return 0;
+}
+
+int main() {
+    return verify_unicyclic_all(nullptr);
 }
