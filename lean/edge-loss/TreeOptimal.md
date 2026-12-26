@@ -145,3 +145,28 @@ Python の前半は 28 行で各行末の最小余裕が 0 となる。後半で
 ~~~
 
 位数に制限がない部分は二つの有限検査を用いた帰納法であり、最短路による小盤検査はその照合に限る。最適な木全ての分類は残る。AI による証明と検査で、人による査読、Lean での全体の形式化、先行研究との優先関係の確定は未了である。
+
+## 8　規則と上界の別実装による再検査
+
+[書き出し](export_tree_optimal.cpp)には上界の探索を再利用する。出力は個別規則 S、合計規則 P、星の候補表 A、全体の候補表 T からなる。次の二つのプログラムは同じ出力を読み、片方だけでは上界の検証を完結しない。
+
+- [Python の規則検査](audit_tree_rules.py)では四点 $u,x,y,v$ の 16 配置に対する部分写像を比較する。辺 $xy$ を渡る内部跳躍と外部の U,L から六つの対応を復元する。開始時と各文字の直前直後に恒等操作の対を並べ、右の文字が左のどの位置に入るかを組合せで列挙する。これで得た語の三つ組から根空の条件を加え、個別規則の集合が一致することを確かめる。合計規則は二項ずつに戻し、二つの個別規則の和になることを順序を含めて検査する。全体の各表で個別欄の成功も調べる。
+- [C++ の閉性検査](audit_tree_optimal.cpp)は探索器のソースを使わない。個別欄の規則は二重にし、合計規則と同じ尺度で最大を取る。独立数の補正を加えてから個別欄だけを半分にして切り上げる。上限・下限で切り詰めない出力が候補表に覆われることを、星の起点、星から星、星から全体、全体の順序対の全てで確認する。
+
+次の手順で同一の `tables` ファイルを書き出して読み直す。`-DNDEBUG` と Python の `-O` は使わない。
+
+~~~sh
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic export_tree_optimal.cpp -o /tmp/export_tree_optimal
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic audit_tree_optimal.cpp -o /tmp/audit_tree_optimal
+tables=$(mktemp)
+/tmp/export_tree_optimal > "$tables"
+python3.12 -B audit_tree_rules.py < "$tables"
+/tmp/audit_tree_optimal < "$tables"
+~~~
+
+~~~text
+word triples 334 verified {'S': 1002, 'P': 642, 'A': 4, 'T': 1048}
+verified star seed, 4 stars, 1097256 ordered pairs
+~~~
+
+この別検査は上界の有限部分を対象とする。第5節の全手順に対する下界の有限検査については、独立な再証明が残る。
