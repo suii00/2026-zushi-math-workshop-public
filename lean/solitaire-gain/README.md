@@ -46,3 +46,26 @@ lake env leanchecker --verbose SolitaireGain
 ~~~
 
 [入口](SolitaireGain.lean)の五定理の依存公理は各々 `[propext, Classical.choice, Quot.sound]`。最後の再生では入口を含む六モジュールが表示され、終了コードは 0 となる。これはローカルでの検証である。AI を使って移植・証明・検算した。人による専門査読と新規性の確認は残っている。
+
+## Prove2Me 形式での追試
+
+[英語の説明と証明](Mission.md)では、規則・修復条件・九点の例を定義三組に分けた。終局の独立性と修復補題が別々に証明でき、両者を連結全域部分グラフの比較に使う。その先の二つの目標は一辺の上界と九点での達成である。
+
+上のビルド後に、このディレクトリで [Prove2Me の抽出用スクリプト](https://github.com/prove2me/prove2me_workspace/tree/af64a40be3f3c4a7437e512028e4b1b14be7b5eb/scripts)を使うと、命題と解答を分けた場合の型を再検査できる。Python 3.12 の標準ライブラリを使う。次の例では一時ディレクトリに指定版を取得する。既に同じ版があれば最終行にそのディレクトリを指定すればよい。
+
+~~~sh
+workspace=$(mktemp -d)
+git clone https://github.com/prove2me/prove2me_workspace.git "$workspace"
+git -C "$workspace" checkout --detach af64a40be3f3c4a7437e512028e4b1b14be7b5eb
+lake env python3.12 -B prepare.py "$workspace"
+~~~
+
+[生成器](prepare.py)は宣言の依存先と構文位置を Lean から取得し、最初に表示する `.lake/prove2me-…` 内に次の三組を生成する。認証も外部への送信も行わない。
+
+| ディレクトリ | 内容 |
+|---|---|
+| `Definitions` | 定義三組。ゲームの規則を各定理で共有する。 |
+| `Theorems` | 課題用の命題五件。[提出形式](https://github.com/prove2me/prove2me_workspace/blob/af64a40be3f3c4a7437e512028e4b1b14be7b5eb/references/contribute.md)に従い、ここだけ証明欄を `by sorry` にするため警告が五件出る。 |
+| `Solutions` | 五件の解答。各解答は自分の課題を読み込まず、先にある必要な補題だけを参照する。 |
+
+別のモジュールから各組を読み込み、命題と `solution` の型が定義的に等しければ一件ごとに `OK` が出る。この検査で参照する先行補題は課題用の命題である。補題まで含む証明全体の検証には、上のビルド、公理の確認、再生を使う。
