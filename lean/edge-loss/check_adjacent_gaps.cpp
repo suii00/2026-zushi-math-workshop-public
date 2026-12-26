@@ -153,7 +153,9 @@ void test(){
     cout<<"reroot at u "<<used[0]<<" D "<<used[1]<<" mixed "<<used[2]<<endl;
 }
 
+#ifndef CHECK_CONNECTED_PAIRS
 int main(){
     induction();
     test();
 }
+#endif
