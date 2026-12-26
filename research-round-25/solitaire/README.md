@@ -78,6 +78,20 @@ python3.12 -B check_forced_pair.py
 
 [前向きの別実装](forward_even.cpp)は 19 点の例で全ての初期穴から合法手をたどる。元の最大値は 8。削除すると 7 になる辺は 7–8 と 7–9 の二本、8 のままは 41 本、橋は 7 本。最大独立集合から逆向きに調べる [Python 版](../../lean/edge-loss/check_even_pair.py)と一致する。[TeX 原稿](loss-counts.tex)はそのディレクトリで `tectonic loss-counts.tex` として組版する。使用版は 0.17.0。
 
+### 配布版との照合
+
+補助ファイルのない状態から配布版と同じ配置で組むときは、上記の版の Tectonic で補助ファイルを残し、もう一度実行する。図を生成したディレクトリで次を実行する。今回の照合では取得済みの組版用ファイルを使い、`--only-cached` を付けた。
+
+~~~sh
+for name in oscillation loss-counts
+do
+    tectonic --keep-intermediates "$name.tex"
+    tectonic --keep-intermediates "$name.tex"
+done
+~~~
+
+初回の組版だけでは、二本目の 2〜3 ページにわずかな縦位置の違いが出た。補助ファイルを使った再組版では全 28 ページの描画結果（144 dpi）と全 90 件のリンクの位置と行き先が配布版に一致した。作成日時などは比較から除いた。
+
 ## 検証の限界
 
 証明・計算・執筆に AI を使用した。有限検査の別実装も AI が作成したもので、人による査読は未了。[Lean で検証した範囲](../../lean/edge-loss/README.md)は局所的な補題や帰納段階などで、英語稿の定理全体には及ばない。新規性は未確認である。二本の確率の精密な評価を整数境界付近に延ばす問題が残る。
