@@ -49,6 +49,7 @@ public import EdgeLoss.CactusRank
 public import EdgeLoss.NeighbourLoss
 public import EdgeLoss.MatchedLeaves
 public import EdgeLoss.WeightedGap
+public import EdgeLoss.Alternating
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -240,3 +241,7 @@ public import EdgeLoss.WeightedGap
 #print axioms EdgeLoss.WeightedGap.finite
 #print axioms EdgeLoss.WeightedGap.half
 #print axioms EdgeLoss.WeightedGap.copies
+#print axioms EdgeLoss.Alternating.free_ends
+#print axioms EdgeLoss.Alternating.count
+#print axioms EdgeLoss.Alternating.ratio
+#print axioms EdgeLoss.Alternating.finite

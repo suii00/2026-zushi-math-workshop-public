@@ -208,18 +208,29 @@ enum Labels{A,B,Y,J,K,L,V,X,
 #endif
 #ifdef CHECK_WEIGHTED_GAP
     Z,Q,Rt,Ds,
+#ifdef CHECK_ALTERNATING
+    M,Qm,Ac,Qe,
+#endif
 #endif
     types};
 int role(int q,int){
 #ifdef CHECK_WEIGHTED_GAP
     if(q==Rt)return 0;
+#ifdef CHECK_ALTERNATING
+    if(q==M||q==Ac)return 0;
+#endif
 #endif
     return q==A||q==J||q==V?0:1;
 }
 int charge(int q){
 #ifdef CHECK_THREE_SCORE
     if(q==Rt)return 6;
+#ifdef CHECK_ALTERNATING
+    if(q==O||q==Q||q==Qm)return -8;
+    if(q==Qe)return -9;
+#else
     if(q==O||q==Q)return -9;
+#endif
     return role(q,0)?0:2;
 #elif defined(CHECK_WEIGHTED_GAP)
     if(q==Rt)return 4;
@@ -233,7 +244,7 @@ int charge(int q){
 #endif
 }
 vector<int> P[types];
-string name(int q){return string(1,"ABYJKLVXOZQTD"[q]);}
+string name(int q){return string(1,"ABYJKLVXOZQTDMFGE"[q]);}
 long long tested[types][5],triples[types],retained;
 int leafA,leafC,arm;
 // Cache the maximisation over all children except the first.
@@ -316,7 +327,9 @@ int loop(vector<int> x){
 // With four children, use a nonempty proper subset at the first
 // vacancy. Its gain may be negative, and is added to the other part.
 Table split(int q,const vector<int>& x){
-#ifdef CHECK_WEIGHTED_GAP
+#ifdef CHECK_ALTERNATING
+    check((q==M||q==Ds)&&x.size()==4);
+#elif defined(CHECK_WEIGHTED_GAP)
     check((q==A||q==K||q==Ds)&&x.size()==4);
 #else
     check((q==A||q==K)&&x.size()==4);

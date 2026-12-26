@@ -187,3 +187,7 @@
 'EdgeLoss.WeightedGap.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.WeightedGap.half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.WeightedGap.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Alternating.free_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Alternating.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Alternating.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.Alternating.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
