@@ -45,6 +45,7 @@ public import EdgeLoss.Through
 public import EdgeLoss.Isolated
 public import EdgeLoss.Slope
 public import EdgeLoss.DenseTarget
+public import EdgeLoss.CactusRank
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -217,3 +218,9 @@ public import EdgeLoss.DenseTarget
 #print axioms EdgeLoss.DenseTarget.finish
 #print axioms EdgeLoss.DenseTarget.schedule
 #print axioms EdgeLoss.DenseTarget.supply
+#print axioms EdgeLoss.CactusRank.upper_le_target
+#print axioms EdgeLoss.CactusRank.distribute
+#print axioms EdgeLoss.CactusRank.equality_rank
+#print axioms EdgeLoss.CactusRank.parity_sharp_order
+#print axioms EdgeLoss.CactusRank.target_witness
+#print axioms EdgeLoss.CactusRank.maximum

@@ -89,6 +89,26 @@ struct Cycles {
         return best;
     }
 
+#ifdef CHECK_CACTUS_PARITY
+    // Adding the ordinary opposite arm first can force a nonsingleton
+    // left input with t=0. In that case the right input needs only this
+    // restricted test. Cached negative answers only disable this shortcut.
+    Family optional, declined;
+    size_t shortcuts = 0;
+    bool joins_optional(const Profile &q) {
+        if (covers(optional,q)) return true;
+        for (const auto &r : declined) if (weaker(q,r)) return false;
+        for (const auto &p : f) if (!p.t && !p.singleton) {
+            if (!covers(f,merge_at_root(p,q))) {
+                declined.push_back(q);
+                return false;
+            }
+        }
+        add_ac(optional,q);
+        return true;
+    }
+#endif
+
     // Check the whole remaining word as the interior of a cycle. The
     // entry vertex has profile p, with t_p=a. It is not a letter of u.
     bool complete(const Row &u, int a, Family *extras = nullptr) {
@@ -101,6 +121,15 @@ struct Cycles {
         if (chosen != opt || (t && ((u.front() | u.back()) & 1))) return true;
         ++short_rows;
         bool exchange = m == 3 && a && at(u[0]).t && at(u[1]).t && at(u[2]).t;
+#ifdef CHECK_CACTUS_PARITY
+        for (int i = 0; i < m; ++i) if (!(u[i] & 1)) {
+            if ((i+1 < m && (!a || arm(u,i+1,m-1,false).t) && joins_optional(arm(u,i,0,true))) ||
+                (i > 0 && (!a || arm(u,i-1,0,false).t) && joins_optional(arm(u,i,m-1,true)))) {
+                ++shortcuts;
+                return true;
+            }
+        }
+#endif
         Family single;
         vector<pair<Profile,Profile>> split;
         for (int i = 0; i < m; ++i) if (exchange || !(u[i] & 1)) {
@@ -159,7 +188,7 @@ struct Cycles {
         auto rows = pairs();
         vector<Row> following(2*f.size());
         for (const auto &u : rows) following[u[0]].push_back(u[1]);
-        for (int m = 2; m <= 12; ++m) {
+        for (int m = 2; m <= 13; ++m) {
             cout << "length " << m << " unresolved " << rows.size() << '\n';
             if (rows.empty()) break;
             for (const auto &u : rows) {
@@ -171,7 +200,7 @@ struct Cycles {
                 if (Row(u.rbegin(),u.rend()) < u) continue;
                 for (int a : {0,1}) if (!complete(u,a)) return false;
             }
-            if (m == 12) return false;
+            if (m == 13) return false;
             rows = extend(rows,following);
         }
         cout << "probes " << probes << " right_profiles " << attachable.size()
@@ -179,6 +208,11 @@ struct Cycles {
         // Independently recheck the final family of right-hand inputs.
         for (const auto &q : attachable) for (const auto &p : f)
             if (!covers(f,merge_at_root(p,q))) return false;
+#ifdef CHECK_CACTUS_PARITY
+        cout << "optional_right " << optional.size() << " shortcuts " << shortcuts << '\n';
+        for (const auto &q : optional) for (const auto &p : f)
+            if (!p.t && !p.singleton && !covers(f,merge_at_root(p,q))) return false;
+#endif
         return rows.empty();
     }
 };

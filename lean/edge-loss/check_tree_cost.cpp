@@ -12,7 +12,9 @@
 
 namespace {
 using namespace std;
-#ifdef CHECK_TREE_OPTIMAL
+#ifdef CHECK_CACTUS_PARITY
+constexpr int W = 19, size_weight = 10, peg_weight = 51, floor_value = -163, cap = 82;
+#elif defined(CHECK_TREE_OPTIMAL)
 constexpr int W = 19, size_weight = 6, peg_weight = 31, floor_value = -99, cap = 50;
 #else
 constexpr int W = 16, size_weight = 1, peg_weight = 5, floor_value = -16, cap = 8;
@@ -133,6 +135,7 @@ void build_rules() {
 struct Profile {
     int t = 0;
     bool singleton = false;
+    bool odd = false; // nominal order parity, consulted only by the parity test
     array<int,N> v;
     Profile() { v.fill(missing); }
     int total(int i, int j) const {
@@ -150,13 +153,18 @@ struct Profile {
             v[i] = v[i] < floor_value*scale ? missing : min(v[i],cap*scale);
         }
     }
-    // Existence of a word with integer corrected score >= 1.
+    // Existence of a word with integer corrected score > threshold.
     bool good() const {
+#ifdef CHECK_CACTUS_PARITY
+        int threshold = odd ? 0 : 4;
+#else
+        constexpr int threshold = 0;
+#endif
         for (int i = 0; i < W; ++i)
-            if (v[2*i] > fee[i]) return true;
+            if (v[2*i] > fee[i]+threshold) return true;
         for (int k = S; k < N; ++k) {
             auto [i,j] = slots[k-S];
-            if (v[k] > fee[i/2]+fee[j/2]) return true;
+            if (v[k] > fee[i/2]+fee[j/2]+2*threshold) return true;
         }
         return false;
     }
@@ -166,6 +174,7 @@ Profile leaf() {
     Profile p;
     p.t = 1;
     p.singleton = true;
+    p.odd = true;
     p.v[index_of("")] = p.v[index_of("DC")] = size_weight;
     p.v[index_of("D")] = p.v[index_of("D_")] = size_weight-peg_weight;
     p.normalize();
@@ -175,6 +184,7 @@ Profile leaf() {
 Profile merge_at_root(const Profile &x, const Profile &y) {
     Profile z;
     z.t = x.t*(1-y.t);
+    z.odd = x.odd != y.odd;
     int bonus = peg_weight*x.t*y.t;
     for (auto [k,i,j] : single_rules) {
         if (x.v[i] == missing || y.v[j] == missing) continue;
@@ -196,7 +206,15 @@ bool weaker(const Profile &a, const Profile &b) {
 #ifdef CHECK_TREE_OPTIMAL
     if (a.singleton != b.singleton) return false;
 #endif
+#ifdef CHECK_CACTUS_PARITY
+    // Changing the nominal parity incurs four extra points per score.
+    int credit = a.odd == b.odd ? 0 : 4;
+    for (int i = 0; i < N; ++i)
+        if (a.v[i] != missing && a.v[i] + (i < S ? credit : 2*credit) > b.v[i])
+            return false;
+#else
     for (int i = 0; i < N; ++i) if (a.v[i] > b.v[i]) return false;
+#endif
     return true;
 }
 bool covers(const vector<Profile> &set, const Profile &z) {

@@ -1,4 +1,4 @@
-"""Independent small-state and construction checks for CactusRank.md."""
+"""Independent small-state and construction checks for CactusRank.md and CactusParity.md."""
 from collections import Counter
 
 from check_cactus_all_small import presentations
@@ -44,6 +44,28 @@ def parameters():
     print("parameter checks, exact and gap one", counts[0], counts[1])
 
 
+def parity():
+    """Compare the formula with the bounds and the two constructions."""
+    counts = Counter()
+    for n in range(1, 501):
+        for a in range(n+1):
+            cap = maximum_bound(n, a)
+            candidate = cap-int(n % 10 == 0 and a > n//10 and (n < 50 or a < n//10+3))
+            upper = min(cap, (10*n+2*a-(1 if n % 2 else 5))//51)
+            if n in (10, 20, 30, 40):
+                upper = min(upper, n//5-1)
+            lower = witness(n, a)[0]
+            if n % 10 == 0 and n >= 50:
+                # Eight odd orders for the subtrees, measured in units of five.
+                arms = [1]*7+[n//5-9]
+                assert 10+5*sum(arms) == n
+                if sum((j+1)//2 for j in arms) <= a:
+                    lower = 2+sum(arms)
+            assert lower == candidate == upper
+            counts[cap-candidate] += 1
+    print("parity checks, cap and cap minus one", counts[0], counts[1])
+
+
 def small():
     count = tight = 0
     for n in range(1, 10):
@@ -52,6 +74,7 @@ def small():
             a = len(edges)-n+1
             d = solve_component(n, edges)[2]
             assert 31*d <= 6*n+2*a-1
+            assert 51*d <= 10*n+2*a-(1 if n % 2 else 5)
             best[a] = max(best[a], d)
             tight += 31*d == 6*n+2*a-1
             count += 1
@@ -69,3 +92,4 @@ if __name__ == "__main__":
         check("square", 5, square, 0, 0, None, 5, kind)
     parameters()
     small()
+    parity()
