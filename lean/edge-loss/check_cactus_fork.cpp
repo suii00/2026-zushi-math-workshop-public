@@ -1,6 +1,8 @@
 // See CactusFork.md. Two bridge routes in the cactus to distinct contacts.
+#ifndef CHECK_CACTUS_LOCAL
 #define CHECK_CACTUS_LOCAL
 #include "check_cactus_all.cpp"
+#endif
 #include "cactus_route.hpp"
 
 namespace {

@@ -1,8 +1,9 @@
 // Test all boundary words directly, including a second join over both
-// boundary vertices. See CactusRoutes.md and CactusFork.md.
+// boundary vertices. See CactusRoutes, CactusFork and CactusGraft.
 #define main check_cactus_fork_program
 #include "check_cactus_fork.cpp"
 #undef main
+#include "cactus_strip.hpp"
 #include <bit>
 #include <stdexcept>
 
@@ -170,6 +171,24 @@ int main() {
             attach(square,corners.use(line[i],line[j],line[k]));
             if (i==1) attach(square,half.use(line[k],line[j]));
             if (i==1 && j==1) attach(square,twin(line[k]));
+        }
+    }
+    for (int n:{3,4,5}) {
+        Strip strip(n);
+        for (int k:{1,3}) for (int m:{0,1,2}) {
+            Board b;
+            int path=b.path(n),leaf=b.path(k);
+            b.edges.emplace_back(path+2,leaf);
+            auto q=line[k];
+            if (m) {
+                int second=b.path(m);
+                b.edges.emplace_back(path+2,second);
+                b.edges.emplace_back(leaf,second);
+                q=both(q,line[m]);
+            }
+            if (!q.t) throw runtime_error("mandatory strip input expected");
+            b.ends={path,path+n-1};
+            attach(b,strip(q));
         }
     }
     cout<<"boundary "<<base<<" joined "<<bridged<<" simultaneous "<<simultaneous<<'\n';
