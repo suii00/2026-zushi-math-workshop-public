@@ -52,6 +52,7 @@ public import EdgeLoss.WeightedGap
 public import EdgeLoss.Alternating
 public import EdgeLoss.Active
 public import EdgeLoss.Fork
+public import EdgeLoss.StrictThird
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -255,3 +256,9 @@ public import EdgeLoss.Fork
 #print axioms EdgeLoss.Fork.arm_edge
 #print axioms EdgeLoss.Fork.ratio
 #print axioms EdgeLoss.Fork.finite
+#print axioms EdgeLoss.StrictThird.project_jump
+#print axioms EdgeLoss.StrictThird.project
+#print axioms EdgeLoss.StrictThird.optional
+#print axioms EdgeLoss.StrictThird.component
+#print axioms EdgeLoss.StrictThird.mandatory
+#print axioms EdgeLoss.StrictThird.ratio
