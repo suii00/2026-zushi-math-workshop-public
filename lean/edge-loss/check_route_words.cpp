@@ -4,6 +4,7 @@
 #include "check_cactus_fork.cpp"
 #undef main
 #include "cactus_strip.hpp"
+#include "cactus_three_marks.hpp"
 #include <bit>
 #include <stdexcept>
 
@@ -215,4 +216,32 @@ int main() {
     }
     cout<<"boundary "<<base<<" joined "<<bridged<<" simultaneous "<<simultaneous<<'\n';
     forks(line);
+    // CactusFourMarks. Test both special blocks and their attachments
+    // to an ordinary path using the full game, including all apex edges.
+    auto marks=[&](Board b,const Profile &z) {
+        compare(z,b);
+        for (int k=1;k<=4;++k) {
+            Board v=b;
+            int u=v.path(k);
+            for (int i:b.ends) v.edges.emplace_back(i,u);
+            v.ends={u};
+            compare(merge_at_root(line[k],z),v);
+        }
+    };
+    Ring ring;
+    for (int k=1;k<=4;++k) {
+        Board b;
+        int a=b.path(k),x=b.path(1),y=b.path(1),p=b.path(1);
+        b.ends={x,y};
+        b.apex=1<<p;
+        b.edges.insert(b.edges.end(),{{x,a},{a,y},{y,p},{p,x}});
+        marks(b,ring(line[k]));
+    }
+    Board five;
+    five.n=5;
+    five.ends={0,2};
+    five.apex=1<<3;
+    five.edges={{0,1},{1,2},{0,3},{3,4},{4,1}};
+    marks(five,five_marks());
+    cout<<"three-mark blocks 5 joined 20"<<'\n';
 }
