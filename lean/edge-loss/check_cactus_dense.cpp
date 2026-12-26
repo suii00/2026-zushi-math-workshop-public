@@ -1,6 +1,7 @@
-// Cactus bounds at a fixed cycle count, with CHECK_CACTUS_DENSE=2 or 4.
+// Cactus bounds at a fixed cycle count, with CHECK_CACTUS_DENSE=2, 4 or 13.
 // 2d < n - 2 beta. For nontrivial triangle-only cacti, d <= -1.
 // 4d <= n - beta, strictly if n - beta vanishes modulo 8.
+// 13d <= 3n - 2 beta, with a margin of four if d is even and n >= 2.
 #ifndef CHECK_CACTUS_DENSE
 #define CHECK_CACTUS_DENSE 2
 #endif
@@ -74,6 +75,8 @@ Profile both(const Profile &x, const Profile &y) {
     z.t = max(x.t,y.t);
 #if CHECK_CACTUS_DENSE == 4
     z.odd = (x.odd + y.odd + 7) % 8;
+#elif CHECK_CACTUS_DENSE == 13
+    z.odd = (x.odd + y.odd + 24) % 26;
 #endif
     int bonus = peg_weight*x.t*y.t + cycle_weight;
     for (auto [k,i,j] : tri_s) {
@@ -129,6 +132,13 @@ Family generate(Family f, const Family &paths, const Twin &twin, bool triangle_o
     if (f.size() <= 86) return {};
     for (Row u : Rows{{0,1,28},{0,1,172},{1,28,59},{2,1,2},{28,1,28}})
         if (!seed.complete(u,1,&more)) return {};
+#elif CHECK_CACTUS_DENSE == 13
+    if (f.size() <= 347) return {};
+    for (Row u : Rows{{0,1,30},{0,1,552},{1,0,11},{1,30,69},{1,30,695},{1,50,9},
+                      {2,1,2},{9,50,9},{552,1,552},{0,1,50,1,0}})
+        if (!seed.complete(u,1,&more)) return {};
+    for (Row u : Rows{{1,0,9},{2,1,2}})
+        if (!seed.complete(u,0,&more)) return {};
 #else
     auto rows = seed.pairs();
     vector<Row> following(2*f.size());
@@ -151,7 +161,14 @@ bool test(const Family &f, const Family &stars, const Family &paths,
     if (!covers(f,leaf())) return false;
     Family right, branches;
     for (const auto &p : f) {
-        if (!p.good() || p.singleton != (p.v[0] != missing)) return false;
+        if (p.singleton != (p.v[0] != missing)) return false;
+        if (!(peg_weight == 13 && p.singleton) && !p.good()) return false;
+#if CHECK_CACTUS_DENSE == 13
+        if (p.singleton && (p.odd != 3 || p.t != 1)) return false;
+        // UX is auxiliary and can only be used in a right input.
+        if (p.v[index_of("UX")] != missing || p.v[index_of("UX_")] != missing)
+            return false;
+#endif
         if (triangle_only && !p.singleton) {
             bool ok = false;
             for (int i = 0; i < W; ++i)
@@ -199,7 +216,7 @@ int main() {
          << " pair rules " << tri_s.size() << ' ' << tri_d.size()
          << " stars " << stars.size() << " paths " << paths.size() << '\n';
     for (bool triangle_only : {true,false}) {
-        if (triangle_only && peg_weight == 4) continue;
+        if (triangle_only && peg_weight != 2) continue;
         auto f = generate(triangle_only ? Family{e} : stars,paths,twin,triangle_only);
         if (!test(f,stars,paths,twin,triangle_only)) return 1;
     }

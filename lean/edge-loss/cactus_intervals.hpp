@@ -89,7 +89,7 @@ struct Cycles {
         return best;
     }
 
-#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE >= 4
     // Adding the ordinary opposite arm first can force a nonsingleton
     // left input with t=0. In that case the right input needs only this
     // restricted test. Cached negative answers only disable this shortcut.
@@ -121,7 +121,7 @@ struct Cycles {
         if (chosen != opt || (t && ((u.front() | u.back()) & 1))) return true;
         ++short_rows;
         bool exchange = m == 3 && a && at(u[0]).t && at(u[1]).t && at(u[2]).t;
-#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE >= 4
         for (int i = 0; i < m; ++i) if (!(u[i] & 1)) {
             if ((i+1 < m && (!a || arm(u,i+1,m-1,false).t) && joins_optional(arm(u,i,0,true))) ||
                 (i > 0 && (!a || arm(u,i-1,0,false).t) && joins_optional(arm(u,i,m-1,true)))) {
@@ -149,6 +149,14 @@ struct Cycles {
                 z = max_v(z,q,t);
                 return covers(f,z);
             };
+#if CHECK_CACTUS_DENSE == 13
+            if (m == 3 && p.singleton) {
+                static const SquarePair side(true), opposite(false);
+                if (at(u[0]).singleton && use(side.apply(at(u[1]),at(u[2])))) continue;
+                if (at(u[2]).singleton && use(side.apply(at(u[1]),at(u[0])))) continue;
+                if (at(u[1]).singleton && use(opposite.apply(at(u[0]),at(u[2])))) continue;
+            }
+#endif
             bool done = false;
             for (const auto &q : single) if (use(merge_at_root(p,q))) {
                 done = true;
@@ -212,7 +220,7 @@ struct Cycles {
         // Independently recheck the final family of right-hand inputs.
         for (const auto &q : attachable) for (const auto &p : f)
             if (!covers(f,merge_at_root(p,q))) return false;
-#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE >= 4
         cout << "optional_right " << optional.size() << " shortcuts " << shortcuts << '\n';
         for (const auto &q : optional) for (const auto &p : f)
             if (!p.t && !p.singleton && !covers(f,merge_at_root(p,q))) return false;

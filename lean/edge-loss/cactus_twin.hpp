@@ -39,6 +39,8 @@ struct TwinTable {
                 if (s & h) {
                     if (in == 'L') todo.push_back({a+1,b,s^h});
                     if (in == 'D' && s != 3) todo.push_back({a+1,b,s^3});
+                    // X is a transfer between the leaves over the future parent.
+                    if (out == 'X' && s != 3) todo.push_back({a,b+1,s^3});
                     if (out == 'D') todo.push_back({a,b+1,s^h});
                     if ((out == 'U' && in == 'D') || (out == 'L' && in == 'C'))
                         todo.push_back({a+1,b+1,s^h});

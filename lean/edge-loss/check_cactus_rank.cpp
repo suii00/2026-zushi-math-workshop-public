@@ -16,6 +16,8 @@ struct Twin : TwinTable<peg_weight,2*size_weight+cycle_weight> {
         auto q = TwinTable<peg_weight,2*size_weight+cycle_weight>::operator()(p);
 #if CHECK_CACTUS_DENSE == 4
         q.odd = (p.odd + 1) % 8; // two added vertices and one cycle
+#elif CHECK_CACTUS_DENSE == 13
+        q.odd = (p.odd + 4) % 26;
 #else
         q.odd = p.odd;
 #endif
@@ -92,12 +94,17 @@ Profile count_cycle(Profile a) {
         if (a.v[i] != missing) a.v[i] += cycle_weight * (i < S ? 1 : 2);
 #if CHECK_CACTUS_DENSE == 4
     a.odd = (a.odd + 7) % 8;
+#elif CHECK_CACTUS_DENSE == 13
+    a.odd = (a.odd + 24) % 26;
 #endif
     a.singleton = false;
     a.normalize();
     return a;
 }
 } // namespace
+#if CHECK_CACTUS_DENSE == 13
+#include "cactus_square_pair.hpp"
+#endif
 #include "cactus_intervals.hpp"
 
 namespace {

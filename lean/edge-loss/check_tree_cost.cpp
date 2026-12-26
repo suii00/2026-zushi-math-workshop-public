@@ -12,7 +12,9 @@
 
 namespace {
 using namespace std;
-#ifdef CHECK_CACTUS_DENSE
+#if CHECK_CACTUS_DENSE == 13
+constexpr int W = 20, size_weight = 3, peg_weight = 13, floor_value = -42, cap = 13;
+#elif defined(CHECK_CACTUS_DENSE)
 static_assert(CHECK_CACTUS_DENSE == 2 || CHECK_CACTUS_DENSE == 4);
 constexpr int W = 19, size_weight = 1, peg_weight = CHECK_CACTUS_DENSE, floor_value = -13, cap = 7;
 #elif defined(CHECK_CACTUS_PARITY)
@@ -28,6 +30,9 @@ const array<string,W> words = {
     "UD", "UL", "DLC", "UCC", "UCD", "UCL", "UCU", "UCUC",
 #ifdef CHECK_TREE_OPTIMAL
     "DDD", "DUC", "DLL",
+#endif
+#if CHECK_CACTUS_DENSE == 13
+    "UX",
 #endif
 };
 const array<pair<string,string>,N-S> saved = {{
@@ -86,7 +91,7 @@ void join(const string &a, const string &b, string c, int i, int j,
     const string pair = a.substr(0,1)+b[0];
     if (pair == "DD") c += 'U';
     else if (pair == "DC") c += 'L';
-    else if (pair != "CU" && pair != "DL" && pair != "LD" && pair != "UC") return;
+    else if (pair != "DX" && pair != "CU" && pair != "DL" && pair != "LD" && pair != "UC") return;
     join(a.substr(1),b.substr(1),c,i,j,rules);
 }
 
@@ -138,8 +143,8 @@ void build_rules() {
 struct Profile {
     int t = 0;
     bool singleton = false;
-#if CHECK_CACTUS_DENSE == 4
-    int odd = 0; // nominal n - beta modulo 8
+#if CHECK_CACTUS_DENSE >= 4
+    int odd = 0; // nominal residue modulo 8 or 26
 #else
     bool odd = false; // nominal order parity, consulted only by the parity test
 #endif
@@ -155,9 +160,14 @@ struct Profile {
             auto [i,j] = slots[k-S];
             v[k] = max(v[k],total(i,j));
         }
+#if CHECK_CACTUS_DENSE == 13
+        int ceiling = cap + odd % 13;
+#else
+        int ceiling = cap;
+#endif
         for (int i = 0; i < N; ++i) {
             int scale = i < S ? 1 : 2;
-            v[i] = v[i] < floor_value*scale ? missing : min(v[i],cap*scale);
+            v[i] = v[i] < floor_value*scale ? missing : min(v[i],ceiling*scale);
         }
     }
     // Existence of a word with integer corrected score > threshold.
@@ -166,6 +176,8 @@ struct Profile {
         int threshold = odd ? 0 : 4;
 #elif CHECK_CACTUS_DENSE == 4
         int threshold = odd == 0 ? 0 : -1;
+#elif CHECK_CACTUS_DENSE == 13
+        int threshold = odd < 4 ? odd : -1;
 #else
         constexpr int threshold = 0;
 #endif
@@ -183,7 +195,11 @@ Profile leaf() {
     Profile p;
     p.t = 1;
     p.singleton = true;
+#if CHECK_CACTUS_DENSE == 13
+    p.odd = 3;
+#else
     p.odd = true;
+#endif
     p.v[index_of("")] = p.v[index_of("DC")] = size_weight;
     p.v[index_of("D")] = p.v[index_of("D_")] = size_weight-peg_weight;
     p.normalize();
@@ -195,6 +211,8 @@ Profile merge_at_root(const Profile &x, const Profile &y) {
     z.t = x.t*(1-y.t);
 #if CHECK_CACTUS_DENSE == 4
     z.odd = (x.odd + y.odd) % 8;
+#elif CHECK_CACTUS_DENSE == 13
+    z.odd = (x.odd + y.odd) % 26;
 #else
     z.odd = x.odd != y.odd;
 #endif
@@ -219,9 +237,13 @@ bool weaker(const Profile &a, const Profile &b) {
 #ifdef CHECK_TREE_OPTIMAL
     if (a.singleton != b.singleton) return false;
 #endif
-#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE >= 4
     // Credit per individual score when changing a nominal residue.
+#if CHECK_CACTUS_DENSE == 13
+    int credit = min(4,(b.odd - a.odd + 26) % 26);
+#else
     int credit = a.odd == b.odd ? 0 : (peg_weight == 4 ? 1 : 4);
+#endif
     for (int i = 0; i < N; ++i)
         if (a.v[i] != missing && a.v[i] + (i < S ? credit : 2*credit) > b.v[i])
             return false;
