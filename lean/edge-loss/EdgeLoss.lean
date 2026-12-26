@@ -54,6 +54,7 @@ public import EdgeLoss.Active
 public import EdgeLoss.Fork
 public import EdgeLoss.StrictThird
 public import EdgeLoss.FixedHole
+public import EdgeLoss.Margin
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -264,3 +265,10 @@ public import EdgeLoss.FixedHole
 #print axioms EdgeLoss.StrictThird.mandatory
 #print axioms EdgeLoss.StrictThird.ratio
 #print axioms EdgeLoss.FixedHole.sharp
+#print axioms EdgeLoss.Margin.project_jump
+#print axioms EdgeLoss.Margin.project
+#print axioms EdgeLoss.Margin.copies
+#print axioms EdgeLoss.Margin.jumps
+#print axioms EdgeLoss.Margin.amplify
+#print axioms EdgeLoss.Margin.ratio
+#print axioms EdgeLoss.Margin.finite
