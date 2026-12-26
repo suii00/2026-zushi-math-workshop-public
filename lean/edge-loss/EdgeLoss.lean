@@ -55,6 +55,7 @@ public import EdgeLoss.Fork
 public import EdgeLoss.StrictThird
 public import EdgeLoss.FixedHole
 public import EdgeLoss.Margin
+public import EdgeLoss.MarkedShift
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -274,3 +275,9 @@ public import EdgeLoss.Margin
 #print axioms EdgeLoss.Margin.finite
 #print axioms EdgeLoss.Margin.components
 #print axioms EdgeLoss.Margin.spare
+#print axioms EdgeLoss.MarkedShift.trial_step
+#print axioms EdgeLoss.MarkedShift.site_step
+#print axioms EdgeLoss.MarkedShift.shift
+#print axioms EdgeLoss.MarkedShift.marked_shift
+#print axioms EdgeLoss.MarkedShift.forced_count
+#print axioms EdgeLoss.MarkedShift.conditional_mean
