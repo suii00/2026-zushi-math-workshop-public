@@ -129,7 +129,9 @@ void run(){
     }
 }
 }
+#ifndef CHECK_SEVEN_PATH
 int main(){
     induction();
     three_pair_hub::run();
 }
+#endif
