@@ -6,3 +6,8 @@ prove2me_workspace/
 verifiers/__pycache__/
 *.pyc
 smy4969ce-prove2me-bundle.tar.gz
+papers/sum-permutation-classification/prove2me/logs/
+papers/sum-permutation-classification/prove2me/private_upload_state.json
+papers/sum-permutation-classification/prove2me/mission_proposal_state.json
+papers/sum-permutation-classification/prove2me/private_verification_report.json
+papers/sum-permutation-classification/prove2me/mission_proposal_ready.json

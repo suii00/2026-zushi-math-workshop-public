@@ -1,0 +1,112 @@
+{
+  "status": "DRAFT_ONLY_HUMAN_MUST_AUDIT_AND_SUBMIT",
+  "proposal": {
+    "name": "A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$",
+    "description": "## Motivation\n\nA permutation can encode a perfect matching in a bipartite graph, and a permanent counts those matchings. When only the identity-like term survives, that combinatorial uniqueness also determines a determinant sign. Zhi-Wei Sun studied this setting for target sets of integers and proved both an existence theorem for involutions and uniqueness for powers of two ([arXiv:1811.10503](https://arxiv.org/abs/1811.10503), [DOI](https://doi.org/10.1007/s10801-021-01028-8)). The present mission concerns the full classification behind those examples: which target sets enforce exactly one matching at every finite size?\n\nThe answer is useful independently of the original examples. It characterizes the admissible sets by a simple interval condition and by an explicit recursive family, making their finite restrictions and associated determinant formulas accessible to computation and formal reuse.\n\n## Setting\n\nLet $S\\subseteq\\mathbb Z_{>0}$ and let $[n]=\\{1,\\ldots,n\\}$. A **sum-permutation** for $S$ on $[n]$ is a permutation $\\pi$ of $[n]$ such that\n\n$$\ni+\\pi(i)\\in S\\qquad\\text{for every }i\\in[n].\n$$\n\nEquivalently, $\\pi$ is a perfect matching in the bipartite graph on $[n]\\sqcup[n]$ with an edge $(i,j)$ precisely when $i+j\\in S$.\n\nThree notions organize the classification. First, $S$ has **unique sum-permutability** if there is exactly one sum-permutation for $S$ at every size $n\\ge1$. Second, $S$ satisfies the **dyadic uniqueness condition** if\n\n$$\n|S\\cap(n,2n]|=1\\qquad\\text{for every }n\\ge1.\n$$\n\nThird, a sequence $(a_i)_{i\\ge1}$ is **canonical** if $a_1=2$ and\n\n$$\na_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge1).\n$$\n\nA **canonical set** has the form $\\{a_i:i\\ge1\\}\\cup T$, where $(a_i)$ is canonical and $T\\subseteq\\{1\\}$. A finite initial segment of such a sequence is a **canonical prefix**, with its last term called the maximum.\n\n## Formalization targets\n\nThe headline theorem is the three-way equivalence\n\n$$\n\\begin{aligned}\n&\\text{unique sum-permutability at every }n\\ge1\\\\\n&\\qquad\\Longleftrightarrow\\quad |S\\cap(n,2n]|=1\\text{ for every }n\\ge1\\\\\n&\\qquad\\Longleftrightarrow\\quad S\\text{ is canonical}.\n\\end{aligned}\n$$\n\nThe formal goal returns the conjunction of the first equivalence and the second equivalence, rather than a separate assertion for each implication. Supporting milestones cover the reflection structure of the unique permutation, the two-matching obstruction, the necessity and sufficiency directions, the determinant formula, and the exact count of restrictions to $[2,2N]$.\n\n## Significance\n\nThe classification gives two immediately reusable descriptions of the same family. The dyadic condition is easy to test at any fixed scale, while the canonical recurrence gives an explicit construction. It supplies the powers-of-two family and the additional family $\\{2^k+1:k\\ge0\\}$ as direct instances. For canonical sets, the unique permutation is an involution with a blockwise reflection structure. If $F(n)$ counts its fixed points, the integer indicator matrix $A_n(S)$ satisfies\n\n$$\n\\det A_n(S)=(-1)^{(n-F(n))/2}\\in\\{-1,1\\}.\n$$\n\nThe doubling relation also gives exactly $N$ admissible restrictions to $[2,2N]$ for each $N\\ge1$.\n\nThe accompanying Lean development already contains machine-checked proofs of every numbered theorem, lemma, proposition, and corollary in the source paper. The mission preserves that result as a reusable dependency graph rather than as one monolithic proof: definitions can be imported independently, and the main implications and structural lemmas remain separate proved nodes. Alternative proofs and genuinely sharper follow-up results can build on these interfaces without retranscribing the original development.\n\n## Difficulty\n\nThe main obstacle is that uniqueness at one size does not by itself visibly propagate to the next. Adding either of the two new boundary values can change a previously unique matching into two distinct matchings, so a routine induction on $n$ must rule out every such extra value rather than merely extend a witness. The reflection property also mixes the action of a permutation with the action of its inverse on a different index block. Finally, the determinant statement depends on identifying the fixed-point and moved-point counts correctly; a sign computation using the wrong count would change both parity and exponent.\n\n## Formalization scope\n\nThe Lean development uses $S:\\operatorname{Set}\\mathbb N$ together with the explicit positivity hypothesis $\\forall x\\in S,\\ 0<x$ wherever the paper assumes $S\\subseteq\\mathbb Z_{>0}$. This excludes the non-paper case $0\\in S$, which would otherwise preserve the first two conditions while falsifying the canonical description. The carrier $[n]$ is represented by `Fin n`, so formal indices are zero-based and the sum condition appears as $(i+1)+(\\pi(i)+1)\\in S$. Paper sequence indices start at $1$, while Lean canonical-sequence indices start at $0$; the initial condition is correspondingly `a 0 = 2`.\n\nThe interval cardinality is `Set.ncard`. The determinant exponent uses natural-number subtraction and division, with evenness proved as a separate conjunct, and the recursion statements expose the empty lower block when $a=n+1$. The principal quantification over sizes excludes $n=0$ exactly as in the paper; auxiliary determinant statements remain valid in the empty case.\n\nThe reusable interface consists of four definition bundles and twenty-nine proved theorem nodes. The definition of the selected canonical prefix includes its necessary existence proofs directly, avoiding any dependency on a `sorry` placeholder. All proofs use only the standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`.\n\nThe numbered theorem environments are fully formalized. The introductory binary-word bijection and continuum-cardinality remark, and the illustrative mixed-word examples, are not exported as separate Lean declarations and are not claimed as formalized results. Contributions that formalize those additional remarks would be new extensions, not missing steps in the headline classification.\n\n## Selected references\n\n- Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, 2026. [Source paper and Lean files, commit `e956b020`](https://github.com/suii00/2026-zushi-math-workshop-public/tree/e956b020e090819cddb38ff007dfc980ec3965fd).\n- Zhi-Wei Sun, *On permutations of $\\{1,\\dots,n\\}$ and related topics*, Journal of Algebraic Combinatorics 54 (2021), 1–19. [arXiv:1811.10503](https://arxiv.org/abs/1811.10503), [DOI:10.1007/s10801-021-01028-8](https://doi.org/10.1007/s10801-021-01028-8).\n",
+    "mission_type": "ResearchPaper",
+    "field_ids": [
+      "55eec41b-ff24-45ad-96b6-49d7a6869286"
+    ],
+    "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "visibility": "public"
+  },
+  "definition_references": [
+    "SumPerm_Defs",
+    "SumPerm_Reflection",
+    "SumPerm_TwoMatching",
+    "SumPerm_Main"
+  ],
+  "theorem_references": [
+    "SumPerm.canonicalPrefix_inter_le",
+    "SumPerm.canonicalPrefix_unique",
+    "SumPerm.canonicalSeq_unique_in_dyadic",
+    "SumPerm.det_sumMatrix_eq_sign",
+    "SumPerm.hasUniqueInDyadic_iff_ncard",
+    "SumPerm.involution_sign_eq_neg_one_pow",
+    "SumPerm.isCanonicalSet_iff_sdiff",
+    "SumPerm.reflection_forced_on_upper",
+    "SumPerm.uniqueSumPerm_involution",
+    "SumPerm.canonicalRestrictions_bijOn",
+    "SumPerm.canonicalSet_imp_uniqueInDyadic",
+    "SumPerm.det_sumMatrix_eq_neg_one_pow",
+    "SumPerm.reflection_unique",
+    "SumPerm.uniqueInDyadic_imp_canonicalSet",
+    "SumPerm.canonicalRestrictions_ncard",
+    "SumPerm.canonicalSet_imp_uniqueSumPerm",
+    "SumPerm.reflection_structure",
+    "SumPerm.two_matchings_of_extra",
+    "SumPerm.canonicalSet_reflection_recursion",
+    "SumPerm.det_sumMatrix_pm_one",
+    "SumPerm.pow_two_add_one_hasUniqueSumPerm",
+    "SumPerm.pow_two_hasUniqueSumPerm",
+    "SumPerm.uniqueSumPerm_prefix",
+    "SumPerm.uniqueSumPerm_imp_uniqueInDyadic",
+    "SumPerm.classification_iff",
+    "SumPerm.uniqueSumPerm_imp_canonicalSet",
+    "SumPerm.classification_iff_ncard",
+    "SumPerm.goodRestrictions_bijOn",
+    "SumPerm.goodRestrictions_ncard"
+  ],
+  "goal_theorems": [
+    "SumPerm.classification_iff_ncard"
+  ],
+  "milestones": [
+    {
+      "theorem_name": "SumPerm.canonicalSet_imp_uniqueInDyadic",
+      "milestone_title": "Lemma 2.2 — Canonical sets satisfy the dyadic condition",
+      "milestone_description": "If $S\\subseteq\\mathbb Z_{>0}$ is canonical, then $|S\\cap(n,2n]|=1$ for every $n\\ge1$."
+    },
+    {
+      "theorem_name": "SumPerm.reflection_unique",
+      "milestone_title": "Lemma 3.1 — Reflection existence and uniqueness",
+      "milestone_description": "Let $n\\ge1$, let $P$ be a canonical prefix with maximum $a\\in(n,2n]$, and suppose $S\\cap[2,2n]=P$. Then there is exactly one permutation $\\pi$ of $[n]$ satisfying $i+\\pi(i)\\in S$ for every $i\\in[n]$."
+    },
+    {
+      "theorem_name": "SumPerm.reflection_structure",
+      "milestone_title": "Lemma 3.1 — Reflection on the upper and lower blocks",
+      "milestone_description": "Under the Reflection Lemma hypotheses, let $\\pi$ be a sum-permutation for $S$ on $[n]$ and $\\pi'$ a sum-permutation for $P$ on $[a-n-1]$. Then $\\pi(i)=a-i$ on $[a-n,n]$, and $\\pi$ agrees with $\\pi'$ on $[1,a-n-1]$; the lower interval is empty when $a=n+1$."
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_reflection_recursion",
+      "milestone_title": "Theorem 3.2 — Explicit reflection recursion",
+      "milestone_description": "For a canonical set $S$, $n\\ge1$, and $a\\in S\\cap(n,2n]$, the unique sum-permutation satisfies $\\pi_n(i)=a-i$ on $[a-n,n]$ and agrees with the smaller sum-permutation $\\pi_{a-n-1}$ on $[1,a-n-1]$."
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_eq_neg_one_pow",
+      "milestone_title": "Corollary 3.3 — Determinant fixed-point formula",
+      "milestone_description": "If $\\pi_n$ is the unique sum-permutation for $S$ on $[n]$ and $F(n)$ counts its fixed points, then $n-F(n)$ is even and $\\det A_n(S)=(-1)^{(n-F(n))/2}$ for the integer indicator matrix $A_n(S)=(\\mathbf1_{i+j\\in S})_{i,j=1}^n$."
+    },
+    {
+      "theorem_name": "SumPerm.two_matchings_of_extra",
+      "milestone_title": "Lemma 4.1 — Two-Matching Lemma",
+      "milestone_description": "Let $n\\ge2$, let $P$ be a canonical prefix with maximum $a\\in(n,2n]$, and let $E\\subseteq\\{2n-1,2n\\}\\setminus P$ be nonempty. Then $P\\cup E$ admits at least two distinct sum-permutations on $[n]$."
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_imp_canonicalSet",
+      "milestone_title": "Theorem 4.2 — Necessity of canonicity",
+      "milestone_description": "If $S\\subseteq\\mathbb Z_{>0}$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$, then $S$ is canonical."
+    },
+    {
+      "theorem_name": "SumPerm.uniqueInDyadic_imp_canonicalSet",
+      "milestone_title": "Proposition 5.1 — Interval condition implies canonical",
+      "milestone_description": "If $S\\subseteq\\mathbb Z_{>0}$ satisfies $|S\\cap(n,2n]|=1$ for every $n\\ge1$, then $S$ is canonical."
+    },
+    {
+      "theorem_name": "SumPerm.canonicalPrefix_unique",
+      "milestone_title": "Proposition 6.1(a) — Unique canonical prefix",
+      "milestone_description": "Every integer $m\\ge2$ is the maximum of at most one canonical prefix; together with the embedded existence theorem, this gives the unique canonical prefix $P(m)$."
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_bijOn",
+      "milestone_title": "Proposition 6.1(b) — Restriction bijection",
+      "milestone_description": "For every $N\\ge1$, the restrictions $S\\cap[2,2N]$ of sets $S\\subseteq\\mathbb Z_{>0}$ with unique sum-permutability are in bijection with $(N,2N]$ via $m\\mapsto P(m)$."
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_ncard",
+      "milestone_title": "Proposition 6.1(b) — Exact restriction count",
+      "milestone_description": "For every $N\\ge1$, exactly $N$ distinct restrictions $S\\cap[2,2N]$ arise from sets $S\\subseteq\\mathbb Z_{>0}$ with unique sum-permutability."
+    }
+  ],
+  "blind_readback_file": "papers/sum-permutation-classification/prove2me/BLIND_READBACK.md",
+  "source_commit": "e956b020e090819cddb38ff007dfc980ec3965fd"
+}

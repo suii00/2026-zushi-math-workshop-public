@@ -1,0 +1,737 @@
+{
+  "status": "READY_FOR_PRIVATE_UPLOAD_NOT_PUBLIC",
+  "source_repository": "https://github.com/suii00/2026-zushi-math-workshop-public",
+  "source_branch": "paper-1-prove2me",
+  "source_commit": "e956b020e090819cddb38ff007dfc980ec3965fd",
+  "environment": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "private": true,
+  "definitions": [
+    {
+      "definition_name": "SumPerm_Defs",
+      "definition_title": "Core sum-permutation and canonical-set definitions",
+      "definition": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nnamespace SumPerm\n\n/-- A permutation `π` of `Fin n` (modeling `{1, ..., n}` via `i ↦ i.val + 1`)\nis a sum-permutation for `S` if `(i + 1) + (π(i) + 1) ∈ S` for every `i`. -/\ndef IsSumPerm (S : Set ℕ) {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i : Fin n, (i.val + 1) + ((π i).val + 1) ∈ S\n\n/-- Condition (i): for every `n ≥ 1`, there is a unique sum-permutation of `[n]`. -/\ndef HasUniqueSumPerm (S : Set ℕ) : Prop :=\n  ∀ n ≥ 1, ∃! π : Equiv.Perm (Fin n), IsSumPerm S π\n\n/-- Condition (ii): for every `n ≥ 1`, the interval `(n, 2n]` contains a unique element of `S`. -/\ndef HasUniqueInDyadic (S : Set ℕ) : Prop :=\n  ∀ n ≥ 1, ∃! a : ℕ, a ∈ S ∧ n < a ∧ a ≤ 2 * n\n\n/-- Canonical sequence (0-indexed: `a 0 = 2` corresponds to `a₁ = 2` in the paper). -/\ndef IsCanonicalSeq (a : ℕ → ℕ) : Prop :=\n  a 0 = 2 ∧ ∀ i, a (i + 1) = 2 * a i - 1 ∨ a (i + 1) = 2 * a i\n\n/-- Condition (iii): `S = range a ∪ T` for a canonical sequence `a` and `T ⊆ {1}`. -/\ndef IsCanonicalSet (S : Set ℕ) : Prop :=\n  ∃ (a : ℕ → ℕ) (T : Set ℕ), IsCanonicalSeq a ∧ T ⊆ {1} ∧ S = Set.range a ∪ T\n\n/-- A finite canonical prefix with maximum element `m`. -/\ndef IsCanonicalPrefix (P : Set ℕ) (m : ℕ) : Prop :=\n  ∃ (a : ℕ → ℕ) (k : ℕ), IsCanonicalSeq a ∧ a k = m ∧ P = {x | ∃ i ≤ k, a i = x}\n\n/-! ### Basic properties of `IsSumPerm` -/\n\n\n\n\n\n\n\n/-! ### Basic properties of `IsCanonicalSeq` and `IsCanonicalPrefix` -/\n\nnamespace IsCanonicalSeq\n\nvariable {a : ℕ → ℕ}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nlemma pow_two : IsCanonicalSeq (fun i => 2 ^ (i + 1)) := by\n  refine ⟨rfl, fun i => Or.inr ?_⟩\n  dsimp only\n  rw [Nat.pow_succ, Nat.mul_comm]\n\nend IsCanonicalSeq\n\n\n\nnamespace IsCanonicalPrefix\n\n\n\n\n\n\n\n\n\nlemma singleton_two : IsCanonicalPrefix ({2} : Set ℕ) 2 := by\n  refine ⟨fun i => 2 ^ (i + 1), 0, IsCanonicalSeq.pow_two, rfl, ?_⟩\n  ext x\n  simp only [Set.mem_singleton_iff, Set.mem_ofPred_eq, Nat.le_zero]\n  constructor\n  · rintro rfl; exact ⟨0, rfl, rfl⟩\n  · rintro ⟨i, rfl, rfl⟩; rfl\n\nlemma insert_next {P : Set ℕ} {m c : ℕ} (hP : IsCanonicalPrefix P m)\n    (hc : c = 2 * m - 1 ∨ c = 2 * m) :\n    IsCanonicalPrefix (insert c P) c := by\n  rcases hP with ⟨a, k, ha, hm, rfl⟩\n  let a' : ℕ → ℕ := fun i => if i ≤ k then a i else c * 2 ^ (i - (k + 1))\n  have ha' : IsCanonicalSeq a' := by\n    refine ⟨?_, ?_⟩\n    · simp [a', ha.1]\n    · intro i\n      by_cases h1 : i + 1 ≤ k\n      · have h0 : i ≤ k := by omega\n        simp only [a', h1, h0, ↓reduceIte]\n        exact ha.2 i\n      · by_cases h0 : i ≤ k\n        · have hik : i = k := by omega\n          subst i\n          have hnot : ¬ (k + 1 ≤ k) := by omega\n          simp only [a', le_rfl, hnot, ↓reduceIte, Nat.sub_self, pow_zero, mul_one, hm]\n          exact hc\n        · have hnot1 : ¬ (i + 1 ≤ k) := by omega\n          simp only [a', hnot1, h0, ↓reduceIte]\n          right\n          have hsub : i + 1 - (k + 1) = (i - (k + 1)) + 1 := by omega\n          rw [hsub, Nat.pow_succ, Nat.mul_comm (2 ^ _) 2, ← Nat.mul_assoc, Nat.mul_comm c 2,\n            Nat.mul_assoc]\n  refine ⟨a', k + 1, ha', ?_, ?_⟩\n  · have hnot : ¬ (k + 1 ≤ k) := by omega\n    simp [a', hnot]\n  · ext x\n    simp only [Set.mem_insert_iff, Set.mem_ofPred_eq]\n    constructor\n    · rintro (rfl | ⟨i, hi, rfl⟩)\n      · exact ⟨k + 1, le_rfl, by simp [a']⟩\n      · exact ⟨i, by omega, by simp [a', hi]⟩\n    · rintro ⟨i, hi, rfl⟩\n      by_cases hik : i ≤ k\n      · exact Or.inr ⟨i, hik, by simp [a', hik]⟩\n      · have hik' : i = k + 1 := by omega\n        subst hik'\n        exact Or.inl (by simp [a'])\n\nend IsCanonicalPrefix\n\nend SumPerm\n",
+      "natural_language_statement": "This bundle defines sum-permutations, unique sum-permutability, the dyadic uniqueness predicate, canonical sequences, canonical sets, and canonical prefixes. A canonical sequence starts at $2$ and each successor is either $2a_i-1$ or $2a_i$.\n\nIt also includes the proved constructor lemmas needed by later definitions: the powers-of-two sequence is canonical, $\\{2\\}$ is a canonical prefix, and a canonical prefix can be extended by its next admissible value. These proofs are included so that no definition depends on a `sorry` stub.",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Definition 2.1 and Eqs. (1.1)–(1.3); supporting prefix-construction lemmas; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Defs.lean#L7-L217 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "definition_name": "SumPerm_Reflection",
+      "definition_title": "Block-pasting permutation for the reflection recursion",
+      "definition": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Defs\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nnamespace SumPerm\n\n/-- Paste a permutation `π'` on the lower block `[1, a - n - 1]` with the reflection\n`i ↦ a - i` on the upper block `[a - n, n]` (in 0-indexed `Fin n` coordinates:\n`i.val < a - n - 1` uses `π'`, and `i.val ≥ a - n - 1` maps to `a - 2 - i.val`). -/\ndef pasteReflection (n a : ℕ) (h1 : n < a) (h2 : a ≤ 2 * n)\n    (π' : Equiv.Perm (Fin (a - n - 1))) : Equiv.Perm (Fin n) where\n  toFun i :=\n    if h : i.val < a - n - 1 then\n      ⟨(π' ⟨i.val, h⟩).val, by have := (π' ⟨i.val, h⟩).isLt; omega⟩\n    else\n      ⟨a - 2 - i.val, by omega⟩\n  invFun i :=\n    if h : i.val < a - n - 1 then\n      ⟨(π'⁻¹ ⟨i.val, h⟩).val, by have := (π'⁻¹ ⟨i.val, h⟩).isLt; omega⟩\n    else\n      ⟨a - 2 - i.val, by omega⟩\n  left_inv i := by\n    by_cases h : i.val < a - n - 1\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π' ⟨i.val, h⟩).val < a - n - 1 := (π' ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π'.symm (π' ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      have hge : ¬ (a - 2 - i.val < a - n - 1) := by omega\n      simp only [hge, ↓reduceDIte]\n      apply Fin.ext\n      dsimp only\n      omega\n  right_inv i := by\n    by_cases h : i.val < a - n - 1\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π'⁻¹ ⟨i.val, h⟩).val < a - n - 1 := (π'⁻¹ ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π' (π'.symm ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      have hge : ¬ (a - 2 - i.val < a - n - 1) := by omega\n      simp only [hge, ↓reduceDIte]\n      apply Fin.ext\n      dsimp only\n      omega\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nend SumPerm\n",
+      "natural_language_statement": "This bundle defines the permutation obtained by using a given permutation on the lower block $[1,a-n-1]$ and the reflection $i\\mapsto a-i$ on the upper block $[a-n,n]$. The hypotheses are $n<a\\le2n$.\n\nIt packages the forward map, inverse map, and both inverse identities required for the reflection recursion.",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 3.1 and Theorem 3.2, reflection construction; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L5-L47 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "definition_name": "SumPerm_TwoMatching",
+      "definition_title": "Fixed-point and transposition extensions of finite permutations",
+      "definition": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Reflection\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nnamespace SumPerm\n\n/-- Extend a permutation of `Fin (n - 1)` to `Fin n` by fixing the last element `n - 1`. -/\ndef extendFix {n : ℕ} (hn : 1 ≤ n) (π' : Equiv.Perm (Fin (n - 1))) : Equiv.Perm (Fin n) where\n  toFun i :=\n    if h : i.val < n - 1 then\n      ⟨(π' ⟨i.val, h⟩).val, by have := (π' ⟨i.val, h⟩).isLt; omega⟩\n    else\n      ⟨n - 1, by omega⟩\n  invFun i :=\n    if h : i.val < n - 1 then\n      ⟨(π'⁻¹ ⟨i.val, h⟩).val, by have := (π'⁻¹ ⟨i.val, h⟩).isLt; omega⟩\n    else\n      ⟨n - 1, by omega⟩\n  left_inv i := by\n    by_cases h : i.val < n - 1\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π' ⟨i.val, h⟩).val < n - 1 := (π' ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π'.symm (π' ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      have hge : ¬ (n - 1 < n - 1) := by omega\n      simp only [hge, ↓reduceDIte]\n      apply Fin.ext\n      dsimp only\n      omega\n  right_inv i := by\n    by_cases h : i.val < n - 1\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π'⁻¹ ⟨i.val, h⟩).val < n - 1 := (π'⁻¹ ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π' (π'.symm ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      have hge : ¬ (n - 1 < n - 1) := by omega\n      simp only [hge, ↓reduceDIte]\n      apply Fin.ext\n      dsimp only\n      omega\n\n\n\n\n\n/-- Extend a permutation of `Fin (n - 2)` to `Fin n` by swapping `n - 2` and `n - 1`. -/\ndef extendSwap {n : ℕ} (hn : 2 ≤ n) (π' : Equiv.Perm (Fin (n - 2))) : Equiv.Perm (Fin n) where\n  toFun i :=\n    if h : i.val < n - 2 then\n      ⟨(π' ⟨i.val, h⟩).val, by have := (π' ⟨i.val, h⟩).isLt; omega⟩\n    else if i.val = n - 2 then\n      ⟨n - 1, by omega⟩\n    else\n      ⟨n - 2, by omega⟩\n  invFun i :=\n    if h : i.val < n - 2 then\n      ⟨(π'⁻¹ ⟨i.val, h⟩).val, by have := (π'⁻¹ ⟨i.val, h⟩).isLt; omega⟩\n    else if i.val = n - 2 then\n      ⟨n - 1, by omega⟩\n    else\n      ⟨n - 2, by omega⟩\n  left_inv i := by\n    by_cases h : i.val < n - 2\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π' ⟨i.val, h⟩).val < n - 2 := (π' ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π'.symm (π' ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      by_cases h2 : i.val = n - 2\n      · simp only [h2, ↓reduceIte]\n        have hnot1 : ¬ (n - 1 < n - 2) := by omega\n        have hnot2 : ¬ (n - 1 = n - 2) := by omega\n        simp only [hnot1, ↓reduceDIte, hnot2, ↓reduceIte]\n        apply Fin.ext\n        dsimp only\n        omega\n      · simp only [h2, ↓reduceIte]\n        have hnot1 : ¬ (n - 2 < n - 2) := by omega\n        simp only [hnot1, ↓reduceDIte]\n        apply Fin.ext\n        dsimp only\n        omega\n  right_inv i := by\n    by_cases h : i.val < n - 2\n    · simp only [h, ↓reduceDIte]\n      have hlt : (π'⁻¹ ⟨i.val, h⟩).val < n - 2 := (π'⁻¹ ⟨i.val, h⟩).isLt\n      simp only [hlt, ↓reduceDIte]\n      apply Fin.ext\n      change (π' (π'.symm ⟨i.val, h⟩)).val = i.val\n      simp\n    · simp only [h, ↓reduceDIte]\n      by_cases h2 : i.val = n - 2\n      · simp only [h2, ↓reduceIte]\n        have hnot1 : ¬ (n - 1 < n - 2) := by omega\n        have hnot2 : ¬ (n - 1 = n - 2) := by omega\n        simp only [hnot1, ↓reduceDIte, hnot2, ↓reduceIte]\n        apply Fin.ext\n        dsimp only\n        omega\n      · simp only [h2, ↓reduceIte]\n        have hnot1 : ¬ (n - 2 < n - 2) := by omega\n        simp only [hnot1, ↓reduceDIte]\n        apply Fin.ext\n        dsimp only\n        omega\n\n\n\n\n\n\n\n\n\n\n\n\n\nend SumPerm\n",
+      "natural_language_statement": "This bundle defines two extensions of a finite permutation: one fixes the last point, and the other exchanges the final two points. They are the two constructions used when either $2n$ or $2n-1$ is added to a canonical prefix.\n\nBoth extensions include their inverse functions and inverse-law proofs.",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 4.1, explicit second-matching constructions; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/TwoMatching.lean#L5-L124 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "definition_name": "SumPerm_Main",
+      "definition_title": "Sum matrices and canonical-prefix restriction maps",
+      "definition": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_TwoMatching\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nnamespace SumPerm\n\n\n\n\n\n/-! ### Concrete canonical families -/\n\n\n\n\n\n/-! ### Corollary 3: Determinant of the sum-indicator matrix is `±1` -/\n\n/-- The `n × n` integer indicator matrix `A_n(S)` with `(i, j)`-entry `1` iff\n`(i + 1) + (j + 1) ∈ S`, and `0` otherwise. -/\nnoncomputable def sumMatrix (S : Set ℕ) (n : ℕ) : Matrix (Fin n) (Fin n) ℤ :=\n  letI := Classical.decPred (· ∈ S)\n  Matrix.of fun i j => if (i.val + 1) + (j.val + 1) ∈ S then (1 : ℤ) else 0\n\n\n\n\n\n/-! ### Corollary 3 (refined): Fixed-point sign formula `det A_n(S) = (-1)^((n - F(n))/2)` -/\n\n\n\n\n\n/-! ### Remark 2: Doubling tree and exact count `N` of canonical restrictions to `[2, 2N]` -/\n\n/-- Every integer `m ≥ 2` is the maximum of a canonical prefix (existence in the doubling tree). -/\nlemma exists_canonicalPrefix : ∀ m : ℕ, 2 ≤ m → ∃ P : Set ℕ, IsCanonicalPrefix P m := by\n  intro m\n  refine Nat.strongRecOn m ?_\n  intro m ih hm\n  by_cases hm2 : m = 2\n  · subst hm2\n    exact ⟨{2}, IsCanonicalPrefix.singleton_two⟩\n  · let p := (m + 1) / 2\n    have hp_lt : p < m := by omega\n    have hp_ge2 : 2 ≤ p := by omega\n    have hstep : m = 2 * p - 1 ∨ m = 2 * p := by omega\n    obtain ⟨P', hP'⟩ := ih p hp_lt hp_ge2\n    exact ⟨insert m P', hP'.insert_next hstep⟩\n\n\n\n/-- The set of restrictions `S ∩ [2, 2N]` as `S` ranges over all canonical sets. -/\ndef canonicalRestrictions (N : ℕ) : Set (Set ℕ) :=\n  {P : Set ℕ | ∃ S : Set ℕ, IsCanonicalSet S ∧ S ∩ Set.Icc 2 (2 * N) = P}\n\n/-- The unique canonical prefix `P(m)` with maximum `m` (for `m ≥ 2`, and `∅` otherwise). -/\nnoncomputable def canonicalPrefixOf (m : ℕ) : Set ℕ :=\n  if h : 2 ≤ m then (exists_canonicalPrefix m h).choose else ∅\n\n\n\n\n\n\n\n\n\n\n\n\n\nend SumPerm\n",
+      "natural_language_statement": "This bundle defines the integer sum-indicator matrix $A_n(S)$, the set of restrictions arising from canonical sets, and the selected canonical prefix $P(m)$. For $m\\ge2$, existence of a canonical prefix with maximum $m$ is proved inside the bundle; outside that domain $P(m)=\\varnothing$.\n\nThe existence proof and its constructor dependencies are fully proved here so that the definition of $P(m)$ introduces no `sorryAx` dependency.",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Corollary 3.3 and Proposition 6.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L63-L302 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    }
+  ],
+  "problems": [
+    {
+      "theorem_name": "SumPerm.canonicalPrefix_inter_le",
+      "theorem_title": "Canonical-prefix truncation",
+      "formal_statement": "theorem SumPerm.canonicalPrefix_inter_le {P : Set ℕ} {m n' : ℕ}\n    (hP : IsCanonicalPrefix P m) (hn' : 1 ≤ n') (hlt : n' < m) :\n    ∃ m', n' < m' ∧ m' ≤ 2 * n' ∧ IsCanonicalPrefix (P ∩ Set.Icc 2 (2 * n')) m' := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nLet $P$ be a canonical prefix with maximum $m$, and let $n'\\ge1$ satisfy $n'<m$. Then there exists an integer $m'$ such that\n$$n'<m'\\le2n',$$\nand $P\\cap[2,2n']$ is a canonical prefix with maximum $m'$.\n\nThis truncation statement supplies the smaller canonical prefix needed by the reflection and two-matching arguments.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 2.3 (Prefix truncation); paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Interval.lean#L53-L89 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalPrefix_unique",
+      "theorem_title": "Uniqueness of a canonical prefix with a prescribed maximum",
+      "formal_statement": "theorem SumPerm.canonicalPrefix_unique (m : ℕ) :\n    ∀ P₁ P₂ : Set ℕ,\n      IsCanonicalPrefix P₁ m → IsCanonicalPrefix P₂ m → P₁ = P₂ := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nFor every natural number $m$ and all sets $P_1,P_2\\subseteq\\mathbb{N}$, if both are canonical prefixes with maximum $m$, then\n$$P_1=P_2.$$\n\nThus the notation $P(m)$ is well-defined whenever such a prefix exists. For $m<2$, the hypotheses are vacuous.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 6.1(a); paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L236-L294 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSeq_unique_in_dyadic",
+      "theorem_title": "The unique dyadic element of a canonical sequence",
+      "formal_statement": "theorem SumPerm.canonicalSeq_unique_in_dyadic {a : ℕ → ℕ} (ha : IsCanonicalSeq a) {n : ℕ} (hn : 1 ≤ n) :\n    ∃! k : ℕ, n < a k ∧ a k ≤ 2 * n := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nFor every canonical sequence $(a_i)$ and every $n\\ge1$, there is exactly one index $k$ such that\n$$n<a_k\\le2n.$$\n\nThis is the sequence-level interval property underlying the dyadic characterization of canonical sets.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 2.2, sequence form; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Interval.lean#L5-L31 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_eq_sign",
+      "theorem_title": "The determinant of the sum-indicator matrix equals the permutation sign",
+      "formal_statement": "theorem SumPerm.det_sumMatrix_eq_sign {S : Set ℕ} {n : ℕ} {π : Equiv.Perm (Fin n)}\n    (huniq : ∃! σ : Equiv.Perm (Fin n), IsSumPerm S σ) (hπ : IsSumPerm S π) :\n    (sumMatrix S n).det = (Equiv.Perm.sign π : ℤ) := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nWrite $A_n(S)$ for the $n\\times n$ integer matrix whose $(i,j)$-entry is $1$ when $i+j\\in S$ and $0$ otherwise, using $1\\le i,j\\le n$.\n\nLet $\\pi$ be a sum-permutation for $S$ on $[n]$, and suppose it is the only such permutation. Then\n$$\\det A_n(S)=\\operatorname{sgn}(\\pi).$$\n\nThe uniqueness hypothesis makes precisely one permutation contribute to the determinant expansion.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Corollary 3.3, sign identity; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L69-L101 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.hasUniqueInDyadic_iff_ncard",
+      "theorem_title": "Unique dyadic membership in interval and cardinality form",
+      "formal_statement": "theorem SumPerm.hasUniqueInDyadic_iff_ncard (S : Set ℕ) :\n    HasUniqueInDyadic S ↔ ∀ n ≥ 1, (S ∩ Set.Ioc n (2 * n)).ncard = 1 := by sorry",
+      "natural_language_statement": "Let $S\\subseteq\\mathbb{N}$. The following are equivalent:\n\n1. For every $n\\ge1$, there is exactly one $a\\in\\mathbb{N}$ satisfying $a\\in S$ and $n<a\\le2n$.\n2. For every $n\\ge1$,\n$$|S\\cap(n,2n]|=1.$$\n\nNo positivity hypothesis on $S$ is needed for this equivalence. It translates between the existence–uniqueness predicate and the cardinality predicate used by the headline theorem.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 1.1(ii), equivalent formulation; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Defs.lean#L55-L75 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.involution_sign_eq_neg_one_pow",
+      "theorem_title": "The sign of an involution from its moved-point count",
+      "formal_statement": "theorem SumPerm.involution_sign_eq_neg_one_pow {α : Type*} [Fintype α] [DecidableEq α] :\n    ∀ m : ℕ, ∀ π : Equiv.Perm α,\n      (Finset.univ.filter (fun x => π x ≠ x)).card = m →\n      (∀ x, π (π x) = x) →\n      Even m ∧ (Equiv.Perm.sign π : ℤ) = (-1 : ℤ) ^ (m / 2) := by sorry",
+      "natural_language_statement": "Let $\\alpha$ be a finite type with decidable equality, let $\\pi$ be a permutation of $\\alpha$, and let $m$ be the cardinality of its moved-point set $\\{x:\\pi(x)\\ne x\\}$. If $\\pi(\\pi(x))=x$ for every $x$, then $m$ is even and\n$$\\operatorname{sgn}(\\pi)=(-1)^{m/2}.$$\n\nIn particular, $m=0$ gives the identity permutation and sign $1$. This converts an involution's cycle structure into the exponent used in the determinant formula.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Corollary 3.3, involution-sign calculation; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L114-L193 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.isCanonicalSet_iff_sdiff",
+      "theorem_title": "Canonical sets by removing the optional element one",
+      "formal_statement": "theorem SumPerm.isCanonicalSet_iff_sdiff (S : Set ℕ) :\n    IsCanonicalSet S ↔ ∃ a : ℕ → ℕ, IsCanonicalSeq a ∧ S \\ {1} = Set.range a := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nFor every $S\\subseteq\\mathbb{N}$, $S$ is canonical if and only if there is a canonical sequence $(a_i)$ such that\n$$S\\setminus\\{1\\}=\\{a_i:i\\ge0\\}.$$\n\nThis formulation isolates the optional element $1$ and is often more convenient than carrying an auxiliary set $T\\subseteq\\{1\\}$.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Definition 2.1(b), equivalent formulation; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Defs.lean#L124-L147 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.reflection_forced_on_upper",
+      "theorem_title": "Forced reflection on the upper block",
+      "formal_statement": "theorem SumPerm.reflection_forced_on_upper {P : Set ℕ} {a n : ℕ}\n    (hn : 2 ≤ n) (hP : IsCanonicalPrefix P a) (hgt : n < a) (hle : a ≤ 2 * n)\n    {π : Equiv.Perm (Fin n)} (hπ : IsSumPerm P π) :\n    ∀ i : Fin n, a - n - 1 ≤ i.val → (π i).val = a - 2 - i.val := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nLet $n\\ge2$, let $P$ be a canonical prefix with maximum $a$, where $n<a\\le2n$, and let $\\pi$ be any sum-permutation for $P$ on $[n]$. Then\n$$\\pi(i)=a-i\\qquad\\text{whenever }a-n\\le i\\le n.$$\n\nThe formal statement writes the same bounds and values with zero-based indices. This identifies the permutation uniquely on the upper block.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 3.1, forcing step; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L73-L153 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_involution",
+      "theorem_title": "A unique sum-permutation is an involution",
+      "formal_statement": "theorem SumPerm.uniqueSumPerm_involution {S : Set ℕ} {n : ℕ} {π : Equiv.Perm (Fin n)}\n    (huniq : ∃! σ : Equiv.Perm (Fin n), IsSumPerm S σ) (hπ : IsSumPerm S π) :\n    π⁻¹ = π := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nSuppose $S$ has exactly one sum-permutation on $[n]$, and let $\\pi$ be that permutation. Then\n$$\\pi^{-1}=\\pi.$$\n\nThe conclusion is valid for every $n$, including the empty permutation on $[0]$ when the uniqueness hypothesis is supplied.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 3.2, involution property; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L306-L313 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalRestrictions_bijOn",
+      "theorem_title": "Canonical restrictions biject with a dyadic interval",
+      "formal_statement": "theorem SumPerm.canonicalRestrictions_bijOn {N : ℕ} (hN : 1 ≤ N) :\n    Set.BijOn canonicalPrefixOf (Set.Ioc N (2 * N)) (canonicalRestrictions N) := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nFor $m\\ge2$, let $P(m)$ denote the unique canonical prefix with maximum $m$; outside this domain the formal definition returns $\\varnothing$. Let $\\mathcal R_N$ be the set of restrictions $S\\cap[2,2N]$ as $S$ ranges over canonical sets. For every $N\\ge1$, the map\n$$m\\longmapsto P(m)$$\nis a bijection from $(N,2N]$ onto $\\mathcal R_N$.\n\nThis is the explicit bijection behind the exact count of canonical restrictions.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 6.1(b), canonical-set form; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L314-L374 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_imp_uniqueInDyadic",
+      "theorem_title": "Canonical sets satisfy the dyadic uniqueness condition",
+      "formal_statement": "theorem SumPerm.canonicalSet_imp_uniqueInDyadic {S : Set ℕ} (hS : IsCanonicalSet S) :\n    HasUniqueInDyadic S := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nIf $S$ is canonical, then for every $n\\ge1$ there is exactly one $a\\in S$ such that\n$$n<a\\le2n.$$\n\nThis proves the implication from the canonical-set condition to the interval condition in the classification theorem.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 2.2; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Interval.lean#L33-L51 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_eq_neg_one_pow",
+      "theorem_title": "Determinant formula using fixed points",
+      "formal_statement": "theorem SumPerm.det_sumMatrix_eq_neg_one_pow {S : Set ℕ} {n : ℕ} {π : Equiv.Perm (Fin n)}\n    (huniq : ∃! σ : Equiv.Perm (Fin n), IsSumPerm S σ) (hπ : IsSumPerm S π) :\n    Even (n - (Finset.univ.filter (fun i : Fin n => π i = i)).card) ∧\n    (sumMatrix S n).det =\n      (-1 : ℤ) ^ ((n - (Finset.univ.filter (fun i : Fin n => π i = i)).card) / 2) := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nWrite $A_n(S)$ for the $n\\times n$ integer matrix whose $(i,j)$-entry is $1$ when $i+j\\in S$ and $0$ otherwise, using $1\\le i,j\\le n$.\n\nLet $\\pi$ be the unique sum-permutation for $S$ on $[n]$, and let $F(n)$ be its number of fixed points. Then $n-F(n)$ is even and\n$$\\det A_n(S)=(-1)^{(n-F(n))/2}.$$\n\nThe subtraction and division are taken in the natural numbers; the asserted evenness makes the exponent exact.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Corollary 3.3; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L195-L217 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.reflection_unique",
+      "theorem_title": "The Reflection Lemma: existence and uniqueness",
+      "formal_statement": "theorem SumPerm.reflection_unique :\n    ∀ n : ℕ, 1 ≤ n → ∀ {S P : Set ℕ} {a : ℕ},\n      IsCanonicalPrefix P a → n < a → a ≤ 2 * n →\n      S ∩ Set.Icc 2 (2 * n) = P →\n      ∃! π : Equiv.Perm (Fin n), IsSumPerm S π := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nLet $n\\ge1$, let $P$ be a canonical prefix with maximum $a$, where $n<a\\le2n$, and suppose $S\\cap[2,2n]=P$. Then there is exactly one sum-permutation for $S$ on $[n]$.\n\nThe statement applies uniformly for $n\\ge1$, including the one-element base case. It is the existence–uniqueness component of the Reflection Lemma.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 3.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L155-L257 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.uniqueInDyadic_imp_canonicalSet",
+      "theorem_title": "The dyadic interval condition implies canonicity",
+      "formal_statement": "theorem SumPerm.uniqueInDyadic_imp_canonicalSet {S : Set ℕ} (hpos : ∀ x ∈ S, 0 < x)\n    (hS : HasUniqueInDyadic S) :\n    IsCanonicalSet S := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nLet $S\\subseteq\\mathbb{Z}_{>0}$. If for every $n\\ge1$ there is exactly one $a\\in S$ with $n<a\\le2n$, then $S$ is canonical.\n\nPositivity is an explicit hypothesis: it excludes the irrelevant element $0$, which would otherwise distinguish the natural-number encoding from the paper's setting.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 5.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Interval.lean#L91-L174 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalRestrictions_ncard",
+      "theorem_title": "There are exactly $N$ canonical restrictions",
+      "formal_statement": "theorem SumPerm.canonicalRestrictions_ncard {N : ℕ} (hN : 1 ≤ N) :\n    (canonicalRestrictions N).ncard = N := by sorry",
+      "natural_language_statement": "A **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nLet $\\mathcal R_N=\\{S\\cap[2,2N]:S\\text{ is canonical}\\}$. For every $N\\ge1$,\n$$|\\mathcal R_N|=N.$$\n\nThe cardinality is finite and is represented by `Set.ncard` in the formal statement.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 6.1(b), canonical-set count; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L376-L385 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_imp_uniqueSumPerm",
+      "theorem_title": "Canonical sets admit a unique sum-permutation at every size",
+      "formal_statement": "theorem SumPerm.canonicalSet_imp_uniqueSumPerm {S : Set ℕ} (hS : IsCanonicalSet S) :\n    HasUniqueSumPerm S := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nIf $S$ is canonical, then for every $n\\ge1$ there is exactly one sum-permutation for $S$ on $[n]$.\n\nThis is the sufficiency direction from the canonical-set condition to unique sum-permutability.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 3.2, sufficiency; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L276-L304 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.reflection_structure",
+      "theorem_title": "The reflection structure on upper and lower blocks",
+      "formal_statement": "theorem SumPerm.reflection_structure {S P : Set ℕ} {a n : ℕ}\n    (hn : 1 ≤ n) (hP : IsCanonicalPrefix P a) (hgt : n < a) (hle : a ≤ 2 * n)\n    (hSP : S ∩ Set.Icc 2 (2 * n) = P)\n    {π : Equiv.Perm (Fin n)} (hπ : IsSumPerm S π)\n    {π' : Equiv.Perm (Fin (a - n - 1))} (hπ' : IsSumPerm P π') :\n    (∀ i : Fin n, a - n - 1 ≤ i.val → (π i).val = a - 2 - i.val) ∧\n    (∀ i : Fin n, (hi : i.val < a - n - 1) → (π i).val = (π' ⟨i.val, hi⟩).val) := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nLet $n\\ge1$, let $P$ be a canonical prefix with maximum $a$, where $n<a\\le2n$, and suppose $S\\cap[2,2n]=P$. Let $\\pi$ be a sum-permutation for $S$ on $[n]$, and let $\\pi'$ be a sum-permutation for $P$ on $[a-n-1]$. Then\n$$\\pi(i)=a-i\\quad(a-n\\le i\\le n),$$\nand $\\pi$ agrees with $\\pi'$ on $[1,a-n-1]$. The lower interval is empty when $a=n+1$.\n\nThe formal statement gives both block formulas simultaneously.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 3.1, structural clause; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L315-L339 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.two_matchings_of_extra",
+      "theorem_title": "The Two-Matching Lemma",
+      "formal_statement": "theorem SumPerm.two_matchings_of_extra {P E : Set ℕ} {a n : ℕ}\n    (hn : 2 ≤ n) (hP : IsCanonicalPrefix P a) (hgt : n < a) (hle : a ≤ 2 * n)\n    (hE_sub : E ⊆ {2 * n - 1, 2 * n}) (hE_disj : ∀ x ∈ E, x ∉ P) (hE_ne : E.Nonempty) :\n    ∃ π₁ π₂ : Equiv.Perm (Fin n), IsSumPerm (P ∪ E) π₁ ∧ IsSumPerm (P ∪ E) π₂ ∧ π₁ ≠ π₂ := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nLet $n\\ge2$, and let $P$ be a canonical prefix with maximum $a\\in(n,2n]$. If $E\\subseteq\\{2n-1,2n\\}$ is nonempty and disjoint from $P$, then $P\\cup E$ admits at least two distinct sum-permutations on $[n]$:\n$$\\exists\\pi_1\\ne\\pi_2\\quad\\text{such that both are sum-permutations for }P\\cup E.$$\n\nThis obstruction is the key to the necessity direction of the classification.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Lemma 4.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/TwoMatching.lean#L151-L204 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_reflection_recursion",
+      "theorem_title": "Explicit reflection recursion for canonical sets",
+      "formal_statement": "theorem SumPerm.canonicalSet_reflection_recursion {S : Set ℕ} (hS : IsCanonicalSet S)\n    {n a : ℕ} (hn : 1 ≤ n) (haS : a ∈ S) (hgt : n < a) (hle : a ≤ 2 * n)\n    {π : Equiv.Perm (Fin n)} (hπ : IsSumPerm S π)\n    {π' : Equiv.Perm (Fin (a - n - 1))} (hπ' : IsSumPerm S π') :\n    (∀ i : Fin n, a - n - 1 ≤ i.val → (π i).val = a - 2 - i.val) ∧\n    (∀ i : Fin n, (hi : i.val < a - n - 1) → (π i).val = (π' ⟨i.val, hi⟩).val) := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nLet $S$ be canonical, let $n\\ge1$, and choose $a\\in S$ with $n<a\\le2n$. Let $\\pi$ be a sum-permutation for $S$ on $[n]$, and let $\\pi'$ be a sum-permutation for $S$ on $[a-n-1]$. Then\n$$\\pi(i)=a-i\\quad(a-n\\le i\\le n),$$\nand $\\pi$ agrees with $\\pi'$ on $[1,a-n-1]$. The second clause is vacuous when the lower interval is empty.\n\nThis is the explicit reflection recursion stated in the paper.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 3.2, recursion (3.1); paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Reflection.lean#L341-L358 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_pm_one",
+      "theorem_title": "Canonical sum-indicator determinants are $\\pm1$",
+      "formal_statement": "theorem SumPerm.det_sumMatrix_pm_one {S : Set ℕ} (hS : IsCanonicalSet S) {n : ℕ} (hn : 1 ≤ n) :\n    (sumMatrix S n).det = 1 ∨ (sumMatrix S n).det = -1 := by sorry",
+      "natural_language_statement": "Write $A_n(S)$ for the $n\\times n$ integer matrix whose $(i,j)$-entry is $1$ when $i+j\\in S$ and $0$ otherwise, using $1\\le i,j\\le n$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nIf $S$ is canonical and $n\\ge1$, then\n$$\\det A_n(S)\\in\\{1,-1\\}.$$\n\nThis is the determinant-magnitude consequence of the unique sum-permutation and involution properties.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Corollary 3.3, sign specialization; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L103-L110 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.pow_two_add_one_hasUniqueSumPerm",
+      "theorem_title": "Unique sum-permutations for $\\{2^k+1:k\\ge0\\}$",
+      "formal_statement": "theorem SumPerm.pow_two_add_one_hasUniqueSumPerm :\n    HasUniqueSumPerm {x : ℕ | ∃ k : ℕ, x = 2 ^ k + 1} := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nFor\n$$S=\\{2^k+1:k\\ge0\\}=\\{2,3,5,9,17,\\ldots\\},$$\nthere is exactly one sum-permutation for $S$ on $[n]$ for every $n\\ge1$.\n\nThis is the second extremal canonical family in the paper.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Example 1.2(b); paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L44-L59 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.pow_two_hasUniqueSumPerm",
+      "theorem_title": "Unique sum-permutations for powers of two",
+      "formal_statement": "theorem SumPerm.pow_two_hasUniqueSumPerm :\n    HasUniqueSumPerm {x : ℕ | ∃ k ≥ 1, x = 2 ^ k} := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nFor\n$$S=\\{2^k:k\\ge1\\}=\\{2,4,8,16,\\ldots\\},$$\nthere is exactly one sum-permutation for $S$ on $[n]$ for every $n\\ge1$.\n\nThis recovers the powers-of-two example discussed in the paper.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Example 1.2(a); paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L29-L42 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_prefix",
+      "theorem_title": "Unique sum-permutability forces every finite prefix to be canonical",
+      "formal_statement": "theorem SumPerm.uniqueSumPerm_prefix {S : Set ℕ} (hS : HasUniqueSumPerm S) :\n    ∀ n ≥ 1, ∃ a, n < a ∧ a ≤ 2 * n ∧ IsCanonicalPrefix (S ∩ Set.Icc 2 (2 * n)) a := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nSuppose $S$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$. Then for each $n\\ge1$ there exists $a$ such that\n$$n<a\\le2n,$$\nand $S\\cap[2,2n]$ is a canonical prefix with maximum $a$.\n\nNo positivity hypothesis is required for this prefix statement.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 4.2, prefix statement; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/TwoMatching.lean#L206-L329 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_imp_uniqueInDyadic",
+      "theorem_title": "Unique sum-permutability implies dyadic uniqueness",
+      "formal_statement": "theorem SumPerm.uniqueSumPerm_imp_uniqueInDyadic {S : Set ℕ} (hS : HasUniqueSumPerm S) :\n    HasUniqueInDyadic S := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nIf $S$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$, then for every $n\\ge1$ there is exactly one $a\\in S$ satisfying\n$$n<a\\le2n.$$\n\nThis is the necessity implication from condition (i) to condition (ii) of the classification.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 4.2, interval consequence; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/TwoMatching.lean#L331-L349 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.classification_iff",
+      "theorem_title": "Classification of sum-target sets",
+      "formal_statement": "theorem SumPerm.classification_iff {S : Set ℕ} (hpos : ∀ x ∈ S, 0 < x) :\n    (HasUniqueSumPerm S ↔ HasUniqueInDyadic S) ∧\n    (HasUniqueInDyadic S ↔ IsCanonicalSet S) := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nLet $S\\subseteq\\mathbb{Z}_{>0}$. The following three conditions are equivalent:\n\n1. For every $n\\ge1$, there is exactly one sum-permutation for $S$ on $[n]$.\n2. For every $n\\ge1$, there is exactly one $a\\in S$ with $n<a\\le2n$.\n3. $S$ is canonical.\n\nThe formal result returns the conjunction of (i)$\\leftrightarrow$(ii) and (ii)$\\leftrightarrow$(iii). Its positivity hypothesis encodes $S\\subseteq\\mathbb{Z}_{>0}$.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 1.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L6-L18 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_imp_canonicalSet",
+      "theorem_title": "Unique sum-permutability implies canonicity",
+      "formal_statement": "theorem SumPerm.uniqueSumPerm_imp_canonicalSet {S : Set ℕ} (hpos : ∀ x ∈ S, 0 < x)\n    (hS : HasUniqueSumPerm S) :\n    IsCanonicalSet S := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nIf $S\\subseteq\\mathbb{Z}_{>0}$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$, then $S$ is canonical.\n\nThis completes the necessity direction from unique sum-permutability to the explicit canonical-set description.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 4.2; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/TwoMatching.lean#L351-L355 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.classification_iff_ncard",
+      "theorem_title": "Classification of sum-target sets admitting a unique sum-permutation",
+      "formal_statement": "theorem SumPerm.classification_iff_ncard {S : Set ℕ} (hpos : ∀ x ∈ S, 0 < x) :\n    (HasUniqueSumPerm S ↔ ∀ n ≥ 1, (S ∩ Set.Ioc n (2 * n)).ncard = 1) ∧\n    ((∀ n ≥ 1, (S ∩ Set.Ioc n (2 * n)).ncard = 1) ↔ IsCanonicalSet S) := by sorry",
+      "natural_language_statement": "Let $S\\subseteq\\mathbb{Z}_{>0}$. For an integer $n\\geq 1$, a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$ is a **sum-permutation** for $S$ when $i+\\pi(i)\\in S$ for every $i\\in[n]$. The following three conditions are equivalent:\n\n1. For every $n\\geq 1$, there is exactly one sum-permutation for $S$ on $[n]$.\n2. For every $n\\geq 1$, the intersection $S\\cap(n,2n]$ has exactly one element.\n3. There are a sequence $(a_i)_{i\\geq1}$ and a set $T\\subseteq\\{1\\}$ such that $S=\\{a_i:i\\geq1\\}\\cup T$, $a_1=2$, and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\geq1).$$\n\nThe formal statement returns the conjunction of (i)$\\leftrightarrow$(ii) and (ii)$\\leftrightarrow$(iii), using `Set.ncard` for the finite cardinality in (ii). Its positivity hypothesis `hpos` encodes $S\\subseteq\\mathbb{Z}_{>0}$. The paper's sequence index $i\\geq1$ corresponds to Lean's zero-based index, with `a 0 = 2`. This is the headline classification theorem for the sum-permutation project.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Theorem 1.1; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L20-L25 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_bijOn",
+      "theorem_title": "Admissible restrictions biject with a dyadic interval",
+      "formal_statement": "theorem SumPerm.goodRestrictions_bijOn {N : ℕ} (hN : 1 ≤ N) :\n    Set.BijOn canonicalPrefixOf (Set.Ioc N (2 * N))\n      {P : Set ℕ | ∃ S : Set ℕ, (∀ x ∈ S, 0 < x) ∧ HasUniqueSumPerm S ∧\n        S ∩ Set.Icc 2 (2 * N) = P} := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nA **canonical sequence** $(a_i)_{i\\ge0}$ satisfies $a_0=2$ and\n$$a_{i+1}\\in\\{2a_i-1,2a_i\\}\\qquad(i\\ge0).$$\nA **canonical set** is $S=\\{a_i:i\\ge0\\}\\cup T$ for such a sequence and some $T\\subseteq\\{1\\}$. This zero-based convention is the paper's one-based convention shifted by one.\n\nA **canonical prefix with maximum $m$** is a finite set $P=\\{a_0,\\ldots,a_k\\}$ obtained from a canonical sequence with $a_k=m$.\n\nFor $m\\ge2$, let $P(m)$ be the unique canonical prefix with maximum $m$. Let $\\mathcal G_N$ be the set of restrictions $S\\cap[2,2N]$ where $S\\subseteq\\mathbb{Z}_{>0}$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$. For every $N\\ge1$, the map\n$$m\\longmapsto P(m)$$\nis a bijection from $(N,2N]$ onto $\\mathcal G_N$.\n\nThis states the restriction bijection directly in terms of the paper's defining uniqueness property.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 6.1(b), direct classification form; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L387-L408 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_ncard",
+      "theorem_title": "There are exactly $N$ admissible restrictions",
+      "formal_statement": "theorem SumPerm.goodRestrictions_ncard {N : ℕ} (hN : 1 ≤ N) :\n    ({P : Set ℕ | ∃ S : Set ℕ, (∀ x ∈ S, 0 < x) ∧ HasUniqueSumPerm S ∧\n      S ∩ Set.Icc 2 (2 * N) = P}).ncard = N := by sorry",
+      "natural_language_statement": "For a set $S\\subseteq\\mathbb{N}$ and $n\\ge1$, a **sum-permutation** for $S$ on $[n]=\\{1,\\ldots,n\\}$ is a permutation $\\pi$ such that $i+\\pi(i)\\in S$ for every $i\\in[n]$. The formalization represents $i\\in[n]$ by a zero-based finite index and evaluates the corresponding sum as $(i+1)+(\\pi(i)+1)$.\n\nLet $\\mathcal G_N$ be the set of restrictions $S\\cap[2,2N]$ where $S\\subseteq\\mathbb{Z}_{>0}$ has exactly one sum-permutation on $[n]$ for every $n\\ge1$. For every $N\\ge1$,\n$$|\\mathcal G_N|=N.$$\n\nThis is the exact finite count for restrictions of sets satisfying the paper's main uniqueness condition.",
+      "preamble": "-- Generated mechanically from Stage 1/2 Lean facts; do not hand-split.\nimport Definitions.Def_SumPerm_Main\nimport Mathlib.GroupTheory.Perm.Basic\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Nat.Find\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen SumPerm\n\n\n",
+      "source": "Open Math OS Formalization Project, *A Complete Classification of Sum-Target Sets Admitting a Unique Permutation for Every $n$*, Proposition 6.1(b), direct classification count; paper: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/papers/sum-permutation-classification/main.pdf; Lean source: https://github.com/suii00/2026-zushi-math-workshop-public/blob/e956b020e090819cddb38ff007dfc980ec3965fd/SumPerm/Main.lean#L410-L420 (commit e956b020e090819cddb38ff007dfc980ec3965fd).",
+      "tags": [
+        "sum-permutation-classification",
+        "combinatorics",
+        "permutations"
+      ],
+      "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "private": true
+    }
+  ],
+  "solutions": [
+    {
+      "theorem_name": "SumPerm.canonicalPrefix_inter_le",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalPrefix_inter_le.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalPrefix_inter_le.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalPrefix_unique",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalPrefix_unique.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalPrefix_unique.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSeq_unique_in_dyadic",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalSeq_unique_in_dyadic.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalSeq_unique_in_dyadic.md"
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_eq_sign",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_det_sumMatrix_eq_sign.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_det_sumMatrix_eq_sign.md"
+    },
+    {
+      "theorem_name": "SumPerm.hasUniqueInDyadic_iff_ncard",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_hasUniqueInDyadic_iff_ncard.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_hasUniqueInDyadic_iff_ncard.md"
+    },
+    {
+      "theorem_name": "SumPerm.involution_sign_eq_neg_one_pow",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_involution_sign_eq_neg_one_pow.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_involution_sign_eq_neg_one_pow.md"
+    },
+    {
+      "theorem_name": "SumPerm.isCanonicalSet_iff_sdiff",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_isCanonicalSet_iff_sdiff.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_isCanonicalSet_iff_sdiff.md"
+    },
+    {
+      "theorem_name": "SumPerm.reflection_forced_on_upper",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_reflection_forced_on_upper.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_reflection_forced_on_upper.md"
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_involution",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_uniqueSumPerm_involution.lean",
+      "node_dependencies": [],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_uniqueSumPerm_involution.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalRestrictions_bijOn",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalRestrictions_bijOn.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_unique",
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalRestrictions_bijOn.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_imp_uniqueInDyadic",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalSet_imp_uniqueInDyadic.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalSet_imp_uniqueInDyadic.md"
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_eq_neg_one_pow",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_det_sumMatrix_eq_neg_one_pow.lean",
+      "node_dependencies": [
+        "SumPerm.det_sumMatrix_eq_sign",
+        "SumPerm.involution_sign_eq_neg_one_pow",
+        "SumPerm.uniqueSumPerm_involution"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_det_sumMatrix_eq_neg_one_pow.md"
+    },
+    {
+      "theorem_name": "SumPerm.reflection_unique",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_reflection_unique.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_inter_le",
+        "SumPerm.reflection_forced_on_upper"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_reflection_unique.md"
+    },
+    {
+      "theorem_name": "SumPerm.uniqueInDyadic_imp_canonicalSet",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_uniqueInDyadic_imp_canonicalSet.lean",
+      "node_dependencies": [
+        "SumPerm.isCanonicalSet_iff_sdiff"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_uniqueInDyadic_imp_canonicalSet.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalRestrictions_ncard",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalRestrictions_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalRestrictions_bijOn"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalRestrictions_ncard.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_imp_uniqueSumPerm",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalSet_imp_uniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSeq_unique_in_dyadic",
+        "SumPerm.isCanonicalSet_iff_sdiff",
+        "SumPerm.reflection_unique"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalSet_imp_uniqueSumPerm.md"
+    },
+    {
+      "theorem_name": "SumPerm.reflection_structure",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_reflection_structure.lean",
+      "node_dependencies": [
+        "SumPerm.reflection_unique"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_reflection_structure.md"
+    },
+    {
+      "theorem_name": "SumPerm.two_matchings_of_extra",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_two_matchings_of_extra.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalPrefix_inter_le",
+        "SumPerm.reflection_forced_on_upper",
+        "SumPerm.reflection_unique"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_two_matchings_of_extra.md"
+    },
+    {
+      "theorem_name": "SumPerm.canonicalSet_reflection_recursion",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_canonicalSet_reflection_recursion.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_canonicalSet_reflection_recursion.md"
+    },
+    {
+      "theorem_name": "SumPerm.det_sumMatrix_pm_one",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_det_sumMatrix_pm_one.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.det_sumMatrix_eq_sign"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_det_sumMatrix_pm_one.md"
+    },
+    {
+      "theorem_name": "SumPerm.pow_two_add_one_hasUniqueSumPerm",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_pow_two_add_one_hasUniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_pow_two_add_one_hasUniqueSumPerm.md"
+    },
+    {
+      "theorem_name": "SumPerm.pow_two_hasUniqueSumPerm",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_pow_two_hasUniqueSumPerm.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueSumPerm"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_pow_two_hasUniqueSumPerm.md"
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_prefix",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_uniqueSumPerm_prefix.lean",
+      "node_dependencies": [
+        "SumPerm.two_matchings_of_extra"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_uniqueSumPerm_prefix.md"
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_imp_uniqueInDyadic",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_uniqueSumPerm_imp_uniqueInDyadic.lean",
+      "node_dependencies": [
+        "SumPerm.uniqueSumPerm_prefix"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_uniqueSumPerm_imp_uniqueInDyadic.md"
+    },
+    {
+      "theorem_name": "SumPerm.classification_iff",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_classification_iff.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalSet_imp_uniqueInDyadic",
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.uniqueInDyadic_imp_canonicalSet",
+        "SumPerm.uniqueSumPerm_imp_uniqueInDyadic"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_classification_iff.md"
+    },
+    {
+      "theorem_name": "SumPerm.uniqueSumPerm_imp_canonicalSet",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_uniqueSumPerm_imp_canonicalSet.lean",
+      "node_dependencies": [
+        "SumPerm.uniqueInDyadic_imp_canonicalSet",
+        "SumPerm.uniqueSumPerm_imp_uniqueInDyadic"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_uniqueSumPerm_imp_canonicalSet.md"
+    },
+    {
+      "theorem_name": "SumPerm.classification_iff_ncard",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_classification_iff_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.classification_iff",
+        "SumPerm.hasUniqueInDyadic_iff_ncard"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_classification_iff_ncard.md"
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_bijOn",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_goodRestrictions_bijOn.lean",
+      "node_dependencies": [
+        "SumPerm.canonicalRestrictions_bijOn",
+        "SumPerm.canonicalSet_imp_uniqueSumPerm",
+        "SumPerm.uniqueSumPerm_imp_canonicalSet"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_goodRestrictions_bijOn.md"
+    },
+    {
+      "theorem_name": "SumPerm.goodRestrictions_ncard",
+      "file": "prove2me_workspace/Solutions/Sol_SumPerm_goodRestrictions_ncard.lean",
+      "node_dependencies": [
+        "SumPerm.goodRestrictions_bijOn"
+      ],
+      "explanation_file": "papers/sum-permutation-classification/prove2me/solution_explanations/SumPerm_goodRestrictions_ncard.md"
+    }
+  ]
+}
