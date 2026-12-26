@@ -42,6 +42,7 @@ $$
 
 ### 続編の証明と形式化の境界
 
+- **[二つ目の振動](SecondWave.md)** は、黄金比の位相の極限を固定しても損失盤数と不達盤数の比に残る。道が偶数長の場合に、対数の二乗の項の集積点と偶数長ごとに一つ選ぶ場合の密度を求めた。
 - [全位相の個数と本数分布](AllPhases.md)（[英語稿](../../output/pdf/loss-counts.pdf)）は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。[必須点の次数のずれ](MarkedShift.md)で二本の確率の次の項を求めた。[Lean](EdgeLoss/MarkedShift.lean) で二項分布の有限評価と条件付き平均への変形を検証した。
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
 - [密な部分で最後の駒の位置を全て指定する](DenseTarget.md)。任意の短い要求列の実行と合わせて [Lean](EdgeLoss/DenseTarget.lean) で検証した。
