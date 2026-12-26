@@ -59,6 +59,40 @@ def test(kind, flags):
     if kind == "cover":
         assert 1+inv((h-(1 << c)) & ~adj[c])[0] < alpha
 
+    # Exhibit all hypotheses of SevenPath, including the marked neighbours.
+    path = (1, 0, c, 4, 5, 8, 9)
+    assert all(adj[i] >> j & 1 for i, j in zip(path, path[1:]))
+    vertices = {i for i in range(n) if h >> i & 1}
+    marks = (2, 6, 11)
+    independent = set(marks)
+    pairs = [(3, 2), (7, 6), (10, 11)]
+    if kind == "cover":
+        independent.update([13, 14])
+        pairs.append((c, 13))
+        j = 13
+    else:
+        independent.add(c)
+        j = c
+        if kind == "target":
+            independent.add(14)
+            pairs.append((13, c))
+        else:
+            assert not adj[c] & h
+    cover = vertices - independent
+    assert len(independent) == alpha and independent <= vertices
+    assert all(not (adj[i] >> k & 1) for i, k in combinations(independent, 2))
+    assert {p for p, _ in pairs} == cover
+    assert {q for _, q in pairs} <= independent
+    assert len({q for _, q in pairs}) == len(pairs) == inv(h)[1]
+    assert all(adj[p] >> q & 1 for p, q in pairs)
+    assert not adj[c] & h or any(c in edge and edge[1] == j for edge in pairs)
+    w = {p for p in cover if sum(adj[p] >> q & 1 for q in independent) == 1}
+    assert all(not (adj[i] >> k & 1) for i, k in combinations(w, 2))
+    assert len(set(marks)) == 3 and set(marks) <= independent - {j}
+    assert all(adj[p] >> q & 1 for p, q in zip((path[0], path[4], path[6]), marks))
+    if kind == "isolated":
+        assert any(q == marks[0] for _, q in pairs)
+
     def hub(m, a):
         if not m:
             return True
