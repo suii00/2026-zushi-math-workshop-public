@@ -53,6 +53,7 @@ public import EdgeLoss.Alternating
 public import EdgeLoss.Active
 public import EdgeLoss.Fork
 public import EdgeLoss.StrictThird
+public import EdgeLoss.FixedHole
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -262,3 +263,4 @@ public import EdgeLoss.StrictThird
 #print axioms EdgeLoss.StrictThird.component
 #print axioms EdgeLoss.StrictThird.mandatory
 #print axioms EdgeLoss.StrictThird.ratio
+#print axioms EdgeLoss.FixedHole.sharp
