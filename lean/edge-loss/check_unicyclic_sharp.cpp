@@ -146,8 +146,8 @@ void build_rules() {
     double_rules.assign(pairs.begin(), pairs.end());
 }
 
-// The cactus verifier uses a wider range after checking these profiles.
-int negative_limit = 16;
+// Some cactus certificates widen one of these bounds before generation.
+int negative_limit = 16, positive_limit = 8;
 
 struct Profile {
     int t = 0;
@@ -165,7 +165,7 @@ struct Profile {
         }
         for (int i = 0; i < N; ++i) {
             int scale = i < S ? 1 : 2;
-            v[i] = v[i] < -negative_limit * scale ? missing : min(v[i], 8 * scale);
+            v[i] = v[i] < -negative_limit * scale ? missing : min(v[i], positive_limit * scale);
         }
     }
     bool good1_single() const {

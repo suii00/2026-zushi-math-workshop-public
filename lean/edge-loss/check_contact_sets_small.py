@@ -26,7 +26,7 @@ def verify():
                 r = i % 2 and avoid[x]
                 if y.bit_count() == 1:
                     continue
-                if y.bit_count() > 2 and (h or (j == 1 and not r)):
+                if y.bit_count() > 2 and h and (i == 1 or j == 1):
                     continue
                 board = fixed + [(0, start+k) for k in range(n) if x >> k & 1]
                 board.extend((i, start+k) for k in range(n) if y >> k & 1)
