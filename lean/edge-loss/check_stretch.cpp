@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <cstdint>
 #include <iostream>
-#include <vector>
+#include <string_view>
 using namespace std;
 namespace search {
 void require(bool ok){if(!ok)throw runtime_error("invalid stretch search");}
@@ -23,7 +23,7 @@ uint32_t rnd(){
     seed^=seed<<5;
     return seed;
 }
-long long calls,tried,extensions,jumps;
+long long calls,tried,extensions,jumps,moreU,multi;
 int peak;
 struct Move{
    int a,b,c,e,f;
@@ -33,7 +33,8 @@ Move mk(int a,int b,int c,int e,int f){
     return {a,b,c,e,f,bit(a)|bit(b),c<0?0:bit(c)};
 }
 Move moves[180],first[8],taken[70];
-int degree[70],seg[74],neigh[70][6],idx[70][6],nm,nf;
+int degree[70],seg[74],neigh[70][8],idx[70][8],nm,nf;
+bool cut;
 
 int solve(int flex){
     int size=v,high=0,longest=0,alpha=gap;
@@ -49,7 +50,7 @@ int solve(int flex){
             int b=j==h[i]?to_[i]:size++;
             seg[num]=i;
             for(auto [u,w]:{pair(a,b),pair(b,a)}){
-                require(degree[u]<5);
+                require(degree[u]<(cut?8:5));
                 idx[u][degree[u]]=num;
                 neigh[u][degree[u]++]=w;
             }
@@ -75,10 +76,12 @@ int solve(int flex){
     }
     int best=-1,score=-1;
     high&=flex;
+    // In --cut mode allow another U after the first 4096 trials.
     // Order the search deterministically. No failed attempt is evidence.
     int tries=high?12:2;
-    for(int t=0;t<tries||best<0||((best&high)!=high && t<128);t++){
-        if(t==256)break;
+    for(int t=0;t<(cut?65536:256);t++){
+        if(t>=tries&&best>=0&&((best&high)==high||t>=128)
+           &&(!cut||((best&longest)==(flex&longest))))break;
         tried++;
         Mask mask=bit(size)-1;
         int cost=0;
@@ -93,6 +96,13 @@ int solve(int flex){
         take(first[t%nf]);
         for(int i=nm-1;i>0;i--)swap(moves[i],moves[rnd()%(i+1)]);
         while(cost<=budget){
+            if(t>=4096 && (mask&bit(root)) && (rnd()&1)){
+                int j=rnd()%nf;
+                if((mask&first[j].need)==first[j].need){
+                    take(first[j]);
+                    continue;
+                }
+            }
             int j=0;
             for(;j<nm;j++){
                 auto z=moves[j];
@@ -128,7 +138,17 @@ int solve(int flex){
     }
     require(best>=0);
     replay::accept(h,flex,best,length,pa,pb,pc);
-    jumps+=length-1;
+    int extra=0;
+    for(int i=1;i<length;i++)extra+=pc[i]<0;
+    if(extra){
+        cout<<"additional U in row "<<row<<" lengths ";
+        for(int i=0;i<m;i++)cout<<h[i];
+        for(int i=0;i<length;i++)cout<<" ("<<pa[i]<<","<<pb[i]<<","<<pc[i]<<")";
+        cout<<endl;
+    }
+    multi+=extra>0;
+    moreU+=extra;
+    jumps+=length-1-extra;
     extensions+=popcount(unsigned(best));
     return best;
 }
@@ -164,17 +184,18 @@ void run(){
     while(cin>>row){
         require(row==prev+1||row==prev);
         prev=row;
-        require(bool(cin>>v>>root) && 2<=v&&v<=7 && 0<=root&&root<v);
+        require(bool(cin>>v>>root) && (cut?1:2)<=v&&v<=7 && 0<=root&&root<v);
         m=v+3;
         for(int i=0;i<m;i++){
             int code;
             require(bool(cin>>code));
             int a=code/10,b=code%10;
-            require(0<=a&&a<b&&b<v);
+            require(0<=a&&(cut?a<=b:a<b)&&b<v);
             from_[i]=a;
             to_[i]=b;
         }
         ++templates;
+        if(cut)seed=17+templates;
         for(int word=0;word<(1<<m);word++){
             ++patterns;
             for(int i=0;i<m;i++)h[i]=(word>>(m-1-i))&1;
@@ -186,17 +207,25 @@ void run(){
                     a-=((s>>from_[i]&1)+(s>>to_[i]&1)+h[i]>=2);
                 gap=max(gap,a);
             }
-            replay::begin(v,root,from_,to_,h);
+            replay::begin(v,root,from_,to_,h,cut);
+            for(int i=0;i<m;i++)if(from_[i]==to_[i])h[i]+=2;
             visit((1<<m)-1);
             replay::finish();
         }
         cout<<"row "<<row<<" template "<<templates<<" patterns "<<patterns
             <<" records "<<calls<<endl;
     }
-    require(cin.eof()&&prev==17&&templates==86&&patterns==34272);
+    require(cin.eof());
+    if(cut)require(prev==94&&templates==685&&patterns==226416);
+    else require(prev==17&&templates==86&&patterns==34272);
+    if(cut)cout<<"multiple "<<multi<<" extra "<<moreU<<endl;
     cout<<"attempts "<<tried<<" plays "<<calls<<" jumps "<<jumps
         <<" stretchable "<<extensions<<" peak "<<peak<<endl;
 }
 } // namespace search
 
-int main(){search::run();}
+int main(int argc,char** argv){
+    search::cut=argc==2&&string_view(argv[1])=="--cut";
+    search::require(argc==1||search::cut);
+    search::run();
+}

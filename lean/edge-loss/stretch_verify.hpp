@@ -22,7 +22,7 @@ struct Region {
 };
 
 struct State {
-    bool active = false;
+    bool active = false, extra = false;
     int core = 0, root = 0, paths = 0, base_alpha = 0;
     std::array<int, max_paths> source{}, target{}, parity{};
     // Each descent raises one lower bound by 2. At most 20 descents
@@ -87,7 +87,8 @@ struct State {
 inline State state;
 
 // Reference graph has ONE internal vertex on every odd path and TWO
-// on every even path. Thus all kernel subsets are feasible and no
+// on every even path, except that an odd loop uses THREE. Thus all
+// kernel subsets are feasible and no
 // zero-length or parallel-edge penalty is needed. Evaluate the actual
 // independent set choices on each short path. An even subdivision adds
 // half its new vertices to alpha, in either direction via a common
@@ -100,6 +101,7 @@ inline int reference_alpha(const State& s) {
             const bool left = (set & (1u << s.source[j])) == 0;
             const bool right = (set & (1u << s.target[j])) == 0;
             size += s.parity[j] ? (left && right) : (left || right);
+            if (s.source[j] == s.target[j] && s.parity[j]) ++size;
         }
         if (answer < size) answer = size;
     }
@@ -112,24 +114,26 @@ struct Edge {
 
 } // namespace detail
 
-inline void begin(int v, int root, const int* from, const int* to, const int* parity) {
+inline void begin(int v, int root, const int* from, const int* to, const int* parity,
+                  bool extra = false) {
     using detail::require;
     auto& s = detail::state;
     require(!s.active, "previous vector not finished");
-    require(2 <= v && v <= detail::max_core && 0 <= root && root < v, "kernel size or root");
+    require(1 <= v && v <= detail::max_core && 0 <= root && root < v, "kernel size or root");
     require(from && to && parity, "missing input");
+    s.extra = extra;
     s.core = v;
     s.root = root;
     s.paths = v+3;
     detail::Region base;
     base.free_bits = (1 << s.paths)-1;
     for (int j = 0; j < s.paths; ++j) {
-        require(0 <= from[j] && from[j] < v && 0 <= to[j] && to[j] < v &&
-                from[j] != to[j], "bad kernel edge");
+        require(0 <= from[j] && from[j] < v && 0 <= to[j] && to[j] < v, "bad kernel edge");
         require(parity[j] == 0 || parity[j] == 1, "bad initial parity");
         s.source[j] = from[j];
         s.target[j] = to[j];
-        s.parity[j] = base.lower[j] = parity[j];
+        s.parity[j] = parity[j];
+        base.lower[j] = parity[j] + (from[j] == to[j] ? 2 : 0);
     }
     s.base_alpha = detail::reference_alpha(s);
     s.stack[0] = base;
@@ -149,7 +153,8 @@ inline void accept(const int* h, int flex, int best, int cost,
     for (int j = 0; j < s.paths; ++j) {
         require(h[j] == node.lower[j], "wrong length vector");
         n += h[j];
-        alpha += (h[j] - (s.parity[j] ? 1 : 2))/2;
+        const int ref = !s.parity[j] ? 2 : (s.source[j] == s.target[j] ? 3 : 1);
+        alpha += (h[j] - ref)/2;
     }
     require(n <= detail::max_vertices && 1 <= cost && cost < n, "size or play length");
     require(5*(cost+alpha-n) <= n-1, "cost exceeds strict bound");
@@ -181,13 +186,14 @@ inline void accept(const int* h, int flex, int best, int cost,
         edges[id].middle = mid;
     };
     auto vertex = [n](int u) { return 0 <= u && u < n; };
+    int openings = 0;
     for (int i = 0; i < cost; ++i) {
         const int u = a[i], mid = b[i], w = c[i];
         require(vertex(u) && vertex(mid) && u != mid && occupied[u] && occupied[mid],
                 "missing pegs");
         use(u,mid);
-        if (i == 0) {
-            require(mid == s.root && w == -1, "bad opening U");
+        if (i == 0 || (s.extra && w == -1)) {
+            require(mid == s.root && w == -1 && ++openings <= 2, "bad U");
         } else {
             require(vertex(w) && !occupied[w], "invalid landing");
             use(w,mid);
