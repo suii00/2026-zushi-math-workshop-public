@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[223件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[229件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全132モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全133モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、全モジュールを一件ずつ再生する。新しいファイルがビルドから漏れると、対応するオブジェクトを読み込めず検査が失敗する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -42,6 +42,7 @@ $$
 
 ### 続編の証明と形式化の境界
 
+- **[二本腕から外れる場合](SecondShape.md)** に、例外のほぼ全てが三本腕に集中すると示した。[指数の範囲](EdgeLoss/SecondShape.lean)は Lean で検証し、[十二点の検査](check_second_shape.cpp)と木の補給を使う分類は別に行った。
 - **[二つ目の振動](SecondWave.md)** は、黄金比の位相の極限を固定しても損失盤数と不達盤数の比に残る。道が偶数長の場合に、対数の二乗の項の集積点と偶数長ごとに一つ選ぶ場合の密度を求めた。
 - [全位相の個数と本数分布](AllPhases.md)（[英語稿](../../output/pdf/loss-counts.pdf)）は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。[必須点の次数のずれ](MarkedShift.md)で二本の確率の次の項を求めた。[Lean](EdgeLoss/MarkedShift.lean) で二項分布の有限評価と条件付き平均への変形を検証した。
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
