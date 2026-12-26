@@ -89,7 +89,7 @@ struct Cycles {
         return best;
     }
 
-#ifdef CHECK_CACTUS_PARITY
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
     // Adding the ordinary opposite arm first can force a nonsingleton
     // left input with t=0. In that case the right input needs only this
     // restricted test. Cached negative answers only disable this shortcut.
@@ -121,7 +121,7 @@ struct Cycles {
         if (chosen != opt || (t && ((u.front() | u.back()) & 1))) return true;
         ++short_rows;
         bool exchange = m == 3 && a && at(u[0]).t && at(u[1]).t && at(u[2]).t;
-#ifdef CHECK_CACTUS_PARITY
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
         for (int i = 0; i < m; ++i) if (!(u[i] & 1)) {
             if ((i+1 < m && (!a || arm(u,i+1,m-1,false).t) && joins_optional(arm(u,i,0,true))) ||
                 (i > 0 && (!a || arm(u,i-1,0,false).t) && joins_optional(arm(u,i,m-1,true)))) {
@@ -188,10 +188,14 @@ struct Cycles {
         auto rows = pairs();
         vector<Row> following(2*f.size());
         for (const auto &u : rows) following[u[0]].push_back(u[1]);
-        for (int m = 2; m <= 13; ++m) {
+        for (int m = 2; m <= 20; ++m) {
             cout << "length " << m << " unresolved " << rows.size() << '\n';
             if (rows.empty()) break;
             for (const auto &u : rows) {
+#ifdef CHECK_CACTUS_DENSE
+                // The caller treats all triangles by a direct transfer.
+                if (m == 2) continue;
+#endif
                 // Bare cycles and four-cycles with two bare opposite vertices
                 // must be separately certified by the caller.
                 auto bare = [&](int letter) { return at(letter).v[0] != missing; };
@@ -200,7 +204,7 @@ struct Cycles {
                 if (Row(u.rbegin(),u.rend()) < u) continue;
                 for (int a : {0,1}) if (!complete(u,a)) return false;
             }
-            if (m == 13) return false;
+            if (m == 20) return false;
             rows = extend(rows,following);
         }
         cout << "probes " << probes << " right_profiles " << attachable.size()
@@ -208,7 +212,7 @@ struct Cycles {
         // Independently recheck the final family of right-hand inputs.
         for (const auto &q : attachable) for (const auto &p : f)
             if (!covers(f,merge_at_root(p,q))) return false;
-#ifdef CHECK_CACTUS_PARITY
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
         cout << "optional_right " << optional.size() << " shortcuts " << shortcuts << '\n';
         for (const auto &q : optional) for (const auto &p : f)
             if (!p.t && !p.singleton && !covers(f,merge_at_root(p,q))) return false;

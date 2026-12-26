@@ -6,10 +6,19 @@
 
 namespace {
 using Family = vector<Profile>;
-struct Twin : TwinTable<peg_weight,2*size_weight+2> {
+#ifdef CHECK_CACTUS_DENSE
+constexpr int cycle_weight = peg_weight == 4 ? -1 : -2;
+#else
+constexpr int cycle_weight = 2;
+#endif
+struct Twin : TwinTable<peg_weight,2*size_weight+cycle_weight> {
     Profile operator()(const Profile &p) const {
-        auto q = TwinTable<peg_weight,2*size_weight+2>::operator()(p);
+        auto q = TwinTable<peg_weight,2*size_weight+cycle_weight>::operator()(p);
+#if CHECK_CACTUS_DENSE == 4
+        q.odd = (p.odd + 1) % 8; // two added vertices and one cycle
+#else
         q.odd = p.odd;
+#endif
         return q;
     }
 };
@@ -76,11 +85,14 @@ void add_ac(vector<Profile> &vec, const Profile &p) {
     vec.push_back(p);
 }
 
-// Add 2 for the cycle exactly once. The artificial excluded vertex is
+// Count the cycle exactly once. The artificial excluded vertex is
 // a normal right input even when the underlying component was a single point.
 Profile count_cycle(Profile a) {
     for (int i = 0; i < N; ++i)
-        if (a.v[i] != missing) a.v[i] += i < S ? 2 : 4;
+        if (a.v[i] != missing) a.v[i] += cycle_weight * (i < S ? 1 : 2);
+#if CHECK_CACTUS_DENSE == 4
+    a.odd = (a.odd + 7) % 8;
+#endif
     a.singleton = false;
     a.normalize();
     return a;
@@ -97,6 +109,10 @@ Profile cycle(const Profile &p, const Profile &r) {
     return count_cycle(max_v(shift_v(a,r.t),lift_B(b,p.t*r.t),0));
 }
 
+} // namespace
+
+#ifndef CHECK_CACTUS_DENSE
+namespace {
 // Search only. Start with the star-first tree family, known to be
 // closed for ordinary bridges. The final verification does not assume this.
 Family generate(const Family &stars, const Family &paths, const Twin &twin) {
@@ -187,4 +203,5 @@ int main() {
     Family f;
     return check_cactus_rank(f);
 }
+#endif
 #endif

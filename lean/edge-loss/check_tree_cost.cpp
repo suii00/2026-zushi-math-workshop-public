@@ -12,7 +12,10 @@
 
 namespace {
 using namespace std;
-#ifdef CHECK_CACTUS_PARITY
+#ifdef CHECK_CACTUS_DENSE
+static_assert(CHECK_CACTUS_DENSE == 2 || CHECK_CACTUS_DENSE == 4);
+constexpr int W = 19, size_weight = 1, peg_weight = CHECK_CACTUS_DENSE, floor_value = -13, cap = 7;
+#elif defined(CHECK_CACTUS_PARITY)
 constexpr int W = 19, size_weight = 10, peg_weight = 51, floor_value = -163, cap = 82;
 #elif defined(CHECK_TREE_OPTIMAL)
 constexpr int W = 19, size_weight = 6, peg_weight = 31, floor_value = -99, cap = 50;
@@ -135,7 +138,11 @@ void build_rules() {
 struct Profile {
     int t = 0;
     bool singleton = false;
+#if CHECK_CACTUS_DENSE == 4
+    int odd = 0; // nominal n - beta modulo 8
+#else
     bool odd = false; // nominal order parity, consulted only by the parity test
+#endif
     array<int,N> v;
     Profile() { v.fill(missing); }
     int total(int i, int j) const {
@@ -157,6 +164,8 @@ struct Profile {
     bool good() const {
 #ifdef CHECK_CACTUS_PARITY
         int threshold = odd ? 0 : 4;
+#elif CHECK_CACTUS_DENSE == 4
+        int threshold = odd == 0 ? 0 : -1;
 #else
         constexpr int threshold = 0;
 #endif
@@ -184,7 +193,11 @@ Profile leaf() {
 Profile merge_at_root(const Profile &x, const Profile &y) {
     Profile z;
     z.t = x.t*(1-y.t);
+#if CHECK_CACTUS_DENSE == 4
+    z.odd = (x.odd + y.odd) % 8;
+#else
     z.odd = x.odd != y.odd;
+#endif
     int bonus = peg_weight*x.t*y.t;
     for (auto [k,i,j] : single_rules) {
         if (x.v[i] == missing || y.v[j] == missing) continue;
@@ -206,9 +219,9 @@ bool weaker(const Profile &a, const Profile &b) {
 #ifdef CHECK_TREE_OPTIMAL
     if (a.singleton != b.singleton) return false;
 #endif
-#ifdef CHECK_CACTUS_PARITY
-    // Changing the nominal parity incurs four extra points per score.
-    int credit = a.odd == b.odd ? 0 : 4;
+#if defined(CHECK_CACTUS_PARITY) || CHECK_CACTUS_DENSE == 4
+    // Credit per individual score when changing a nominal residue.
+    int credit = a.odd == b.odd ? 0 : (peg_weight == 4 ? 1 : 4);
     for (int i = 0; i < N; ++i)
         if (a.v[i] != missing && a.v[i] + (i < S ? credit : 2*credit) > b.v[i])
             return false;
@@ -221,7 +234,7 @@ bool covers(const vector<Profile> &set, const Profile &z) {
     return any_of(set.begin(),set.end(),[&](auto &p) {return weaker(p,z);});
 }
 
-vector<Profile> find_family(const vector<Profile> &seeds, bool allow_singleton) {
+[[maybe_unused]] vector<Profile> find_family(const vector<Profile> &seeds, bool allow_singleton) {
     struct Candidate : Profile { int born; };
     vector<Candidate> current;
     for (auto &p : seeds) current.push_back({p,0});
