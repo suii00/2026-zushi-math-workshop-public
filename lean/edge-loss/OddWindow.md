@@ -73,7 +73,7 @@ $$
        =\frac{|\operatorname{Cov}_Q(D_k,f/P_n)|}{\mathbb E_Q(f/P_n)}
        =O(x^{3/2})
 $$
-となる。これで補題を得た。$\square$
+となる。これで補題を得た。[二端点のみを使う別証明](CountVariance.md)では、有限の不等式を Lean で証明した。$\square$
 
 $k=d$ で (2) の右辺の主項は $MP_n$ 以上。$\kappa=O(x)$ と $B\ge D_d-\kappa$ から目的の上界が従う。$z<-4\sqrt{\ln n}$ なら二項分布の指数集中から $MP_n\le M e^{-z^2/2}=o(1)$ なので上界には $B\ge0$ だけでよい。さらに $z$ が有界なら $w\ge\lfloor x\rfloor$ を適用できる。前稿 (5) での除外は $B\le M$ を掛けてもよい。(2) を $k=d+\lfloor x\rfloor$ に使うと、この区間の二項分布の各一点確率は正の定数倍の $1/\sqrt M$ 以上なので、$\langle B\rangle-MP_n$ は正の定数倍の $x\sqrt M$ 以上となる。従って $Z_n\to-\infty$ である。
 

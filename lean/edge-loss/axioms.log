@@ -227,3 +227,7 @@
 'EdgeLoss.Profile.triple_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Profile.triple_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Profile.triple_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ReadTwo.mean_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ReadTwo.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ReadTwo.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.ReadTwo.selected_low' depends on axioms: [propext, Classical.choice, Quot.sound]

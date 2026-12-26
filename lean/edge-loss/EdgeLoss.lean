@@ -57,6 +57,7 @@ public import EdgeLoss.FixedHole
 public import EdgeLoss.Margin
 public import EdgeLoss.MarkedShift
 public import EdgeLoss.SecondShape
+public import EdgeLoss.CountVariance
 
 #print axioms EdgeLoss.ed_bits
 #print axioms EdgeLoss.main
@@ -288,3 +289,7 @@ public import EdgeLoss.SecondShape
 #print axioms EdgeLoss.Profile.triple_gap
 #print axioms EdgeLoss.Profile.triple_range
 #print axioms EdgeLoss.Profile.triple_limits
+#print axioms EdgeLoss.ReadTwo.mean_average
+#print axioms EdgeLoss.ReadTwo.variance
+#print axioms EdgeLoss.ReadTwo.selected
+#print axioms EdgeLoss.ReadTwo.selected_low

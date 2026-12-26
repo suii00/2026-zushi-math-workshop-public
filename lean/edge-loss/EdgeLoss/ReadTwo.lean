@@ -68,7 +68,7 @@ theorem mean_mono {f g : (E → Bool) → ℝ} (h : ∀ x, f x ≤ g x) : mean f
 
 private def flip (e : E) (x : E → Bool) := Function.update x e (!(x e))
 
-private lemma mean_average (e : E) (f : (E → Bool) → ℝ) :
+theorem mean_average (e : E) (f : (E → Bool) → ℝ) :
     mean (fun x => (f (Function.update x e false) + f (Function.update x e true)) / 2)
       = mean f := by
   have inv : Function.Involutive (flip e) := by
