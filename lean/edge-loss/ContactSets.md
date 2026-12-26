@@ -19,6 +19,8 @@ $$
                        h=0,\qquad (|Q|\ge2\ \text{または}\ r=1).
 $$
 
+$S$ が木で $|Y|=3$ のときは [続稿](ThreeContacts.md)で $|X|=1$ または $h=1$ の場合も扱う。
+
 ## 2　独立数の比較
 
 [前稿](TricyclicContact.md)の記号を使う。$t_P=\alpha(P)-\alpha(P-p)$、$b=t_Q$ とする。$h\le b,\ r\le t_P$ であり、
