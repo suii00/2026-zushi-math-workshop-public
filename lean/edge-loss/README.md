@@ -42,7 +42,7 @@ $$
 
 ### 続編の証明と形式化の境界
 
-- [全位相の個数と本数分布](AllPhases.md)は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。
+- [全位相の個数と本数分布](AllPhases.md)（[英語稿](../../output/pdf/loss-counts.pdf)）は整数境界でも相対誤差と全変動距離が $O(1/\sqrt n)$ になる。[指定された交差数の条件付き確率](EdgeLoss/SupplyHarris.lean)と[二因子の積評価](EdgeLoss/ReadTwo.lean)は有限集合上の Lean 証明である。非同型数への換算、漸近評価と[本数の分散](Flux.md)は手証明を含む。[二本の確率と分散の訂正](ForcedPair.md)では、道が偶数長のときの入口の交換を数えた。
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
 - [密な部分で最後の駒の位置を全て指定する](DenseTarget.md)。任意の短い要求列の実行と合わせて [Lean](EdgeLoss/DenseTarget.lean) で検証した。
 - **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。

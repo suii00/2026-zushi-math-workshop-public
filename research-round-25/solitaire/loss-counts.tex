@@ -1,0 +1,887 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathpazo,booktabs,tikz,graphicx,hyperref}
+\renewcommand{\rmdefault}{lmr}
+\definecolor{ink}{HTML}{19354B}
+\definecolor{teal}{HTML}{026C6C}
+\definecolor{rust}{HTML}{AD4228}
+\definecolor{light}{HTML}{D7DFE4}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=ink,citecolor=teal,
+ pdftitle={How many edges cost a peg in fool's solitaire?},pdfauthor={Zushi workshop research notes}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ED}{\operatorname{ED}}
+\newcommand{\ph}{\varphi}
+\newcommand{\Fb}{\mathcal F}
+\newcommand{\lbl}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\mini}[1]{\noindent\textsf{\bfseries\small\color{teal}#1}\par}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\ce}[1]{\lceil#1\rceil}
+\newcommand{\inv}{\mathbf 1}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsf{Fool's solitaire}\quad\textcolor{teal}{The number of losing edges}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\E}{\mathrm E}
+\newcommand{\Prob}{\Pr}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\vc}[1]{\delta_{#1}}
+\newcommand{\tv}{\mathrm{TV}}
+\begin{document}
+\thispagestyle{plain}
+\mini{ZUSHI WORKSHOP \quad / \quad PROBLEM 13 \hfill RESEARCH NOTE \quad 25.2}
+\vspace{6pt}
+\noindent{\color{ink}\rule{\linewidth}{.7pt}}\par
+\vspace{6pt}
+\noindent{\huge\bfseries\color{ink}How many edges cost a peg\\[3pt]in fool's solitaire?\par}
+\medskip
+\noindent{\small Zushi workshop research notes \hfill 26 December 2026}\par
+\medskip
+\noindent
+Choose a graph uniformly among those on which deleting some edge
+reduces the maximum number of surviving pegs. Usually just one edge
+has this effect. Why can there be two, or even a linear number?
+We give a single sum for the distribution, with error $O(n^{-1/2})$
+in total variation. A second estimate resolves a rare two-edge event
+that can disappear into this error. We use the structural results
+of earlier workshop notes and keep their computational inputs explicit.
+
+\sect{One graph, several possible deletions}
+All graphs are finite, simple and undirected. Start with one hole of
+our choice and a peg everywhere else. If $a,b,c$ are distinct,
+$ab,bc$ are edges and only $c$ is empty among them, replace the two
+pegs by one at $c$. Let $F(G)$ be the largest terminal peg count, following Beeler and Rodriguez~\cite{br}.
+For a connected graph of order $n\ge2$ the terminal sets are independent,
+so $F(G)\le\alpha(G)$. Call $e$ a \emph{losing edge} if $G-e$ is connected
+and $F(G-e)<F(G)$. Write $D(G)$ for their number.
+
+Let $i(n)$ count all graphs, $N_k$ the connected ones with $D=k$,
+and $\ED_1=\sum_{k\ge1}N_k$. Unless otherwise specified, we count
+isomorphism classes. We also give the changes for labelled graphs.
+Let $A$ count the connected graphs $H$ with $F(H)<\alpha(H)$.
+Every losing deletion leads to one of these, since independence
+number cannot decrease on deletion.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.89cm,thick,every node/.style={font=\small}]
+\filldraw[draw=teal!60,fill=teal!5] (8.18,0) ellipse (2.12 and 1.29);
+\draw[ink] (0,1)--(.83,.5)--(1.66,0)--(.83,-.5)--(0,-1)
+(1.66,0)--(2.67,0) (4.3,0)--(5.3,0);
+\draw[ink,dotted] (2.67,0)--(4.3,0);
+\draw[rust,very thick] (5.3,0)--(7,.68) (5.3,0)--(7,-.68);
+\foreach \x/\y in {0/1,.83/.5,1.66/0,.83/-.5,0/-1,2.67/0,4.3/0,5.3/0,7/.68,7/-.68}{
+ \draw[ink,fill=white] (\x,\y) circle [radius=2.6pt];}
+\node[below] at (1.66,-.1) {$h$};
+\node[below] at (5.3,-.1) {$v$};
+\node[right] at (7.1,.68) {$u$};
+\node[right] at (7.1,-.68) {$q$};
+\node[teal] at (9.12,0) {$R$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{\color{ink}Figure 1.}
+Two edges from the same point $v$ to a dense graph $R$. Either can
+be the edge added last. The two descriptions can count the same graph.}
+
+\lbl{From marked to unmarked.}
+We count pairs $(G,e)$ by adding an edge to $H$. When forgetting the
+mark in the unlabelled model, we must know the number of edge orbits.
+A symmetry may interchange the two losing edges. We shall see examples
+both with and without such a symmetry.
+
+\newpage
+\sect{A distribution valid at every phase}\label{law}
+Write $[\cdot]$ for an indicator, put $\ph=(1+\sqrt5)/2$, and let
+$\Fb_0=0$, $\Fb_1=1$, $\Fb_{j+2}=\Fb_{j+1}+\Fb_j$. Set
+\[
+ x=\log_2 n,\quad L=\log_\ph n,\quad X=L+\log_\ph\sqrt5,\quad
+ p=\ce X,\quad t=p-X.
+\]
+For isomorphism classes use $(\rho,\sigma)=(1,0)$ and for labelled
+graphs $(\rho,\sigma)=(1/2,2)$. Sum over integers $(j,c,w,a)$ with
+\begin{align*}
+ j&\in\{p-1,p\},& M&=n-j-3,& \epsilon&=[j\ \text{odd}],\\
+ 2&\le c\le0.52M,&1&\le w\le10x,&0&\le a\le w,\\
+ [a>0]&=\epsilon,&
+ g&=\Fb_j+3-\epsilon+w+a-M-c\ge1.&&
+\end{align*}
+Here $M,\epsilon,g$ are determined by the indices. Define
+\begin{align*}
+ \lambda_k&=\binom Mk 2^{-\bin k},&
+ \mu_b&=\binom cb\binom{M-c}{w-b}2^{-\bin w},&
+ \mu_{<a}&=\sum_{b<a}\mu_b,\\
+ \theta&=[M\ge\Fb_{j-1}+1-\epsilon+w],&
+ P&=\Pr(\Bin(M,1/2)\le\Fb_j-M),&
+ m&=c+1-a .
+\end{align*}
+Binomial coefficients outside their range vanish. Omit terms with
+$\mu_a=0$, so $m\ge1$. Put
+\[
+ T=\frac{n!}{M!}2^{\bin M-\bin n}\binom Mc
+       e^{-\lambda_{w+1}-\mu_{<a}}\bigl(1-e^{-\mu_a}\bigr),
+ \qquad S=\sum T .
+\]
+With $\vc k$ the unit mass at $k$, assign each term a vector
+\begin{equation}\label{vector}
+ V=(j+\sigma-1+\theta(1-\epsilon P))\vc1
+    +\tfrac12\theta\epsilon P\,\vc2+\frac{[g=1]}m\vc m.
+\end{equation}
+Contributions at the same index are added.
+\begin{theorem}\label{all}
+As $n\to\infty$, uniformly in $t$ and in both counting conventions,
+\begin{align}
+ \frac{A}{i(n)}&=\rho S\left(1+O(x^{13}/n)\right),\label{alaw}\\
+ \sum_{k\ge1}\left|\frac{N_k}{i(n)}-\rho n\sum T V_k\right|
+    &=O(\sqrt n\,x S).\label{nlaw}
+\end{align}
+Thus $\ED_1/A=n(L+O(1))$. For a graph chosen uniformly from $\ED_1$,
+the law of $D$ differs from the normalized vector $\sum T V$ by
+$O(n^{-1/2})$ in total variation.
+\end{theorem}
+Indeed $\|V\|_1=L+O(1)$. Summing \eqref{nlaw} gives relative error
+$O(n^{-1/2})$ for the total, and normalization costs at most twice
+the relative $\ell^1$ error. In particular $\Pr(D=1)=1-O(1/L)$.
+The same estimates for proportions hold with connected denominators,
+as disconnected graphs are exponentially rare in either convention.
+
+\newpage
+\sect{A rare event and a parity effect}\label{pair}
+For the remainder of this section suppose $t$ stays in a fixed compact
+subinterval of $(0,1)$. Only $j=p$ contributes for large $n$, since
+$\Fb_{p-1}/n$ stays below one by a fixed amount. Hence $M$ and $P$
+are fixed throughout the sum. Write
+\[
+ d=\Fb_p-M,\qquad
+ P=\Pr(\Bin(M,1/2)\le d),\qquad
+ \bar w=\frac{\sum wT}{S},\qquad t_*=\log_\ph(3/2).
+\]
+All probabilities involving $D$ are conditional on $D\ge1$ on a
+uniformly chosen connected graph in the indicated model.
+
+\begin{theorem}\label{two}
+If $p$ is odd then
+\[
+ \Pr(D=2)=\frac{P/2}{p+\sigma-P/2}+O(n^{-1/2}).
+\]
+If $p$ is even then, uniformly in the same range,
+\[
+ \frac{N_2}{A}=1+\tfrac12\bar w P+o(1),\qquad
+ n(p+\sigma)\Pr(D=2)=1+\tfrac12\bar w P+o(1),
+ \qquad \bar w\sim2x.
+\]
+\end{theorem}
+
+The distinction is largest on the upper side of $t_*$. When $t$
+exceeds $t_*$ by a fixed positive amount, $d/M>1/2$ by a fixed amount
+and $P\to1$. Thus
+\[
+ \Pr(D=2)\sim
+ \begin{cases}
+  1/(2L),&p\text{ odd},\\
+  (\log_2\ph)/n,&p\text{ even}.
+ \end{cases}
+\]
+On the lower side, separated from $t_*$, $P$ decays exponentially
+and the even probability is asymptotic to $1/(nL)$.
+Near the transition the exact binomial probability in the formula
+avoids a choice of continuity correction.
+
+\lbl{Two sources of pairs.}
+An edge internal to a small tree can create a second description of
+the same tree by exchanging two arms. There is also the configuration
+of Figure~1. For even $p$ it requires a vertex belonging to \emph{every}
+maximum independent set satisfying an avoidance condition. Omitting
+these vertices leaves Theorem~\ref{all} intact but loses the leading
+even term above $t_*$. This was the error in an earlier workshop
+calculation, corrected in \cite{even}. We give the example and the
+count in Sections~\ref{chords}--\ref{marked}.
+
+\lbl{Proof plan.}
+We first specify precisely the structural result used from the earlier
+work. We then count the graphs left after a deletion, including very
+small probabilities of the avoidance condition. Finally we count
+additions and remove their marks. Theorem~\ref{two} needs a finer
+count for the even case because its scale is smaller than the error
+in \eqref{nlaw}.
+
+\newpage
+\sect{The graph left after deletion}\label{shape}
+Use the following graph $H$. Take a connected graph $Q$ of order $M$,
+a set $C$ of $c\ge2$ vertices of $Q$ and the tree
+\[
+ b_1,a_1,h,a_2,b_2,\qquad h,t_1,\ldots,t_\ell=u.
+\]
+These lists denote paths, meeting only at $h$. Join $u$ to the vertices
+of $C$. Put $v=t_{\ell-1}$, $j=\ell+2$, $\epsilon=[j\ \text{odd}]$.
+The five original vertices and $t_1,\ldots,t_{\ell-1}$ form $U$.
+The remaining vertices induce $R=H[Q\cup\{u\}]$.
+Write
+\[
+ w=\alpha(Q),\qquad a=\min\{|I\cap C|:I\text{ is a maximum
+ independent set of } Q\}.
+\]
+We use the following result from the Japanese workshop notes
+\cite{structure}. This is the structural input to the paper.
+
+\begin{proposition}[Structural input]\label{input}
+Except for a fraction $2^{-\Omega(n)}$ of the graphs counted by $A$,
+each such graph has the displayed form, with
+\[
+ j=L+O(1),\quad 2\le c\le0.52M,\quad \delta(Q)\ge n/5,\quad
+ w\le\ce{10\sqrt{nx}} .
+\]
+Also $[a>0]=\epsilon$, $g\ge1$ with $g$ as in Section~\ref{law},
+and
+\[
+ \alpha(H)=B=3+\fl{\ell/2}+w,\qquad F(H)=B-1.
+\]
+Both counting conventions are allowed. Here $\delta(Q)$ is minimum degree.
+\end{proposition}
+The result combines the low-degree tree theorem in \emph{Rigidity}
+and the entrance and exact supply estimates in Sections~1--2 of
+\emph{Multiplicity}. The former uses finite checks on rooted trees
+and possible extra edges. In the latter, if only one edge leaves the
+low-degree tree, its high-degree endpoint is included in the path.
+The two leaves recover $h$, and $u$ is now the first vertex of degree at
+least three after $h$ along the long arm. Thus the representation
+is canonical up to swapping the short arms. The work establishing
+the proposition is separate from the probability estimates below.
+
+\lbl{The converse needed for lower bounds.}
+For any connected $Q$ and $\ell\ge2$, the two conditions
+$[a>0]=\epsilon$, $g\ge1$ already imply $F(H)<\alpha(H)$.
+Indeed, by Sections~4--5 of \cite{osc}, every maximum set must consist
+of $b_1,h,b_2$, the even sites on the long arm, and $w$ vertices of $Q$.
+Its exterior weight is at least $w+a$, so the comparison there requires
+\[
+                  M+c\ge\Fb_j+3-\epsilon+w+a .
+\]
+This fails exactly when $g\ge1$. In particular, adding an edge within
+$Q$ cannot raise $F(H)$ for the graphs in Proposition~\ref{input}.
+Any improvement would have to preserve a maximum set and reach $B$,
+violating the same weight bound.
+
+\newpage
+\sect{Estimating a small joint probability}\label{prob}
+Take $Q$ random with each edge present independently with probability
+$1/2$, and $C$ fixed. We need a relative estimate even when very few
+maximum sets meet $C$ in the required way. Denote the probability of
+the pair $(w,a)$ of Section~\ref{shape} by $\pi_{w,a}$.
+\begin{lemma}\label{jointprob}
+If $M=n-O(x)$, $1\le w\le10x$ and $\lambda_{w+1},\mu_{<a}\le x^4$, then
+\[
+ \pi_{w,a}=e^{-\lambda_{w+1}-\mu_{<a}}
+    (1-e^{-\mu_a})(1+O(x^{13}/n)).
+\]
+If either mean exceeds $x^4$, both the true probability and the
+exponential approximation are $\exp(-\Omega(x^4))$ or smaller.
+\end{lemma}
+
+\lbl{Testing larger candidates first.}
+List all $(w+1)$-sets, then $w$-sets meeting $C$ fewer than $a$ times,
+then $w$-sets meeting it exactly $a$ times. Let $X_S$ denote independence
+of a candidate $S$ and $J$ failure of all previous candidates. Put
+$r_k=2^{-\bin k}$. Under $\lambda_{w+1}\le x^4$, we show that
+\begin{equation}\label{conditional}
+ (1-\eta)r_{|S|}\le\Pr(X_S\mid J)\le r_{|S|},
+ \qquad \eta=O(x^9/n).
+\end{equation}
+We use the positive correlation of two increasing events in independent
+bits. To see it, condition on the last bit. The conditional covariance
+is nonnegative by induction, and the conditional means are increasing
+functions of one bit, so their covariance is also nonnegative. Reversing
+one monotonicity reverses the inequality. Thus the upper bound follows,
+as $X_S$ decreases and $J$ increases with the edge set.
+
+Let $J_0$ retain only the failures of sets sharing at most one vertex
+with $S$. This event is independent of $X_S$. Conditional on $X_S$,
+the remaining bits are independent, hence
+\[
+ \Pr(J\mid X_S)\ge\Pr(J_0)
+ \left(1-\sum_T\Pr(X_T\mid X_S)\right),
+\]
+where $T$ runs over earlier sets sharing at least two vertices with $S$.
+Since $\Pr(J_0)\ge\Pr(J)$, it suffices to bound the sum by $\eta$.
+
+\lbl{Scale.}
+The lower bound $\binom M{w+1}\ge(M/(w+1))^{w+1}$ first gives
+$w\ge2x-O(\log x)$, then $w\ge2x-2\log_2 x-O(1)$.
+For $w\le2x+1$,
+$\lambda_w=\lambda_{w+1}(w+1)2^w/(M-w)=O(nx^5)$.
+For larger $w$ use $\lambda_w\le M^w r_w\le1$.
+The ordering matters because every earlier $T$ has size at least
+$|S|$, so it always has a vertex outside $S$.
+
+\newpage
+\sect{Overlaps and the first success}\label{overlap}
+\lbl{Few shared vertices.}
+Fix $k=|T|\in\{w,w+1\}$ and $i=|S\cap T|$. If $2\le i\le x$ the
+contribution is at most
+\[
+                  \lambda_k(k^2/M)^i2^{\bin i}.
+\]
+Indeed a random $k$-set contains $i$ specified vertices with probability
+at most $(k/M)^i$, and conditioning on $X_S$ fixes $\bin i$ absent edges.
+The term at two is $O(x^9/n)$. On $3\le i\le x$ the logarithm is convex
+in $i$, so the endpoints bound each term by $O(x^{11}/n^2)$.
+
+\lbl{Many shared vertices.}
+For $i>x$, let $l=k-i\ge1$. The contribution is at most
+\[
+ \binom{|S|}{i}\binom{M-|S|}{l}2^{-l(k+i-1)/2}
+ \le (kM2^{-(k+i-1)/2})^l .
+\]
+When $l=1$ this is $O(x^3/n)$. For $l\ge2$ the base is
+$O(x^2/\sqrt n)$, giving $O(x^4/n)$ in total. This proves
+\eqref{conditional}. The estimate also bounds the sum for \emph{all}
+other $w$-sets meeting a fixed $w$-set in at least two points.
+
+\lbl{Applying the bounds.}
+The probability of no success in the first two groups is
+\[
+ \exp\left(-\lambda_{w+1}-\mu_{<a}+O(x^{13}/n)\right)
+\]
+by multiplication in \eqref{conditional}, since $r_w=2^{-\Omega(x^2)}$.
+Given these failures the chance of at least one success in the last
+group lies between
+\[
+      1-e^{-(1-\eta)\mu_a}\qquad\text{and}\qquad
+      1-e^{-\mu_a/(1-r_w)}.
+\]
+Concavity of $1-e^{-u}$ for $u\ge0$ bounds these expressions between
+$1-\eta$ and $1/(1-r_w)$ times $1-e^{-\mu_a}$. This includes the
+zero case. It proves the first assertion of Lemma~\ref{jointprob}.
+
+If $\mu_{<a}>x^4$ and $\lambda_{w+1}\le x^4$, the second group alone
+in the product of failure probabilities contributes at most
+$\exp(-(1-\eta)x^4)$. If $\lambda_{w+1}>x^4$, choose the largest
+$k$ with $\lambda_k>x^4$. Then $w+1\le k\le2x+1$ and
+$\lambda_{k+1}\le x^4$. Test all $k$-sets by \eqref{conditional}
+with $w$ replaced by $k$, omitting the larger candidates. All must fail
+for the desired pair $(w,a)$, giving the same upper bound.
+This completes the proof. \hfill$\square$
+
+\lbl{Numerical evaluation.}
+For a small $\mu_a$ evaluate $1-e^{-\mu_a}$ with
+$-\operatorname{expm1}(-\mu_a)$. Accumulate $\mu_{<a}$ from the lower
+end and add the nonnegative weights on a logarithmic scale. A difference
+of two large tail sums could otherwise hide a small term.
+
+\newpage
+\sect{Restricting the sum to two lengths}\label{lengths}
+Fix $j$ and put $M=n-j-3$. In the labelled model the number of ways
+to assign the tree vertices is $n!/(2M!)$, accounting for the arm
+exchange. In the unlabelled model a graph $Q$ with no nontrivial
+automorphism gives a graph $H$ with just that exchange. Thus for a
+specified $c$ the prefactor in either proportion is
+\[
+   \rho K_j\binom Mc,\qquad
+   K_j=\frac{n!}{M!}2^{\bin M-\bin n}.
+\]
+The exponentially small correction to the unlabelled denominator
+and the cost of exceptional symmetries are detailed below.
+For $j=L+O(1)$ and $\beta=\log_\ph 2$,
+\[
+ \log_2 K_j=-(j+3)n+(\beta^2/2+\beta)x^2+O(x).
+\]
+We compare all errors with an explicit lower bound. Let
+$H_2$ denote binary entropy and $b(t)=H_2(\min(1/2,\ph^t-1))$.
+
+\lbl{A lower bound without a concentration theorem.}
+Take $j=p$, $w=\ce{2x}$, $a=\epsilon$ and
+$c=\min(\fl{M/2},\Fb_p-M+w)$. Then $g\ge1$ and $c\ge 2x$ for large
+$n$, since $\Fb_p=n\ph^t+O(1/n)$ is an integer at least $n$.
+Here $\lambda_w,\lambda_{w+1}\le1$ for large $n$ by the factorial
+in the binomial coefficient. Also
+$\mu_a\ge2^{-O(x\log x)}$ by choosing all but at most one vertex
+from at least $M/2$ points. Lemma~\ref{jointprob} and the converse
+in Section~\ref{shape} imply
+\begin{equation}\label{base}
+ A/i(n)\ge K_p\binom Mc\,2^{-O(x\log x)} .
+\end{equation}
+Indeed the excluded low degrees and symmetries cost exponentially little
+in the random graph. The logarithm of the displayed binomial coefficient
+is at least $nb(t)-O(x)$. Indeed, before replacing $n$ by $M$, the cutoff
+$\Fb_p-M+w$ is at least $n(\ph^t-1)$. Reducing the top parameter by
+$O(x)$ costs at most $O(x)$ bits up to the middle, by successive
+binomial ratios. Rounding changes the entropy by $O(x/n)$.
+
+\lbl{Long and short paths.}
+If $j\ge p+1$ all choices of neighbours cost at most $n$ bits.
+Since $\binom Mc$ in \eqref{base} is at least $2^{(2-o(1))x^2}$,
+this leaves a relative contribution $2^{-\Omega(x^2)}$.
+If $j\le p-2$, then $\Fb_j\le n/\ph+o(n)$, incompatible with $g\ge1$
+and the structural bound $w=O(\sqrt{nx})$. This explains the two
+possible lengths even when $X$ comes arbitrarily close to an integer.
+
+\newpage
+\sect{Transferring estimates to the graph count}\label{transfer}
+\lbl{Symmetries.}
+For an $r$-vertex graph with independent fair edges the sum of probabilities
+of invariance under nonidentity permutations is $2^{-\Omega(r)}$.
+A permutation moving $l$ vertices moves at least $l(2r-l-2)/2$ pairs
+and therefore costs at least $l(2r-l-2)/4$ bits. Sum over at most $r^l$
+permutations for each $l\ge2$. Burnside's formula proves the denominator
+estimate. In the numerator apply the same argument to $(Q,C)$, omitting
+the requirement that a permutation preserve $C$ for an upper bound on
+nonidentity terms. Thus any invariant bad event for fixed $c$, of
+probability $b$ with random $Q$ and fixed $C$, costs at most
+$O(K_j\binom Mc(b+2^{-\Omega(n)}))$ in either proportion.
+A disconnected graph is exponentially unlikely by the union bound
+over nontrivial cuts, so the same denominator estimates hold for
+connected graphs.
+
+\lbl{Paying for a large independent set.}
+For $j=p-1,p$, the condition $g\ge1$ implies
+$c\le\Fb_j-n+j+5+2w$. Consequently
+\begin{equation}\label{mass}
+ \log_2\left(K_j\binom Mc/K_p\right)
+ \le nb(t)+(j+5+2w)x+O(x).
+\end{equation}
+For $j=p$ use the entropy bound at $\max(0,\Fb_p-n)$ capped at the
+middle. Each further neighbour costs at most $x$ bits. For $j=p-1$,
+$\Fb_j\le n+O(1)$ and a feasible term implies $\Fb_j=n-o(n)$,
+so $\ph^t=\ph+o(1)$ and $b(t)=1$. The extra $n$ bits pay for $K_j/K_p$.
+
+The nonidentity terms above are negligible even for the largest $w$,
+as the excess in \eqref{mass} is $O((w+x)x)=o(n)$.
+For $w>10x$ charge the identity term for independence by adding
+$\log_2\lambda_w\le wx-\bin w$ to \eqref{mass}. Relative to \eqref{base}
+the total is $2^{-\Omega(x^2)}$. For smaller $w$ the excess in
+\eqref{mass} over the lower bound is only $O(x^2)$ bits.
+This lets us discard any event of probability $2^{-C_0x^2}$ under
+the random graph law, for a sufficiently large absolute $C_0$.
+Polynomial factors are harmless. We will call errors bounded by
+$2^{-\Omega(x^2)}A$ negligible.
+
+\lbl{Counting $H$.}
+Conversely, after discarding such errors, each admissible pair $(Q,C)$
+recovers a unique graph up to the arm exchange. We may impose minimum
+degree at least $0.495M$ on $Q$, and at least two common neighbours
+for each pair, by binomial tails. The converse in Section~\ref{shape}
+then applies. Lemma~\ref{jointprob} discards the terms with either
+large mean and replaces all remaining probabilities with uniform
+relative error $O(x^{13}/n)$. This proves \eqref{alaw}.
+
+\newpage
+\sect{Where can a second edge lie?}\label{where}
+Call a graph in $A$ ordinary if it satisfies the restrictions retained
+above. We count only $H$ at edge edit distance greater than two from
+every nonordinary graph in $A$. Apply this rule once to all negligible
+exceptions, including those identified below. The cost is negligible,
+since each exception has only polynomially many neighbours and marks.
+Thus $G=H+e$ and $G-f$ are ordinary whenever they belong to $A$,
+even if they would themselves be omitted from the count.
+
+For such $H$, $e$ is losing precisely when $F(G)=B$. If some
+maximum set of $H$ survives the addition, then either $F(G)=B$ or $G$
+is itself in $A$ and must be ordinary. The latter often forces a
+contradiction from the shape alone.
+
+\lbl{A stable small tree.}
+Choose a degree cutoff between $n/10$ and $n/7$ at distance greater
+than two from all degrees in $H$. Only the degree of $u$ can be in
+this range. The set $W$ below the cutoff stays unchanged for the
+addition and any one deletion. In each ordinary graph it induces a
+tree on two short arms and a long arm, with all edges out of $W$
+leaving its long tip. Here $W=U$ or $U\cup\{u\}$, according to whether
+$u$ is above or below the cutoff.
+
+\lbl{Ordinary shortcuts.}
+Fix one maximum set $I$ of $Q$ meeting $C$ exactly $a$ times.
+Take $z\in U\setminus\{v\}$ and $q\in Q\setminus I$. Adding $zq$
+preserves a maximum set. The extra edge out of $W$ from a non-tip
+prevents the graph from being ordinary. Hence it is losing.
+Deleting a different edge of $W$ disconnects the induced tree.
+Deleting any other edge leaves the offending edge in place.
+Thus there is exactly one losing edge. The same proof works for $z=v$
+if $u\in W$.
+
+\lbl{The last shortcut.}
+For $z=v$ and $u\notin W$, two edges leave $W$, namely $vq,vu$.
+If both remain after a losing deletion then $v$ must be the entrance
+of that ordinary graph, as it is the first branch after $h$. So the
+deleted edge would be internal to its dense end, impossible by
+Section~\ref{shape}. Consequently the only other candidate is $vu$.
+
+\lbl{Cost of omissions.}
+There are $O(x^2)$ possible losing additions per $H$ internal to the tree
+on $U\cup\{u\}$ or meeting $I$. For \eqref{nlaw} this many marks
+can be omitted. Each retained mark is still weighted by the reciprocal
+of the \emph{actual} number of marked descriptions of its graph.
+
+\newpage
+\sect{Exchanging the two entrances}\label{swap}
+Let $G=H+vq$ with $q\in Q\setminus I$. We can read $G$ as a shorter
+path ending at $v$ with exterior $R$ and neighbours $\{u,q\}$.
+The new parameters are
+\[
+ j'=j-1,\quad M'=M+1,\quad c'=2,\quad
+ w'=w+1-\epsilon,\quad a'=1-\epsilon,\quad \epsilon'=1-\epsilon .
+\]
+For even $j$, $I\cup\{u\}$ is maximum in $R$ and every maximum set
+there needs $u$. For odd $j$ no maximum set of $Q$ avoids $C$,
+so $w'=w$ and $I$ avoids both prescribed vertices. The maximum
+size $B$ on the entire board is preserved in either case.
+The necessary weight inequality for the shorter path becomes
+\[
+   M+3\ge\Fb_{j-1}+3-\epsilon'+w'+a'
+   \quad\Longleftrightarrow\quad M\ge\Fb_{j-1}+1-\epsilon+w .
+\]
+If it fails, $vq$ cannot be losing. If it holds and $G$ fails to reach
+$B$, then $G$ must be ordinary. The first branch is $v$, so its
+canonical representation is the shorter one, contradicting $g'\ge1$.
+Thus the indicator of a loss is precisely $\theta$.
+
+\lbl{Switching $u$ and $q$.}
+Suppose $\theta=1$ and delete $vu$. This keeps connectivity since
+$Q-q$ is connected and $c\ge2$. The new entrance is $q$, its exterior
+is $R-q$ and its neighbours there are $N_R(q)$. We have
+$\alpha(R-q)=\alpha(R)$ by the choice of $I$. Every maximum set
+of $R-q$ meets $N_R(q)$, since otherwise we could add $q$.
+
+For even $j$ this violates the parity condition of
+Proposition~\ref{input}. Indeed any second loss would produce
+an ordinary graph, with this very representation because
+$\deg_R q\ge0.495M$. For odd $j$ the parity agrees and the graph
+has independence number $B$. With $d_j=\Fb_j-M$ the weight test gives
+\begin{equation}\label{compare}
+ \deg_R q\le d_j\ \Longrightarrow\
+ vu\text{ is losing}\ \Longrightarrow\ \deg_R q\le d_j+30x .
+\end{equation}
+The first implication uses the converse in Section~\ref{shape}.
+For the second the new independence and minimum intersection parameters
+are at most $10x$ each.
+
+\lbl{Why the two marks differ.}
+If there are two losses here, $u$ lies above the cutoff by
+Section~\ref{where}, and $R$ can be recovered as the complement of $W$.
+We may require $R$ to be asymmetric. If $c<0.49M$, degree fixes $u$
+and we use asymmetry of $Q$. Otherwise condition the fair graph on
+$M+1$ vertices on $\deg u=c$. This costs at most $2^{M/10}$ by the
+binomial entropy bound, while Section~\ref{transfer}'s permutation sum
+is at most $2^{-M/3}$ for large $M$. Symmetry gives the same bound
+after fixing the actual neighbour set. Thus two distinct edge marks
+are present in both conventions.
+
+\newpage
+\sect{The binomial term and the marks at the entrance}\label{degrees}
+For fixed $C$ and random $Q$, the number of vertices $q$ satisfying
+either degree threshold in \eqref{compare} is
+\[
+                            MP+O(\sqrt n\,x)
+\]
+outside a set of probability $2^{-C_0 x^2}$, with $C_0$ as large
+as required. Indeed each degree has law $\Bin(M-1,1/2)+[q\in C]$,
+and the largest atom is $O(n^{-1/2})$ by Stirling's formula.
+This gives the claimed accuracy for the expectation.
+
+For concentration, let $Y_q$ be the corresponding indicator.
+Each edge bit occurs in just two factors of
+$\prod_q f_q$ for $f_q=\exp(t'(Y_q-\E Y_q))$.
+Integrating out one bit at a time by Cauchy--Schwarz yields
+\[
+              \E\prod_q f_q\le\prod_q(\E f_q^2)^{1/2}
+                      \le \exp(M(t')^2/4).
+\]
+At each step replace the two factors reading that bit by their
+conditional root mean squares. The second inequality follows since
+the second derivative of a Bernoulli log moment generating function
+is a tilted variance, at most $1/4$. Taking $t'=\pm2r/M$ gives tail
+bound $2\exp(-r^2/M)$, as required.
+
+The $j+2$ vertices of $U$ give $j+\sigma$ choices up to the permitted
+symmetries. All but the last one yield $M-O(x)$ marks each with
+one loss. The last gives $\theta(M-O(x))$ marks, of which
+$\theta\epsilon MP+O(\sqrt n\,x)$ have two losses, counted with weight
+$1/2$. Replacing $M$ by $n$ costs $O(x^2)$ per graph. This proves the
+first two terms of $nV$ within the required error.
+
+\lbl{Increasing $c$.}
+It remains to consider $G=H+uq$ with $q\notin C\cup I$ in $Q$.
+The minimum intersection with $C'=C\cup\{q\}$ remains $a$.
+By the weight test and the same ordinary-graph contradiction,
+$uq$ is losing precisely for $g=1$. There are $M-c-O(x)$ choices then.
+
+Every loss in this graph deletes an edge from $u$ to $C'$.
+Indeed $u$ is still the first branch on the long path. All tree
+edges are bridges and a deletion inside $Q$ cannot change the
+entrance, so it would be internal to the resulting ordinary graph's
+exterior. Also $Q$ is asymmetric and each possible mark is distinct.
+An edge $uy$ with $y\in C'$ is losing exactly when removing $y$
+preserves the minimum intersection. If preserved, the weight deficit
+returns. If it drops, either parity fails or the deficit is zero, both
+impossible after a loss. Thus for even $j$ all $c+1$ edges count. For
+odd $j$ with a unique minimizing set for $C$, the same set uniquely
+minimizes for $C'$ and exactly $m=c+1-a$ count.
+
+\newpage
+\sect{How many entrance edges may be removed?}\label{many}
+\lbl{Large neighbourhoods.}
+If $c\ge x^6$ we may assume $D\ge(c+1)/2$ for the entrance additions
+just counted. Fix $Q$ and $a$. Sample a subset $J$ of its vertices
+independently with probability $r=(c+1)/M$. Require $J$ to meet each
+maximum set in at least $a$ points. For every point necessary for this
+condition there is a witness maximum set containing it and meeting
+$J$ in exactly $a$ points.
+
+If at least $l=(c+1)/2$ points are necessary, reveal the membership
+bits in random order. Each such point is last in its witness with
+probability $1/w$. In this case its membership is forced by earlier
+bits. The expected number of forced steps is at least $l/w$ and there
+are at most $M$ steps. Thus at least a fraction $l/(2wM)$ of orders
+have at least $l/(2w)$ forced steps. For each fixed order the procedure
+that always includes forced points and tosses a coin of bias $r$
+otherwise multiplies the probability of each such successful outcome
+by at least $r^{-l/(2w)}$. Averaging and conditioning on size $c+1$
+therefore bounds the failure probability by
+\[
+             (M+1)(2wM/l)\,r^{l/(2w)}=2^{-\Omega(x^5)} .
+\]
+The size is a binomial mode. Taking a uniform $C$ then adding a uniform
+outside point gives a uniform $C'$, so Section~\ref{transfer} permits
+this exclusion after also summing over the possible parameters and marks.
+
+\lbl{Small neighbourhoods.}
+For $c<\sqrt n$ and odd $j$ we have $a\ge1$. Among retained terms
+with $\mu_a>0$,
+\[
+ \mu_a=\mu_{a-1}\frac{(c-a+1)(w-a+1)}{a(M-c-w+a)}
+       =O(cx^5/n).
+\]
+Condition on the first two groups of Section~\ref{prob} failing.
+The conditional expectation of ordered pairs of successful candidates
+in the last group is at most $\mu_a(\mu_a+O(x^9/n))$.
+Indeed conditioning can only decrease each joint probability,
+and Section~\ref{overlap} bounds the overlaps. A success has probability
+$(1+o(1))\mu_a$ under this conditioning. Hence the fraction with
+multiple minimizers within this term is $O((cx^5+x^9)/n)$.
+
+\lbl{Summing errors.}
+For $c\ge\sqrt n$, both the true and predicted contributions of entrance
+additions are $O(\sqrt n)$ per graph. Below this threshold the error for
+multiple minimizers is bounded in average $\ell^1$ norm by their fraction
+times $O(n/c)$ if $c\ge x^6$, or times $O(n)$ otherwise.
+This is $O(x^{11})$. In all other small cases replacing the number of
+choices by $n$ costs $O(c+x)$. This proves the last term of $nV$.
+The accumulated error is $O(\sqrt n\,x A)$, including the $O(x^{14}A)$
+cost of the probability replacement. Dividing by $i(n)$ proves
+Theorem~\ref{all}. \hfill$\square$
+
+\newpage
+\sect{Interior phases and a chord in the tree}\label{chords}
+Assume the phase restriction of Theorem~\ref{two}. We have $j=p$,
+$\theta=1$ and, outside negligible terms,
+\[
+         c/M=\min\{\ph^t-1,1/2\}+o(1).
+\]
+Indeed \eqref{base} and $c\le\Fb_p-M+O(x)$ leave an exponential gap
+for every fixed deviation by strict concavity of binary entropy.
+In particular $c$ is linear in $n$. The stable cutoff in
+Section~\ref{where} can be lowered to a fixed positive fraction of
+$n$ so that $W=U$. The last term of $V$ now has mass $O(1/n)$
+per term, located at a linear index. Thus for odd $p$ the numerator
+for two losses has weight $P/2$ and the total has weight
+$p+\sigma-P/2+O(1/n)$, up to negligible contributions. This proves
+the odd assertion by Theorem~\ref{all}.
+
+For even $p$ we must recover the omitted marks. First consider a
+chord $e$ within the tree on $U$ and suppose $G=H+e$ has a second
+losing edge $f$. Then $f$ must cut the cycle, and $(H[U]+e)-f$
+must be isomorphic to $H[U]$ rooted at $v$, since the only exterior
+edge remains $vu$. Two forced occupied sites cannot be joined by $e$.
+
+\lbl{Classifying the chord.}
+If $e$ meets the long path, let $t_i$ be its endpoint of largest index.
+Approaching from $v$, the new branch occurs too early. The only possible
+$f$ is the original edge from $t_i$ towards $h$, also when $t_i=v$.
+For $\ell\ge5$ the other endpoint has four possibilities.
+\begin{itemize}\setlength\itemsep{0pt}
+\item At $t_k$ with $k\le i-2$, both $t_k$ and $h$ still branch.
+At $h$ its degree remains four.
+\item At $a_j$ there are two branches for $i\ge2$. For $i=1$
+the short arms have lengths one and three.
+\item At $b_j$ there is no branch for $i=1$. Otherwise the distance from
+$t_i$ to $h$ changes from $i$ to three, forcing $i=3$.
+\end{itemize}
+If $e$ stays among the five head vertices, $h$ must remain the branch.
+The edges from $h$ to a leaf and between leaves join occupied sites.
+Joining the $a_j$ leaves two degrees to repair. Joining $a_1$ to $b_2$
+requires cutting a bridge or destroying the branch, and similarly after
+swapping arms.
+
+Thus $e=b_jt_3,\ f=t_2t_3$. The added edge preserves a maximum set.
+Failure to reach it would make the cycle part of an ordinary small tree,
+impossible. Interchanging $a_j,b_j$ with $t_1,t_2$ is a symmetry of $G$.
+There is one marked class per $H$ in the unlabelled model, and two
+labelled choices divided by two. Hence these chords contribute
+$A$ up to negligible error in either model.
+
+\newpage
+\sect{A vertex forced by avoidance}\label{forced}
+Continue with $p$ even. Let $\mathcal I$ consist of all maximum
+independent sets of $Q$ avoiding $C$, and set $K_0=\bigcap\mathcal I$.
+For $q\in Q$, including $q$ in the previously omitted set $I$, consider
+$G=H+vq$. Since $v$ is odd along the path, the addition preserves
+a maximum set of $H$. It is always losing outside negligible exceptions.
+Indeed if $G$ were ordinary with the shorter path ending at $v$,
+the new independence and intersection parameters would be at most
+$w+1$ and two. But $\Fb_{p-1}$ is smaller than $M$ by a linear amount,
+so there can be no positive deficit for this representation.
+
+As in Section~\ref{swap}, the only possible partner is $vu$. Every
+maximum independent set of $R$ is $I'\cup\{u\}$ with $I'\in\mathcal I$.
+If $q\notin K_0$ the previous parity argument excludes a second loss.
+If $q\in K_0$ we have $\alpha(R-q)=w$. The maximum sets of $R-q$
+avoiding $N_R(q)$ are precisely $(I'\cup\{u\})\setminus\{q\}$,
+by adding $q$ back. Hence $G-vu$ has independence number $B$.
+Its entrance degree is $\deg_Q q$ since $q\notin C$. Necessity for
+ordinary graphs and sufficiency of the deficit now give
+\[
+     vu\text{ is losing}\quad\Longleftrightarrow\quad
+     q\in K_0\ \text{ and }\ \deg_Q q\le d+w+2 .
+\]
+
+All other edges from a non-tip of $U$ to $R$, even to $u$, have no
+partner by Section~\ref{where}. An addition at $u$ within $R$ that raises
+$F$ must leave a maximum set avoiding the enlarged neighbourhood, so
+all $c+1$ entrance edges are losing. Combining these facts with the
+chord calculation and asymmetry of $R$ gives, for every fixed $b>0$,
+\begin{equation}\label{both}
+ \frac{N_2}A=1+\frac1{2A}\sum_{H\ \rm ordinary}
+             \#\{q\in K_0:\deg_Q q\le d+w+2\}+O(n^{-b}).
+\end{equation}
+
+\lbl{A nineteen-vertex test.}
+Take the path $0,1,2,3,4$ with tail $2,5,6,7$ and edges $7$--$8$,
+$7$--$9$. Make $12,\ldots,18$ a clique. Join $8$ to $12,13,14$,
+$9$ to $16,17,18$, and $10,11$ each to the entire clique.
+There are no other edges. Direct play gives $F=8$ and exactly the two
+displayed entrance edges give a drop to seven. In either deletion
+the weight test requires $10+3\ge\Fb_6+3+3=14$, which fails.
+The two entrances are symmetric here. This finite example illustrates
+the mechanism, while the asymmetry used to divide by two in \eqref{both}
+is an asymptotic exclusion.
+
+\newpage
+\sect{Averaging the marked vertex}\label{marked}
+First $\bar w\sim2x$. The lower bound follows from Section~\ref{prob}.
+For $w\ge(2+\delta)x$ with $\delta>0$ fixed, the bound
+$\pi_{w,a}\le\lambda_w$ costs $\Omega_\delta(x^2)$ bits.
+On an interior phase the cutoff $\Fb_p-M$ is linear in $n$,
+so increasing it by $O(x)$ costs only $O(x)$ bits up to the binomial
+mode. Comparing with \eqref{base} leaves negligible total weight.
+Lemma~\ref{jointprob} transfers this conclusion to $T$.
+
+If $d<0.4M$, every vertex in the ordinary $Q$ has degree greater than
+$d+w+2$ and $P$ is exponentially small. Otherwise we may assume
+$c\ge0.36M$ by Section~\ref{chords}. On each retained term,
+\[
+ \mu_0\le\lambda_w(1-c/M)^w
+ \le n^{1+2\log_2(0.64)+o(1)}=o(x^{-2}).
+\]
+Given $\alpha(Q)=w$ and existence of a maximum set avoiding $C$,
+the probability that there are two or more is $O(\mu_0+x^9/n)$.
+This follows by the ordered-pair argument of Section~\ref{many}
+with $a=0$, since the conditional probability of at least one success
+is $(1+o(1))\mu_0$. Their contribution to the conditional average
+in \eqref{both} is $o(1)$, because $|K_0|\le w$.
+
+\lbl{The degree given uniqueness.}
+Fix a candidate $I$ disjoint from $C$ and $q\in I$. Require independence
+of $I$ and failure of all competitors not containing $q$. Competitors
+are $(w+1)$-sets and other avoiding $w$-sets. The edges from $q$ to
+$Q\setminus I$ are still free coins. By the correlation argument in
+Section~\ref{prob}, the chance of any remaining competitor succeeding
+under these conditions is at most
+\[
+ \frac{w+1}{M}\lambda_{w+1}+\frac{w}{M-c}\mu_0+O(x^9/n)
+      =O(x^9/n).
+\]
+The first two terms cover candidates meeting $I$ only at $q$,
+and the last covers all larger overlaps. Conditioning also on these
+failures changes any probability by $O(x^9/n)$. Thus the degree test
+has probability $\Pr(\Bin(M-w,1/2)\le d+w+2)+O(x^9/n)$, which is
+$P+O(x/\sqrt n)$ by coupling and the maximum atom bound.
+
+Summing over the $w$ choices of $q$ and the disjoint cases of a unique
+$I$ gives $wP+o(1)$ per retained term. The graph exclusions made earlier
+cost negligibly in the aggregate. Replacing the remaining weights by
+$T$ costs $O(x^{14}/n)=o(1)$. Equation~\eqref{both} gives the claimed
+ratio $N_2/A$. Finally \eqref{nlaw} gives
+$\ED_1/A=n(p+\sigma)(1+O(n^{-1/2}))$ here. As $N_2/A=O(x)$,
+the normalization changes the answer by $o(1)$. This proves
+Theorem~\ref{two}. \hfill$\square$
+
+\newpage
+\sect{Evaluating the formula}
+To evaluate Theorem~\ref{all}, accumulate $\log_2 T$ and rescale
+all running sums whenever a larger term appears. This matters even for
+moderate $n$. For example, at $n=1024$ the formula for $A/i(n)$ in
+the unlabelled model gives about $2^{-19067}$.
+For very small $\mu_a$ use $\log_2\mu_a$ for
+$\log_2(1-e^{-\mu_a})$, with error $O(\mu_a)$.
+Binomial tails can be summed as integers before dividing by $2^M$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & $n$ & $p$ & $\ED_1/A$ & $D=1$ & $D=2$ \\
+\midrule
+Isomorphism classes &512&15&7682.44&0.999683&0.000000\\
+ &1024&17&16896.00&0.969697&0.030303\\
+ &1080&17&17994.16&0.979669&0.020331\\
+ &2048&18&36866.13&0.999942&0.000000\\
+\addlinespace
+Labelled graphs &512&15&8706.44&0.999720&0.000000\\
+ &1024&17&18944.00&0.972973&0.027027\\
+ &1080&17&20154.16&0.981848&0.018152\\
+ &2048&18&40962.13&0.999948&0.000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small\textbf{\color{ink}Table 1.}
+Numerical values of $n\|\sum TV\|_1/S$ and two entries of the normalized
+vector. The remaining mass goes to $D\ge3$. These are evaluations
+of the asymptotic formula. The digits describe numerical rounding
+only. In particular a zero gives no evidence of impossibility.
+The finer even estimate in Theorem~\ref{two} includes terms that the
+vector can miss completely.}
+
+\lbl{Reproducibility and scope.}
+Run \texttt{python3.12 -B loss\_law.py 512 1024 1080 2048}
+for Table~1, or omit the arguments for comparisons with a separate
+60-digit decimal sum. The companion C++20 program
+\texttt{forward\_even.cpp} verifies the example on 19 vertices from
+all possible initial holes. The guide lists further finite checks.
+AI systems developed, tested and wrote this work. The structural input
+is cited separately. Human peer review, a full formal proof and
+priority checks remain open.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{br} R. A. Beeler and T. K. Rodriguez.
+\href{https://doi.org/10.2140/involve.2012.5.473}{Fool's solitaire on graphs}.
+\emph{Involve} 5 (2012), 473--480.
+\bibitem{structure} Zushi workshop research notes.
+\href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4/lean/edge-loss/Rigidity.md}{Rigidity}
+and \href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4/lean/edge-loss/Multiplicity.md}{Multiplicity},
+Sections 1--2. Japanese notes on Problem 13 (2026).
+\bibitem{osc} Zushi workshop research notes.
+\emph{The oscillating second term in fool's solitaire}.
+Research note 25.1 (2026).
+\bibitem{even} Zushi workshop research notes.
+\href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4/lean/edge-loss/EvenPair.md}{Even pairs}
+and \href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4/lean/edge-loss/ForcedPair.md}{Forced pairs}.
+Japanese notes on Problem 13 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

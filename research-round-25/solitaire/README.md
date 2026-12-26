@@ -41,6 +41,43 @@ python3 -B phase.py
 tectonic oscillation.tex
 ~~~
 
+## 25.2　[How many edges cost a peg in fool’s solitaire?](../../output/pdf/loss-counts.pdf)
+
+辺を一本消して連結性を保ったとき、駒数の最大値が下がる盤を数える。一つの盤にそのような辺が何本あるかを $D$ とする。$D\ge1$ の盤から一様に選ぶと、大部分で $D=1$ である。第2節の式は $D$ の条件付き分布を全変動距離 $O(1/\sqrt n)$ で近似し、整数の境目にも使える。第3節はさらに、境目から離れたところで $D=2$ の確率が道の長さの偶奇でどう変わるかを示す。
+
+たとえば $p=\lceil\log_\varphi(n\sqrt5)\rceil$ とし、$p-\log_\varphi(n\sqrt5)$ が $(\log_\varphi(3/2),1)$ の固定閉区間にあるとする。$p$ が奇数のとき二本の確率は $1/(2\log_\varphi n)$ に漸近し、偶数のときは $(\log_2\varphi)/n$ に漸近する。後者は全変動距離の誤差に隠れるので、別に数える必要がある。
+
+### 証明と検査の対応
+
+| 英語稿 | 根拠と追試 |
+|---|---|
+| 第4節 | [形の限定](../../lean/edge-loss/Rigidity.md)と[個数を数える前提](../../lean/edge-loss/Multiplicity.md)の第1〜2節を引用する。ここでの木と追加辺の有限検証は参照先に依存する。重みによる逆向きの十分条件は 25.1 の第4〜5節。 |
+| 第5〜8節 | [同時確率の相対誤差](../../lean/edge-loss/Relative.md)。3〜6 点で条件付き確率の比較 1,023 件。 |
+| 第9〜12節 | [整数境界を含む分布](../../lean/edge-loss/AllPhases.md)。入口の交換を 216,092 局面で検算し、[二本への遷移](../../lean/edge-loss/Double.md)の次数を替えた計算も照合。 |
+| 第13〜15節 | [内部の弦](../../lean/edge-loss/Chord.md)を長さ 5〜20 で 25,704 通り、[必ず選ばれる点](../../lean/edge-loss/ForcedPair.md)を 4〜6 点で 492、11,250、469,512 通り検算した。[19 点の反例](../../lean/edge-loss/EvenPair.md)は外側の二本も損失を起こす。 |
+| 第16節 | [数値計算](loss_law.py)は第2節の近似式を評価する。表の桁数は実際の確率の精度を保証しない。第3節の偶数の場合の補正は表には含めていない。 |
+
+### 再現
+
+リポジトリの直下から実行する。Python 3.12 標準ライブラリ、C++20 を使用。引数なしの数値計算では $n=64,89,90,144$ の二つの数え方について、対数を使う計算と 60 桁の十進演算で直接和を取る計算を比較する。全 8 件で割合の二進対数の差は $10^{-9}$ 未満、比の差は $10^{-7}$ 未満、分布の絶対差の和は $10^{-10}$ 未満。
+
+~~~sh
+python3.12 -B research-round-25/solitaire/loss_law.py
+python3.12 -B research-round-25/solitaire/loss_law.py 512 1024 1080 2048
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic research-round-25/solitaire/forward_even.cpp -o /tmp/forward_even
+/tmp/forward_even
+cd lean/edge-loss
+python3.12 -B check_relative.py
+python3.12 -B check_phase.py
+python3.12 -B check_double.py
+python3.12 -B check_peaks.py
+python3.12 -B check_chord.py
+python3.12 -B check_even_pair.py
+python3.12 -B check_forced_pair.py
+~~~
+
+[前向きの別実装](forward_even.cpp)は 19 点の例で全ての初期穴から合法手をたどる。元の最大値は 8。削除すると 7 になる辺は 7–8 と 7–9 の二本、8 のままは 41 本、橋は 7 本。最大独立集合から逆向きに調べる [Python 版](../../lean/edge-loss/check_even_pair.py)と一致する。[TeX 原稿](loss-counts.tex)はそのディレクトリで `tectonic loss-counts.tex` として組版する。使用版は 0.17.0。
+
 ## 検証の限界
 
-証明・計算・執筆に AI を使用した。有限検査の別実装も AI が作成したもので、人による査読は未了。[Lean で検証した範囲](../../lean/edge-loss/README.md)は局所的な補題や帰納段階などで、英語稿の定理全体には及ばない。新規性は未確認である。同じ盤の何本の辺が損失を起こすかについては[本数の分布](../../lean/edge-loss/AllPhases.md)に続く。
+証明・計算・執筆に AI を使用した。有限検査の別実装も AI が作成したもので、人による査読は未了。[Lean で検証した範囲](../../lean/edge-loss/README.md)は局所的な補題や帰納段階などで、英語稿の定理全体には及ばない。新規性は未確認である。二本の確率の精密な評価を整数境界付近に延ばす問題が残る。
