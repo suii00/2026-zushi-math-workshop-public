@@ -183,7 +183,9 @@ void solve(){
     cout<<"extra "<<ca<<" "<<cb<<" restores "<<restores[A]<<" "<<restores[B]<<endl;
 }
 }
+#ifndef CHECK_ALTERNATE_GAPS
 int main(){
     induction();
     transverse::solve();
 }
+#endif
