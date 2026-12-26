@@ -35,7 +35,7 @@ $$
 $$
   ここで $E(k)=O(\log k)$ は[変分式の式 (7)](FeedbackSlope.md)。下界は[サボテンへの適用](CactusRank.md)から従い、上界は $r-1\le\max\{0,\lfloor(k+1-2a)/6\rfloor\}$ から従う。$2\le k\le4$ でも右の $1/6$ を $2/3$ とすればよい。
 
-[続稿](EvenFans.md)で、奇数 $k\ge11$ でも $D_k\le5k-1$ を得た。
+[続稿](EvenFans.md)で、奇数 $k\ge11$ でも $D_k\le5k-1$ を得た。[閉路の切り方を変える](CactusPrice.md)と (3) の左辺を $\lceil p\rceil-11$ に改善できる。
 
 (1) は構成した頭部の正確な値である。全ての頭部の最大値がこれに一致するかは決めていない。
 

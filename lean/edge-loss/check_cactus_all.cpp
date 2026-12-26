@@ -26,9 +26,15 @@ bool strict_cycle_root(const Family &f) {
 }
 } // namespace
 
-int main() {
-    Family f;
+int check_cactus_all(Family &f) {
     if (check_cactus_ears(f)) return 1;
     Cycles cycles(f,f);
     return cycles.check() && strict_cycle_root(f) ? 0 : 1;
 }
+
+#ifndef CHECK_CACTUS_LOCAL
+int main() {
+    Family f;
+    return check_cactus_all(f);
+}
+#endif

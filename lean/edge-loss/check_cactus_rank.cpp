@@ -125,14 +125,14 @@ Family generate(const Family &stars, const Family &paths, const Twin &twin) {
 }
 } // namespace
 
-int main() {
+int check_cactus_rank(Family &f) {
     build_rules();
     const auto e = leaf();
     const Twin twin;
     Family stars, paths;
     for (auto p = e; !covers(stars,p); p = merge_at_root(p,e)) stars.push_back(p);
     for (auto p = e; !covers(paths,p); p = merge_at_root(e,p)) paths.push_back(p);
-    const auto f = generate(stars,paths,twin);
+    f = generate(stars,paths,twin);
 
     // From here on, regard f as an arbitrary family of proposed bounds.
     if (!covers(stars,e) || !covers(paths,e)) return 1;
@@ -162,3 +162,10 @@ int main() {
     Cycles cycles(f,right);
     return cycles.check() ? 0 : 1;
 }
+
+#ifndef CHECK_CACTUS_LOCAL
+int main() {
+    Family f;
+    return check_cactus_rank(f);
+}
+#endif

@@ -90,7 +90,7 @@ $$
  \boxed{D^{\rm cac}_{k,a}=
  \max\left\{5k,\frac{31k-2a}{6}\right\}+o(k).} \tag{4}
 $$
-[続稿](MixedFans.md)では $k\ge5$ で (4) の誤差を下へ $O(\log k)$、上へ $1/6$ 以内に抑えた。
+[続稿](MixedFans.md)では $k\ge5$ で (4) の誤差を下へ $O(\log k)$、上へ $1/6$ 以内に抑えた。[さらに下側も定数にできる](CactusPrice.md)。
 
 特に比 $a/k$ の極限が $1/2$ に達するところで、一駒当たりの係数は 5 まで下がる。
 
