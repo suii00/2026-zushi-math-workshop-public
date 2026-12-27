@@ -1,5 +1,5 @@
 import SolitaireGain.Nine
-import SolitaireGain.RemovalSwap
+import SolitaireGain.Square
 
 #print axioms EdgeLoss.finish_independent
 #print axioms EdgeLoss.TargetRepair.repair
@@ -9,3 +9,7 @@ import SolitaireGain.RemovalSwap
 #print axioms EdgeLoss.Batch.exchange
 #print axioms EdgeLoss.Batch.Schedule.permute
 #print axioms EdgeLoss.Batch.du_iff_ud
+#print axioms EdgeLoss.Square.exchange_exit
+#print axioms EdgeLoss.Square.same_hole
+#print axioms EdgeLoss.Square.gain_le_one
+#print axioms EdgeLoss.Square.unicyclic

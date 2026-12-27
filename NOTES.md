@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　四角形の一般上界を初期穴まで含めて Lean で証明
+
+[四角形の形式化](lean/solitaire-gain/SolitaireGain/Square.lean)は、同じ[規則](lean/solitaire-gain/SolitaireGain/Rules.lean)で四辺削除後に分かれる場合の任意の終局と、単閉路の場合の $F$ を直接扱う。[各定理と仮定の対応](lean/solitaire-gain/SharedSquare.md#5四角形の上界の形式化)を記した。Lean 4.33.1 で `lake build` と `lake env lean SolitaireGain.lean` が成功。追加四定理とも標準三公理のみ。反例族の到達不能性は別の計算機援用証明。次は向かいの辺が橋という条件だけで足りるかを調べる。
+
 ## 2026-12-27　第27巡　問題13　四角形の二駒増を閉路階数まで指定して作る
 
 [15点以上で閉路階数2から $n-11$ まで](lean/solitaire-gain/SharedSquare.md#4閉路階数を指定する)を実現。辺を任意に足す範囲を決め、削除後は元の一列、削除前は全辺を足した盤での到達不能性を用いる。[749列の検査器](lean/solitaire-gain/check_square_twins.py)で同じ隣点を持つ群の占有も同時に抑えた。次はより小さい例とより大きな階数を調べる。

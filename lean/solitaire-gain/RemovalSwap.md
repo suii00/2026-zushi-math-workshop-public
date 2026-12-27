@@ -100,4 +100,4 @@ lake build
 lake env lean SolitaireGain.lean
 ~~~
 
-三定理の `#print axioms` はいずれも `propext, Classical.choice, Quot.sound` のみだった。第2節の反例と[四成分を使う四角形への応用](SharedSquare.md)はこのファイルでは形式化していない。
+三定理の `#print axioms` はいずれも `propext, Classical.choice, Quot.sound` のみだった。第2節の反例は未形式化。[四成分を使う四角形への応用](SharedSquare.md#5四角形の上界の形式化)も[別ファイル](SolitaireGain/Square.lean)で証明した。
