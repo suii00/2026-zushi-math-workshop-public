@@ -11,9 +11,9 @@ const {initial, legal, apply, explore, played, line, inverseMoves, C, pop} =
 
 // Check both complete searches, counting a board once across all initial holes.
 // Each pair gives [reachable positions, terminal positions].
-const sizesG = [[260,74], [544,143], [1057,278], [1960,534], [3487,1009]];
-const sizesH = [[182,63], [304,113], [476,189], [711,299], [1022,452]];
-for (let n = 9; n <= 13; n++) {
+const sizesG = [[260,74], [544,143], [1057,278], [1960,534], [3487,1009], [5972,1853], [9876,3286]];
+const sizesH = [[182,63], [304,113], [476,189], [711,299], [1022,452], [1423,658], [1929,928]];
+for (let n = 9; n <= 15; n++) {
   for (const g of [true, false]) {
     const result = explore(n, g);
     assert.deepEqual([result.states, result.ends], (g ? sizesG : sizesH)[n - 9]);
@@ -40,6 +40,15 @@ assert.deepEqual([...explore(9, true).byHole], [4,4,4,4,4,4,4,4,4]);
 assert.deepEqual([...explore(9, false).byHole], [5,6,5,4,6,5,5,5,5]);
 assert.equal(inverseMoves.length, 7);
 assert.equal(new Set(inverseMoves.map(m => apply(C, m))).size, 6);
+// The two-jump continuation is a choice. Count longer plays, keeping move order.
+const lengths = new Map();
+function finish(p, steps) {
+  const moves = legal(9, true, p);
+  if (!moves.length) lengths.set(steps, (lengths.get(steps) ?? 0) + 1);
+  for (const m of moves) finish(apply(p, m), steps + 1);
+}
+finish(played(9, 2), 0);
+assert.deepEqual(lengths, new Map([[2, 4], [3, 4], [4, 2]]));
 // Reversing a successful game on H must leave a peg at its starting hole.
 let reversed = played(9, 2) ^ 511;
 for (const move of [line[1], line[0]]) {

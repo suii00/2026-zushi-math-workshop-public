@@ -36,6 +36,18 @@ def terminal_counts(paths, starts):
     return counts
 
 
+def check_workshop_position():
+    """Problem 13, workshop AI note (14 Nov 2026): two cover vertices can cost five jumps."""
+    edges = [(0, 1), (0, 2), (0, 3), (1, 4), (5, 6), (5, 7),
+             (5, 8), (6, 9), (1, 10), (10, 11), (11, 6)]
+    board = pegs(0, 2, 3, 4, 5, 7, 8, 9)
+    # The occupied edges are covered by 0,5 and include a matching of size two.
+    assert {(a, b) for a, b in edges if a in board and b in board} == {
+        (0, 2), (0, 3), (5, 7), (5, 8)}
+    # Leaf 2 has no vacant neighbor, so the OpenAt hypothesis fails.
+    assert terminal_counts(jumps(edges), [board]) == {2, 3}
+
+
 def check(n):
     leaves = {7} | set(range(9, n))
     tree = [(0, 1), (1, 2), (2, 3), (3, 4), (1, 8)]
@@ -64,6 +76,11 @@ def check(n):
     after = terminal_counts(h, starts)
     assert (max(before), max(after)) == (n - 5, n - 3)
     if n == 9:
+        # Restoring edge 56 at the displayed H finish allows a choice of lengths.
+        restored = full - {0, 1, 3}
+        assert not successors(h, restored)
+        assert {len(restored) - k for k in terminal_counts(g, [restored])} == {2, 3, 4}
+
         board = full - {0}
         for a, b, c in [(8, 1, 0), (5, 0, 1), (2, 1, 0), (6, 0, 1),
                         (4, 3, 2), (2, 1, 0), (7, 0, 1)]:
@@ -74,5 +91,6 @@ def check(n):
 
 
 if __name__ == "__main__":
-    for size in range(9, 14):
+    check_workshop_position()
+    for size in range(9, 16):
         check(size)

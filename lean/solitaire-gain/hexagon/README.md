@@ -65,10 +65,15 @@ This paper builds on the author's Japanese research notes dated 25 December 2026
 2. **等号例**　独立集合は一辺を戻しても片端を除けば独立です。駒数が二つも変わるのは、独立な配置の一部に一穴から到達できないためです。表の「二駒か三駒で終わる」は、逆向きの証明で $C=\{0,1,3,5\}$ に駒を置いたときに限ります。九点の $G$ で通常どおり 0 だけを空けると、$(8,1,0),(5,0,1),(2,1,0),(6,0,1),(4,3,2),(2,1,0),(7,0,1)$ の七手で 1 の一駒だけにできます。
 3. **既報との差**　[Beeler–Rodriguez, pp.474–475](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=3) の系1.2と定理2.1は補集合からの逆向きの手順と終局の独立性に関係します。[同論文 §5(i), p.479](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=8) の問いは減少幅です。[先行研究の調査](../../edge-loss/PriorSolitaire.md)に加え、公開文献・arXiv・Hexagon を `fool's solitaire`、`edge deletion`、`edge addition`、`solvability range` などで照合しました。増加の二駒上界とその達成を示す別の報告は確認できませんでした。公開済みの[日本語ノート](https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4d13d5f26bda175e6f5df8d2fb54c84809/lean/edge-loss/Reverse.md)を明記し、初出は主張していません。
 
-[表と到達局面の検査](../check_example.py)は Python 3.12 の標準ライブラリで実行できます。九〜十三点で全ての初期穴と合法手をたどり、逆向きの表については各行の遷移先も照合します。リポジトリ直下で次を実行します。
+### 二手で終わる続きの選び方
+
+九点で $H$ の終局の穴が $0,1,3$ のとき、辺 $56$ を戻して $(5,6,0)$ と跳びます。次に $(7,0,6)$ を選べば四駒で止まります。一方、$(7,0,1)$ を選ぶとさらに跳べます。例えば $(1,2,3),(4,3,2)$ と続けると二駒で止まります。最初の跳び方の向きも区別して数えると、追加二手が四通り、三手が四通り、四手が二通りです。$F$ は最大残数なので、二手以内で終わる続きが一つあれば上界の証明に足ります。
+
+[表と到達局面の検査](../check_example.py)は Python 3.12 の標準ライブラリで実行できます。九〜十五点の構成例で全ての初期穴と合法手をたどり、逆向きの表については各行の遷移先も照合します。[教材の検査](../check_lesson.mjs)は Node.js 22 で同じ七例と上記の手順数を確認します。リポジトリ直下で次を実行します。
 
 ~~~sh
 python3.12 -B lean/solitaire-gain/check_example.py
+node lean/solitaire-gain/check_lesson.mjs
 ~~~
 
 左から頂点数、削除前の最大駒数、削除後の最大駒数、四駒から逆にたどったときの終局駒数の一覧です。
@@ -79,9 +84,27 @@ python3.12 -B lean/solitaire-gain/check_example.py
 11 6 8 [2, 3]
 12 7 9 [2, 3]
 13 8 10 [2, 3]
+14 9 11 [2, 3]
+15 10 12 [2, 3]
 ~~~
 
 この検査は有限です。全ての $n\ge9$ で成り立つ根拠は、追加の葉が表の最初の二行にしか現れず、どちらでも初手で独立になることです。
+
+### 二つの Lean プロジェクトと検証範囲
+
+2026年12月27日に次の二つを再生しました。原稿中の日本語ノートへのリンクは、短報に先立つ証明を参照しています。
+
+| 対象 | 確認した範囲 |
+| --- | --- |
+| [日本語ノートの時点](https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4d13d5f26bda175e6f5df8d2fb54c84809/lean/edge-loss/Reverse.md)の Lean 4.37.0-rc1 | [TargetRepair.adding](../../edge-loss/EdgeLoss/TargetRepair.lean) が式 (1) を証明します。追加辺が一本なら片端を被覆に取れます。この版の等号族は手証明です。 |
+| [短報の Lean 4.33.1](../README.md#lean-の証明) | [gain_le_two](../SolitaireGain/Gain.lean) が一辺の不等式、[Nine.sharp](../SolitaireGain/Nine.lean) が九点での $4,6$ を証明します。短報用コードは日本語ノートのリンク先の版には含まれません。 |
+
+[日本語ノートの環境](../../edge-loss/README.md)では、`lean/edge-loss` で `lake --fail-level=warning build EdgeLoss.TargetRepair` と `lake env leanchecker --verbose EdgeLoss.TargetRepair` を実行します。短報用の六モジュールも再ビルドし、`leanchecker` で再生しました。[入口の五定理](../SolitaireGain.lean)の依存公理は各々 `propext`、`Classical.choice`、`Quot.sound` です。任意の $n\ge9$ に対する等号族は第2節の手証明です。
+
+### 引用を補う候補
+
+- [問題13のワークショップメモ](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/#ai-notes)（2026年11月14日、AI メモ）は、一般配置で被覆の一点につき高々三手を使う議論の中で、同じ跳び返しを使っています。短報では各駒に空いた隣点があることを保つので、三手目が要りません。メモの十二点の反例では、駒のある葉 2 の唯一の隣点 0 にも駒があります。上の Python 検査で、八駒から二駒か三駒で終わることを確認できます。被覆数は二ですが、少なくとも五手かかります。
+- [Beeler–Green–Harper, *Peg Solitaire on Caterpillars*, Integers 17 (2017), G1, §4, 定理6(ii)](https://zenodo.org/api/records/10657409/files/rg1.pdf/content#page=12) で、背骨を $0,1,2,3$ とすると、頂点 4 は 3 の葉です。削除後の木は $H=P_4(n-6,1,0,1)$ なので、既知の式は $F(H)=(n-6)+1+0+1+1=n-3$ を与えます。辺 $56$ を持つ $G$ は三角形を含むため、この木の定理は使えません。短報では $F(G)=n-5$ まで示して二駒差を確定します。
 
 ## 手元で PDF を作り直す場合
 
