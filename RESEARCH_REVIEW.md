@@ -8,7 +8,7 @@
 
 問題13で引用した直径4の木の下界には[訂正と等号分類](lean/edge-loss/DiameterFour.md)がある。既報の厳密値から出る鋭い評価は $6F\ge5\alpha-5$。十点の既報例で比は $5/7$ になる。
 
-[問題13の既報の再点検](lean/edge-loss/PriorSolitaire.md)で、線グラフの最大終局残数と、到達の整数計画を確認した。[取り出しの順序によらない最小費用](lean/edge-loss/Army.md)は後者の応用である。[木の根への最大補給数](lean/edge-loss/Service.md)は、任意の初期配置から二次時間で求まる。[指定集合の取り出し順](lean/solitaire-gain/RemovalSwap.md)は、既に合法な手順があれば、最終配置と各手の回数を変えずに自由に入れ替えられる。[任意の並べ替えとグラフ上の D・U への対応](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は Lean でも確認した。さらに[取り出しごとに手順を分け、駒と穴を使い分ける](lean/solitaire-gain/BatchFactor.md)と、最初の D と末尾の U を交換した後に D を末尾に指定できる。一般の集合での包含条件を外すと五点の道で失敗する。取り出しのない厳密な終局の存在判定には別の議論が要る。
+[問題13の既報の再点検](lean/edge-loss/PriorSolitaire.md)で、線グラフの最大終局残数と、到達の整数計画を確認した。[取り出しの順序によらない最小費用](lean/edge-loss/Army.md)は後者の応用である。[木の根への最大補給数](lean/edge-loss/Service.md)は、任意の初期配置から二次時間で求まる。[指定集合の取り出し順](lean/solitaire-gain/RemovalSwap.md)は、既に合法な手順があれば、最終配置と各手の回数を変えずに自由に入れ替えられる。[任意の並べ替えとグラフ上の D・U への対応](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は Lean でも確認した。[通常手に許せる条件の特徴付け](lean/solitaire-gain/ExchangeCriterion.md)は、出力が空でない各手での独立な必要十分条件と、出力のない条件付きの手を混ぜるときの型の判定を区別する。通常手が一手の試験で足りることと、左右二つの交換原理を Lean でも検証した。さらに[取り出しごとに手順を分け、駒と穴を使い分ける](lean/solitaire-gain/BatchFactor.md)と、最初の D と末尾の U を交換した後に D を末尾に指定できる。一般の集合での包含条件を外すと五点の道で失敗する。取り出しのない厳密な終局の存在判定には別の議論が要る。
 
 ## 何をどこまで信頼できるか
 

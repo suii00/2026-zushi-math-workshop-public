@@ -1,5 +1,6 @@
 import SolitaireGain.Nine
 import SolitaireGain.Square
+import SolitaireGain.ExchangeCriterion
 
 #print axioms EdgeLoss.finish_independent
 #print axioms EdgeLoss.TargetRepair.repair
@@ -9,6 +10,9 @@ import SolitaireGain.Square
 #print axioms EdgeLoss.Batch.exchange
 #print axioms EdgeLoss.Batch.Schedule.permute
 #print axioms EdgeLoss.Batch.du_iff_ud
+#print axioms EdgeLoss.Batch.Local.Play.permute
+#print axioms EdgeLoss.Batch.Local.guarded
+#print axioms EdgeLoss.Batch.Local.PartialRule.criterion
 #print axioms EdgeLoss.Square.exchange_exit
 #print axioms EdgeLoss.Square.same_hole
 #print axioms EdgeLoss.Square.gain_le_one
