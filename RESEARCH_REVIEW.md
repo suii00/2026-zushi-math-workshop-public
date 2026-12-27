@@ -8,7 +8,7 @@
 
 問題13で引用した直径4の木の下界には[訂正と等号分類](lean/edge-loss/DiameterFour.md)がある。既報の厳密値から出る鋭い評価は $6F\ge5\alpha-5$。十点の既報例で比は $5/7$ になる。
 
-[問題13の既報の再点検](lean/edge-loss/PriorSolitaire.md)で、線グラフの最大終局残数と、到達の整数計画を確認した。[取り出しの順序によらない最小費用](lean/edge-loss/Army.md)は後者の応用である。[木の根への最大補給数](lean/edge-loss/Service.md)は、任意の初期配置から二次時間で求まる。[指定集合の取り出し順](lean/solitaire-gain/RemovalSwap.md)は、既に合法な手順があれば、最終配置と各手の回数を変えずに自由に入れ替えられる。余分な駒を許さない終局の存在判定には別の議論が要る。
+[問題13の既報の再点検](lean/edge-loss/PriorSolitaire.md)で、線グラフの最大終局残数と、到達の整数計画を確認した。[取り出しの順序によらない最小費用](lean/edge-loss/Army.md)は後者の応用である。[木の根への最大補給数](lean/edge-loss/Service.md)は、任意の初期配置から二次時間で求まる。[指定集合の取り出し順](lean/solitaire-gain/RemovalSwap.md)は、既に合法な手順があれば、最終配置と各手の回数を変えずに自由に入れ替えられる。[任意の並べ替えとグラフ上の D・U への対応](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は Lean でも確認した。余分な駒を許さない終局の存在判定には別の議論が要る。
 
 ## 何をどこまで信頼できるか
 

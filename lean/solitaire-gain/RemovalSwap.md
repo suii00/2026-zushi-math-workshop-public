@@ -83,4 +83,21 @@ path and early U checked 8
 
 [Fool’s Solitaire の辺削除の問い](https://dwest.web.illinois.edu/regs/foolsol.html)に対する補題である。取り出しは原問に含まれない。[Gualà ほか、FUN 2016、定理1・第3.2節、pp.18:10–18:13](https://drops.dagstuhl.de/storage/00lipics/lipics-vol049-fun2016/LIPIcs.FUN.2016.18/LIPIcs.FUN.2016.18.pdf#page=10)の整数条件とその[順次取り出しへの応用](../edge-loss/Army.md)では、目標以外に駒が残ってもよい。今回は既に実行できた一列から、終点の全ての点の状態と通常手の多重集合を変えずに別の列を作った。整数条件から最終配置の完全一致を判定する問題は残る。
 
-2026年12月27日に peg solitaire、solitaire army、multiple targets、order of removal、multiset of jumps、exact reachability、Petri net の語でも照合した。今回の交換定理の初出は確認できていない。AI による証明と検算で、人による査読と Lean 形式化は未了。次は最後の D を終端に固定できるか、四角形に別の閉路を重ねた場合にも使えるかが問題になる。
+2026年12月27日に peg solitaire、solitaire army、multiple targets、order of removal、multiset of jumps、exact reachability、Petri net の語でも照合した。今回の交換定理の初出は確認できていない。AI による証明と検算で、人による査読は未了。次は最後の D を終端に固定できるか、四角形に別の閉路を重ねた場合にも使えるかが問題になる。
+
+## 5　Lean で検証した範囲
+
+[Lean 4.33.1 での証明](SolitaireGain/RemovalSwap.lean)では、配置を `Finset` とし、台集合は無限でもよい。取り出しのラベルから取り出す点の集合を決める関数 `batch` と、通常手のラベルから入力集合と着地点を決める `Board` を別々に指定する。
+
+* `EdgeLoss.Batch.exchange` は通常手の区間を挟む二回の取り出しを交換する。`absorb` が取り出しをまとめ、`expand` が着地点の占有で二通りに戻す。
+* `EdgeLoss.Batch.Schedule.permute` は、通常手の多重集合 `m` と始点・終点を変えず、取り出しのラベル列に任意の置換を施せることを証明する。ラベルが異なって同じ集合を取り出す場合も含む。
+* `fire_iff` と `run_iff` で、有向三点組による一手とその有限列を、既存の[規則](SolitaireGain/Rules.lean)の `Jump` とその反射推移閉包に合わせる。`du_iff_ud` は根と隣点を指定した到達関係の同値である。取り出しの同値自体には隣接も不要なので、隣点という仮定を外した形である。
+
+このディレクトリで次を実行する。
+
+~~~sh
+lake build
+lake env lean SolitaireGain.lean
+~~~
+
+三定理の `#print axioms` はいずれも `propext, Classical.choice, Quot.sound` のみだった。第2節の反例と[四成分を使う四角形への応用](SharedSquare.md)はこのファイルでは形式化していない。

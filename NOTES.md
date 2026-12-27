@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　取り出しの交換と D・U の到達関係を Lean で検証
+
+[形式化](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は操作に任意のラベルを付け、通常手の多重集合を保つ。[証明との対応](lean/solitaire-gain/RemovalSwap.md#5lean-で検証した範囲)を記録した。Lean 4.33.1 で `lake build` と `lake env lean SolitaireGain.lean` が通り、三定理とも標準三公理のみ。次は四成分を独立に動かす部分と四角形の結論をつなぐ。
+
 ## 2026-12-27　第27巡　問題01　任意の差への周期の制約
 
 [同時に減らせない二山を動かすときの貪欲マッチング](research-round-27/simplicial/Frontier.md)を比較交換だけで記述。固定した山の総数が $s$ なら、下層の共通周期からの倍率は高々 $2s$ 点のある置換の位数を割り、過渡の追加は下層の一巡を単位に $O(s^5)$ 回以内。六山の各差では有界性と最終周期性が同値。[別の漸化式との照合](research-round-27/simplicial/frontier.py)で15,204,352局面が一致。次は全ての差での有界性と、周期に奇素因子が残るか。
