@@ -96,6 +96,8 @@ $$
 
 連結二部グラフでは、[片方の部が最大独立集合なら、独立数の半分に届きます](lean/edge-loss/Weighted.md)。全ての点を辺で二点ずつ組にできるときは、[次数 3 以上のどの点を初期穴に指定しても](lean/edge-loss/PerfectRoot.md)半分に届きます。部の大きさの差が二以上なら、[最大独立集合になっている部で最初の穴を指定しても](lean/edge-loss/WeightedFixed.md)半分に届きます。[二つの部の大きさの差を使う評価](lean/edge-loss/Thirds.md)では、差を $\Delta$ とすると $4F\ge\alpha+1+3\Delta$ です。片方の部が最大独立集合なら、反対側の点数を $\tau$ として少なくとも $\alpha-\lfloor 2\tau/3\rfloor$ 駒を残せます。[どこを初期穴にしても](lean/edge-loss/AssignedHole.md)、連結二部グラフでは独立数の半分を切り捨てた数まで残せます。五点の木と閉路のある九点の例では、独立数が奇数で半分を切り上げた数には届きません。
 
+[四点以上のクリークに分けられる連結盤](lean/edge-loss/FourCliques.md)なら、どの初期穴からでも独立数と同じだけ残せます。四点だけの盤で初期穴に一駒を戻す場合を除き、非空の独立集合をどれでも指定できます。
+
 [八点の木](lean/edge-loss/FixedHole.md)では、初期穴の指定で最大終局数が五から二に下がります。[十八点の木では十一から五に下がり、隣接する穴の差は木を大きくすると点数の三分の一に迫ります](lean/edge-loss/HoleChain.md)。[指定穴での損失 $D_h=\alpha-F_h$ が $3D_h\le n+1$ となることは十五点まで示しました](lean/edge-loss/HoleOrder.md)。[ある最大独立集合の外の点がそれぞれ中に隣点をちょうど一つ持つ](lean/edge-loss/Private.md)場合は、奇閉路があってもどの穴からでも切り上げまで届きます。さらに $t$ 点を除くと二部グラフになる連結盤では、[終局を直す手順で](lean/edge-loss/TargetRepair.md)、除く点の次数によらず $2F\ge\alpha-4t$ です。最大独立集合を除いた残りのグラフの独立数が $\beta$ なら、[どこを初期穴にしても少なくとも $\alpha-2\beta$ 駒](lean/edge-loss/Complement.md)残せます。
 
 ## 01　全部の山を半分にすると勝てる

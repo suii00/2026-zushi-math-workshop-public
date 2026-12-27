@@ -90,4 +90,4 @@ python3.12 -B check_clique_reach.py
 
 原論文と REGS で一穴開始と初期穴を選ぶ量化を確認した。Fool’s solitaire、peg solitaire、freely solvable、clique partition、block graph、Cartesian product の語で調べた範囲で本稿と同じ指定配置定理は確認できず、新規性は保留する。AI による手証明で、人の査読と Lean 形式化は未了。有限検算は第5節の二盤と上の五盤に限る。
 
-次は四点クリークまで許して、初期穴か最終配置の指定を緩めたときに $F=\alpha$ が常に成り立つかを調べたい。
+追記　[四点までの拡張](FourCliques.md)により、両方を指定したままでも第5節の四点単独の例外しかないと分かった。
