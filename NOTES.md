@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　七穴で十五点の九例を分類し、階数の範囲を拡大
+
+[別の終局が示す必要な辺](lean/solitaire-gain/SevenEight.md)を使った。[七穴・八穴の手順の検査](lean/solitaire-gain/check_seven_eight.cpp)で十五点以下の二駒増は七穴の74件だけ。[通常の向きの検算と同型判定](lean/solitaire-gain/check_seven_eight.py)で九例に分かれ、追加点により二駒増の階数を $2\le\beta\le 2n-22$ に広げられた。次は七穴でこの上端を越せないか。
+
 ## 2026-12-27　第27巡　問題01　差75までを解き、周期が倍になる十二例を奇偶から説明
 
 [境界で一か所だけ変わる場合の一般定理](research-round-27/simplicial/Parity.md)を得た。[差72,74の最小周期](research-round-27/simplicial/parity.cpp)は $2^{28}$。[小さい幅の5,509軌道](research-round-27/simplicial/defect.py)も検査。一か所の違いでも一般の貪欲法では三倍の因子が生じる。次は六山でこの因子が生じるか。

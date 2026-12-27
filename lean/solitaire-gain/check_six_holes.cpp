@@ -1,7 +1,7 @@
 // Small complements of terminal configurations. See SixHoles.md.
 // 0,1 are the two inner vertices, k,k+1 the endpoints of the missing edge.
 #include "cycle_game.hpp"
-#include <utility>
+#include <functional>
 
 namespace {
 using namespace std;
@@ -14,6 +14,7 @@ struct Plays {
     Game game{};
     vector<array<int,3>> word;
     Count ends=0,failed=0;
+    function<void(const Graph&,int)> inspect;
 
     Plays(int holes,int bound):k(holes),cap(bound),start(bit(k)-1),x(bit(k)),y(bit(k+1)){
         game.memo.assign(bit(cap),0);
@@ -40,6 +41,7 @@ struct Plays {
         edge(g,i,j);
         if(survives()){
             ++failed;
+            if(inspect){inspect(g,n);g=old;return;}
             cout<<"word "<<k<<" "<<n;
             for(auto [a,b,c]:word)cout<<" "<<a<<" "<<b<<" "<<c;
             cout<<" "<<i<<" "<<j<<"\n";
@@ -79,6 +81,8 @@ struct Plays {
 };
 } // namespace
 
+#ifndef SQUARE_PLAY_LIBRARY
 int main(){
     for(int k=2;k<=6;k++)Plays(k,2*k).run();
 }
+#endif
