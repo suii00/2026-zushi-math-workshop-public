@@ -1,13 +1,13 @@
 # 次の研究で何を確かめるか
 
-2026年12月26日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
+2026年12月27日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
 
 ## 1　問題13　指数の極限を決める一成分と半分予想
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
 1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/4482\le\gamma\le5$](lean/edge-loss/Margin.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
-   - **次の有限な範囲。** [閉路階数三以下](lean/edge-loss/Tricyclic.md)は全て解決した。階数四でも[葉がなければ](lean/edge-loss/RankFourLeafless.md) $5d\le n-1$ かつ $d\le10$。[葉が一枚なら](lean/edge-loss/RankFourLeaves.md)反例は全体で 64 点以下、2-コアの外で 15 点以下。これは必要条件で、全数検査は残る。[十五点以下](lean/edge-loss/FifteenAll.md)を除き、道の付け根が最後に空くか、独立数がどれだけ増すかを記録する。[根が付けた道にある場合](lean/edge-loss/LeafRoot.md)は解決した。コア内の根で[手順の延長](lean/edge-loss/Stretch.md)に使える辺を調べる。
+   - **次の有限な範囲。** [閉路階数三以下](lean/edge-loss/Tricyclic.md)は全て解決した。階数四でも[葉なし](lean/edge-loss/RankFourLeafless.md)と[葉一枚](lean/edge-loss/LeafCore.md)は全ての根で解決した。[葉が二枚なら](lean/edge-loss/RankFourLeaves.md)反例は全体で79点以下、2-コア外で30点以下。コアに二本の道が付く場合とコアの外で分岐する場合を分け、[道を付けた後の修復](lean/edge-loss/LeafLocal.md)を二度使うときの費用を調べる。
    - **閉路階数を制限しない方法。** [一点を除くとサボテンの森になる場合](lean/edge-loss/CactusApex.md)は、[その点を避ける最大独立集合がある](lean/edge-loss/CactusOptional.md)、[除くと非連結](lean/edge-loss/CactusDetached.md)、[除くと森](lean/edge-loss/CactusWood.md)のいずれかで全ての根を扱える。残る短い閉路の接点と、[七内点の弧](lean/edge-loss/CactusWideMarks.md)で分岐点の位置が $\{4\}$ または $\{3,5\}$ の場合を調べる。一般の下限を改善するため、通常の対が少ない場合にも手数を節約できるかを調べる。
    - **鋭さの確認。** [木での極限](lean/edge-loss/TreeOptimal.md)は $31/6$。[サボテンでの上界](lean/edge-loss/CactusRank.md) $31d\le6n+2\beta-1$ が、閉路が辺を共有する場合にも使えるかを調べる。[二本の枝での指数上界 $5k-1$](lean/edge-loss/EvenFans.md)をさらに改善できるか、[サボテンで得た定数誤差](lean/edge-loss/CactusPrice.md)が一般の頭部でも得られるかも問題になる。
 2. **初期穴を選べる原問の半分予想を差三に広げる。** 二頂点以上の連結盤で最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)、[一](lean/edge-loss/OneGap.md)、[二](lean/edge-loss/AllTwoGaps.md)なら解決した。差三では[被覆の分解](lean/edge-loss/CoverMatch.md)で得た三対について、[六端点が連結](lean/edge-loss/ConnectedPairs.md)か[三対に共通の隣点がある](lean/edge-loss/ThreePairHub.md)場合は解決した。

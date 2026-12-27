@@ -72,10 +72,10 @@ void setup(){
 // Replay the chosen triple list using an independent graph and Boolean
 // occupation array. Reconstruct the landing from the two endpoints.
 void check(const Move *seq,int len,int claimed,int alpha,int minimum=-1){
-    int id[64][64]{},hits[64]{},mid[64]{},path[64]{};
+    int id[64][64]{},hits[65]{},mid[65]{},path[65]{};
     int fresh=v,number=0;
     auto join=[&](int r,int s,int j){
-        assert(r!=s&&!id[r][s]&&number<63);
+        assert(r!=s&&!id[r][s]&&number<64);
         id[r][s]=id[s][r]=++number;
         path[number]=j;
     };
