@@ -116,6 +116,6 @@ python3.12 -B research-round-28/simplicial/profiles.py
 
 1〜3ビットの全ての距離非増加写像と初期値の組を順に8件、336件、123904件調べ、第1節、さらに初めの変化が2ビットなら第5節を直接反復と照合した。3ビットで2ビット変化の内訳は過渡41328件、最小周期2,3,4が順に4416,672,48件。4〜15ビットの固定乱数による回路1200例、二つの負の閉路の例と二次の下界100例も照合した。一般証明は有限検査に依存しない。
 
-[Richard の講演資料 Theorem 1](https://pageperso.lis-lab.fr/~sylvain.sene/jd70/presentations/AdrienRichard.pdf) に Formenti–Richard の周期軌道の共通の準等長写像による表現がある。補題1は一軌道で必要な表現を直接導いた。中央値閉包の二座標判定は [Pech–Pech, Theorem 5.3 で紹介される Baker–Pixley の定理](https://arxiv.org/pdf/1305.1159#page=20) で多数決を演算とした場合に当たる。[前稿の文献](Perturbation.md#4再現先行研究限界) と合わせて非拡大的なブールネットワーク、符号付き閉路、周期判定を調べた。二次回の試験とその下界、初めの変更数を使った分類と2ビットの試験の文献上の新規性は未確認。AI による研究と検算で、人による査読と Lean 形式化は未実施。
+[Feder 1992 年第4節](https://www.sciencedirect.com/science/article/pii/002200009290048N/pdf#page=10)にも周期点集合の中央値閉性、二座標での記述と共通の座標置換がある。[全周期点の復元](Learn.md)も参照。[Richard の講演資料 Theorem 1](https://pageperso.lis-lab.fr/~sylvain.sene/jd70/presentations/AdrienRichard.pdf) に Formenti–Richard の周期軌道の共通の準等長写像による表現がある。補題1は一軌道で必要な表現を直接導いた。中央値閉包の二座標判定は [Pech–Pech, Theorem 5.3 で紹介される Baker–Pixley の定理](https://arxiv.org/pdf/1305.1159#page=20) で多数決を演算とした場合に当たる。[前稿の文献](Perturbation.md#4再現先行研究限界) と合わせて非拡大的なブールネットワーク、符号付き閉路、周期判定を調べた。二次回の試験とその下界、初めの変更数を使った分類と2ビットの試験の文献上の新規性は未確認。AI による研究と検算で、人による査読と Lean 形式化は未実施。
 
 [六山の応用](Perturbation.md#3六山への適用) では $n=b$、$F$ は下位の周期分の遷移である。ここでの最小周期はその単位での境界の最小周期をいう。[前稿の六例](Perturbation.md#3六山への適用) のうち高さ12,22,28での2ビット変化は、周期2なので第4節の表の一行目で $l=1$ の場合である。一般のマッチングの例から六山で同じ長さが実現するとは限らない。六山固有の条件で $l_s$ の奇素因子を排除できるかは残る問いである。

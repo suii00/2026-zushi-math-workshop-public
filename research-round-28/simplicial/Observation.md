@@ -146,4 +146,4 @@ lean/problem01-circular-nim/verify.sh
 
 ここでの上下界は有限検査に依存しない。任意入力で $n<11$ の厳密な最適値は扱っていない。値を返す写像の実装時間や対の列挙時間は評価回数に含めていない。
 
-[Richard の講演資料の定理1](https://pageperso.lis-lab.fr/~sylvain.sene/jd70/presentations/AdrienRichard.pdf#page=65)には Formenti–Richard による周期軌道の記述がある。二座標から多数決で生成する部分も[前稿の先行研究](Profiles.md#6検算と留保)の通り既知の一般論を使える。non-expansive Boolean networks、periodic points、limit cycles、oracle query complexity、Hamming isometry の組合せを調べた範囲では、上記の二つの観測モデルでの最適回数と、初めの三ビット・四ビットの境界を確認できなかった。新規性は未確認。AI による証明と検算であり、人の査読は未了。
+[Feder 1992 年第4節](https://www.sciencedirect.com/science/article/pii/002200009290048N/pdf#page=10)にも周期点集合の中央値閉性、二座標での記述と共通の座標置換がある。[全周期点の復元](Learn.md)も参照。[Richard の講演資料の定理1](https://pageperso.lis-lab.fr/~sylvain.sene/jd70/presentations/AdrienRichard.pdf#page=65)には Formenti–Richard による周期軌道の記述がある。二座標から多数決で生成する部分も[前稿の先行研究](Profiles.md#6検算と留保)の通り既知の一般論を使える。non-expansive Boolean networks、periodic points、limit cycles、oracle query complexity、Hamming isometry の組合せを調べた範囲では、上記の二つの観測モデルでの最適回数と、初めの三ビット・四ビットの境界を確認できなかった。新規性は未確認。AI による証明と検算であり、人の査読は未了。
