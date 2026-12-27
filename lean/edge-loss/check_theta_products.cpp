@@ -143,6 +143,7 @@ void verify(const Family &rows,const Family &cactus,PatternProof &proof) {
 }
 } // namespace
 
+#ifndef CHECK_ROOT_BUNDLES
 int main(int argc,char **argv) {
     assert(argc==2);
     Family cactus;
@@ -166,3 +167,4 @@ int main(int argc,char **argv) {
     out.close();
     assert(out);
 }
+#endif

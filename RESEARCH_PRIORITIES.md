@@ -11,7 +11,7 @@
    - [奇数長の腕を混ぜた木](lean/edge-loss/OddSpider.md)では腕長に対して指数的な周期が現れる。[腕が全て六以上の偶数](lean/edge-loss/EvenSpider.md)なら三本で一組にできる。[固定した反復盤の一般定理](lean/edge-loss/ReplicaPeriod.md)で等差列上の最終周期性は分かった。両方を混ぜたときの最小周期と、一次項の分母より周期が大きくなる条件を調べる。
    - [星形の腕を複数の場所で組にする最大流](lean/edge-loss/StarMatching.md)の誤差を抑え、長い道や四角形を含む腕も扱えるか。損失率 $1/9$ の必要条件を腕の形を指定せずに導けるか。
    - [固定の外側に腕を繰り返すときの価格](lean/edge-loss/ExteriorPrice.md)を使い、多角形の原点に近い頂点で生じる障害と、有限本の腕での手順の順序による障害を分ける。
-   - [根の各隣点が切断点である最小反例](lean/edge-loss/MoveToLeaf.md)に絞り、隣点の先に分離される成分を、根の D と L を消費して処理できるか。
+   - [根の各隣点が切断点である最小反例](lean/edge-loss/MoveToLeaf.md)に絞り、[根の先の複数の腕](lean/edge-loss/RootBundles.md)には一度だけの切り上げで足りる範囲が分かった。根から離れた切断点でも余りを合算できるか。
    - **閉路階数の制約を外す。** [階数三以下の表](lean/edge-loss/RankThreeTables.md)と[階数四の全根](lean/edge-loss/RankFourAll.md)で葉も付け根も任意に取れる。[根を除いた残りの階数二以下](lean/edge-loss/BranchApex.md)も解決した。[サボテンと θ 型を指定点で橋により結ぶ操作](lean/edge-loss/ThetaProducts.md)は何回でも使える。[プトレマイオスグラフ](lean/edge-loss/Ptolemaic.md)も出発点にできる[クリーク間の全結合](lean/edge-loss/CliqueProducts.md)を解決した。境界の一部に限る場合や、複数の点に別々の橋を付ける場合を調べる。[未使用辺と一度使った辺の一斉延長](lean/edge-loss/StretchCost.md)では、未使用辺を組にすると必要な余裕を減らせる。
    - **閉路階数を制限しない方法。** [一点を除くとサボテンの森になる場合](lean/edge-loss/CactusApex.md)は、[その点を避ける最大独立集合がある](lean/edge-loss/CactusOptional.md)、[除くと非連結](lean/edge-loss/CactusDetached.md)、[除くと森](lean/edge-loss/CactusWood.md)のいずれかで全ての根を扱える。残る短い閉路の接点と、[七内点の弧](lean/edge-loss/CactusWideMarks.md)で分岐点の位置が $\{4\}$ または $\{3,5\}$ の場合を調べる。一般の下限を改善するため、通常の対が少ない場合にも手数を節約できるかを調べる。
    - **鋭さの確認。** [木での極限](lean/edge-loss/TreeOptimal.md)は $31/6$。[サボテンでの上界](lean/edge-loss/CactusRank.md) $31d\le6n+2\beta-1$ が、閉路が辺を共有する場合にも使えるかを調べる。[二本の枝での指数上界 $5k-1$](lean/edge-loss/EvenFans.md)をさらに改善できるか、[サボテンで得た定数誤差](lean/edge-loss/CactusPrice.md)が一般の頭部でも得られるかも問題になる。
