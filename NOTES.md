@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　線グラフの直径が四以下なら差三以下で半分
+
+[交互六閉路でマッチングを反転](lean/edge-loss/TwoMatchedArms.md)する証明を得た。腕の内部に辺一本ずつを持つ[1,498,077組](lean/edge-loss/check_two_matched_arms.cpp)と[六閉路の18通り、十盤](lean/edge-loss/check_two_matched_arms_small.py)を通過。次は中央の対からの二つの距離だけで判定できるか。
+
 ## 2026-12-27　第27巡　問題13　差三で三対を追加三点以内でつなげる場合を完了
 
 [内部辺を含む全域木からの分解](lean/edge-loss/ThreeConnectors.md)で最後の分岐三種を処理。[検査器](lean/edge-loss/check_three_connectors.cpp)で2,434,058組に不足なく、[六盤の別検算](lean/edge-loss/check_three_connectors_small.py)は全て五駒。次は四点を二点ずつに分けた腕。
