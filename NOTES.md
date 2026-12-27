@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　二対が隣接する形で第三の対までの距離を自由にする
+
+[中央の対と追加点の交換](lean/edge-loss/AdjacentPairJoin.md)で腕の片方の長さが零の場合を処理した。最適な追加点集合の内部にマッチング辺がないと仮定する。[切り口を変えた582組](lean/edge-loss/check_adjacent_pair_join.cpp)に不足はなく、[十八点四盤](lean/edge-loss/check_adjacent_pair_join_small.py)で三対の交換も直接確認。次は三本の腕が追加点で集まる場合。
+
 ## 2026-12-27　第27巡　問題13　指定穴の損失について点数の上界を十五点まで証明
 
 [二手で二点を除く補題](lean/edge-loss/HoleOrder.md)で最小反例を $n\equiv1\pmod3,\ 3D_h=n+2$ に絞った。[九点までの全盤と延長候補771,099件](lean/edge-loss/check_hole_order.cpp)の検査と[集合演算による別検算](lean/edge-loss/check_hole_order_small.py)で、十一点には等号もない。次はある点の全隣点が等号穴となる十四点以上の盤を調べる。
