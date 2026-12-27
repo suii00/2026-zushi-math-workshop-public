@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　向かいの辺が橋になる四角形で左右を独立に判定
+
+[片側の三条件と最初の橋での合流](lean/solitaire-gain/SquareBridge.md)を証明。各側で辺が橋なら大きさを問わず、[有向辺付きの検査](lean/solitaire-gain/check_square_bridge.cpp)で九点までの全連結盤と十四点までの単閉路盤も通過。[別検算](lean/solitaire-gain/check_square_bridge_small.py)では始点に一点だけ加える方法の限界も確認。次は外部の点数を制限せず、閉路への出入りを記録して調べる。
+
 ## 2026-12-27　第27巡　問題13　四角形で二駒増えるなら六穴以上、六穴の全例を決定
 
 [盤を手順から復元する分類](lean/solitaire-gain/SixHoles.md)を得た。[六穴の475,290列](lean/solitaire-gain/check_six_holes.cpp)で失敗は反転の二列だけ。[別検算](lean/solitaire-gain/check_six_holes.py)で余分な辺39本を除き、追加点をいくつ付けても396状態で一駒への不達を示した。次は七穴で、埋めようとする独立集合自体から追加辺を絞る。

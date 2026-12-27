@@ -13,7 +13,7 @@
 2. **初期穴を選べる原問の半分予想を差三全体に広げる。** 二頂点以上の連結盤で最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)、[一](lean/edge-loss/OneGap.md)、[二](lean/edge-loss/AllTwoGaps.md)なら解決した。差三では[被覆の分解](lean/edge-loss/CoverMatch.md)で得た三対について、[六端点が追加一点以内でつながる場合](lean/edge-loss/TwoMarks.md)を解決した。
    - [三本の腕までの定理](lean/edge-loss/StarJoin.md)から、最小の追加点集合の内部にマッチング辺を一本以上取れる場合に絞れる。まず一本だけのとき、その辺で対を切り、残る腕をどこまで延ばせるかを調べる。
    - [二点が対の場合](lean/edge-loss/MatchedJoin.md)と[別々の相手を使う場合の帰着](lean/edge-loss/OuterJoin.md)から、[追加が二点以内の全ての場合](lean/edge-loss/SplitJoin.md)を解決した。三点以上を使う道や分岐で、マッチング辺が連続して並ぶときに対を選び直す方法を調べる。
-3. **辺削除で増える場合を広げる。** 単閉路グラフでは二駒増えるのは[長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)に限る。[取り出し順の定理](lean/solitaire-gain/RemovalSwap.md)で四角形の場合が解けた。15点以上の全点数で[向かいの辺を共有する例](lean/solitaire-gain/SharedSquare.md)がある。向かいの辺が削除後の橋であるときにも二駒増えるかを調べる。
+3. **辺削除で増える場合を広げる。** 単閉路グラフでは二駒増えるのは[長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)に限る。[取り出し順の定理](lean/solitaire-gain/RemovalSwap.md)で四角形の場合が解けた。15点以上の全点数で[向かいの辺を共有する例](lean/solitaire-gain/SharedSquare.md)がある。向かいの辺が削除後の橋なら、[片側の三条件](lean/solitaire-gain/SquareBridge.md)を点数によらず証明できるか、不合格の側があるかを調べる。
 4. **損失辺の分布を精密化する。** [黄金比と分布の英語稿二本](research-round-25/solitaire/README.md)は[偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して組版した。整数の境目で損失辺が二本となる確率を精密化する。さらに[二形の外の相対個数](lean/edge-loss/ThirdRelative.md)で閾値が対数の二乗程度でも誤差を抑えられるかを調べる。とくに入口の一つ前に接する項の大きさと、二項分布の累積確率を近似する誤差を分けて検討する。
 
 ### 第22巡までの経緯と当時の問い
