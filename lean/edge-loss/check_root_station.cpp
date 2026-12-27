@@ -12,7 +12,7 @@ int smallest=100,largest=0;
 // A second check of the corners requiring the full set of root operations.
 // The initial full board has no jump, but it is not independent.
 int cost(){
-    assert(n<=19);
+    assert(n<=22);
     vector<int> distance(1<<n,1000);
     deque<int> todo;
     int full=(1<<n)-1;
@@ -152,4 +152,6 @@ void run(){
         <<" full_peak "<<largest<<" full_margin "<<smallest<<endl;
 }
 }
+#ifndef ROOT_STATION_LIBRARY
 int main(){station::run();}
+#endif
