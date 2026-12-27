@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　内部の二辺が連続する四点と未被覆の端を含む三点
+
+[遠い対の両端で同じ相手も許す定理](lean/edge-loss/ConsecutiveMatches.md)で隣接二対を扱った。[1,032,560組の検査](lean/edge-loss/check_consecutive_matches.cpp)は不足なし、三角形278記録も一致。[十五、十六点の四盤](lean/edge-loss/check_consecutive_matches_small.py)で短縮できず、全て五駒残せた。次は三対が離れた配置と、未被覆を解消できる場合の扱い。
+
 ## 2026-12-27　第27巡　問題13　隣接する二対の直前で一本をマッチする任意長の腕
 
 [末端の二点で切る証明](lean/edge-loss/EndMatch.md)を得た。残る追加点を外へマッチできるとき、道・分岐の[993,674組](lean/edge-loss/check_end_match.cpp)で不足なし。[十六点と十八点の四盤](lean/edge-loss/check_end_match_small.py)では全ての三対の選び方でも末端の内部辺が必要。次は内部辺が連続する場合と未被覆点を含む場合。
