@@ -32,7 +32,7 @@ $n$ 点の有限単純連結盤の独立数を $\alpha$、被覆数を $\tau=n-\
 
 [取り出しの交換の必要十分条件](../lean/solitaire-gain/ExchangeCriterion.md)では、入出力が固定された手にどこまで実行条件を付けられるかを分類した。[手の回数だけから一周手順の存在を判定する定理](../lean/solitaire-gain/Balanced.md)では、任意の有限容量で取り出し順を保ち、各点の駒数の変動幅も同時に最小にできる。交換についての[Lean での中心となる同値](../lean/solitaire-gain/SolitaireGain/ExchangeCriterion.lean)も参照。[向かいの辺が橋である四角形](../lean/solitaire-gain/BridgeDelay.md)では、最初の合流時点の盤面を再現する方法に反例がある。二駒増そのものの例ではない。
 
-[占有期間に必要な三点](../lean/solitaire-gain/TripleShadow.md)から、二駒増の判定には穴数の四次の点と辺で足りる。二点だけでは九穴で誤る。
+[占有期間に必要な三点](../lean/solitaire-gain/TripleShadow.md)から、二駒増の判定には穴数の四次の点と辺で足りる。二点だけでは九穴で誤る。[共通隣点を四つ持つ対の制約](../lean/solitaire-gain/SquarePairs.md)から、穴数 $k$ 固定で最大閉路階数の最終直線は傾き $k-5$ か $k-4$。切片も含め $44k+24$ 点以下で決まる。
 
 ## 4　問題01　六山と非拡大写像
 
