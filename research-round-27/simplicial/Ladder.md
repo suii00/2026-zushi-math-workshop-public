@@ -116,8 +116,10 @@ $H\le h<H+2^{27}$ で一度も $t_d(h)\ge s_{27}$ が現れなければ、全て
 リポジトリ直下で C++20 を使い、アサーションを有効にする。
 
 ~~~sh
-c++ -std=c++20 -O3 research-round-27/simplicial/ladder.cpp -o /tmp/r27-ladder
-/tmp/r27-ladder
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 research-round-27/simplicial/ladder.cpp -o "$d/r27-ladder"
+"$d/r27-ladder"
 ~~~
 
 [検査器](ladder.cpp) は第3節の一致ビット数、二つの差の比較地点と値、第4節の末尾最大と周期を順に表示する。最初の65536項は $h=H$ から数える。高さごとに保存する長さを決めるため $s_{16},\ldots,s_{26}$ の予定値を用意しているが、各値は状態そのものの比較で再検算する。差ごとの出力で `peak` は検査できた範囲での $t_d$ の最大、`gaps` は高さ上限を超えて $t_d$ が確定しなかった項数、`tail` は $H$ 以後の最大で384は未確定を含む意味である。表にない差については、`gaps` が零でも状態が一致した高さに収まるかを別に確かめる必要がある。

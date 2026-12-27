@@ -94,8 +94,10 @@ $$
 `lean/edge-loss/` で C++20 と Python 3.12 の標準ライブラリを使う。入力ファイルは不要。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_shift.cpp -o /tmp/check_hole_shift
-/tmp/check_hole_shift
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_shift.cpp -o "$d/check_hole_shift"
+"$d/check_hole_shift"
 python3.12 -B check_hole_shift_small.py
 ~~~
 

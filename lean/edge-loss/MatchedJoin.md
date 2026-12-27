@@ -112,11 +112,12 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_matched_join.cpp -o /tmp/check_matched_join
-/tmp/check_matched_join path
-/tmp/check_matched_join fork
-/tmp/check_matched_join star
-/tmp/check_matched_join --records | python3.12 -B check_matched_join_small.py
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_matched_join.cpp -o "$d/check_matched_join"
+"$d/check_matched_join" path
+"$d/check_matched_join" fork
+"$d/check_matched_join" star
+"$d/check_matched_join" --records | python3.12 -B check_matched_join_small.py
 ~~~
 
 前三回は各形について二行の結合検査でいずれも `misses 0` が出る。最後は `local records 1915` と上表の各行に対応する十二盤の結果を出す。

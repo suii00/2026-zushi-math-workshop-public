@@ -231,8 +231,10 @@ $$
 `lean/edge-loss/` で C++20 と Python 3.12 を使う。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_tight_tree.cpp -o /tmp/check_hole_tight_tree
-/tmp/check_hole_tight_tree | python3.12 -B check_hole_tight_tree.py
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_tight_tree.cpp -o "$d/check_hole_tight_tree"
+"$d/check_hole_tight_tree" | python3.12 -B check_hole_tight_tree.py
 ~~~
 
 ~~~

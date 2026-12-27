@@ -70,8 +70,9 @@ $I$ 内を A、外を B とし、[腕の延長](InternalSplit.md)の満杯と初
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_crossing_arms.cpp -o /tmp/check_crossing_arms
-/tmp/check_crossing_arms
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_crossing_arms.cpp -o "$d/check_crossing_arms"
+"$d/check_crossing_arms"
 python3.12 -B check_crossing_arms_small.py
 ~~~
 

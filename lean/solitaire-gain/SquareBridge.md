@@ -66,10 +66,11 @@ $H$ での終局 $I$ を取り、$x,y\in I$ の場合だけを扱う。ほかの
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_square_bridge.cpp -o /tmp/check_square_bridge
-/tmp/check_square_bridge all 2 9
-/tmp/check_square_bridge cycle 3 13
-/tmp/check_square_bridge cycle 14 14
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_square_bridge.cpp -o "$d/check_square_bridge"
+"$d/check_square_bridge" all 2 9
+"$d/check_square_bridge" cycle 3 13
+"$d/check_square_bridge" cycle 14 14
 python3.12 -B check_square_bridge_small.py
 ~~~
 

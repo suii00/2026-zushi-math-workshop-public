@@ -83,9 +83,10 @@ $w\in D$ に対し $E(w)=(N_G(w)\cap I)\setminus J$ を指定先の候補とす�
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_consecutive_matches.cpp -o /tmp/check_consecutive_matches
-/tmp/check_consecutive_matches
-/tmp/check_consecutive_matches --triangle | python3.12 -B audit_two_gap_triangle.py
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_consecutive_matches.cpp -o "$d/check_consecutive_matches"
+"$d/check_consecutive_matches"
+"$d/check_consecutive_matches" --triangle | python3.12 -B audit_two_gap_triangle.py
 python3.12 -B check_consecutive_matches_small.py
 ~~~
 

@@ -77,8 +77,10 @@ $$
 このディレクトリで Clang の C++20 と Python 3.12 を使う。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_fork_transfer.cpp -o /tmp/check_fork_transfer
-/tmp/check_fork_transfer
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_fork_transfer.cpp -o "$d/check_fork_transfer"
+"$d/check_fork_transfer"
 python3.12 -B check_fork_transfer_small.py
 ~~~
 

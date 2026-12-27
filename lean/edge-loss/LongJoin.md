@@ -136,9 +136,10 @@ $sr$ または $vu$ の側から中央へ進み、$P$ の点を順に加える�
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_long_join.cpp -o /tmp/check_long_join
-/tmp/check_long_join path
-/tmp/check_long_join fork
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_long_join.cpp -o "$d/check_long_join"
+"$d/check_long_join" path
+"$d/check_long_join" fork
 python3.12 -B check_long_join_small.py
 ~~~
 

@@ -102,9 +102,10 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_star_join.cpp -o /tmp/check_star_join
-/tmp/check_star_join one
-/tmp/check_star_join many
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_star_join.cpp -o "$d/check_star_join"
+"$d/check_star_join" one
+"$d/check_star_join" many
 python3.12 -B check_star_join_small.py
 ~~~
 

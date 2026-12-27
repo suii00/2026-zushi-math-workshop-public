@@ -76,9 +76,10 @@ $c,d$ の型は $I$ 内なら A、外なら B とする。最初の切り口は 
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_adjacent_pair_join.cpp -o /tmp/check_adjacent_pair_join
-/tmp/check_adjacent_pair_join path
-/tmp/check_adjacent_pair_join fork
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_adjacent_pair_join.cpp -o "$d/check_adjacent_pair_join"
+"$d/check_adjacent_pair_join" path
+"$d/check_adjacent_pair_join" fork
 python3.12 -B check_adjacent_pair_join_small.py
 ~~~
 

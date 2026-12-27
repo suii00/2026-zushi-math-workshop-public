@@ -128,10 +128,11 @@ $y$ が $j_c$ に接するとき、$j_c=c$ なら道になる。$j_c\ne c$ な�
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_split_join.cpp -o /tmp/check_split_join
-/tmp/check_split_join path
-/tmp/check_split_join near
-/tmp/check_split_join fork
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_split_join.cpp -o "$d/check_split_join"
+"$d/check_split_join" path
+"$d/check_split_join" near
+"$d/check_split_join" fork
 python3.12 -B check_split_join_small.py
 ~~~
 

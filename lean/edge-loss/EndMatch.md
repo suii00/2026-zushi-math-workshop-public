@@ -74,8 +74,9 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_end_match.cpp -o /tmp/check_end_match
-/tmp/check_end_match
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_end_match.cpp -o "$d/check_end_match"
+"$d/check_end_match"
 python3.12 -B check_end_match_small.py
 ~~~
 

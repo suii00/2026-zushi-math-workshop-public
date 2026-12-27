@@ -116,9 +116,10 @@ $E(v)$ は非空であり、その点は全て被覆される。実際、$v$ が
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_internal_split.cpp -o /tmp/check_internal_split
-/tmp/check_internal_split split
-/tmp/check_internal_split tail
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_internal_split.cpp -o "$d/check_internal_split"
+"$d/check_internal_split" split
+"$d/check_internal_split" tail
 python3.12 -B check_internal_split_small.py
 ~~~
 

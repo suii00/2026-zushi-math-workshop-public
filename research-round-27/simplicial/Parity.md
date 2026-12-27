@@ -96,9 +96,11 @@ $A\le h<A+2T$ で差72,74のそれぞれについて、P の高さが415以下�
 リポジトリ直下で Python 3.12 と C++20 を使い、アサーションを有効にする。
 
 ~~~sh
+set -e
+d=$(mktemp -d)
 python3.12 -B research-round-27/simplicial/defect.py
-c++ -std=c++20 -O3 research-round-27/simplicial/parity.cpp -o /tmp/r27-parity
-/tmp/r27-parity
+c++ -std=c++20 -O3 research-round-27/simplicial/parity.cpp -o "$d/r27-parity"
+"$d/r27-parity"
 ~~~
 
 [小規模の全探索](defect.py) は $1\le b\le6$ の一行で全294,132組の状態対を比較する。さらに $1\le b,P\le3$ で許可集合の全ての並びから全5,509本の周期軌道を検査する。C++ は境界366,416と第3節の全行、最初の二巡の相手なしの添字の XOR、第1節の二行を出力する。一般定理の証明は計算を使わない。

@@ -48,14 +48,15 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_square_rank.cpp -o /tmp/check_square_rank
-/tmp/check_square_rank 2 4 15 > /tmp/square-rank-2.txt
-/tmp/check_square_rank 3 4 15 > /tmp/square-rank-3.txt
-/tmp/check_square_rank 4 4 14 > /tmp/square-rank-4.txt
-/tmp/check_square_rank 5 4 14 > /tmp/square-rank-5.txt
-cat /tmp/square-rank-2.txt /tmp/square-rank-3.txt /tmp/square-rank-4.txt /tmp/square-rank-5.txt | python3.12 -B check_square_rank_hits.py --rank5
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_cycle_gain.cpp -o /tmp/check_cycle_gain
-/tmp/check_cycle_gain 7 15 3 8
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_square_rank.cpp -o "$d/check_square_rank"
+"$d/check_square_rank" 2 4 15 > "$d/square-rank-2.txt"
+"$d/check_square_rank" 3 4 15 > "$d/square-rank-3.txt"
+"$d/check_square_rank" 4 4 14 > "$d/square-rank-4.txt"
+"$d/check_square_rank" 5 4 14 > "$d/square-rank-5.txt"
+cat "$d/square-rank-2.txt" "$d/square-rank-3.txt" "$d/square-rank-4.txt" "$d/square-rank-5.txt" | python3.12 -B check_square_rank_hits.py --rank5
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_cycle_gain.cpp -o "$d/check_cycle_gain"
+"$d/check_cycle_gain" 7 15 3 8
 ~~~
 
 Python の出力は第2節の十四点までの三つの件数と、`type` が 0, 1, 2 の順に `hits` が 2, 2, 1、`bridges` が 7, 4, 6、`F` が全て 7, 9 となる。最後は[以前の単閉路の検査](CycleGain.md)との共通部分をヘッダに切り出した後の回帰検査で、切り出し前と同じ117行を得た。

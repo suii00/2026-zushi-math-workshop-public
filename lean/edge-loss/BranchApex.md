@@ -89,8 +89,10 @@ $$
 `lean/edge-loss/` で C++20 と Python 3.12 を用いる。
 
 ```sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_branch_apex.cpp -o /tmp/check-branch-apex
-/tmp/check-branch-apex
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_branch_apex.cpp -o "$d/check-branch-apex"
+"$d/check-branch-apex"
 python3.12 -B check_branch_apex_small.py
 ```
 

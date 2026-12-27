@@ -85,10 +85,11 @@ $L-w$ の $U$ 以外の点が一つだけなら、その点は $L$ で $w$ に�
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_small.cpp -o /tmp/check_hole_small
-/tmp/check_hole_small
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_order.cpp -o /tmp/check_hole_order
-/tmp/check_hole_order
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_small.cpp -o "$d/check_hole_small"
+"$d/check_hole_small"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_hole_order.cpp -o "$d/check_hole_order"
+"$d/check_hole_order"
 python3.12 -B check_hole_order_small.py
 ~~~
 

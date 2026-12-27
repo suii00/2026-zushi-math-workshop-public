@@ -105,8 +105,9 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_two_matched_arms.cpp -o /tmp/check_two_matched_arms
-/tmp/check_two_matched_arms
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_two_matched_arms.cpp -o "$d/check_two_matched_arms"
+"$d/check_two_matched_arms"
 python3.12 -B check_two_matched_arms_small.py
 ~~~
 

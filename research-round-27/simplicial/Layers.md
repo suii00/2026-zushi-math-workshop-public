@@ -67,8 +67,10 @@ $366\le B\le375$ では $2T$ が周期である。差109では $h=A+21441$ の�
 リポジトリ直下で C++20 を使い、アサーションを有効にする。
 
 ~~~sh
-c++ -std=c++20 -O3 research-round-27/simplicial/layers.cpp -o /tmp/r27-layers
-/tmp/r27-layers
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 research-round-27/simplicial/layers.cpp -o "$d/r27-layers"
+"$d/r27-layers"
 ~~~
 
 二つの順序で2,097,152行が一致し、出力の二つの境界は366と376となる。これは一致が保証される高さの上限にそれぞれ1を足した値である。その後、第1節の五行と二つの差での比較地点を表示する。最後の二行で高さ376は、300〜375の範囲で選択がなかったことを示す記号である。

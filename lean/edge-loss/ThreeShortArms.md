@@ -122,8 +122,9 @@ $$
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_three_short_arms.cpp -o /tmp/check_three_short_arms
-/tmp/check_three_short_arms
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_three_short_arms.cpp -o "$d/check_three_short_arms"
+"$d/check_three_short_arms"
 python3.12 -B check_three_short_arms_small.py
 python3.12 -B check_target_extension.py
 ~~~

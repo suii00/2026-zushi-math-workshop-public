@@ -49,8 +49,10 @@ $h=1048576$ と $1245184$ に入る直前の状態が全て一致したので、
 リポジトリ直下で C++20 を使う。アサーションを有効にする。
 
 ~~~sh
-c++ -std=c++20 -O3 research-round-27/simplicial/spikes.cpp -o /tmp/r27-spikes
-/tmp/r27-spikes
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 research-round-27/simplicial/spikes.cpp -o "$d/r27-spikes"
+"$d/r27-spikes"
 ~~~
 
 開始・終了の二状態の一致、50,921,472組の検査、上の6行の個数、54剰余類中の偶数19個が出る。道五山は [三山の逆転を使う独立の検算](inversions.py) でも確認した。三山の値の期間と、六山で道五山より先に P が現れるかを決める期間は別である。

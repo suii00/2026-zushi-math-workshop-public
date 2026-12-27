@@ -75,8 +75,10 @@ $$
 このディレクトリで C++20、Python 3.12 を用いる。入力ファイルは不要。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -Wno-unused-function -pedantic check_six_holes.cpp -o /tmp/check_six_holes
-/tmp/check_six_holes
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -Wno-unused-function -pedantic check_six_holes.cpp -o "$d/check_six_holes"
+"$d/check_six_holes"
 python3.12 -B check_six_holes.py
 ~~~
 

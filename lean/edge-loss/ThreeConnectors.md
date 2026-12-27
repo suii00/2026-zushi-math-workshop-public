@@ -115,8 +115,9 @@ $r,s$ からの指定は $(a,c)$ の型によって変える。**AB ではどち
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_three_connectors.cpp -o /tmp/check_three_connectors
-/tmp/check_three_connectors
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_three_connectors.cpp -o "$d/check_three_connectors"
+"$d/check_three_connectors"
 python3.12 -B check_three_connectors_small.py
 ~~~
 

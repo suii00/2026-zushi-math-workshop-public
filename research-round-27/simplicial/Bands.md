@@ -106,9 +106,11 @@ $h$ を一つ増やす際に保存するのは $R_h(j,m)=U_m\cup Q_m$ である�
 リポジトリ直下で標準 C++20 を使い、アサーションを有効にする。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic research-round-27/simplicial/bands.cpp -o /tmp/check_bands
-/tmp/check_bands
-/tmp/check_bands --column 30
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic research-round-27/simplicial/bands.cpp -o "$d/check_bands"
+"$d/check_bands"
+"$d/check_bands" --column 30
 ~~~
 
 先頭は次の通り。続いて第1節の表に差0〜6、$t_d$ の最大値と第2節の最後の例外を加えた表が出る。

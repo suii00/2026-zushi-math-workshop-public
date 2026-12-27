@@ -112,10 +112,11 @@ $I,C$ または $C,I$ で、相手一人だけを残した表が反対側の全�
 
 ~~~sh
 set -e
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_outer_join.cpp -o /tmp/check_outer_join
-/tmp/check_outer_join path
-/tmp/check_outer_join fork
-/tmp/check_outer_join star
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_outer_join.cpp -o "$d/check_outer_join"
+"$d/check_outer_join" path
+"$d/check_outer_join" fork
+"$d/check_outer_join" star
 python3.12 -B check_outer_join_small.py
 ~~~
 

@@ -67,7 +67,7 @@ $(1,b,1,h,1,h+d)$ の手番側が負けるような唯一の $b$ を $f_d(h)$ �
 
 ## 5　四テーマを小さい例から検算する
 
-[独立検算](check_examples.py)は上の報告のコードを読み込まず、Python 3.12 の標準ライブラリで次を調べる。リポジトリの直下で `python3.12 -B research-round-27/check_examples.py` を実行する。これは例の検算で、各報告の計算機援用証明の代用にはならない。
+`24a01ee` の[独立検算](check_examples.py)は上の報告のコードを読み込まず、Python 3.12 の標準ライブラリで次を調べる。リポジトリの直下で `python3.12 -B research-round-27/check_examples.py` を実行する。これは例の検算で、各報告の計算機援用証明の代用にはならない。
 
 |検査|入力と方法|結果|
 |---|---|---|
@@ -78,6 +78,8 @@ $(1,b,1,h,1,h+d)$ の手番側が負けるような唯一の $b$ を $f_d(h)$ �
 |差三|四点クリーク三つと共通の中心への長さ二の三本の道|$\alpha=6,\nu=7,F=6$|
 |固定穴|上記18点の木の全初期穴|指定穴で5、自由なら11|
 |六山|各山の上限を順に $1,84,1,57,1,65$ とし、動かさない四山ごとに既出の必敗対を保持|三つの1を保つ必敗局面3,141件。$(1,84,1,57,1,65)$ を含む。解ありの合同類の22件も照合|
+
+個別の追試では、同時実行で出力が混じらないように `mktemp -d` で用意したディレクトリを使う。`set -e` のある例は専用のシェルで実行する。別の手順で生成した出力を使う場合は該当する入力ファイルの場所を指定する。
 
 [形式証明](../lean/solitaire-gain/SolitaireGain.lean)は `lean/solitaire-gain` で `lake build` と `lake env lean SolitaireGain.lean` を実行する。新規の出力対象は `Batch.exchange`、`Batch.Schedule.permute`、`Batch.du_iff_ud`、`Square.exchange_exit`、`Square.same_hole`、`Square.gain_le_one`、`Square.unicyclic` の七項目。いずれも `propext`、`Classical.choice`、`Quot.sound` のみを使う。四角形の15点での最小性、葉二枚、半分予想の部分結果、六山の周期は今回の Lean 証明の範囲外である。
 
