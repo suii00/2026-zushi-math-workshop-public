@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　指定穴の損失が被覆数に達する木を全て分類
+
+[中心の並びと葉数の必要十分条件](lean/edge-loss/HoleTightTree.md)を手で証明。被覆数 $q\ge4$ の最小点数は $\lfloor(7q-1)/2\rfloor$。$3D_h=n+1$ の木は五点と八点だけ。[十八点までの2,732,469根付き木](lean/edge-loss/check_hole_tight_tree.cpp)で等号531件が[構造からの別生成](lean/edge-loss/check_hole_tight_tree.py)と一致。次は損失が被覆数より一つ小さい場合に道からどこまで離れられるか。
+
 ## 2026-12-27　第27巡　問題13　内部の二辺が連続する四点と未被覆の端を含む三点
 
 [遠い対の両端で同じ相手も許す定理](lean/edge-loss/ConsecutiveMatches.md)で隣接二対を扱った。[1,032,560組の検査](lean/edge-loss/check_consecutive_matches.cpp)は不足なし、三角形278記録も一致。[十五、十六点の四盤](lean/edge-loss/check_consecutive_matches_small.py)で短縮できず、全て五駒残せた。次は三対が離れた配置と、未被覆を解消できる場合の扱い。
