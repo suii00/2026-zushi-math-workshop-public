@@ -35,12 +35,11 @@ def paths(n):
             for a, c in permutations(adjacent, 2)]
 
 
-def shorten(s):
-    # In the variable interior, 00 stands for two or more consecutive holes.
-    return s[:FIXED] + re.sub("00+", "00", s[FIXED:])
+def transitions(s, *, fixed_size=FIXED, graph_paths=paths):
+    def shorten(word):
+        # In the variable interior, 00 stands for two or more consecutive holes.
+        return word[:fixed_size] + re.sub("00+", "00", word[fixed_size:])
 
-
-def transitions(s):
     pieces = s.split("*")
     # A zero-length alternating interval can be deleted before making a jump.
     for i in range(len(pieces)-1):
@@ -55,7 +54,7 @@ def transitions(s):
                 exposed.append((i, i+1))
             w += token + part
         # A remaining '*' cannot be one of the three vertices in a jump.
-        for a, b, c in paths(len(w)):
+        for a, b, c in graph_paths(len(w)):
             if (w[a], w[b], w[c]) != ("1", "1", "0"):
                 continue
             if any(a not in pair and b not in pair and c not in pair for pair in exposed):
@@ -66,9 +65,9 @@ def transitions(s):
             v = "".join(out)
             yield shorten(v)
             # At a long gap the landing can leave one hole or at least two.
-            if c >= FIXED and w[c:c+2] == "00":
+            if c >= fixed_size and w[c:c+2] == "00":
                 yield shorten(v[:c+1] + "0" + v[c+1:])
-            if c > FIXED and w[c-1:c+1] == "00":
+            if c > fixed_size and w[c-1:c+1] == "00":
                 yield shorten(v[:c] + "0" + v[c:])
 
 
