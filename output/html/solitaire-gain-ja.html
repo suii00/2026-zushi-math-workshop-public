@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fool’s Solitaire の九点の盤を動かし、一辺を削除すると最大二駒増える理由をたどる日本語の教材。">
+<title>辺を1本消すと、なぜ2駒増える？｜Fool’s Solitaire</title>
+<style>
+:root{--bg:#f7f6f0;--white:#fffefa;--ink:#163d39;--muted:#4e6762;--pine:#096556;--mint:#e2f1e9;--edge:#bccac2;--line:#d5ded5;--amber:#b9481b;--apricot:#fff0e2;--soft:#eff3ed;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--sans:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:10px}
+body{font:16px/1.85 var(--sans);background:var(--bg);color:var(--ink);margin:0;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,select,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{background:transparent;border:1px solid transparent;border-radius:10px;min-height:44px;padding:8px 14px;line-height:1.45;font-weight:600}
+button:disabled{opacity:.43;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #b6541b;outline-offset:4px}
+a{color:var(--pine);text-underline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.48;text-wrap:pretty}
+h1,h2{font-family:var(--serif)}
+p+p{margin-top:.75em}
+small,.sm{color:var(--muted);font-size:14px}
+strong{color:var(--pine)}
+.wrap{width:min(1160px,92%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 0 16px;border-bottom:1px solid var(--line)}
+.brand,.row,.legend,.item,.btn,.pill{display:inline-flex;align-items:center;gap:9px}
+.brand{font:bold 22px/1.25 Georgia,serif;letter-spacing:-.03em}
+.brand small{font:600 12px var(--sans);letter-spacing:.09em;margin-left:5px;padding-left:15px;border-left:1px solid var(--edge)}
+.hero{padding:35px 0 28px;display:flex;align-items:end;justify-content:space-between;gap:20px}
+h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:.015em}
+.hero p{margin-top:9px;color:var(--muted);font-size:16px}
+.hero em{color:var(--amber);font-style:normal}
+.metric{font-family:Georgia,serif;font-size:41px;line-height:1;color:var(--pine);padding:0 4px 8px;display:flex;align-items:center;gap:20px}
+.metric small{font:600 12px var(--sans);display:block;margin-bottom:6px}
+.metric span{font:500 16px var(--sans);padding-left:5px}
+.metric svg{margin-top:18px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);margin-bottom:22px}
+nav button{border-radius:0;min-height:54px;padding:9px 3px 13px;color:var(--muted);position:relative;font-size:15px;white-space:nowrap}
+nav button[aria-current=step]{color:var(--pine)}
+nav button[aria-current=step]:after{content:"";height:3px;background:var(--pine);position:absolute;bottom:-1px;left:0;right:0}
+nav b{font:500 14px Georgia,serif;margin-right:8px}
+nav .brief{display:none}
+.btn{justify-content:center;border-color:var(--edge);background:var(--white);font-size:14px}
+.ghost{border-color:transparent;background:transparent}
+.primary{background:var(--pine);color:white;border:1px solid var(--pine);justify-content:space-between;padding:13px 18px;font-size:16px;min-height:52px;width:100%}
+.btn svg{flex-shrink:0}
+.btn:not(.primary):not(:disabled):hover,nav button:hover,summary:hover{background:var(--soft)}
+.primary:hover{background:#054c42}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:clamp(20px,3.2vw,46px);align-items:start}
+.stage{border:1px solid #cad7ce;border-radius:20px;background:var(--white);box-shadow:0 5px 24px #11383205;min-width:0;overflow:hidden}
+.top,.tools,.stageOptions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top{min-height:66px;padding:10px 22px;border-bottom:1px solid var(--line)}
+.boardName{font-size:15px;display:flex;align-items:center;gap:9px;font-weight:600}
+.tag{font:italic bold 17px Georgia,serif;border-radius:8px;min-width:32px;padding:5px 8px;background:var(--mint);color:var(--pine);text-align:center}
+.tag.g{background:var(--apricot);color:var(--amber)}
+.count{display:flex;align-items:baseline;gap:5px;font-size:14px;font-weight:600}
+.count b{font:normal 29px Georgia,serif;line-height:1}
+.count small{border-left:1px solid var(--line);padding-left:12px;margin-left:8px;font-weight:400}
+.paper{background:radial-gradient(#4a7a651f .75px,transparent 1px) 0 0/16px 16px,#fcfcf7;position:relative}
+.board{position:relative;aspect-ratio:600/322;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.board>svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.point{position:absolute;display:grid;place-items:center;translate:-50% -50%;background:var(--white);border:0;min-height:0;padding:0;border-radius:50%;width:10.5%;aspect-ratio:1;font:600 clamp(14px,3.55cqw,26px)/1 system-ui,sans-serif;letter-spacing:-.04em}
+.point:before{content:"";position:absolute;inset:-5%;border-radius:50%}
+.stone{color:#fff;background:linear-gradient(150deg,#258778,#0a6356 70%);box-shadow:inset 0 0 0 1px #165649,inset 0 0 0 4px #2e887660,0 3px 0 #09493f,0 5px 7px #073a3223}
+.empty{border:2px dashed #65847c;box-shadow:inset 0 2px 5px #20433213;color:#3a5f59}
+.unknown{color:#546b68;background:#e8ede8;border:1px solid #a3b8ae}
+.unknown:after{content:"?";font-size:.62em;position:absolute;right:-.18em;top:-.18em;background:#fff;border-radius:100%;border:1px solid var(--edge);padding:.18em .34em}
+.glow{outline:2px solid #bf5222;outline-offset:3px}
+.chosen{outline:3px double var(--amber);outline-offset:4px}
+.point.can{cursor:pointer}
+.point.can:hover{outline:3px solid var(--amber);outline-offset:4px}
+.point:focus-visible{outline:4px solid #3453b2;outline-offset:3px}
+.point.fixed{cursor:default}
+.ball{position:absolute;pointer-events:none;z-index:4;translate:-50% -50%;width:10.5%;aspect-ratio:1;border-radius:50%;background:#107261;box-shadow:0 6px 14px #193d3850;border:3px solid white}
+.legend{margin:0;gap:18px;justify-content:center;padding:0 10px 17px;display:flex;flex-wrap:wrap;font-size:13px;line-height:1.4;color:var(--muted)}
+.legend .item{gap:6px}
+.dot{width:14px;height:14px;background:var(--pine);border-radius:50%;display:inline-block}
+.dot.hole{background:var(--white);border:1.6px dashed #55756b}
+.dot.maybe{background:#e8ede8;color:#47615a;text-align:center;font:11px/13px system-ui;border:1px solid #a3b8ae}
+.dash{width:19px;height:0;border-bottom:3px solid var(--amber)}
+.tools{border-top:1px solid var(--line);padding:10px 16px;min-height:64px}
+.tools .btn{padding:7px 9px}
+.tools .row{gap:2px}
+.steps{font-size:13px;font-weight:500;color:var(--muted);padding:0 7px;font-variant-numeric:tabular-nums}
+.choice{background:var(--soft);border-radius:10px;padding:4px;display:inline-flex;max-width:100%}
+.choice button{font-size:14px;padding:7px 13px;min-height:36px;border-radius:7px;color:var(--muted);flex:auto}
+.choice button[aria-pressed=true]{background:var(--white);color:var(--pine);box-shadow:0 1px 4px #14362f20}
+.stageOptions{padding:12px 18px;border-top:1px solid var(--line);font-size:14px}
+.stageOptions select{font-size:16px;border-color:var(--line);padding:6px 9px;background:var(--white)}
+.guide{min-width:0;display:flex;flex-direction:column;gap:15px;padding:7px 0}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--pine);font-weight:700;line-height:1.6;display:flex;gap:10px;align-items:center}
+.eyebrow:before{content:"";width:23px;height:2px;background:var(--pine)}
+h2{font-size:clamp(24px,2.15vw,30px);font-feature-settings:"palt";letter-spacing:.03em}
+h3{font-size:18px}
+.coach{font-size:16px;line-height:1.86}
+.coach b{color:var(--amber)}
+.flow{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;background:#ecefe6;padding:15px;border-radius:14px}
+.token{font-size:12px;color:var(--muted);text-align:center}
+.token i{display:grid;place-items:center;font:600 19px system-ui;width:39px;height:39px;border-radius:50%;margin:auto auto 4px;background:var(--pine);color:var(--white)}
+.token:last-child i{border:1.5px dashed var(--pine);background:var(--white);color:var(--pine)}
+.flow svg{margin:-20px 5px 0;color:#698a81}
+.formula{border-radius:10px;padding:15px;text-align:center;font:600 clamp(17px,1.7vw,21px)/1.55 Georgia,var(--serif);color:#164e42;background:var(--mint)}
+.formula small{display:block;font:500 13px/1.6 var(--sans);padding-top:6px;color:#345d55}
+.muted{color:var(--muted)}
+.hint{background:var(--apricot);color:#793719;font-size:14px;padding:12px 15px;border-radius:10px}
+.moves{display:flex;gap:7px;flex-wrap:wrap}
+.moves button{font-size:14px;background:var(--white);padding:9px 12px;border:1px solid #b8cfc4;font-variant-numeric:tabular-nums}
+.moves button[aria-pressed=true],.moves button:hover{background:var(--mint);border-color:var(--pine)}
+.moves .seen{border-color:var(--pine);color:var(--pine);background:var(--mint)}
+.bottom{margin-top:26px;padding-bottom:16px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+details>summary{padding:16px 2px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;font-weight:400;line-height:1}
+details[open] summary:after{content:"−"}
+details .text{padding:0 4px 19px;max-width:850px;font-size:15px}
+li+li{margin-top:7px}
+table{width:100%;border-collapse:collapse;margin:.6em 0;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--soft)}
+tr.hot{background:var(--mint)}
+footer{padding:5px 0 36px;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted)}
+dialog{color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:18px;width:min(510px,92vw);padding:24px 28px;max-height:86dvh}
+dialog::backdrop{background:#0e2c2870}
+dt{font-weight:bold;margin-top:12px;color:var(--pine)}
+dd{margin:2px 0;font-size:15px}
+.test{max-width:780px;margin:auto}
+.quiz{padding:25px 28px;background:var(--white);border:1px solid var(--line);border-radius:18px;display:grid;gap:15px}
+.answers{display:grid;gap:9px}
+.answers button{background:var(--white);text-align:left;display:flex;align-items:center;gap:12px;font-weight:500}
+.answers span{padding:4px 9px;border-radius:6px;background:var(--soft)}
+.answers .ok{border-color:var(--pine);background:var(--mint)}
+.answers .wrong{border-color:var(--amber);background:var(--apricot)}
+textarea{width:100%;border:1px solid var(--edge);border-radius:10px;resize:vertical;background:var(--white);min-height:108px;margin-top:7px;padding:12px;font-size:16px}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:910px){
+  .grid{grid-template-columns:minmax(0,1.37fr) minmax(296px,1fr);gap:20px}
+  .metric{display:none}
+  nav button{font-size:14px} nav b{margin-right:4px}
+  .tools{padding:9px}.guide{gap:12px}.top{padding:8px 14px}
+  .choice button{padding:7px 10px}
+}
+@media(max-width:770px){
+  .wrap{width:min(94%,620px)}
+  header{padding:8px 0 6px}.brand{font-size:19px}.brand small{display:none}
+  .hero{padding:13px 0}.hero p{font-size:14px;line-height:1.65;margin-top:6px}
+  h1{font-size:clamp(22px,5.85vw,32px);letter-spacing:-.035em}
+  nav{margin-bottom:14px}nav b{display:block;line-height:1.2;margin:0 0 2px;font-size:12px}
+  nav button{font-size:14px;min-height:51px;padding:3px 0 7px}nav .brief{display:inline}nav .long{display:none}
+  .grid{grid-template-columns:1fr;gap:17px}.guide{padding:0 3px;gap:9px}.coach{font-size:15px}
+  .stage{border-radius:16px}.top{min-height:47px;padding:7px 12px}.boardName{font-size:14px}.tag{font-size:14px;min-width:27px}
+  .count b{font-size:24px}.count small{font-size:12px;margin-left:3px;padding-left:8px}
+  .tools{min-height:50px;padding:5px 8px}.tools .btn{padding:7px 6px;font-size:13px;gap:5px}
+  .legend{padding:2px 4px 12px;font-size:12px;gap:12px}.legend .item{gap:5px}
+  .stageOptions{padding:7px 10px;gap:7px}.point{width:11%}
+  .flow{padding:10px 17px;justify-content:space-evenly}.token{display:flex;align-items:center;gap:6px}.token i{margin:0;width:29px;height:29px;font-size:15px}
+  .flow svg{margin:0;width:15px}.steps{padding:0 2px;font-size:12px}
+  .eyebrow{font-size:12px}h2{font-size:23px}
+  details>summary{padding:13px 2px;font-size:15px}
+  .bottom{margin-top:18px}.quiz{padding:18px 14px;gap:12px}
+  .btn{font-size:14px}.primary{font-size:16px}
+}
+@media(max-width:420px){
+  .choice button{font-size:13px;padding:7px 8px}.legend{gap:9px}
+  .flow{padding:10px 6px;gap:4px}.flow svg{margin:0 2px}
+  .tools .row{gap:0}.tools .btn{font-size:12px;padding:6px 5px}
+  .tools .btn svg{width:15px}
+  nav button{font-size:13px}
+  .empty{border-width:1.5px}.glow,.chosen{outline-offset:2px}
+  .boardName{gap:6px}th,td{padding:6px 4px;font-size:13px}
+}
+@media(max-width:365px){
+  .brand{font-size:16px;white-space:nowrap;gap:6px}.brand svg{width:33px}#gloss{padding:6px;gap:4px;white-space:nowrap}
+  h1{font-size:6vw}.tools{gap:3px;padding:5px}.choice button{font-size:12px;padding:6px}
+  .tools .row .btn{padding:6px 4px}.tools .row svg{display:none}th,td{padding:6px 3px}
+}
+.quiz .coach b{color:var(--pine)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 52 38" width="46" height="36" aria-hidden="true"><path d="M9 27 26 9 43 27" fill="none" stroke="#176459" stroke-width="3"/><circle cx="9" cy="27" r="7" fill="#0a6d5b"/><circle cx="26" cy="9" r="7" fill="#0a6d5b"/><circle cx="43" cy="27" r="6.2" stroke="#b9481b" stroke-width="2.6" fill="none"/></svg>
+    Fool’s Solitaire <small>ずしフェス数学 Workshop　問題13</small>
+  </div>
+  <button class="btn ghost" id="gloss"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>用語集</button>
+</header>
+<div class="hero">
+  <div><h1>辺を1本消すと、なぜ<em>2駒</em>増える？</h1>
+  <p>跳べる限り続けて、できるだけ多くの駒を残す。9点の盤で試しましょう。</p></div>
+  <div class="metric" aria-label="9点の例での最大駒数"><div><small>削除前の最大</small>4<span>駒</span></div><svg width="44" height="19" viewBox="0 0 44 19" fill="none" aria-hidden="true"><path d="M0 10h41L32 2" stroke="currentColor" stroke-width="1.5"/></svg><div><small>削除後の最大</small>6<span>駒</span></div></div>
+</div>
+<nav id="chapters" aria-label="章を選択"></nav>
+<main id="lesson">
+<noscript>この教材では、最初の穴を1つだけ選び、駒が隣の駒を越えてその先の穴に入ります。跳べる手が尽きた時点の最大駒数を比べます。盤の操作には JavaScript を有効にしたブラウザをご利用ください。</noscript>
+</main>
+<div class="sr" role="status" id="announce" aria-live="polite"></div>
+<footer><span>問題13からの派生問題　辺の削除と最大終局駒数</span><span>端末内で動作 · 回答の送信なし</span></footer>
+</div>
+<dialog id="dictionary" aria-labelledby="dictTitle">
+<div class="top"><h2 id="dictTitle">用語集</h2><form method="dialog"><button class="btn">閉じる</button></form></div>
+<dl>
+<dt>頂点と辺</dt><dd>駒を置ける点が頂点、点どうしを結ぶ線が辺です。数字は場所の名前で、駒の得点ではありません。5–6 は点5と点6を結ぶ辺です。</dd>
+<dt>穴と跳躍</dt><dd>空いた点を穴と呼びます。手 (a, b, c) は a の駒が b の駒を越えて c の穴に入ること。b の駒は消え、全体で1駒減ります。曲がっても三角形でも構いません。</dd>
+<dt>終局と独立集合</dt><dd>どの駒も跳べなくなったら終局。どの2駒も辺で直接つながっていなければ、その配置を独立と呼びます。ここでは、常に穴がある連結な盤なので、終局と独立は同じ条件です。</dd>
+<dt>G と H</dt><dd>辺を消す前が G、消した後が H = G − e。9点の例では e が 5–6 です。両方とも全ての点が道でつながった連結な盤です。</dd>
+<dt>F(G)</dt><dd>G で最初の穴とその後の手を自由に選んだとき、終局で残せる最大駒数です。最初から跳べなければ0手で終局です。</dd>
+<dt>n と葉</dt><dd>n は頂点の総数。辺が1本だけつながる頂点を葉と呼びます。</dd>
+</dl>
+</dialog>
+<script id="model">
+"use strict";
+// A position is the set of occupied vertices, encoded by its bits.
+const bit = v => 1 << v;
+const mask = (...vs) => vs.reduce((p,v)=>p|bit(v),0);
+const range = n => Array.from({length:n},(_,i)=>i);
+const pop = p => {let n=0;for(;p;p&=p-1)n++;return n};
+const has = (p,v) => !!(p & bit(v));
+const initial = (n,h) => (1<<n)-1-bit(h);
+const apply = (p,m) => p ^ mask(...m);
+function graph(n,g){
+  const edges=[[0,1],[1,2],[2,3],[3,4],[0,5],[0,6],[0,7],[1,8]];
+  if(g) edges.push([5,6]);
+  for(let v=9;v<n;v++) edges.push([0,v]);
+  return edges;
+}
+const pathCache=new Map();
+function legal(n,g,p){
+  const key=n*2+Number(g);
+  if(!pathCache.has(key)){
+    const adj=range(n).map(()=>[]);
+    for(const [i,j] of graph(n,g)){adj[i].push(j);adj[j].push(i)}
+    const paths=[];
+    for(let b=0;b<n;b++)for(const a of adj[b])for(const c of adj[b]){
+      if(a!==c)paths.push([a,b,c]);
+    }
+    pathCache.set(key,paths);
+  }
+  return pathCache.get(key).filter(([a,b,c])=>has(p,a)&&has(p,b)&&!has(p,c));
+}
+// Exhaustively visit all one-hole starts. Keep the terminal condition even
+// if the current peg count is high. No symmetry or score-based pruning.
+const analyses=new Map();
+function explore(n,g){
+  const key=n*2+Number(g);
+  if(analyses.has(key))return analyses.get(key);
+  const memo=new Map(), ends=new Set();
+  function best(p){
+    if(memo.has(p))return memo.get(p);
+    const moves=legal(n,g,p);
+    if(!moves.length)ends.add(p);
+    const result=moves.length?Math.max(...moves.map(m=>best(apply(p,m)))):pop(p);
+    memo.set(p,result);
+    return result;
+  }
+  const byHole=range(n).map(h=>best(initial(n,h)));
+  const data={byHole,max:Math.max(...byHole),states:memo.size,ends:ends.size,best};
+  analyses.set(key,data);
+  return data;
+}
+const C=mask(0,1,3,5);
+const inverseMoves=legal(9,true,C).sort((m,r)=>m.join('').localeCompare(r.join('')));
+const line=[[2,3,4],[0,1,2],[5,6,0],[7,0,6]];
+function played(n,k){
+  return line.slice(0,k).reduce(apply,initial(n,4));
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=['盤を動かす','2駒の上限','5駒の候補','逆向きの証明','9点から先','説明の練習'];
+const short=['実験','上限','候補','逆向き','一般化','練習'];
+const icon=path=>`<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const arrow=icon('M4 12h16m-6-6 6 6-6 6'), back=icon('M20 12H4m6 6-6-6 6-6'), resetIcon=icon('M4 11a8 8 0 1 1 2 7M4 4v7h7');
+const main=$('lesson');
+const titleID='topic';
+const moveText=m=>m.join(' → ');
+const setText=(p,n=9)=>'{'+range(n).filter(i=>has(p,i)).join(', ')+'}';
+const btn=(id,label,css='btn',attr='')=>`<button type="button" data-go="${id}" class="${css}" ${attr}>${label}</button>`;
+const next=(label,id='next')=>btn(id,label+arrow,'btn primary');
+const choice=(id,options,sel)=>`<div class="choice">${options.map((label,i)=>btn(id+':'+i,label,'',`aria-pressed="${i===sel}"`)).join('')}</div>`;
+const fold=(label,text,open=false)=>`<details ${open?'open':''}><summary>${label}</summary><div class="text">${text}</div></details>`;
+const eq=(v,note='')=>`<div class="formula">${v}${note?'<small>'+note+'</small>':''}</div>`;
+const meta=t=>`<div class="eyebrow">${t}</div>`;
+const flow=m=>`<div class="flow" aria-label="${m[0]}から${m[1]}を越えて${m[2]}へ">${m.map((v,i)=>`<span class="token"><i>${v}</i>${['出発','越す','着地'][i]}</span>`).join(arrow)}</div>`;
+const svgLine=(p,q,attr)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" ${attr}/>`;
+const base=[[145,162],[248,162],[350,162],[452,162],[554,162],[45,61],[45,263],[145,263],[248,61]];
+const match=[[0,7],[1,8],[2,3],[5,6]];
+const pathKey=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const matchingKeys=match.map(m=>pathKey(...m));
+const chapters=$('chapters');
+chapters.innerHTML=names.map((name,i)=>btn('chapter:'+i,`<b>0${i+1}</b><span class="long">${name}</span><span class="brief">${short[i]}</span>`,'',`aria-label="第${i+1}章 ${name}"`)).join('');
+let ch=0;
+const pages=[0,0,0,0,0,0];
+let free=false, hole=4, before=false, history=[], pick=[], notice='', branch=1;
+let rev=[],seen=new Set(), n=9, generalBefore=false, answers=[], notes=['','',''];
+let available=[],currentBoard=null;
+const view=()=>pages[ch];
+const at=(k)=>{pages[ch]=k;pick=[];notice=''};
+const prog=(k,max)=>`<span class="steps">${k+1} / ${max+1}</span>`;
+function controls(k,max,extra=''){
+  return `<div class="tools"><div class="row">${btn('back',back+'戻る','btn ghost',k?'':'disabled')}${btn('reset',resetIcon+'最初へ','btn ghost',k?'':'disabled')}</div>${extra||prog(k,max)}</div>`;
+}
+function points(num){
+  if(num===4)return [[92,166],[231,166],[370,166],[509,166]];
+  if(num===9)return base;
+  return [[170,161],[309,161],[392,161],[475,161],[558,161],[48,161],[84,247],[170,283],[320,58],[170,39],[256,75],[256,247],[84,75]].slice(0,num);
+}
+function curve(a,b,c,coords){
+  const [x,y]=coords[a],[u,v]=coords[b],[z,w]=coords[c];
+  let mx=2*u-(x+z)/2,my=2*v-(y+w)/2;
+  if(Math.abs((z-x)*(v-y)-(w-y)*(u-x))<50){
+    if(Math.abs(x-z)>Math.abs(w-y))my-=b===1&&coords.length===9?108:141;
+    else mx+=123;
+  }else{
+    mx=(x+z)/2+.22*(mx-(x+z)/2);
+    my=(y+w)/2+.22*(my-(y+w)/2);
+  }
+  mx=Math.max(14,Math.min(586,mx));my=Math.max(11,Math.min(311,my));
+  return t=>[(1-t)**2*x+2*t*(1-t)*mx+t*t*z,(1-t)**2*y+2*t*(1-t)*my+t*t*w];
+}
+// Position occupied/empty buttons over an inline drawing of the graph.
+function board({p,g=false,num=9,unknown=0,move=null,moves=[],matched=false,mini=false,cut=false,emph=[],name='',metric='',tools='',options='',labels=null}){
+  const coords=points(num), marks=labels||range(num), hops=move||[];
+  const edges=mini?[[1,2],[2,3],...(g?[[0,1]]:[])]:graph(num,g);
+  const accent=mini?'0-1':'5-6';
+  const lit=new Set(moves.map(m=>m[pick.length]));
+  const active=!!moves.length;
+  available=moves;
+  currentBoard={p,coords,marks};
+  let drawn='';
+  for(const [a,b] of edges){
+    const id=pathKey(a,b),on=matched&&matchingKeys.includes(id),special=id===accent;
+    const moving=hops.some((v,i)=>i>0&&pathKey(v,hops[i-1])===id);
+    if(on)drawn+=svgLine(coords[a],coords[b],'stroke="#f8d4ae" stroke-width="18"');
+    const stroke=on||special||moving?'#b9481b':matched?'#bcc9c1':'#87a59c';
+    drawn+=svgLine(coords[a],coords[b],`stroke="${stroke}" stroke-width="${special||moving||on?5:3.8}"`);
+  }
+  if(move){
+    const f=curve(...move,coords);
+    // Shorten the curved arrow at either end so that the labels stay clear.
+    const dist=(t,u)=>Math.hypot(f(t)[0]-f(u)[0],f(t)[1]-f(u)[1]);
+    let start=0,end=1;
+    while(start<.48&&dist(start,0)<40)start+=.01;
+    while(end>.52&&dist(end,1)<45)end-=.01;
+    const pts=range(31).map(i=>f(start+(end-start)*i/30).join(',')).join(' ');
+    drawn+=`<polyline points="${pts}" stroke="#b9481b" stroke-width="3.3" fill="none" marker-end="url(#tip)"/>`;
+  }
+  const alt=marks.map((label,i)=>label+(has(unknown,i)?'は未確定':has(p,i)?'に駒':'は穴')).join('、');
+  const nodes=marks.map((label,i)=>{
+    const [x,y]=coords[i], state=has(unknown,i)?'unknown':has(p,i)?'stone':'empty';
+    const focus=lit.has(i)||emph.includes(i);
+    const pos=`style="left:${x/6}%;top:${y/3.22}%;${num>9?'width:9.8%':''}"`;
+    const cl=`point ${state} ${focus?'glow':''} ${pick.includes(i)?'chosen':''}`;
+    if(!active)return `<span aria-hidden="true" class="${cl} fixed" ${pos}>${label}</span>`;
+    const status=has(p,i)?'駒':'穴';
+    return btn('node:'+i,label,cl+' can',pos+` aria-label="点${label}、${status}${focus?'、次に選べます':''}"`);
+  }).join('');
+  const tag=mini?'':`<span class="tag ${g?'g':''}">${g?'G':'H'}</span>`;
+  const edgeNote=matched?'重ならない4辺':mini?'戻した辺':g?'辺 5–6':move?'次の手':'';
+  return `<div class="stage">
+   <div class="top"><div class="boardName">${tag}${name||(g?'5–6 あり':'5–6 なし')}</div><div class="count">${metric||('<b>'+pop(p)+'</b>駒')}</div></div>
+   <div class="paper">
+    <div class="board" id="board" role="group" aria-label="${alt}">
+    <svg aria-hidden="true" viewBox="0 0 600 322"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="3.6" refY="2.5" orient="auto"><path d="M0 0L4 2.5 0 5" fill="none" stroke="#b9481b" stroke-width="1.2"/></marker></defs>${drawn}</svg>
+    ${nodes}</div>
+    <div class="legend"><span class="item"><i class="dot"></i>駒</span><span class="item"><i class="dot hole"></i>穴</span>${unknown?'<span class="item"><i class="dot maybe">?</i>未確定</span>':''}${edgeNote&&!cut?`<span class="item"><i class="dash"></i>${edgeNote}</span>`:''}</div>
+   </div>${tools}${options}</div>`;
+}
+function panel(diagram,sub,title,text,extra='',more=''){
+  return `<div class="grid">${diagram}<section class="guide">${meta(sub)}<h2 id="topic" tabindex="-1">${title}</h2><div class="coach">${text}</div>${extra}</section></div><div class="bottom">${more}${sources}</div>`;
+}
+const sources=fold('論文との対応・出典',`<p>Hideto Iitsuka, <i>How much can edge deletion increase the fool’s solitaire number?</i>（英語の投稿候補稿）。第1節がこの教材の「上限」、第2節が「候補」「逆向き」「一般化」です。</p>
+<p>出発点は、ずしフェス数学 Workshop の問題13です。<a href="https://dwest.web.illinois.edu/regs/foolsol.html" target="_blank" rel="noopener noreferrer">REGS 2013 の Question 3</a> は辺を消したときの変化を問います。本稿は連結なまま辺を消したときの増加幅を扱います。半分予想と減少幅は別の問いです。</p>
+<p><a href="https://doi.org/10.2140/involve.2012.5.473" target="_blank" rel="noopener noreferrer">Beeler–Rodriguez（2012）</a>の系1.2は逆向きの手順、定理2.1は独立性に関係します。§5(i) は減少幅の問いです。元の双対性は <a href="https://doi.org/10.1016/j.disc.2011.07.006" target="_blank" rel="noopener noreferrer">Beeler–Hoilman（2011）</a>を参照してください。</p>
+<p>AI を使って証明と教材を作成しました。Lean 4.33.1 で一般上界と9点の例を検証しています。全ての n ≥ 9 については本文の手証明によります。人による専門査読と初出の確認は未了です。外部リンクを開くときだけ通信が必要です。</p>`);
+function instructions(){
+  if(notice)return `<div class="hint">${notice}</div>`;
+  if(pick.length)return `<div class="hint">${pick.join(' → ')} を選択中。次は${pick.length===1?'越す駒':'着地する穴'}を選びます。${btn('cancel','選び直す','btn ghost')}</div>`;
+  return '';
+}
+function counts(p,k){return `<b>${pop(p)}</b>駒<small>${k} 手目</small>`}
+function listed(moves){
+  const tried=m=>ch===3&&rev.length===0&&seen.has(m.join());
+  return `<div class="moves">${moves.map((m,i)=>btn('jump:'+i,(tried(m)?'✓ ':'')+moveText(m),tried(m)?'seen':'')).join('')}</div>`;
+}
+const theorem=fold('この論文は何を証明する？',`<p>2点以上の有限な盤を考えます。辺には向きがなく、自分に戻る辺や同じ2点を結ぶ重複した辺はありません。どの点にも道で行ける状態を「連結」と呼びます。</p><p>辺を消す前を G、辺を1本消した後を H と書きます。どちらも連結なら、終局での最大駒数 F について</p>${eq('F(H) ≤ F(G) + 2','増えるとしても、最大2駒')}<p>が成り立ちます。また、9点以上のどの点数でも本当に2駒増える例があります。辺を消して減る場合の下限はこの式からは分かりません。</p>`);
+const rules=fold('遊び方と、最大駒数の意味',`<p>点を1つだけ空け、ほかの点には駒を置きます。駒が隣の駒を越え、その先の穴に入ります。越された駒は取り除きます。1回で2駒が1駒になるので、残りは1駒ずつ減ります。</p><p>辺が2本つながっていれば、曲がっても構いません。出発点と着地点の間に別の辺があっても跳べます。跳べるうちは途中でやめられません。</p><p>最初の穴や手の選び方で結果が違います。全ての選び方のうち、<strong>最終的に残せる最大駒数</strong>が F です。1つの手順を見つけるだけでは、それが最大とは限りません。</p>`)+theorem;
+const normalMode=()=>choice('mode',['手順を追う','自由に試す'],Number(free));
+function intro(){
+  if(free)return playground();
+  const k=view(), g=k>=3, turn=k-(g?1:0), p=played(9,turn);
+  const m=k===2||k===5?null:line[turn];
+  const [title,text,action]=[
+    ['2 の駒を 4 の穴へ','まず、<strong>4 だけを穴</strong>にします。2 が 3 を越え、4 に入ります。越された 3 の駒は消えます。','1手目を動かす'],
+    ['次は 0 から 2 へ','2 と 3 が穴になりました。今度は 0 の駒が 1 を越えて、空いた 2 に入ります。','2手目を動かす'],
+    ['6駒で手が尽きた','穴は 0、1、3。全ての辺が穴に触れていて、隣り合う駒がありません。同じ配置で、<b>5 と 6 の間に辺を戻す</b>とどうなるでしょう。','辺 5–6 を戻す'],
+    ['同じ6駒でも、まだ跳べる','5 と 6 が隣り合いました。5 は 6 を越えて 0 に入れます。三角形の中でも跳べます。','3手目を動かす'],
+    ['5駒では止まれない','今度は 7 と 0 が隣り合います。7 から 0 を越えて、さっき空いた 6 へ跳んでみましょう。','4手目を動かす'],
+    ['1本の辺が、2手を生んだ','辺があると4駒、消すと6駒で終われました。<strong>もっと残せる別の手順は？</strong> ここから先は、どの穴から始めても超えられない限界を考えます。','2駒の上限を調べる']
+  ][k];
+  const scene=board({p,g,move:m,moves:m?[m]:[],metric:counts(p,turn),tools:controls(k,5,normalMode())});
+  return panel(scene,'9点の実験　'+(k+1)+' / 6',title,text,
+    (m?flow(m):eq(k===2?'8 − 2 = 6 駒':'4 駒　→　6 駒',k===2?'1手で駒は1つ減ります':'5–6 を消したときの変化'))+instructions()+next(action,k===5?'chapter:1':'next')+
+    (m&&!pick.length?'<p class="sm">盤の上で「出発 → 越す → 着地」の順に3点を押しても進めます。</p>':''),rules+
+    fold('途中で辺を戻してよいのはなぜ？','最初の2手は、5–6 がある盤でもそのまま指せます。辺を戻す操作は比較のためのものです。実際には最初から辺がある盤で同じ2手を再現していると考えます。'));
+}
+function playground(){
+  const p=history.reduce(apply,initial(9,hole)), all=legal(9,before,p);
+  const moves=all.filter(m=>pick.every((x,i)=>x===m[i]));
+  const data=explore(9,before);
+  const opts=`<div class="stageOptions">${choice('edge',['辺あり G','辺なし H'],before?0:1)}<label>最初の穴　<select id="hole" aria-label="最初の穴">${range(9).map(i=>`<option ${i===hole?'selected':''}>${i}</option>`).join('')}</select></label></div>`;
+  const diagram=board({p,g:before,moves,metric:counts(p,history.length),options:opts,tools:controls(history.length,0,normalMode())});
+  const desc=all.length?'盤の上で <strong>出発 → 越す → 着地</strong> の順に選ぶか、下から1手を選んでください。':`初期穴 ${hole} で残せる最大は ${data.byHole[hole]} 駒。${data.byHole[hole]===pop(p)?'この穴での最大に届きました。':'一手戻って別の道も試せます。'}全ての穴から選べる場合の最大は ${data.max} 駒です。`;
+  const best=data.best(p);
+  const help=all.length?fold('ここからの最善手を見る',`<p>ここから最大 ${best} 駒残せます。例えば ${moveText(all.find(m=>data.best(apply(p,m))===best))}。端末内で残りの手を全てたどって計算しています。</p>`):'';
+  return panel(diagram,'自由に試す　·　9点',all.length?`選べる手は ${moves.length} 通り`:`終局。${pop(p)} 駒残りました`,desc,
+    instructions()+listed(moves)+help+`<p class="sm">辺や最初の穴を変えると、盤は初期配置に戻ります。</p>`+
+    (history.length?`<p class="sm">指した手　${history.map(m=>'('+m.join(', ')+')').join('　')}</p>`:'')+next('2駒の上限へ','chapter:1'),rules+searchTable(9));
+}
+const generalLemma=fold('論文の式 (1) も理解したい',`<p>複数の辺を戻す場合も考えます。点の数は同じで、辺が少ない連結な盤が H、多い盤が G です。追加する全ての辺の少なくとも片端を含む点の集まりを Z とします。|Z| は選んだ点の個数です。</p>
+<p>H の最適な終局を G で再現すると、① 各駒には空いた隣点がある、② 駒を結ぶ全ての辺が Z に触れる、という二条件が成立します。</p>
+<p>隣り合う駒があれば、その組の Z 側を x として図の操作をします。一手で t が孤立すれば、t を空いた隣点にしていた他の駒はありません。二手なら x と v を除いた配置になるので、以前の穴が全て残ります。どちらでも x は空き、新たに隣り合う駒は残りません。</p>
+<p>よって Z から x を除いても二条件は保たれます。1点につき高々2駒の損失で終局にできるので、</p>${eq('F(H) ≤ F(G) + 2|Z|')}<p>一辺だけなら片端1点を選べば十分です。</p>`);
+function bound(){
+  const k=view(), last=2+branch;
+  const p=[mask(0,1),mask(0,1),bit(2),bit(1)][k]|(branch&&k<3?bit(3):0);
+  const m=k===1?[0,1,2]:k===2&&branch?[3,2,1]:null;
+  const labels=['x','u','t','v'];
+  const [title,text]=[
+    ['最良の手順をもう一度','ここからは辺を消した後も全体がつながっている、どんな盤でも使える証明です。辺を消した H で、最も多く残せた終局を考えます。辺を戻した G でも、同じ穴から全く同じ手を指せます。<strong>増えた辺は、元の手を邪魔しない</strong>からです。'],
+    ['問題は戻した1本だけ','もとの終局で駒どうしは隣り合っていません。戻した辺の片端でも穴なら、そのまま終局です。両端 x と u が駒なら、u の隣には H で空いていた点 t があるので跳べます。'],
+    branch?['着地した t に隣駒がある','隣の駒を1つ v と呼びます。v から t を越えて、今空いた u に跳び返せます。隣駒が何個あっても1つ選べば十分です。']:['着地点が孤立。1手で終了','t の隣に駒が1つもありません。他の駒は以前から互いに隣り合わないので、もう跳べません。残りは F(H) − 1 駒です。'],
+    ['消えたのは x と v だけ','u は再び駒、t は元どおり穴です。出発時の配置から x と v だけが消えました。唯一の問題だった辺 x–u が解消し、他の隣接も生まれません。']
+  ][k];
+  const options=`<div class="stageOptions"><span>1手目の着地後</span>${choice('branch',['隣駒なし','隣駒あり'],branch)}</div>`;
+  const scene=board({p,num:4,g:k>0,mini:true,move:m,moves:m?[m]:[],labels,name:k?'G　辺を戻した後':'H　最良の終局',metric:`<span>追加 ${Math.max(0,k-1)} 手</span>`,tools:controls(k,last),options,cut:k===0});
+  return panel(scene,'一般の証明　·　論文 第1節',title,text,
+    (m?flow(m.map(v=>labels[v])):'')+instructions()+
+    (k===last?eq('F(G) ≥ F(H) − 2','つまり F(H) ≤ F(G) + 2')+'<p class="sm">0手・1手・2手のどの場合も、少なくとも F(H) − 2 駒を残す手順が存在します。G での最大はそれ以上です。</p>':'')+
+    next(k===last?'9点の最大を確かめる':k===0?'辺 x–u を戻す':k===1?'1手目を動かす':'跳び返す',k===last?'chapter:2':'next')+
+    '<p class="sm">図は関係する点だけを抜き出したものです。「隣駒あり／なし」で、t に隣駒が残る場合と残らない場合を比べられます。</p>',
+    theorem+fold('なぜ終局で駒どうしは隣り合わない？','<p>盤は連結で、穴は必ず1つ以上あります。仮に駒どうしが隣り合っていたら、そこから駒のある点だけを通って行ける範囲を考えます。その範囲と穴が接する場所が必ずあります。</p><p>範囲内には2駒以上あるので、境目の駒には仲間がいます。その仲間から境目の駒を越えて穴へ跳べます。するとまだ終局ではありません。逆に、隣り合う駒がなければ跳べません。</p>')+
+    fold('なぜ u の隣に穴 t が必ずある？','元の H は2点以上の連結な盤です。u から H の辺を少なくとも1本たどれます。その先に駒があれば終局に反するので、そこは穴です。')+
+    fold('「最大2駒」の意味をもう一度','最大2手で終わらせる方法を一つ示せば十分です。他の選択で何手も続くことはあります。全ての手順が2手以内で終わるという意味はありません。削除後に盤が分かれる場合もここでは扱いません。')+generalLemma);
+}
+function candidates(){
+  const k=view();
+  const determined=[[],[4],[4,3,2],[4,3,2,1,8],[4,3,2,1,8,0,7],range(9)][k];
+  const u=511 ^ mask(...determined), p=played(9,2)&~bit(5)&~u;
+  const desc=[
+    ['5駒を残せたと仮定する','辺のある G で5駒残せたら、穴は4つ。色のついた4本の辺は端点が重なりません。終局なら各辺に少なくとも1つ穴が必要です。つまり穴は4つ以上。<strong>6駒以上はすでに不可能</strong>です。'],
+    ['4 は必ず駒','ちょうど4穴なら、4本の辺それぞれに穴が1つ、駒が1つです。この4本に含まれない点 4 を空ける余裕はありません。'],
+    ['4 の隣の 3 は穴','4 に駒があるので、隣の 3 は穴。色のついた 2–3 には穴がちょうど1つなので、2 に駒が入ります。'],
+    ['2 から 1、そして 8 へ','2 が駒なら 1 は穴です。1–8 の穴はこれで決まり、8 に駒が入ります。'],
+    ['0 も必ず穴','5–6 のどちらかには駒があります。0 は両方とつながっているので、どちらが駒でも 0 は穴。したがって 7 は駒です。'],
+    ['候補は 5 と 6 を入れ替えた2通り','5 と 6 は交換しても辺のつながりが同じです。5 を穴にした場合だけ調べましょう。ここには隣り合う駒がありません。でも、<b>この配置に実際にたどり着けるでしょうか？</b>']
+  ][k];
+  const scene=board({p,g:true,matched:true,unknown:u,name:'重ならない4本の辺',metric:`<span>確定 ${determined.length} / 9</span>`,tools:controls(k,5)});
+  return panel(scene,'5駒の候補　·　論文 第2節',desc[0],desc[1],
+    eq(k===5?'穴 C = {0, 1, 3, 5}':'0–7　1–8　2–3　5–6',k===5?'5 と 6 を交換する場合も同じ':'各組に穴が1つずつ')+
+    next(['余った点を調べる','3 と 2 を決める','1 と 8 を決める','0 と 7 を決める','5 と 6 を決める','逆向きに確かめる'][k],k===5?'chapter:3':'next'),
+    fold('終局の形があっても、残せるとは限らない','この図では駒が互いに離れています。配置を直接作れば手は尽きていますが、ゲームは必ず一穴から始めます。そこから合法手だけで到達できるかを、次の章で確かめます。'));
+}
+const inverseExplanation=fold('駒と穴を交換するのはなぜ？',`<p>1手を、出発・越す・着地の3点だけで見ます。● は駒、○ は穴です。</p>
+<table><tr><th>読み方</th><th>手の前</th><th>手の後</th></tr><tr><td>元の手</td><td>● ● ○</td><td>○ ○ ●</td></tr><tr><td>時間だけ逆に</td><td>○ ○ ●</td><td>● ● ○</td></tr><tr><td>さらに駒と穴を交換</td><td>● ● ○</td><td>○ ○ ●</td></tr></table>
+<p>手順の順番を逆にし、全ての駒と穴を入れ替えると、同じ3点で合法な跳躍に戻ります。手 (a, b, c) の中の数字の順番は変えません。元の出発配置は穴が1つ。だから交換後のゴールは駒1つです。</p>`);
+function reverseTable(){
+  const group=([a,b,c])=>a===5||b===5?1:c===2?3:c===6?4:2;
+  const rows=[...inverseMoves].sort((a,b)=>group(a)-group(b)).map(m=>{
+    const after=apply(C,m), later=legal(9,true,after);
+    const endings=later.map(j=>setText(apply(after,j)));
+    return `<tr class="${rev.length&&rev[0].join()===m.join()?'hot':''}"><td>${group(m)}</td><td>${m.join('→')}</td><td>${setText(after)}</td><td>${endings.length?[...new Set(endings)].map(e=>'<span style="white-space:nowrap">'+e+'</span>').join(' または '):'3駒で終了'}</td></tr>`;
+  }).join('');
+  return fold('7通りの初手と全ての行き先',`<p>出発時の駒は 0、1、3、5。隣り合う駒は 0–5 と 0–1 の2組だけです。両方向の着地点を全部調べます。左端の番号は論文の表の行です。</p><table><thead><tr><th>行</th><th>初手</th><th>1手後の駒</th><th>2手後の駒</th></tr></thead><tbody>${rows}</tbody></table><p>0 と 5 はどちらから跳んでも 6 に着地できます。7通りの初手に対して、異なる着地後の配置は6通りです。論文の1行目は 0–5 を使う手、2行目は 0–1 を使って葉に入る手、3行目と4行目は 0–1 を使ってそれぞれ 2 と 6 に入る手です。</p>`);
+}
+function reverse(){
+  const k=view(), start=mask(0,1,3);
+  const p=k<5?[played(9,2),start,mask(2,3),bit(4),511^C][k]:rev.reduce(apply,C);
+  const g=k>=4;
+  const m=k===1?[0,1,2]:k===2?[2,3,4]:null;
+  const moves=k===5?(rev.length?legal(9,true,p):inverseMoves).filter(j=>pick.every((x,i)=>x===j[i])):m?[m]:[];
+  const scene=board({p,g,moves,move:m,name:!k||k===4?'交換前の配置':'交換後の盤',tools:controls(k+rev.length,7,k===5?'<span class="steps">逆向きに '+rev.length+' 手</span>':prog(k,5))});
+  const more=inverseExplanation+reverseTable();
+  if(k<5){
+    const [title,body,button]=[
+      ['まずは成功する例から','辺を消した H で、最初の穴 4 から2手で作れた6駒の配置です。手順を逆に読む準備として、<strong>全ての穴に駒を置き、元の駒は全て外します。</strong>','駒と穴を交換する'],
+      ['穴だった 0、1、3 に駒','元の最後の手は (0, 1, 2) でした。交換した盤で同じ手を指すと、ひとつ前の配置も駒と穴を交換した形で現れます。','0 から 2 へ跳ぶ'],
+      ['残る2駒も跳べる','元の最初の手は (2, 3, 4) でした。<strong>手順の順番だけを逆に</strong>し、1手の中の数字の並びは変えません。','2 から 4 へ跳ぶ'],
+      ['最初の穴に1駒だけ残った','一穴からたどり着けるなら、交換後には必ず一駒まで減らせる道があります。逆に、<b>どの道でも一駒にならない</b>なら、元の配置にはたどり着けません。','辺ありの5駒候補を見る'],
+      ['次は、5駒の候補で試す','辺 5–6 を戻した G で、残せるかを知りたかった配置です。この4つの穴だけに駒を置き直して、1駒にできるか試します。','4つの穴を駒にする']
+    ][k];
+    return panel(scene,'手順の逆転　·　論文 第2節',title,body,
+      (m?flow(m.map(String)):eq(k===0?'6 駒 と 3 穴':k===3?'1 駒　→　成功':'穴 C = {0, 1, 3, 5}'))+instructions()+next(button),more);
+  }
+  const finished=!moves.length, first=rev.length===0;
+  const note=first?'一穴開始とは別の実験です。<strong>0、1、3、5 の4駒</strong>から始め、1駒にできる道を探しましょう。':finished?'ここからはもう跳べません。これだけではまだ結論は出ません。<strong>他の初手と続きも全て</strong>表で確かめましょう。':'まだ跳べます。最後の2駒がどの位置になるかに注目してください。';
+  const trail=rev.map(m=>'('+m.join(', ')+')').join('　');
+  return panel(scene,'逆向きの実験　·　初手を '+seen.size+' / 7 通り試しました',first?'一駒にできる？':finished?pop(p)+'駒で手が尽きた':'次の1手を選ぶ',note,
+    instructions()+(trail?`<p class="sm">指した手　${trail}</p>`:'')+listed(moves)+
+    (rev.length?btn('retry','他の初手を試す'):'')+next('全ての行き先を確かめる','allCases'),more);
+}
+function searchTable(num){
+  const a=explore(num,true), b=explore(num,false);
+  return fold('全ての初期穴を調べた結果',`<p>最初の穴ごとに合法な手を全てたどり、手が尽きた時点の最大駒数を計算します。途中で同じ配置になれば、その先は同じなので一度だけ調べます。</p>
+  <table><thead><tr><th>最初の穴</th><th>辺あり G</th><th>辺なし H</th></tr></thead><tbody>${range(num).map(i=>`<tr><td>${i}</td><td>${a.byHole[i]} 駒</td><td>${b.byHole[i]} 駒</td></tr>`).join('')}<tr class="hot"><th>最大</th><td>${a.max} 駒</td><td>${b.max} 駒</td></tr></tbody></table>
+  <p>全ての初期穴を合わせ、重複を除いた到達局面は G で ${a.states} 通り（終局 ${a.ends}）、H で ${b.states} 通り（終局 ${b.ends}）。これは今の ${num} 点の盤だけを調べた有限検査です。</p>`);
+}
+function family(){
+  const g=generalBefore,p=played(n,g?4:2);
+  const a=explore(n,true), b=explore(n,false);
+  const info=`<div class="stageOptions"><label>点の数　<select id="size">${[9,10,11,12,13].map(v=>`<option value="${v}" ${v===n?'selected':''}>${v} 点</option>`).join('')}</select></label>${choice('general',['辺あり G','辺なし H'],g?0:1)}</div>`;
+  const scene=board({p,g,num:n,tools:info,name:g?'削除前の終局':'削除後の終局',metric:`<span>最大</span><b>${pop(p)}</b>駒`});
+  return panel(scene,'9点から任意の n 点へ　·　論文 第2節','葉を増やしても差は2駒',`0 にだけ新しい点をつなぎます。こうした点を「葉」と呼びます。追加した葉は、最初の例の手順で全て駒のまま残ります。${n===9?'点の数を変えてみてください。':`今は <strong>${n-9} 枚</strong>増やしています。`}`,
+    eq(`F(G) = ${a.max}　　F(H) = ${b.max}`,`この ${n} 点の盤で計算した最大駒数`)+
+    '<p class="coach"><strong>14点以上でも同じ理由</strong>です。4穴だけなら、追加の葉は全て駒です。駒と穴を交換した後は全て穴になり、初手の着地点が増えるだけです。</p>'+
+    next('証明を自分で説明する','chapter:5'),
+    fold('なぜ葉が何枚あっても成り立つ？',`<p>G の終局では 0–7、1–8、2–3、5–6 に1穴ずつ必要です。穴が4つだけなら、この4辺に含まれない点は全て駒です。前の章と同じ理由で穴は対称性を除いて C に限られます。</p><p>交換後に新しい葉へ跳べるのは、点 0 の駒を越す初手だけ。5 からなら残りは 1 と 3、1 からなら 3 と 5。どちらの組も隣り合わず、新しい葉の唯一の隣点 0 は今空いたので、3駒で止まります。他の初手の後には 0 が空いており、2手目の着地点は以前と同じです。したがって一駒にはできません。</p>`)+
+    fold('最後の不等式を一行ずつ読む',`<ol><li>H では初期穴 4 から、最初の2手で n − 3 駒残せる。よって n − 3 ≤ F(H)。</li><li>どんな連結な盤でも、消した後も連結なら F(H) ≤ F(G) + 2。</li><li>この G では、4穴の終局に到達できないので少なくとも5穴が必要。よって F(G) ≤ n − 5。</li></ol>${eq('n − 3 ≤ F(H) ≤ F(G) + 2 ≤ n − 3')}<p>両端が同じ数なので途中の不等号は全て等号です。どの n ≥ 9 についても差が2になる盤が少なくとも一つある、と分かります。差が2にならない盤もあります。</p><p>さらに、H で 0 につながる n − 6 枚の葉は全て対等です。任意の2枚を選んで辺を1本だけ足すと、どの組でも同じ例になります。</p>`,true)+searchTable(n));
+}
+function allCases(){
+  const diagram=board({p:C,g:true,name:'交換直後の4駒',tools:`<div class="tools">${btn('retry',back+'実験に戻る','btn ghost')}<span class="steps">初手は7通り</span></div>`});
+  return panel(diagram,'逆向きの証明　·　結論','1駒になる道がない','下の表で全ての続きを調べると、どの手順でも2駒か3駒で止まります。したがって、元の一穴から5駒の候補には行けません。',eq('F(G) ≤ 4','4駒残す手順もあったので F(G) = 4')+
+    '<p>辺を消した H では6駒残せます。上限は F(G) + 2 = 6 なので、<strong>F(H) = 6</strong> です。</p>'+next('葉を増やしてみる','chapter:4'),
+    reverseTable().replace('<details ','<details open ')+inverseExplanation+
+    fold('普通の一穴開始でも、必ず2駒以上残る？','いいえ。「2駒か3駒」は C の4駒から始めた場合の話です。G で最初の穴を 0 にして (8,1,0)、(5,0,1)、(2,1,0)、(6,0,1)、(4,3,2)、(2,1,0)、(7,0,1) と跳ぶと1駒になります。最初の章の自由操作でも確かめられます。'));
+}
+const questions=[
+  ['まだ跳べる手があるとき、6駒でやめてよい？',['多く残すのが目的なので、やめてよい','手が尽きるまで続ける'],1,'数えるのは合法な手が一つもない終局の駒数です。途中で止めてよいなら、いつも最初の8駒が最大になってしまいます。',0],
+  ['H の最適手順を G でも再現できるのはなぜ？',['2本の辺と駒・穴の条件が残るから','辺を足しても、合法手の数は変わらないから','最初の穴は必ず4だから'],0,'余分に跳べる手が増えても、元の手は選べます。出発点と着地点が結ばれていても構いません。',1],
+  ['(x,u,t) に続けて (v,t,u) と跳ぶと、最初と比べてどの駒が消える？',['x と u','u と t','x と v'],2,'u には駒が戻り、t は穴に戻ります。以前の配置から x と v だけが消え、隣り合う駒は残りません。',1],
+  ['5駒の独立な配置を描けたら、5駒残せるといえる？',['まだ一穴から到達できるかを調べる必要がある','跳べる手がないので、それだけでいえる'],0,'終局の形をしていることと、そこへ合法手で行けることは別の条件です。',2],
+  ['交換後の4駒から、ある手順が2駒で止まった。何が必要？',['その1通りだけで十分','全ての手順で一駒になれないことを示す'],1,'一駒にできる道が一つでもあれば、逆にたどって5駒に到達できます。表が初手とその先の全てを尽くすことが大切です。',3],
+  ['点をどれだけ増やしても差が2の例があるといえる理由は？',['13点まで計算が一致したから','全ての盤で必ず差が2だから','追加した葉への新しい初手も、3駒で手が尽きるから'],2,'追加する葉の数に依存しない議論で全ての n ≥ 9 を扱います。各点数でそのような盤が少なくとも一つあります。',4]
+];
+const prompts=[
+  ['上限を説明する','最適手順を再現し、残った隣接をどう解消しますか？','消した後の手は、辺を戻しても全て指せる。終局で新たに隣り合えるのは戻した辺の両端だけ。そこから空いた隣点へ跳び、隣駒があれば跳び返す。これで最大2手しか余分に要らない。'],
+  ['等号の例を説明する','なぜ5駒が不可能で、それがどうして差2を意味しますか？','4本の重ならない辺から、5駒の終局に必要な4穴は対称性を除き一通り。駒と穴を交換して全手順をたどっても一駒にならず、一穴からの到達に矛盾する。したがって削除前は最大4駒。削除後の6駒の手順と上界から差は2になる。'],
+  ['証明の範囲を説明する','手証明、計算、Lean でそれぞれどこまで分かりましたか？','一般上界と9点の例は Lean で確認。9〜13点の具体例を全探索しても一致した。任意の n ≥ 9 の例は、追加した葉では逆向きの分岐がすぐ終わることを使った手証明で示す。']
+];
+function quiz(){
+  const k=view(), q=questions[k], a=answers[k], correct=q&&a===q[2];
+  if(!q){
+    return `<section class="test"><div class="quiz">${meta('自分の言葉で')}<h2 id="topic" tabindex="-1">論文を手元に、説明してみよう</h2>
+    <p>言葉に詰まったところが次に読む場所です。メモはこのページを開いている間だけ残ります。閉じる前に必要な部分をコピーしてください。</p>
+    ${prompts.map(([label,hint,model],i)=>`<div><label><b>${i+1}．${label}</b><textarea id="memo${i}" placeholder="${hint}"></textarea></label>${fold('説明の例を読む',model)}</div>`).join('')}
+    <p class="sm">練習の結果だけで、人が検証した範囲は決まりません。投稿する際は、実際に自分で確かめて理解した部分を申告します。</p>
+    ${btn('again','選択問題をやり直す')}${next('最初の実験に戻る','chapter:0')}</div><div class="bottom">${sources}</div></section>`;
+  }
+  return `<section class="test"><div class="quiz">${meta('理解の確認　'+(k+1)+' / '+questions.length)}<h2 tabindex="-1" id="topic">${q[0]}</h2>
+  <div class="answers">${q[1].map((v,i)=>btn('answer:'+i,`<span>${'ABC'[i]}</span>${v}`,'btn '+(a===i?(correct?'ok':'wrong'):''),`aria-pressed="${a===i}"`)).join('')}</div>
+  ${a!==undefined?`<div class="${correct?'coach':'hint'}"><b>${correct?'その通りです。':'もう一度考えてみましょう。'}</b> ${q[3]}</div>`:''}
+  ${correct?next(k===questions.length-1?'自分の言葉で説明してみる':'次の問いへ'):''}
+  <div class="tools">${btn('back',back+'前の問い','btn ghost',k?'':'disabled')}${btn('chapter:'+q[4],names[q[4]]+'を復習')}</div>
+  ${btn('writing','記述練習へ進む','btn ghost')}</div><div class="bottom">${sources}</div></section>`;
+}
+function render(focus=false){
+  available=[];currentBoard=null;
+  const open=new Set(Array.from(main.querySelectorAll('details[open] summary'),el=>el.textContent));
+  for(const [i,b] of Array.from(chapters.children).entries()){
+    if(i===ch)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+  }
+  const oldFocus=document.activeElement?.dataset.go;
+  main.innerHTML=[intro,bound,candidates,view()===6?allCases:reverse,family,quiz][ch]();
+  for(const d of main.querySelectorAll('details'))if(open.has(d.firstElementChild.textContent))d.open=true;
+  for(const [i,note] of notes.entries())if($('memo'+i))$('memo'+i).value=note;
+  $('announce').textContent=[$(titleID)?.textContent,notice,main.querySelector('.count')?.textContent,main.querySelector('.answers + div')?.textContent].filter(Boolean).join('。');
+  const target=Array.from(main.querySelectorAll('[data-go]')).find(b=>b.dataset.go===oldFocus&&!b.disabled);
+  if(focus){
+    const top=chapters.getBoundingClientRect().top;
+    if(top<0||top>window.innerHeight*.36)chapters.scrollIntoView({block:'start'});
+    if(document.body.classList.contains('keyboard'))(main.querySelector('h2')||chapters.children[ch]).focus({preventScroll:true});
+  }else if(target&&document.body.classList.contains('keyboard'))target.focus({preventScroll:true});
+}
+function animateJump(m){
+  const box=$('board');
+  if(!box||!m||!currentBoard||!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const pill=document.createElement('span');pill.className='ball';pill.setAttribute('aria-hidden','true');
+  const f=curve(...m,currentBoard.coords);
+  const frames=range(21).map(i=>{
+    const [x,y]=f(i/20);
+    return {left:x/6+'%',top:y/3.22+'%',transform:'scale('+(1+.12*Math.sin(i*Math.PI/20))+')'};
+  });
+  box.append(pill);
+  const dest=box.querySelectorAll('.point')[m[2]];
+  dest.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],390);
+  pill.animate(frames,{duration:390,easing:'ease-in-out'}).onfinish=()=>pill.remove();
+}
+function guideMove(){
+  const k=view();
+  if(ch===0)return (k===2||k===5)?null:line[k-(k>=3?1:0)];
+  if(ch===1||ch===3)return available[0];
+}
+function act(action){
+  const [op,arg]=action.split(':'), i=Number(arg), k=view();
+  let m=null, jump=null, reposition=false;
+  notice='';
+  if(op==='chapter'){
+    ch=i;pick=[];reposition=true;
+  }else if(op==='mode'){
+    free=i===1;pick=[];
+  }else if(op==='edge'){
+    if(before!==(i===0)){before=i===0;history=[];pick=[]}
+  }else if(op==='general')generalBefore=i===0;
+  else if(op==='branch'){branch=i;at(Math.min(k,2))}
+  else if(op==='cancel'){pick=[]}
+  else if(op==='answer')answers[k]=i;
+  else if(op==='writing'){at(questions.length);reposition=true}
+  else if(op==='again'){at(0);answers=[];reposition=true}
+  else if(op==='allCases'){at(6);reposition=true}
+  else if(op==='retry'){at(5);rev=[]}
+  else if(op==='back'||op==='reset'){
+    const reset=op==='reset';
+    if(ch===0&&free){if(reset)history=[];else history.pop();pick=[]}
+    else if(ch===3&&rev.length&&!reset&&k===5){rev.pop();pick=[]}
+    else{at(reset?0:Math.max(0,k-1));if(ch===3){rev=[];if(reset)seen.clear()}}
+  }else if(op==='next'){
+    jump=guideMove();at(k+1);if(ch===5)reposition=true;
+  }else if(op==='node'||op==='jump'){
+    if(op==='node'){
+      const options=available.filter(t=>t[pick.length]===i);
+      if(!options.length){
+        notice='次に選べるのは '+[...new Set(available.map(t=>currentBoard.marks[t[pick.length]]))].join('、')+' です。';
+        if(pick.length)notice+=btn('cancel','選び直す','btn ghost');
+      }else if(pick.length===2)m=options[0];
+      else pick.push(i);
+    }else m=available[i];
+    if(m){
+      jump=m;pick=[];
+      if(ch===0&&free)history.push(m);
+      else if(ch===3&&k===5){if(!rev.length)seen.add(m.join());rev.push(m)}
+      else at(k+1);
+    }
+  }
+  render(reposition);
+  if(jump){
+    if($('board').getBoundingClientRect().top<0)main.scrollIntoView({block:'start'});
+    animateJump(jump);
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(b&&!b.disabled)act(b.dataset.go);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('keyboard')});
+document.addEventListener('pointerdown',()=>document.body.classList.remove('keyboard'));
+main.addEventListener('change',e=>{
+  if(e.target.id==='hole'){hole=Number(e.target.value);history=[];pick=[];notice=''}
+  else if(e.target.id==='size')n=Number(e.target.value);
+  else return;
+  const id=e.target.id;render();$(id).focus({preventScroll:true});
+});
+main.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')notes[Number(e.target.id.slice(4))]=e.target.value});
+$('gloss').onclick=()=>$('dictionary').showModal();
+render();
+</script>
+</body>
+</html>

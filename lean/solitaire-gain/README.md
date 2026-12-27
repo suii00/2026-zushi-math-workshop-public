@@ -1,5 +1,7 @@
 # 問題13　辺を一本消して増えるのは高々二駒
 
+**[駒を動かして証明をたどる（日本語の HTML 教材）](../../output/html/solitaire-gain-ja.html)**　ファイルを保存し、JavaScript の動くブラウザで開く。最初は「1手目を動かす」から進み、次に「自由に試す」で初期穴を変えられる。第4章では実際に一駒に戻せる例と、どの手順でも戻せない例を比べる。第6章の選択問題と記述練習は自己確認用。記述内容は外部に送らず、ページを閉じたり再読み込みしたりすると消える。
+
 [REGS 2013 の Question 3](https://dwest.web.illinois.edu/regs/foolsol.html) は Fool’s Solitaire の最大終局駒数が辺の削除でどれだけ変わるかを問う。ここでは削除の前後で連結な有限単純無向グラフに限り、**増える向き**を扱う。[問題13](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/)の半分予想は同じリストの Problem 2 に当たる。
 
 ## 一辺の削除
@@ -32,6 +34,19 @@ $$
 これで二駒の上界が最良と分かる。[九点以上の各点数での達成と八点以下の検査](../edge-loss/Reverse.md)はそれぞれ手証明と C++ による。ここでの Lean 証明は点数ごとの分類や、九点が最小であることを含まない。
 
 ## 追試
+
+### HTML の盤と手順
+
+教材に埋め込んだモデルを[検査する](check_lesson.mjs)。初期穴ごとの最大駒数、九〜十三点の到達局面数と終局数、四駒からの逆向きの全分岐、図の手順を確認する。Node.js 22 と Python 3.12 の標準機能だけを使う。リポジトリ直下で次を実行する。
+
+~~~sh
+node lean/solitaire-gain/check_lesson.mjs
+python3.12 -B lean/solitaire-gain/check_example.py
+~~~
+
+両方で[同じ五行](hexagon/README.md#数学的な点検と追試)が出る。九点で全初期穴の到達局面を合わせて重複を除くと、辺ありで260局面、辺なしで182局面。四駒開始の初手は7通り、直後の異なる配置は6通り。有限検査が扱うのは掲載した盤だけで、全ての点数に対する証明は[英語の短報](../../output/pdf/solitaire-gain.pdf)の第2節にある。
+
+### Lean の証明
 
 [元の証明](../edge-loss/Reverse.md)の第1節に対応する。Lean 4.37.0-rc1 の [Game](../edge-loss/EdgeLoss/Game.lean)、[Terminal](../edge-loss/EdgeLoss/Terminal.lean)、[Ready](../edge-loss/EdgeLoss/Ready.lean)、[TargetRepair](../edge-loss/EdgeLoss/TargetRepair.lean) から必要な宣言を移し、一辺削除を `SimpleGraph.deleteEdges` で明示した。非同型数や密度の定義は使わない。
 
