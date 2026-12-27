@@ -4,7 +4,7 @@
 
 [主催者の問題一覧](https://zushi-math-workshop.hora-algebra.chatgpt.site/#problems) · [公開論文と参加者の報告](https://zushi-math-workshop.hora-algebra.chatgpt.site/outcomes/) · [研究の始め方](https://zushi-math-workshop.hora-algebra.chatgpt.site/start/)
 
-[**厳選した3件と具体例**](RESULTS.md) · [全16問の再評価](RESEARCH_REVIEW.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
+[**厳選した3件と具体例**](RESULTS.md) · [第27巡の結果と独立検算](research-round-27/README.md) · [全16問の再評価](RESEARCH_REVIEW.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
 
 ## 読み始めるには
 
