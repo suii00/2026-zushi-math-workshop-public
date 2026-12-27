@@ -52,6 +52,8 @@ $$
 
 [指定根を除いた後の閉路階数が合計二以下なら、元の盤の閉路数と葉数を問わず $5d\le n$ です](lean/edge-loss/BranchApex.md)。[指定根とその隣の一点を除くと各成分がサボテンになる場合](lean/edge-loss/AdjacentDeletion.md)は、閉路階数に上限を設けずに $5d\le n$ を示しました。[各辺が高々一つの閉路に入る場合は、閉路が何個あっても](lean/edge-loss/CactusAll.md)同じ上界が得られ、等号には根が葉で全ての最大独立集合に含まれることが必要です。この盤に[内点が六個以上の道を何本でも追加し、各内点にサボテンを付けても](lean/edge-loss/CactusCorridor.md)、元の盤に根を置けば上界が成り立ちます。[独立数を保ったまま一点を除くとサボテンの森になる場合](lean/edge-loss/CactusOptional.md)にも、全ての根で上界を示しました。追加した点の次数にも、残る閉路の長さにも制限がありません。さらに削除後が[非連結なサボテンの森](lean/edge-loss/CactusDetached.md)か[木](lean/edge-loss/CactusWood.md)なら、独立数が下がっても同じ上界を示しました。[複数の分岐点を空ける方法](lean/edge-loss/BranchingCactus.md)では、ある最小頂点被覆の一部を除くと各成分がサボテンになり、成分を縮約した全域木で除いた各点の次数が三以上となる場合にも、全ての根で上界が成り立ちます。
 
+**なぜ初期穴を選ぶのでしょう。** [星の辺を奇数長の道に替えたときの厳密値](lean/edge-loss/OddSpider.md)が一例です。各腕が長さ 3、5、7、9 と伸びるにつれ、その腕に一駒余分に残すために必要な腕の本数は 2、4、9、22 と増えます。先端を穴にした一本だけは、どれほど長くても二本で済みます。長さが違っても、全て三以上の奇数なら、残りは短い順に選べば最適になります。
+
 **初期穴を指定する問題**にも、この計算の一部を使えます。[各ブロックの中だけで次数を三以下に制限する](lean/edge-loss/BlockDegree.md)と、切断点で何個のブロックが集まっても $3d\le n$ が成り立ちます。二点以上の盤で、穴を $h$ に指定したときの最大終局駒数を $F_h$ とすると、不足 $\alpha-F_h$ も $(n+5)/3$ 以下です。[次数制限を外しても](lean/edge-loss/BlockCharge.md)、閉路階数を $\beta$ とすれば $3d\le n+2\lfloor\beta/3\rfloor$ で、指定穴の不足も $(n+2\lfloor\beta/3\rfloor+5)/3$ 以下になります。
 
 [二つの分岐点を内部が互いに交わらない何本もの道でつなぎ](lean/edge-loss/ParallelPaths.md)、各点に木を付けた盤でも $5d\le n$ です。また、[クリークの代表とクリーク外の点が独立で、代表を消しても連結な場合](lean/edge-loss/CliqueLinks.md)には、[等号は五点の一例に限ります](lean/edge-loss/CliqueRigidity.md)。さらに[代表を決めずに使うクリーク](lean/edge-loss/ClusterStars.md)を間に挟める場合も上界を示しました。
