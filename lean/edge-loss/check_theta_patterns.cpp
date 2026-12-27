@@ -9,6 +9,7 @@ namespace {
 struct PatternProof : Anchors {
     using Anchors::Anchors;
     const Profile e=leaf();
+    Family excluded; // Optional filter for stronger bridge products, first pass only.
 
     static bool enough(const Profile &z) {
         return good(z) && best_8pattern(z)>=0;
@@ -45,6 +46,7 @@ struct PatternProof : Anchors {
     }
     bool select(const Profile &z) const {
         if (!enough(z)) return false;
+        for (const auto &bound:excluded) if (weaker(z,bound)) return false;
         auto a=merge_at_root(e,z),b=merge_at_root(trees.at(1),z),c=merge_at_root(e,a);
         for (const auto &w:{a,b,c,merge_at_root(e,b),merge_at_root(e,c)})
             if (!enough(w)) return false;
@@ -196,6 +198,7 @@ struct PatternProof : Anchors {
 };
 } // namespace
 
+#ifndef CHECK_THETA_PRODUCTS
 int main(int argc,char **argv) {
     assert(argc==2);
     Family cactus;
@@ -216,3 +219,4 @@ int main(int argc,char **argv) {
     out.close();
     assert(out);
 }
+#endif
