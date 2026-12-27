@@ -279,7 +279,7 @@ bool covers(const vector<Profile> &set, const Profile &z) {
 }
 } // namespace
 
-#ifndef CHECK_TREE_OPTIMAL
+#if !defined(CHECK_TREE_OPTIMAL) && !defined(TREE_COST_LIBRARY)
 int main() {
     build_rules();
     auto family = find_family({leaf()},true);
