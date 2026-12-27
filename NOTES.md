@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第26巡　問題13　四角形と根付き木の操作順
+
+[D と U の順を交換できれば二駒増はない](lean/solitaire-gain/SquareTree.md)。[十三点までの根付き木20,299本](lean/solitaire-gain/check_square_tree.cpp)で全配置対を調べ、二駒増には削除辺の一端の外に十三点以上が必要と分かった。根を再び埋められない枝の形を任意の大きさで分類し、[小さい木での別計算](lean/solitaire-gain/square_trees.py)も行った。次は再補給できる木で交換条件を証明するか、その反例を探す。
+
 ## 2026-12-27　第26巡　問題13　差三で六端点をあと一点以内でつなげる全場合
 
 [二点の補題と三対の選び直し](lean/edge-loss/TwoMarks.md)で、七点の道から指定条件を外し、分岐でも半分を証明した。[三つの切り口の有限検査](lean/edge-loss/check_two_marks.cpp)と、[旧条件から外れる十二盤と選び直しの二例](lean/edge-loss/check_two_marks_small.py)を検算した。次は補助点二つの間の辺をマッチングに使える場合。
