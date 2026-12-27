@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　階数2・3・4で四角形の二駒増は十五点から
+
+[四角形までの距離で盤を列挙](lean/solitaire-gain/SquareRank.md)し、三つの階数で十四点以下を除外。階数2と3で十五点の最小例は順に一種類と二種類。[逆向きの判定](lean/solitaire-gain/check_square_rank.cpp)と[距離列による件数、該当五件の順方向検算](lean/solitaire-gain/check_square_rank_hits.py)を照合した。次は階数を制限せずに小さい盤を除外できるか。
+
 ## 2026-12-27　第27巡　問題13　四角形の一般上界を初期穴まで含めて Lean で証明
 
 [四角形の形式化](lean/solitaire-gain/SolitaireGain/Square.lean)は、同じ[規則](lean/solitaire-gain/SolitaireGain/Rules.lean)で四辺削除後に分かれる場合の任意の終局と、単閉路の場合の $F$ を直接扱う。[各定理と仮定の対応](lean/solitaire-gain/SharedSquare.md#5四角形の上界の形式化)を記した。Lean 4.33.1 で `lake build` と `lake env lean SolitaireGain.lean` が成功。追加四定理とも標準三公理のみ。反例族の到達不能性は別の計算機援用証明。次は向かいの辺が橋という条件だけで足りるかを調べる。
