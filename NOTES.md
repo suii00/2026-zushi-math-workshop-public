@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第26巡　問題13　偶数長の閉路の構成と最小例
+
+[長さ $k=2m\ge6$ の閉路に七点を足す構成](lean/solitaire-gain/CycleGain.md)で、一辺削除による $m+3$ 駒から $m+5$ 駒への増加を手で示した。[閉路長別の列挙](lean/solitaire-gain/check_cycle_gain.cpp)と[個数と達成例の検算](lean/solitaire-gain/check_cycle_counts.py)では七角形・八角形の最小例は各十五点、四角形は二十点以下で該当なし。七角形では五角形と同じ枝の付け方で一駒しか増えない。次は奇数長を伸ばせる別の配置を探す。
+
 ## 2026-12-27　第26巡　問題13　階数4で葉一枚なら任意の根で五分の一以下
 
 [コア内の根](lean/edge-loss/LeafCore.md)を解決し、[コア外の根](lean/edge-loss/LeafRoot.md)と合わせて葉一枚の全場合を覆った。余裕が12あれば付け根は自由になる。63代表のうちで残る偶奇13,085通りを[独立数の別計算](lean/edge-loss/check_core_parity.py)で照合し、[手順の再生](lean/edge-loss/check_leaf_core.cpp)と偶数点ずつの延長で全ての長さを確認した。次は葉二枚で全体79点以下、コア外30点以下を調べる。
