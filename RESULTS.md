@@ -98,7 +98,7 @@ $$
 
 [四点以上のクリークに分けられる連結盤](lean/edge-loss/FourCliques.md)なら、どの初期穴からでも独立数と同じだけ残せます。四点だけの盤で初期穴に一駒を戻す場合を除き、非空の独立集合をどれでも指定できます。
 
-[八点の木](lean/edge-loss/FixedHole.md)では、初期穴の指定で最大終局数が五から二に下がります。[十八点の木では十一から五に下がり、隣接する穴の差は木を大きくすると点数の三分の一に迫ります](lean/edge-loss/HoleChain.md)。[指定穴での損失 $D_h=\alpha-F_h$ が $3D_h\le n+1$ となることは十五点まで示しました](lean/edge-loss/HoleOrder.md)。[ある最大独立集合の外の点がそれぞれ中に隣点をちょうど一つ持つ](lean/edge-loss/Private.md)場合は、奇閉路があってもどの穴からでも切り上げまで届きます。さらに $t$ 点を除くと二部グラフになる連結盤では、[終局を直す手順で](lean/edge-loss/TargetRepair.md)、除く点の次数によらず $2F\ge\alpha-4t$ です。最大独立集合を除いた残りのグラフの独立数が $\beta$ なら、[どこを初期穴にしても少なくとも $\alpha-2\beta$ 駒](lean/edge-loss/Complement.md)残せます。
+[八点の木](lean/edge-loss/FixedHole.md)では、初期穴の指定で最大終局数が五から二に下がります。[十八点の木では十一から五に下がり、隣接する穴の差は木を大きくすると点数の三分の一に迫ります](lean/edge-loss/HoleChain.md)。[指定穴での損失 $D_h=\alpha-F_h$ が $3D_h\le n+1$ となることは十八点まで示しました](lean/edge-loss/HoleShift.md)。[ある最大独立集合の外の点がそれぞれ中に隣点をちょうど一つ持つ](lean/edge-loss/Private.md)場合は、奇閉路があってもどの穴からでも切り上げまで届きます。さらに $t$ 点を除くと二部グラフになる連結盤では、[終局を直す手順で](lean/edge-loss/TargetRepair.md)、除く点の次数によらず $2F\ge\alpha-4t$ です。最大独立集合を除いた残りのグラフの独立数が $\beta$ なら、[どこを初期穴にしても少なくとも $\alpha-2\beta$ 駒](lean/edge-loss/Complement.md)残せます。
 
 ## 01　全部の山を半分にすると勝てる
 

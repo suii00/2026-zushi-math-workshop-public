@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　指定穴の損失の三倍は十八点まで点数足す一以下
+
+[接点と隣点の損失を組み合わせる証明](lean/edge-loss/HoleShift.md)で十二点の損失四を九盤に分類し、十四点の等号を除いた。[累計6,197,509件の検査](lean/edge-loss/check_hole_shift.cpp)と[十四点の候補69,632件の別検算](lean/edge-loss/check_hole_shift_small.py)を実行。次は十七点以上で等号穴が集まる可能性、特に木での等号を調べる。
+
 ## 2026-12-27　第27巡　問題13　三対をつなぐ最小の追加点の内部にマッチング辺がない場合を解決
 
 [三本の腕の分岐](lean/edge-loss/StarJoin.md)で最後の形を解いた。[64,429,583組の結合](lean/edge-loss/check_star_join.cpp)で残る十三組は切り口を動かして全て回復し、[五盤の直接検算](lean/edge-loss/check_star_join_small.py)で各27通りの最大終局に届いた。次は最小の追加点集合の中にマッチング辺を取れる場合。
