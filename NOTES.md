@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　取り出しの分解と、交換後の D を末尾に置く証明
+
+[駒と穴の履歴を色分けする補題](lean/solitaire-gain/BatchFactor.md)により、間に通常手を挟んだ $R_A,R_B$ で $A\subseteq B$ なら、交換後に $R_A$ を末尾に指定できる。包含を外すと五点の道で失敗。[全七点以下の跳躍列での構成の検査](lean/solitaire-gain/check_batch_factor.py)と五色の一万例を再生した。次は複数の取り出しから最後を指定する条件を探す。
+
 ## 2026-12-27　第27巡　問題13　八点の結合を中央の対の両側に一点ずつ置く二形に帰着
 
 [隣り合う追加点の相手が別々の場合](lean/edge-loss/OuterJoin.md)を、指定先の補題と三対の交換で処理した。[三形の表](lean/edge-loss/check_outer_join.cpp)で星型の不足二件を切り直しで解消。[十六点四盤](lean/edge-loss/check_outer_join_small.py)の全六点集合と全初期穴を検算した。次は対の両端を使う道と片端だけを使う分岐を解く。

@@ -83,7 +83,7 @@ path and early U checked 8
 
 [Fool’s Solitaire の辺削除の問い](https://dwest.web.illinois.edu/regs/foolsol.html)に対する補題である。取り出しは原問に含まれない。[Gualà ほか、FUN 2016、定理1・第3.2節、pp.18:10–18:13](https://drops.dagstuhl.de/storage/00lipics/lipics-vol049-fun2016/LIPIcs.FUN.2016.18/LIPIcs.FUN.2016.18.pdf#page=10)の整数条件とその[順次取り出しへの応用](../edge-loss/Army.md)では、目標以外に駒が残ってもよい。今回は既に実行できた一列から、終点の全ての点の状態と通常手の多重集合を変えずに別の列を作った。整数条件から最終配置の完全一致を判定する問題は残る。
 
-2026年12月27日に peg solitaire、solitaire army、multiple targets、order of removal、multiset of jumps、exact reachability、Petri net の語でも照合した。今回の交換定理の初出は確認できていない。AI による証明と検算で、人による査読は未了。次は最後の D を終端に固定できるか、四角形に別の閉路を重ねた場合にも使えるかが問題になる。
+2026年12月27日に peg solitaire、solitaire army、multiple targets、order of removal、multiset of jumps、exact reachability、Petri net の語でも照合した。今回の交換定理の初出は確認できていない。AI による証明と検算で、人による査読は未了。続報で[最後の D を終端に固定する証明](BatchFactor.md)と、[四角形に別の閉路を重ねた場合](SharedSquare.md)が得られた。
 
 ## 5　Lean で検証した範囲
 
