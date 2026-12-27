@@ -13,7 +13,7 @@
 2. **初期穴を選べる原問の半分予想を差三に広げる。** 二頂点以上の連結盤で最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)、[一](lean/edge-loss/OneGap.md)、[二](lean/edge-loss/AllTwoGaps.md)なら解決した。差三では[被覆の分解](lean/edge-loss/CoverMatch.md)で得た三対について、[六端点が追加一点以内でつながる場合](lean/edge-loss/TwoMarks.md)を解決した。
    - 三対をつなぐ分岐点から各対までの距離が違うとき、腕の一本を先に切ってほかの二本の指定先を保てるかを調べる。
    - 追加二点の道 $s-r-c-d-x-y-u-v$ で、中央の $cd$ を六点削除後の最大マッチングに使える場合に、二つの指定を保ったまま $cd$ で切れるか調べる。
-3. **二駒増える閉路長を決める。** [長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)は可能。四角形の二駒増を除くには[根付き木での D と U の交換](lean/solitaire-gain/SquareTree.md)が十分で、十三点まで成立した。同じ枝から根を埋め直せる場合を調べる。
+3. **辺削除で増える場合を広げる。** 単閉路グラフでは二駒増えるのは[長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)に限る。[取り出し順の定理](lean/solitaire-gain/RemovalSwap.md)で四角形の場合が解けた。別の閉路と辺を共有するときの境界を調べる。
 4. **損失辺の分布を精密化する。** [黄金比と分布の英語稿二本](research-round-25/solitaire/README.md)は[偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して組版した。整数の境目で損失辺が二本となる確率を精密化する。さらに[二形の外の相対個数](lean/edge-loss/ThirdRelative.md)で閾値が対数の二乗程度でも誤差を抑えられるかを調べる。とくに入口の一つ前に接する項の大きさと、二項分布の累積確率を近似する誤差を分けて検討する。
 
 ### 第22巡までの経緯と当時の問い
