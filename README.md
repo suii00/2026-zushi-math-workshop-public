@@ -15,6 +15,7 @@
 - **星の辺を奇数長の道に替えた木**　[長さがまちまちでも、全て三以上なら最大残数が分かります](lean/edge-loss/OddSpider.md)。一つの腕に一駒余分に残す費用はフィボナッチ数で決まります。長さ五の腕六本なら、中心を穴にすると13駒、穴を選べば14駒残ります。
 - **長さ六以上の偶数の道を束ねた木**　[独立数から一駒に加えて腕三本につき一駒を失います](lean/edge-loss/EvenSpider.md)。中心を穴に固定すると、さらに腕の本数を三で割った余りだけ失います。
 - **同じ盤を繰り返すとき**　[中心の一点に同じ盤を何個もつなぐ](lean/edge-loss/RepeatedArms.md)とき、一個あたりに残せる駒数の極限は、局所手順を高々三種類混ぜる線形計画で決まります。どこを初期穴にしても極限は同じです。[この族での独立数からの不足率の極限の上限が $1/\gamma$ です](lean/edge-loss/PriceTransfer.md)。
+- **複数の接続先があるとき**　[コピー同士を結ぶ辺も許す場合](lean/edge-loss/ReplicaFlow.md)にも、配置ごとのコピー数と各点での収支から、残せる駒数と指定根の手数を一定の誤差で求められます。
 - **指定根の位置**　[いくつかの種類の腕を一点に集める](lean/edge-loss/ExteriorPrice.md)と、根操作を許す手数の一次部分について、外側の盤からは指定根までの距離と、最短路の最初の辺が三角形に入るかどうかだけ分かれば十分です。
 - **損失の頻度**　[二本腕から外れる形](lean/edge-loss/SecondShape.md)も、そのほとんどが三本腕になると分かりました。[二つの形に戻る盤](lean/edge-loss/MixedShape.md)や、[どちらにも入らない盤](lean/edge-loss/ThirdRelative.md)の数も求めました。[英語稿（全12ページ）](output/pdf/oscillation.pdf)で黄金比の次の項が振動する理由を示します。[図の作り方と独立検算](research-round-25/solitaire/README.md)も用意しました。
 - **損失の大きさ**　[一駒](lean/edge-loss/Oscillation.md)と比べて、[二駒以上](lean/edge-loss/Save6.md)は $2^{-6n+o(n)}$ 倍、[三駒以上](lean/edge-loss/Seventeen.md)は $2^{-11n+o(n)}$ 倍です。[任意の固定した損失幅どうしの比](lean/edge-loss/AllExponent.md)についても、指数が収束するかを有限計算で判定できます。[端部を指定すると振動が残る例](lean/edge-loss/Lag.md)、[個数を近似する有限和](lean/edge-loss/AllRelative.md)、[不足のある盤との個数比](lean/edge-loss/AllK.md)、[もう一駒失うごとの減り方](lean/edge-loss/Spacing.md)も調べました。
