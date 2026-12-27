@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　閉路階数四で葉二枚、根がコア外なら五分の一以下
+
+[外根の全域証明](lean/edge-loss/TwinRoot.md)を得た。[66代表と13,817通りの偶奇](lean/edge-loss/check_twin_root.cpp)を処理し、[道766件と二股165件](lean/edge-loss/check_twin_finish.cpp)の全ての長さと根も通過した。[別検算](lean/edge-loss/check_twin_small.py)で二つの付け根と最大独立集合の必須点も確認した。次は根がコア内の場合の二本同時の余裕を使う。
+
 ## 2026-12-27　第27巡　問題13　七穴で十五点の九例を分類し、階数の範囲を拡大
 
 [別の終局が示す必要な辺](lean/solitaire-gain/SevenEight.md)を使った。[七穴・八穴の手順の検査](lean/solitaire-gain/check_seven_eight.cpp)で十五点以下の二駒増は七穴の74件だけ。[通常の向きの検算と同型判定](lean/solitaire-gain/check_seven_eight.py)で九例に分かれ、追加点により二駒増の階数を $2\le\beta\le 2n-22$ に広げられた。次は七穴でこの上端を越せないか。
