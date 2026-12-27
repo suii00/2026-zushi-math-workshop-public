@@ -13,7 +13,8 @@
 2. **初期穴を選べる原問の半分予想を差三に広げる。** 二頂点以上の連結盤で最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)、[一](lean/edge-loss/OneGap.md)、[二](lean/edge-loss/AllTwoGaps.md)なら解決した。差三では[被覆の分解](lean/edge-loss/CoverMatch.md)で得た三対について、[六端点が連結](lean/edge-loss/ConnectedPairs.md)か[三対に共通の隣点がある](lean/edge-loss/ThreePairHub.md)場合は解決した。
    - 三対をつなぐ分岐点から各対までの距離が違うとき、腕の一本を先に切ってほかの二本の指定先を保てるかを調べる。
    - [七点の道で三つの指定を取れる場合](lean/edge-loss/SevenPath.md)から、一つを外した場合へ進めるかを調べる。[対を並べた道の定理](lean/edge-loss/MarkedPath.md)では片端に必要な追加の目標が問題になる。
-3. **損失辺の分布を精密化する。** [黄金比と分布の英語稿二本](research-round-25/solitaire/README.md)は[偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して組版した。整数の境目で損失辺が二本となる確率を精密化する。さらに[二形の外の相対個数](lean/edge-loss/ThirdRelative.md)で閾値が対数の二乗程度でも誤差を抑えられるかを調べる。とくに入口の一つ前に接する項の大きさと、二項分布の累積確率を近似する誤差を分けて検討する。
+3. **二駒増える閉路長を決める。** [長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)は可能。[四角形](lean/solitaire-gain/SquareGain.md)では、逆手順で外から端点を越える手に続き、向かいの辺を使うまでに一駒を余分に消せるか調べる。
+4. **損失辺の分布を精密化する。** [黄金比と分布の英語稿二本](research-round-25/solitaire/README.md)は[偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して組版した。整数の境目で損失辺が二本となる確率を精密化する。さらに[二形の外の相対個数](lean/edge-loss/ThirdRelative.md)で閾値が対数の二乗程度でも誤差を抑えられるかを調べる。とくに入口の一つ前に接する項の大きさと、二項分布の累積確率を近似する誤差を分けて検討する。
 
 ### 第22巡までの経緯と当時の問い
 
