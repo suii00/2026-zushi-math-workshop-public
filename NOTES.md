@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　差三で三対を追加三点以内でつなげる場合を完了
+
+[内部辺を含む全域木からの分解](lean/edge-loss/ThreeConnectors.md)で最後の分岐三種を処理。[検査器](lean/edge-loss/check_three_connectors.cpp)で2,434,058組に不足なく、[六盤の別検算](lean/edge-loss/check_three_connectors_small.py)は全て五駒。次は四点を二点ずつに分けた腕。
+
 ## 2026-12-27　第27巡　問題01　任意の差で解ありの密度が正で、同時頻度も計算可能
 
 [解なしを示す道五山の高さを抑える証明](research-round-27/simplicial/Density.md)を得た。任意の有限個の整数係数多項式位置で、解の有無の同時頻度が区間の始点に一様に収束する。[検算](research-round-27/simplicial/density.py)では三山43,180件、六山の解なし1,235件、多項式3,000件を照合。次は例外数の増分と高さの平均。
