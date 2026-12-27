@@ -206,8 +206,10 @@ struct Hub:Three {
 };
 }
 
+#ifndef CHECK_SEPARATED_SPOKES
 int main(){
     induction();
     separated_spokes::Hub v;
     v.run();
 }
+#endif
