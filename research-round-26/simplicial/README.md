@@ -100,4 +100,4 @@ closure 1508 2276; rectangles OK; d=5 h=18 b=35 P
 
 [Dufour–Heubach (2013), pp.1–2, 9](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v20i2p22/pdf/#page=9) で規則と六山二山取りの問いを確認した。[既存の小さい上限の探索](../../research-round-10-nov29/games/README.md)は $b\le7$、[第21巡の正の六山の一例](../../research-round-21/simplicial/README.md)は $b=2$ とその倍化を扱った。今回は差を制限することで $b$ を任意とした。2026年12月27日に “Circular Nim”, “CN(6,2)”, “simplicial Nim”, “periodicity”, “six heaps” を組み合わせて調べた範囲では同じ分類を確認していない。新規性は未確認。AI による探索・計算証明で、人による査読と Lean での形式化は未実施。
 
-全ての差で $f_d(h)$ に $d$ だけで決まる上限があるかは、今回の結果からは分からない。差5で大きい $b$ を一手で除くために必要な高さと、実際の P の高さの違いを次に調べたい。
+全ての差で $f_d(h)$ に $d$ だけで決まる上限があるかは、今回の結果からは分からない。[続き](Tail.md)で、差5と6については周期部分の上限を越える行を過渡部分で特定した。
