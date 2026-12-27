@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　片腕が内部の一辺で他方の腕が外と組になる場合
+
+[両側の三点と片側の三点、反対側の任意長](lean/edge-loss/InternalSplit.md)を解いた。[3,553,283組](lean/edge-loss/check_internal_split.cpp)に不足なし。[八盤の独立検算](lean/edge-loss/check_internal_split_small.py)も一致した。直径に関する[既出の系](lean/edge-loss/SplitJoin.md)に原問の二点以上を明記した。一点では最初から駒がない。次は星形で内部辺を含む三点。
+
 ## 2026-12-27　第27巡　問題13　七穴で可能な閉路階数の範囲と上端の二族
 
 [任意の点数で七穴の階数を決定](lean/solitaire-gain/SevenRank.md)した。[1,542件の旧点の盤](lean/solitaire-gain/check_seven_rank.cpp)に対し、各新点の次数は三以下で、追加点の隣点の和集合を128通りに絞れた。[上端と下端の別検算](lean/solitaire-gain/check_seven_rank.py)で二族と低い三階数の例を確認。次は上端の A の点4に同じ隣点を持つ点を追加できるか。
