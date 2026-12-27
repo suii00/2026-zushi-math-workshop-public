@@ -88,7 +88,7 @@ $$
 - [交互道が二方向から届く場合を区別する](Active.md)と $16d\le11(n-\alpha)$、有限盤では $65(\alpha-F)+10\le22n$。[Lean](EdgeLoss/Active.lean) ではマッチングの交換、同時に未被覆となる二点の共通隣点の補題、係数の算術を検証した。
 - **[通常の対の数に比例する余裕](Margin.md)** により $3+1/4482\le\gamma\le5$。根付き連結盤では $n\ge2$ なら $3d+2\le n$。最小頂点被覆数を $\tau$、最大マッチング数を $\nu$ とすると、[根での加点](Origin.md)により二点以上で $6\cdot560d+(2\nu-\tau)+774\le4\cdot560\tau$。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
 - **[分岐を使う一般の上界](ForkThird.md)** は $6d\le4(n-\alpha)$、$3d\le n$、二点以上で $3(\alpha-F)+1\le n$。$3\alpha\ge4(n-\alpha)-4$ なら $2F\ge\alpha$。[Lean](EdgeLoss/Fork.lean) は異なる道での同時未被覆からの帰結と係数の算術を検証する。[根の位置を使う](StrictThird.md)と $3d+1\le n$。[Lean](EdgeLoss/StrictThird.lean) では葉の射影と成分内の手順も検証した。[一点に集めた盤での射影](EdgeLoss/Margin.lean)は、各成分の手数を合計しても全体の費用を超えないことを示す。
-- **[任意の連結盤、任意の指定穴で $3F_h\ge\alpha$](PairThird.md)**（二点以上）。指定穴では最良。[三駒差が出る最小の木](FixedHole.md)は八点。[穴を除くと二点以上の成分が二つ以上残る場合](CuttingHole.md)は $6(\alpha-F_h)\le4(n-\alpha)+4$ で、4 は最良。[葉と隣点を除くと分かれる場合](AdjacentCut.md)には葉を穴として $3(\alpha-F_h)\le n$。割当を持つ駒どうしの辺が互いに端点を共有しない場合まで広げ、初期穴による一駒差を解消。
+- **[任意の連結盤、任意の指定穴で $3F_h\ge\alpha$](PairThird.md)**（二点以上）。指定穴では最良。[三駒差が出る最小の木](FixedHole.md)は八点。[隣接する穴による差](HoleChain.md)は最大次数三の木でも点数の三分の一に漸近する。[穴を除くと二点以上の成分が二つ以上残る場合](CuttingHole.md)は $6(\alpha-F_h)\le4(n-\alpha)+4$ で、4 は最良。[葉と隣点を除くと分かれる場合](AdjacentCut.md)には葉を穴として $3(\alpha-F_h)\le n$。割当を持つ駒どうしの辺が互いに端点を共有しない場合まで広げ、初期穴による一駒差を解消。
 - **[全ての連結盤で $3F\ge\alpha$](OneThird.md)**（二点以上）。指定穴でも $3F_h\ge\alpha-1$。途中局面で片側の駒と割当のある穴を合わせて三分の一を残す。盤全体の二部性は不要で、途中局面の係数は最良。
 - [二部盤の任意の局面で、片側の駒とそこに割り当てた穴の三分の一を残す](BipartiteState.md)。各成分に一穴あればよく、木の有限表を使わない。五点で等号。
 - **[全ての連結盤で $4F\ge\alpha$](Quarter.md)**（二点以上）。指定穴でも $4F_h\ge\alpha-1$。準備で割り当てた穴のある成分と満杯の成分で別の色を数える。孤立駒の個数を保つ部分は [Lean](EdgeLoss/Isolated.lean)。
