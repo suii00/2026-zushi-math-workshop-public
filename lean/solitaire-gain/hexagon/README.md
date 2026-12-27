@@ -103,6 +103,10 @@ node lean/solitaire-gain/check_lesson.mjs
 
 ### 引用を補う候補
 
+[関連論文の調査報告](../literature/report.md)の第5章に、本文二か所に入れる英文案を置きました。以下は検討用です。現在の `main.tex` と PDF には未反映です。
+
+- [Beeler–Hoilman、2012年、定理3.1の証明](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p127.pdf#page=6)は、二重星で跳び返して両端の駒を消します。既に引用している2011年の論文とは別の文献です。
+- [K. Harish、2026年、v1.0.0](https://doi.org/10.5281/zenodo.21285776) の表から、九〜十四点の全例で削除前後の最大駒数を再現できます。辺を対応させて差を求めたのは今回の調査です。配布物は付随論文の併記を求めています。題名は確認できましたが、本文と掲載先は未確認です。
 - [問題13のワークショップメモ](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/#ai-notes)（2026年11月14日、AI メモ）は、一般配置で被覆の一点につき高々三手を使う議論の中で、同じ跳び返しを使っています。短報では各駒に空いた隣点があることを保つので、三手目が要りません。メモの十二点の反例では、駒のある葉 2 の唯一の隣点 0 にも駒があります。上の Python 検査で、八駒から二駒か三駒で終わることを確認できます。被覆数は二ですが、少なくとも五手かかります。
 - [Beeler–Green–Harper, *Peg Solitaire on Caterpillars*, Integers 17 (2017), G1, §4, 定理6(ii)](https://zenodo.org/api/records/10657409/files/rg1.pdf/content#page=12) で、背骨を $0,1,2,3$ とすると、頂点 4 は 3 の葉です。削除後の木は $H=P_4(n-6,1,0,1)$ なので、既知の式は $F(H)=(n-6)+1+0+1+1=n-3$ を与えます。辺 $56$ を持つ $G$ は三角形を含むため、この木の定理は使えません。短報では $F(G)=n-5$ まで示して二駒差を確定します。
 
