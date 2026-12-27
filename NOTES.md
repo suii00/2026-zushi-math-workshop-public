@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2026-12-27　問題13　四つの穴から二駒差の等号例を読む
+
+[英語原稿](lean/solitaire-gain/hexagon/main.tex)と[図入りの二ページ](output/pdf/solitaire-gain.pdf)に、一辺を消しても連結な場合の二駒上界と九点以上の等号例をまとめた。[元の族](lean/edge-loss/Reverse.md)で 1 に付く葉を一枚に固定すると、互いに素な四辺 $07,18,23,56$ から、終局の穴が四つなら対称性を除いて $0,1,3,5$ に限られる。駒と穴を入れ替えた初手を四行の表にすると、葉をいくら増やしても一駒まで減らせないことが分かる。
+
+[原稿の読み方と組版手順](lean/solitaire-gain/hexagon/README.md)を添えた。pdfLaTeX で単独のソースから二度組版し、[Lean の上界と九点の例](lean/solitaire-gain/README.md)の再生と [C++ の検算](lean/edge-loss/Reverse.md)も通った。次は表の四行を、0 に付く追加の葉を任意有限個として形式化する。
+
 ## 2026-12-27　問題13　一辺削除で増える駒数
 
 [二駒の上界](lean/solitaire-gain/README.md)を Prove2Me の Lean 4.33.1 環境向けに切り出した。連結な全域部分グラフの比較から、一本の辺を削除しても連結な場合に $F(G-e)\le F(G)+2$ を導いた。[九点の等号例](lean/solitaire-gain/SolitaireGain/Nine.lean)も同じ定義で形式化した。削除前は逆にたどっても十七局面で閉じるため五駒以上残せず、削除後は二手で六駒残る。五定理の依存は標準三公理のみ。

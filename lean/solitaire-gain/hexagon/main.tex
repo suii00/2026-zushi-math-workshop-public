@@ -1,0 +1,194 @@
+% Compile this file twice with pdfLaTeX. All figures and references are inline.
+\documentclass[11pt,a4paper]{article}
+\newcommand{\byline}{suii00}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\definecolor{ink}{HTML}{173C54}
+\definecolor{teal}{HTML}{006863}
+\definecolor{rust}{HTML}{AC461D}
+\usepackage[colorlinks=true,allcolors=teal,
+  pdftitle={How much can edge deletion increase the fool's solitaire number?},
+  pdfauthor={\byline}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\unitlength}{1pt}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{\textcolor{teal}{\sffamily\bfseries #1}\enspace}
+\newcommand{\dotat}[3]{\put(#1,#2){\color{white}\circle*{10}}%
+  \put(#1,#2){\color{ink}\circle{10}}%
+  \put(#1,#2){\makebox(0,0){\scriptsize\sffamily #3}}}
+\newcommand{\peg}[2]{\put(#1,14){\color{white}\circle*{10}}%
+  \put(#1,14){\color{ink}#2}}
+\newcommand{\full}{\circle*{8}}
+\newcommand{\hole}{\circle{8}}
+\newcommand{\position}[4]{\begin{picture}(90,27)(0,-5)
+  \put(6,14){\color{ink}\line(1,0){78}}
+  \peg{6}{#1}\peg{32}{#2}\peg{58}{#3}\peg{84}{#4}
+  \put(6,0){\makebox(0,0){$x$}}\put(32,0){\makebox(0,0){$u$}}
+  \put(58,0){\makebox(0,0){$t$}}\put(84,0){\makebox(0,0){$v$}}
+\end{picture}}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries\color{ink}How much can edge deletion increase\\[3pt]
+  the fool's solitaire number?\par}
+  \vspace{5pt}
+  \byline
+\end{center}
+
+\lead{Abstract} In fool's solitaire, one chooses a single initial hole and
+tries to leave as many pegs as possible when no jump remains. Deleting one
+edge while keeping the graph connected can increase this maximum by at most
+two. Equality holds for a family of graphs of every order at least nine.
+The upper bound follows by repairing a terminal position in at most two
+jumps. For sharpness we reverse the play and examine just four pegs.
+
+\heading{1\quad The cost of restoring an edge}
+An extra edge can give the player more options. It can also force play
+to continue. Beeler's question at REGS~\cite[Question~3]{regs} asks how
+much deleting an edge can change the score. We consider the increase.
+Beeler and Rodriguez~\cite[\S5(i)]{br} ask about the decrease.
+
+All graphs are finite, simple and undirected, with at least two vertices.
+Start with a peg at every vertex except one. A jump $(a,b,c)$ along edges
+$ab,bc$ removes the pegs at $a,b$ and places a peg at the vacant vertex
+$c$. The vertices are distinct, and $ac$ may also be an edge. Play stops precisely when no jump is
+legal, possibly at the start. Write $F(G)$ for the maximum final number
+of pegs over all initial holes and all plays on $G$.
+
+\lead{Theorem} If $e\in E(G)$ and $G-e$ is connected, then
+\[
+                 F(G-e)\le F(G)+2.
+\]
+For each $n\ge 9$ there is an $n$-vertex example attaining equality.
+
+\lead{Proof of the bound} On a connected graph, a position with a hole
+is terminal exactly when its pegs form an independent set
+(cf.~\cite[proof of Theorem~2.1]{br}).
+Indeed, if a component of the occupied subgraph has at least two vertices,
+some vertex of that component borders a hole. A peg in the component
+can jump over that vertex into the hole. The converse is immediate.
+
+To compare two boards, let $H$ be a connected spanning subgraph of $G$ and let
+$Z$ meet every edge of $G$ outside $H$. Replay an optimal play on $H$
+in $G$ with the same initial hole. Every jump remains legal. In the
+resulting position $P$, every peg has a vacant neighbor, since $P$ is
+independent in $H$ and $H$ has no isolated vertices. Every edge between
+pegs in $G$ meets $Z$. We maintain both properties as we shrink $Z$.
+
+If an occupied edge remains, choose one, $xu$, with $x\in Z$. Take a vacant
+neighbor $t$ of $u$. Jump $(x,u,t)$. If $t$ now has no occupied neighbor, the peg at $t$
+has the vacant neighbor $u$, and no other peg has lost a vacant neighbor.
+Otherwise take an occupied neighbor $v$ of $t$ and jump $(v,t,u)$. The diagram shows the second case. Filled circles are pegs and open circles are holes.
+\[
+  \position{\full}{\full}{\hole}{\full}
+  \quad\raisebox{12pt}{$\xrightarrow{\ (x,u,t)\ }$}\quad
+  \position{\hole}{\hole}{\full}{\full}
+  \quad\raisebox{12pt}{$\xrightarrow{\ (v,t,u)\ }$}\quad
+  \position{\hole}{\full}{\hole}{\hole}
+\]
+In the second case the only net change is the loss of the pegs at $x,v$.
+In either case $x$ is vacant and no new occupied edge remains, so we can
+discard $x$ from $Z$. Repeat until the pegs are independent. This costs
+at most $2|Z|$ pegs, giving $F(H)\le F(G)+2|Z|$. For $H=G-e$, take
+either endpoint of $e$ as the sole member of $Z$.\hfill$\square$
+
+\newpage
+\heading{2\quad A triangle that costs two pegs}
+For $n\ge9$, form a tree $H$ from the path $0,1,2,3,4$ by attaching
+$n-6$ leaves to $0$ and one leaf, labeled $8$, to $1$. Label three of
+the leaves at $0$ by $5,6,7$. Add the edge $56$ to obtain $G$.
+Let $L$ be the set of leaves still adjacent to $0$ in $G$, including $7$.
+
+\begin{center}
+\begin{minipage}[c]{.48\linewidth}
+\centering
+\begin{picture}(192,82)
+  \linethickness{0.85pt}\color{ink}
+  \put(42,41){\line(1,0){144}}
+  \put(42,41){\line(-1,1){30}}
+  \put(42,41){\line(-1,-1){30}}
+  \put(42,41){\line(0,-1){30}}
+  \put(78,41){\line(0,1){30}}
+  \multiput(12,14)(0,7){8}{\color{rust}\linethickness{1.4pt}\line(0,1){4}}
+  \dotat{42}{41}{0}\dotat{78}{41}{1}\dotat{114}{41}{2}
+  \dotat{150}{41}{3}\dotat{186}{41}{4}\dotat{12}{71}{5}
+  \dotat{12}{11}{6}\dotat{42}{11}{7}\dotat{78}{71}{8}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.47\linewidth}
+\small
+\lead{The nine-vertex example}
+The solid edges form $H$. With the dashed edge $56$ present, the best
+score is four. Deleting it raises the score to six. For larger examples
+attach all extra leaves to $0$.
+\end{minipage}
+\end{center}
+
+\lead{After deletion} In $H$, start with the hole at $4$ and jump
+$(2,3,4)$, then $(0,1,2)$. The holes are now $0,1,3$. Every edge of
+$H$ meets a hole, so the remaining $n-3$ pegs are terminal.
+Restoring $56$ allows the two jumps $(5,6,0)$ and $(7,0,6)$ of the
+diagram on page~1. They leave $n-5$ independent pegs in $G$.
+
+\lead{Before deletion} In $G$, the four disjoint edges $07,18,23,56$
+each require a hole at termination. Suppose there are exactly four holes.
+Then each of these edges has exactly one hole, and vertex $4$ is occupied.
+Consequently $3$ is vacant, $2$ is occupied and $1$ is vacant.
+One of $5,6$ is occupied, forcing $0$ to be vacant. Up to exchanging
+$5$ and $6$, the set of holes is therefore $C=\{0,1,3,5\}$.
+
+\lead{Why this position is unreachable} Exchange pegs and holes and read
+the play backwards~\cite{bh} (see also~\cite[Corollary~1.2]{br}). This preserves legality because a jump
+changes the occupancy pattern $110$ to $001$. A play ending with holes
+$C$ would thus give a play starting with pegs $C$ and ending with a
+single peg.
+
+The only adjacent pairs in $C$ are $05$ and $01$. The table lists all
+possible first landings for each pair, allowing both jump directions.
+Here $w$ denotes the landing vertex in the first two rows.
+\begin{center}
+\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+Pair used & First landing & Pegs after one jump & All possible continuations\\
+\midrule
+$05$ & $w\in L\cup\{6\}$ & $\{1,3,w\}$ & Already terminal\\
+$01$ & $w\in L\cup\{8\}$ & $\{3,5,w\}$ & Already terminal\\
+$01$ & $2$ & $\{2,3,5\}$ & $\{1,5\}$ or $\{4,5\}$, then stop\\
+$01$ & $6$ & $\{3,5,6\}$ & $\{0,3\}$, then stop\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every play stops with at least two pegs. Thus every terminal position
+reachable in $G$ has at least five holes. Combining the two estimates
+with the bound proved above gives
+\[
+                 n-3\le F(H)\le F(G)+2\le n-3.
+\]
+Hence $F(H)=n-3$ and $F(G)=n-5$. Any two leaves at $0$ in $H$ can
+play the roles of $5,6$. Thus $\binom{n-6}{2}$ different edges,
+each added separately to the same tree, lower its score by two.\hfill$\square$
+
+{\small
+\lead{Origin} This note develops the argument in the
+\href{https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4d13d5f26bda175e6f5df8d2fb54c84809/lean/edge-loss/Reverse.md}{Japanese workshop notes on Problem~13}
+(\texttt{suii00}, 25 December 2026). AI assisted the mathematical work
+and drafted the English text.
+\par}
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\sffamily\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{regs} R.~Beeler, \href{https://dwest.web.illinois.edu/regs/foolsol.html}{Fool's (Peg) Solitaire},
+presented by T.~Mahoney, REGS 2013, Question~3.
+\bibitem{br} R.~A.~Beeler and T.~K.~Rodriguez,
+\href{https://doi.org/10.2140/involve.2012.5.473}{Fool's solitaire on graphs},
+\emph{Involve} \textbf{5} (2012), 473--480.
+\bibitem{bh} R.~A.~Beeler and D.~P.~Hoilman, Peg solitaire on graphs,
+\emph{Discrete Math.} \textbf{311} (2011), 2198--2202.
+\end{thebibliography}
+\endgroup
+\end{document}
