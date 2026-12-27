@@ -154,6 +154,7 @@ struct Test {
 };
 }
 
+#ifndef HOLE_GRAPH_LIBRARY
 int main() {
     std::vector<Row> graphs(1);
     for (int n=2;n<=limit;++n) {
@@ -171,3 +172,4 @@ int main() {
         std::cout<<std::endl;
     }
 }
+#endif
