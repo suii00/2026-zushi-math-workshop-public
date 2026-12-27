@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第28巡　問題01　周期点判定の最適評価回数を二つのモデルで決定
+
+[最適観測定理](research-round-28/simplicial/Observation.md)。距離非増加な $n$ ビット写像では、周期点判定とそのときの最小周期の決定に必要な最悪評価回数を、前向きには全 $n$、任意入力では $n\ge11$ で決定した。48 ビットなら 600 回と 575 回。任意入力では初めに変わるのが三ビット以下なら線形回、四ビットなら二次回が必要な例もある。二座標での一致からの移行と出現時刻の補題を [Lean](lean/problem01-circular-nim/Observation.lean) で確認し、[小さい写像](research-round-28/simplicial/observation.py)と[同時指定の検算](research-round-28/simplicial/binary_support.py)も実行。六山固有の許可条件ではもっと早く判定できるかを調べる。
+
 ## 2026-12-28　第28巡　問題13　完全二部グラフを一点でつないだ盤の原問の最適値
 
 [初期穴を自由に選ぶ損失の公式](lean/edge-loss/PetalHole.md)。二点側で一点を共有する $s$ 個の $K_{2,d_i}$（$d_i\ge2$）で、幅二の個数を $b$ とすると $\alpha-F=\max(\lceil(s-b)/2\rceil,\lceil s/3\rceil)$。三点道と橋で別の完全二部グラフも付けた場合は、[前稿](lean/edge-loss/PetalWords.md)の指定根で $F=n-m-1$。任意の一点で切った各成分の二種類の費用を合算した。[独立検査](lean/edge-loss/check_petal_hole.py)は小さい盤で全初期穴を探索。次は他の成分で同じ収支の鋭い局所評価を求める。
