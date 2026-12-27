@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　八点の結合を中央の対の両側に一点ずつ置く二形に帰着
+
+[隣り合う追加点の相手が別々の場合](lean/edge-loss/OuterJoin.md)を、指定先の補題と三対の交換で処理した。[三形の表](lean/edge-loss/check_outer_join.cpp)で星型の不足二件を切り直しで解消。[十六点四盤](lean/edge-loss/check_outer_join_small.py)の全六点集合と全初期穴を検算した。次は対の両端を使う道と片端だけを使う分岐を解く。
+
 ## 2026-12-27　第27巡　問題13　階数2・3・4で四角形の二駒増は十五点から
 
 [四角形までの距離で盤を列挙](lean/solitaire-gain/SquareRank.md)し、三つの階数で十四点以下を除外。階数2と3で十五点の最小例は順に一種類と二種類。[逆向きの判定](lean/solitaire-gain/check_square_rank.cpp)と[距離列による件数、該当五件の順方向検算](lean/solitaire-gain/check_square_rank_hits.py)を照合した。次は階数を制限せずに小さい盤を除外できるか。

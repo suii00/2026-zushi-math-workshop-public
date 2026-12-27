@@ -12,7 +12,7 @@
    - **鋭さの確認。** [木での極限](lean/edge-loss/TreeOptimal.md)は $31/6$。[サボテンでの上界](lean/edge-loss/CactusRank.md) $31d\le6n+2\beta-1$ が、閉路が辺を共有する場合にも使えるかを調べる。[二本の枝での指数上界 $5k-1$](lean/edge-loss/EvenFans.md)をさらに改善できるか、[サボテンで得た定数誤差](lean/edge-loss/CactusPrice.md)が一般の頭部でも得られるかも問題になる。
 2. **初期穴を選べる原問の半分予想を差三に広げる。** 二頂点以上の連結盤で最小頂点被覆数と最大マッチング数の差が[零](lean/edge-loss/KonigHalf.md)、[一](lean/edge-loss/OneGap.md)、[二](lean/edge-loss/AllTwoGaps.md)なら解決した。差三では[被覆の分解](lean/edge-loss/CoverMatch.md)で得た三対について、[六端点が追加一点以内でつながる場合](lean/edge-loss/TwoMarks.md)を解決した。
    - 三対をつなぐ分岐点から各対までの距離が違うとき、腕の一本を先に切ってほかの二本の指定先を保てるかを調べる。
-   - [追加の二点が六点削除後の最大マッチングで対をなす場合](lean/edge-loss/MatchedJoin.md)は道、分岐、星型で解決した。二点が隣り合っても別々の相手としか組めない場合と、二点が離れている場合を調べる。
+   - [追加の二点が六点削除後の最大マッチングで対をなす場合](lean/edge-loss/MatchedJoin.md)は道、分岐、星型で解決した。[別々の相手を使って三対を取り直す](lean/edge-loss/OuterJoin.md)と、残るのは中央の対の両側に一点ずつ置く二形となる。両端の指定先を確保できるかを調べる。
 3. **辺削除で増える場合を広げる。** 単閉路グラフでは二駒増えるのは[長さ3と5以上](lean/solitaire-gain/OddCycleGain.md)に限る。[取り出し順の定理](lean/solitaire-gain/RemovalSwap.md)で四角形の場合が解けた。15点以上の全点数で[向かいの辺を共有する例](lean/solitaire-gain/SharedSquare.md)がある。向かいの辺が削除後の橋であるときにも二駒増えるかを調べる。
 4. **損失辺の分布を精密化する。** [黄金比と分布の英語稿二本](research-round-25/solitaire/README.md)は[偶数長の訂正](lean/edge-loss/ForcedPair.md)を反映して組版した。整数の境目で損失辺が二本となる確率を精密化する。さらに[二形の外の相対個数](lean/edge-loss/ThirdRelative.md)で閾値が対数の二乗程度でも誤差を抑えられるかを調べる。とくに入口の一つ前に接する項の大きさと、二項分布の累積確率を近似する誤差を分けて検討する。
 
