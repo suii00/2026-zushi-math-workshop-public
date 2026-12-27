@@ -44,7 +44,7 @@ $$
 
 ## 3　問題01　倍化が勝敗を変える仕組み
 
-[全ての山が正の二つの断面](research-round-21/simplicial/README.md)で、周期を支配するものを調べる。固定四山の和から対角線の有限性は分かるが、得られる状態数上界は粗い。[差1の将来の出力を決める追加の一ビット](research-round-26/simplicial/README.md)が分かった。[差5と6で過渡部分と周期部分に必要な高さを分けた](research-round-26/simplicial/Tail.md)。[差50まで](research-round-27/simplicial/Bands.md)では最小周期が2冪で、存在判定は最終的に64剰余で済む。[比較交換の回路](research-round-27/simplicial/Frontier.md)から任意の差で有界性と最終周期性が同値と分かった。差を一つ固定すれば、三つの形で必敗になる最小の高さを一様に抑えられるかを調べる。周期の予想は遷移の閉包か無限反例族で判定する。数個の $b$ に一致するだけの式は保留する。
+[全ての山が正の二つの断面](research-round-21/simplicial/README.md)で、周期を支配するものを調べる。固定四山の和から対角線の有限性は分かるが、得られる状態数上界は粗い。[差1の将来の出力を決める追加の一ビット](research-round-26/simplicial/README.md)が分かった。[差5と6で過渡部分と周期部分に必要な高さを分けた](research-round-26/simplicial/Tail.md)。[差50まで](research-round-27/simplicial/Bands.md)では最小周期が2冪で、存在判定は最終的に64剰余で済む。[比較交換の回路](research-round-27/simplicial/Frontier.md)から任意の差で有界性と最終周期性が同値と分かった。[任意の差 $d\ge2$ で $h\equiv-1\bmod 2^d$ を覆えた](research-round-27/simplicial/Powers.md)。ほかの剰余でも三つの形で必敗になる最小の高さを一様に抑えられるかを調べる。周期の予想は遷移の閉包か無限反例族で判定する。数個の $b$ に一致するだけの式は保留する。
 
 ## 優先順を変える条件
 

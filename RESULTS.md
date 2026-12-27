@@ -108,7 +108,7 @@ $$
 
 **六山が全て正なら、必敗局面でどの山も、隣り合わない三山の合計より小さくなります。** 空山を許すと等しくなることがあります。[等号が成り立つ二通りの形](research-round-27/simplicial/Boundary.md)も分かりました。
 
-別の切り口で、[一つおきの三山が1のとき](research-round-26/simplicial/README.md)、$(1,b,1,u,1,v)$ で $|u-v|\le4$ なら、必敗になる $b$ が存在するかとその値を全て決めました。差1のとき、二山の小さい方が344なら $b=32$ で必敗です。561から先は周期64で繰り返し、最大でも24です。[差5と6](research-round-26/simplicial/Tail.md)では最終周期はともに256です。差5では高さ66が現れ、周期に入ると42までしか現れません。[差7〜50の表](research-round-27/simplicial/Bands.md)では、差10から11に進むと最小周期が4096から2048へ下がります。差49では高さ423が現れますが、周期に入ると最大246です。[任意の差について、必敗になる高さが有界であることと、やがて周期的になることは同値です](research-round-27/simplicial/Frontier.md)。全ての差で有界かは未解決です。
+別の切り口で、[一つおきの三山が1のとき](research-round-26/simplicial/README.md)、$(1,b,1,u,1,v)$ で $|u-v|\le4$ なら、必敗になる $b$ が存在するかとその値を全て決めました。差1のとき、二山の小さい方が344なら $b=32$ で必敗です。561から先は周期64で繰り返し、最大でも24です。[差5と6](research-round-26/simplicial/Tail.md)では最終周期はともに256です。差5では高さ66が現れ、周期に入ると42までしか現れません。[差7〜50の表](research-round-27/simplicial/Bands.md)では、差10から11に進むと最小周期が4096から2048へ下がります。差49では高さ423が現れますが、周期に入ると最大246です。[任意の差について、必敗になる高さが有界であることと、やがて周期的になることは同値です](research-round-27/simplicial/Frontier.md)。差 $d\ge2$ では[小さい方の山が $2^d$ の倍数より一つ小さいとき](research-round-27/simplicial/Powers.md)、最初の項から高さは $2^{d-1}$ 以下で、この等差数列上で最終周期を持ちます。全ての差・全ての剰余で有界かは未解決です。
 
 [日本語の解説・出典・検算](research-round-21/simplicial/README.md) · [英語短報](research-round-21/simplicial/note.md) · [4頂点以下の分類](research-round-21/simplicial/small-complexes.md) · [奇数総数の証明](review/games.md)
 
