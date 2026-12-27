@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　三対を結ぶ道と分岐で中央の両腕をどこまでも延ばせる条件
+
+[両腕の定理](lean/edge-loss/LongJoin.md)で、特に道の全追加点を外にマッチできる場合は腕の長さと最適性が不要になった。[表の帰納](lean/edge-loss/check_long_join.cpp)では延長24,945件と結合1,402,070組を再検査、[八盤での直接検算](lean/edge-loss/check_long_join_small.py)ではいずれも追加二点までには短縮できない。次は二対が隣接する場合、三本の腕の分岐、腕の内部にマッチング辺がある場合。
+
 ## 2026-12-27　第27巡　問題01　差109では偶数でも解なし、差131では存在判定の周期に大きな下限
 
 [道五山の解を三山の逆転から求める証明](research-round-27/simplicial/Inversions.md)と[六山の二つの反例](research-round-27/simplicial/Spikes.md)を得た。[上下からの計算](research-round-27/simplicial/inversions.py)で254行が合流し、[別の有限状態計算](research-round-27/simplicial/spikes.cpp)で50,921,472組を確認。差131の $h=256k+247$ では十分先で $k\equiv91\pmod{128}$ のときだけ解がある。次はこの差の全体の有界性と周期を調べる。
