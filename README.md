@@ -10,7 +10,7 @@
 
 - **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。
 - **原問の半分予想**　初期穴を選んで独立数の半分以上の駒を残せるでしょうか。[最小頂点被覆数と最大マッチング数の差が二以下なら半分を残せます](lean/edge-loss/AllTwoGaps.md)（二頂点以上の連結盤）。差が三でも、[被覆の分解で得た三対の六端点が、あと四点以内でつながれば半分を残せます](lean/edge-loss/FourConnectors.md)。[ある一対から残り二対への距離がどちらも三以下](lean/edge-loss/CrossingArms.md)なら十分で、直径三以下の盤もここに含まれます。[共通の一点から各対までの距離が二以下の場合](lean/edge-loss/RadiusTwo.md)も解け、半径二以下の全てを含みます。[三対をつなぐ追加点数を最小にすると追加点どうしをマッチできない場合](lean/edge-loss/StarJoin.md)も証明できました。差を問わず、[ある一点とその隣点の中に各対の少なくとも一端がある場合](lean/edge-loss/InsideCentre.md)も解決しました。一般の場合は未解決です。
-- **遠く離れた対**　[交互路でつながるとき](lean/edge-loss/AlternatingTree.md)や[片端が単体的で、残りが連結なとき](lean/edge-loss/SimplicialPairs.md)には、対の本数と距離に上限を置かずに半分予想の十分条件が得られます。
+- **遠く離れた対**　[交互路でつながるとき](lean/edge-loss/AlternatingTree.md)や[片端が単体的で、残りが連結なとき](lean/edge-loss/SimplicialPairs.md)には、対の本数と距離に上限を置かずに半分予想の十分条件が得られます。後者は[各対の共通隣点を一つの目標集合から選ぶ条件](lean/edge-loss/TriangleCover.md)に緩められます。
 - **星の辺を奇数長の道に替えた木**　[長さがまちまちでも、全て三以上なら最大残数が分かります](lean/edge-loss/OddSpider.md)。一つの腕に一駒余分に残す費用はフィボナッチ数で決まります。長さ五の腕六本なら、中心を穴にすると13駒、穴を選べば14駒残ります。
 - **長さ六以上の偶数の道を束ねた木**　[独立数から一駒に加えて腕三本につき一駒を失います](lean/edge-loss/EvenSpider.md)。中心を穴に固定すると、さらに腕の本数を三で割った余りだけ失います。
 - **同じ盤を繰り返すとき**　[中心の一点に同じ盤を何個もつなぐ](lean/edge-loss/RepeatedArms.md)とき、一個あたりに残せる駒数の極限は、局所手順を高々三種類混ぜる線形計画で決まります。どこを初期穴にしても極限は同じです。[この族での独立数からの不足率の極限の上限が $1/\gamma$ です](lean/edge-loss/PriceTransfer.md)。
