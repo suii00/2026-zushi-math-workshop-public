@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　隣接する二対の直前で一本をマッチする任意長の腕
+
+[末端の二点で切る証明](lean/edge-loss/EndMatch.md)を得た。残る追加点を外へマッチできるとき、道・分岐の[993,674組](lean/edge-loss/check_end_match.cpp)で不足なし。[十六点と十八点の四盤](lean/edge-loss/check_end_match_small.py)では全ての三対の選び方でも末端の内部辺が必要。次は内部辺が連続する場合と未被覆点を含む場合。
+
 ## 2026-12-27　第27巡　問題13　向かいの辺が橋になる四角形で左右を独立に判定
 
 [片側の三条件と最初の橋での合流](lean/solitaire-gain/SquareBridge.md)を証明。各側で辺が橋なら大きさを問わず、[有向辺付きの検査](lean/solitaire-gain/check_square_bridge.cpp)で九点までの全連結盤と十四点までの単閉路盤も通過。[別検算](lean/solitaire-gain/check_square_bridge_small.py)では始点に一点だけ加える方法の限界も確認。次は外部の点数を制限せず、閉路への出入りを記録して調べる。
