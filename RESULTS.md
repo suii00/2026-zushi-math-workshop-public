@@ -92,6 +92,8 @@ $$
 
 全連結盤で半分を残せるかは未解決です。最小頂点被覆数と最大マッチング数の差を $t$ とすると、反例があるなら $t\ge3$ です。$t=3$ でも、[被覆を分解したときの三対](lean/edge-loss/CoverMatch.md)について、[九点以下での保証](lean/edge-loss/ThreeConnectors.md)を広げ、[六端点を含む十点以下の連結な部分グラフがあれば半分を保証できます](lean/edge-loss/FourConnectors.md)。[ある一対から他の二対への距離が三以下](lean/edge-loss/CrossingArms.md)なら十分で、[線グラフの直径が四以下のとき](lean/edge-loss/TwoMatchedArms.md)を含みます。[前巡の二形](lean/edge-loss/ThreeShortArms.md)も解け、[ある一点から各対までの距離が二以下なら半分を残せます](lean/edge-loss/RadiusTwo.md)。特に半径二以下の反例には $t\ge4$ が必要です。[二点が対になる場合](lean/edge-loss/MatchedJoin.md)と[別々の相手を持つ場合](lean/edge-loss/OuterJoin.md)を経て、二点が離れている場合も解決しました。そのような三対を一組選べれば十分です。さらに、[三対を順に通る道で追加点の全てを外とマッチできれば、長さの制限を外せます](lean/edge-loss/LongJoin.md)。[追加点の個数を最小に保つとその内部にマッチング辺を一本も取れない場合](lean/edge-loss/StarJoin.md)には、分岐も含めて長さは自由です。一般の $t\ge3$ でも [独立数の半分からの不足を $t$ で抑える証明](lean/edge-loss/MatchingGap.md)で $2F\ge\alpha-5t+3$ まで保証できます。
 
+[二連結な平面二部グラフでも、一辺で残せる駒数が大きく変わります](lean/edge-loss/DoubleHub.md)。53点の例では、辺を消しても独立数は35のままですが、どの初期穴でも31駒から29駒に減ります。この族では45点増やすたびに差がさらに二駒広がります。
+
 [異なる場所に接続し、コピーの間にも辺を引く場合](lean/edge-loss/ReplicaFlow.md)には、各型を十分多く取ると、残せる駒数の一次項を線形計画で求められます。手の順を忘れても、各配置のコピー数と固定部分の点ごとの収支が分かれば、一定の誤差で実際の手順に戻せます。[個数を一定ずつ増やせば、厳密値から一次項を引いた誤差は最終的に同じ列を繰り返します](lean/edge-loss/ReplicaPeriod.md)。
 
 固定した盤を $s$ 個複写して中心の一点につなぐと、どの穴 $h$ からも $F_h=sf+O(1)$ です。[一つの盤での二つの不等式](lean/edge-loss/RepeatedArms.md)から有理数 $f$ を求められます。例えば端でつないだ四点道では $f=7/4$ で、最適な混合に三種類の手順が必ず要ります。各手順を一手ずつずらして実際の一穴の手に戻すと、腕の本数によらない定数の誤差に収まります。さらに[この一穴の族だけで、損失幅の指数の係数 $\gamma$ を決められます](lean/edge-loss/PriceTransfer.md)。一個の盤が $n$ 点で独立数 $\alpha$ なら、$(\alpha-f)/n$ の全ての盤と接続方法にわたる上限が $1/\gamma$ です。
