@@ -48,7 +48,7 @@ $$
 
 [閉路階数が4の二連結グラフ](lean/edge-loss/RankFourKernels.md)を、次数2の点を縮めて17種類に分類しました。盤全体が二連結で閉路階数が4なら、[17種類全てで任意の細分と任意の根に対して $5d\le n-1$ かつ $d\le10$](lean/edge-loss/RankFourStretch.md) を示しました。短い盤の手順を625万1579件検証し、道を二点ずつ延ばす証明で任意の長さを覆いました。6種類ではさらに任意の木を付けても $5d\le n$ が成り立ちます。
 
-[閉路階数4で葉がない連結盤](lean/edge-loss/RankFourLeafless.md)なら、橋や切断点があっても $5d\le n-1$ と $d\le10$ が成り立ちます。従って階数4で反例を探すには葉が必要です。さらに[葉が一枚なら、反例は64点以下で、葉から最初の分岐点までの距離は15以下です](lean/edge-loss/RankFourLeaves.md)。この範囲の全数検査はまだです。
+[閉路階数4で葉がない連結盤](lean/edge-loss/RankFourLeafless.md)なら、橋や切断点があっても $5d\le n-1$ と $d\le10$ が成り立ちます。従って階数4で反例を探すには葉が必要です。さらに[葉が一枚なら、反例は64点以下で、葉から最初の分岐点までの距離は15以下です](lean/edge-loss/RankFourLeaves.md)。その後、[根が2-コアの外なら、道の長さにかかわらず上界が成り立つ](lean/edge-loss/LeafRoot.md)と分かりました。
 
 [指定根とその隣の一点を除くと各成分がサボテンになる場合](lean/edge-loss/AdjacentDeletion.md)は、閉路階数に上限を設けずに $5d\le n$ を示しました。[各辺が高々一つの閉路に入る場合は、閉路が何個あっても](lean/edge-loss/CactusAll.md)同じ上界が得られ、等号には根が葉で全ての最大独立集合に含まれることが必要です。この盤に[内点が六個以上の道を何本でも追加し、各内点にサボテンを付けても](lean/edge-loss/CactusCorridor.md)、元の盤に根を置けば上界が成り立ちます。[独立数を保ったまま一点を除くとサボテンの森になる場合](lean/edge-loss/CactusOptional.md)にも、全ての根で上界を示しました。追加した点の次数にも、残る閉路の長さにも制限がありません。さらに削除後が[非連結なサボテンの森](lean/edge-loss/CactusDetached.md)か[木](lean/edge-loss/CactusWood.md)なら、独立数が下がっても同じ上界を示しました。[複数の分岐点を空ける方法](lean/edge-loss/BranchingCactus.md)では、ある最小頂点被覆の一部を除くと各成分がサボテンになり、成分を縮約した全域木で除いた各点の次数が三以上となる場合にも、全ての根で上界が成り立ちます。
 
