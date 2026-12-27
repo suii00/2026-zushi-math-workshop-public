@@ -1,0 +1,33 @@
+# 第28巡　問題13と問題01の証明と検算
+
+2026年12月28日。[第27巡](../research-round-27/README.md)の終点 `e385d9e` 以後の結果。問題13の[原問](https://dwest.web.illinois.edu/regs/foolsol.html)では、初期穴 $h$ から残る最大駒数を $F_h$、その全穴での最大を $F$ とする。指定根 $x$ で操作を許す最少手数 $m$ は別の量である。以下のリンク先に仮定、証明と再現方法を記す。AI による研究と検算で、人による査読と新規性の確定は済んでいない。
+
+## 1　問題13　指定根の最少手数
+
+$n$ 点の有限単純連結盤の独立数を $\alpha$、被覆数を $\tau=n-\alpha$ とし、$d=m-\tau$。[未解決の係数](../lean/edge-loss/Slope.md)は $1/\gamma=\sup d/n$ で、$\gamma=5$ は全ての指定根で $5d\le n$ と同値。
+
+* **原問との接続。** [同じ盤を繰り返した一穴での極限](../lean/edge-loss/RepeatedArms.md)は三種類以下の局所手順の混合で決まる。[不足率の極限の上限がちょうど $1/\gamma$](../lean/edge-loss/PriceTransfer.md)。指定根だけに許した操作を、二つの価格と有限の道で扱える。各有限盤での $F$ の同じ上界を主張しない。
+* **外側の形。** [固定した外側と複数の腕](../lean/edge-loss/ExteriorPrice.md)では一次項に影響するのは根への距離と、ある最短路の最初の辺が三角形に属するかだけ。[任意長の道を混ぜた場合](../lean/edge-loss/ArmDistance.md)の全価格と距離の閾値も求めた。[Lean での費用の転送](../lean/edge-loss/EdgeLoss/PriceTransfer.lean)は各手から全体の下界を導く部分。
+* **最小反例と補修。** [根の隣点を葉にする変換](../lean/edge-loss/MoveToLeaf.md)と[その形式証明](../lean/edge-loss/EdgeLoss/MoveToLeaf.lean)。[星を重ねた木](../lean/edge-loss/StarRoot.md)では根の移動で最少手数がいくらでも増える。[根を借りる局所補修](../lean/edge-loss/RootRepair.md)は衝突の本数と起点の重なりで最悪値を決めた。[複数の辺の一斉細分](../lean/edge-loss/StretchCost.md)にも適用条件がある。
+* **閉路階数四。** [指定根がコア内の場合](../lean/edge-loss/RankFourInside.md)は木の本数と接点を制限しない。[コアの一点に木を集める場合](../lean/edge-loss/LongStation.md)、[入口から階数三の盤を使う表](../lean/edge-loss/RankThreeTables.md)も参照。根がコア外のときは[二つの接続先](../lean/edge-loss/PairedContacts.md)、[二葉の親が異なる場合](../lean/edge-loss/LeafParents.md)・[同じ場合](../lean/edge-loss/LeafTwins.md)・[葉と次数二の組](../lean/edge-loss/MixedLeaf.md)へ分けている。
+
+## 2　問題13　原問の半分予想
+
+最大マッチング数を $\nu$ とする。二点以上で $2F\ge\alpha$ を問う。差 $\tau-\nu\le2$ は第27巡までに解決した。
+
+* **差三。** [三対の六点を含む十点以下の連結部分グラフがある場合](../lean/edge-loss/FourConnectors.md)を証明。[半径二以下](../lean/edge-loss/RadiusTwo.md)の残る二つの距離型を含む。一般の差三は未解決。
+* **差を固定しない場合。** [ある閉近傍が全対に触れる場合](../lean/edge-loss/InsideCentre.md)、[交互路でつながる場合](../lean/edge-loss/AlternatingTree.md)、[三角形で目標に付く場合](../lean/edge-loss/TriangleCover.md)などに広がった。詳細な連結性や目標の条件は各定理を参照。
+* **マッチングの構造。** [指定集合に残せる未被覆点と誘導部分への制限](../lean/edge-loss/RestrictedMatching.md)、[被覆側の道の両端を独立集合に付ける方法](../lean/edge-loss/PathForest.md)はいずれも一般のグラフについての定理。これだけでは途中の得点を保証しない。
+* **正確な最大残数。** [異なる完全二部グラフの接合](../lean/edge-loss/PetalHole.md)。道を束ねた木は[奇数長が全て三以上](../lean/edge-loss/OddSpider.md)ならフィボナッチ数による価格、[偶数長が全て六以上](../lean/edge-loss/EvenSpider.md)なら腕数の三による余りで、自由な穴と中心固定の両方を決めた。
+
+## 3　問題13　四角形と取り出しの順序
+
+[取り出しの交換の必要十分条件](../lean/solitaire-gain/ExchangeCriterion.md)では、入出力が固定された手にどこまで実行条件を付けられるかを分類した。[Lean での中心となる同値](../lean/solitaire-gain/SolitaireGain/ExchangeCriterion.lean)も参照。[向かいの辺が橋である四角形](../lean/solitaire-gain/BridgeDelay.md)では、最初の合流時点の盤面を再現する方法に反例がある。二駒増そのものの例ではない。
+
+## 4　問題01　六山と非拡大写像
+
+[空山を残す Circular Nim](../problems/01-circular-nim/notes.md)の $(1,b,1,h,1,h+d)$ で、手番側が負ける $b$ を調べる。解の有無だけの周期、有限の高さで打ち切った周期、上限を外した高さの周期を分ける。
+
+* [差131までの解の存在](simplicial/Census.md)、[差101と104の高さ](simplicial/NextPair.md)、[二桁の加算](simplicial/Counter.md)、[三桁の読み出し](simplicial/Decode.md)。[一層で任意の初期境界を合流させる例](simplicial/Collapse.md)もある。
+* [一般の差での解がある剰余](simplicial/Residues.md)、[道五山の中央の制約](simplicial/Anchors.md)、[打ち切った高さの周期に必要な因子](simplicial/VertexPeriod.md)、[その分布](simplicial/Spread.md)、[2冪より二小さい場合](simplicial/MinusTwo.md)、[奇数の差で下限を取る密度](simplicial/OddBoundary.md)。
+* **独立した問題。** ハミング距離を増やさないブール写像で[初期点が周期上かどうかと最小周期を知るための厳密な評価回数](simplicial/Observation.md)。[Lean での中央値と二座標への帰着](../lean/problem01-circular-nim/Observation.lean)。[一ビットからの全軌道](simplicial/Changes.md)、[隣接する二周期への吸引](simplicial/Basin.md)も調べた。一般写像での下界が六山の回路でも実現するとは限らない。
