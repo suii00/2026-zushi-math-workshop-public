@@ -8,7 +8,11 @@ using namespace std;
 
 struct Complete {
     const int k;
+#ifdef SQUARE_BOUND_LIBRARY
+    static constexpr int cap=17;
+#else
     static constexpr int cap=15;
+#endif
     Graph g{};
     Game game{};
     const Bits start,x,y;
@@ -99,9 +103,11 @@ struct Complete {
 };
 } // namespace
 
+#ifndef SQUARE_BOUND_LIBRARY
 int main(int argc,char**argv){
     if(argc!=2)return 1;
     int k=std::stoi(argv[1]);
     if(k!=7&&k!=8)return 1;
     Complete(k).run();
 }
+#endif

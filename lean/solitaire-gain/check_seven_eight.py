@@ -60,7 +60,7 @@ def add_copies(edges, neighbours):
     return len(seen)
 
 
-def counts(k):
+def counts(k, cap=15):
     # Count labelled jump histories before the final edge test. The two
     # classes are distinguished by whether they initially carry a peg.
     from functools import cache
@@ -72,11 +72,11 @@ def counts(k):
         result = 0
         if s>0 and t>0:
             result += 2*s*t*(k-s)*rec(s,t-1,w)
-            result += s*t*((w-t)*rec(s-1,t,w)+(w<15-k)*rec(s-1,t,w+1))
+            result += s*t*((w-t)*rec(s-1,t,w)+(w<cap-k)*rec(s-1,t,w+1))
         if s>1:
             result += s*(s-1)*((k-s)*rec(s-1,t,w)
                                +(w-t)*rec(s-2,t+1,w)
-                               +(w<15-k)*rec(s-2,t+1,w+1))
+                               +(w<cap-k)*rec(s-2,t+1,w+1))
         return result
     return rec(k,0,2)//factorial(k-2)
 
