@@ -8,7 +8,7 @@
 
 1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/4482\le\gamma\le5$](lean/edge-loss/Margin.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
    - [一穴の最悪の不足率を使う同値条件](lean/edge-loss/PriceTransfer.md)から、局所手順を三種類混ぜるときの二つの費用を抑える。反例探索では根の費用が既知の上界内でも双対価格を替え、一本の腕から無限族を作れるか調べる。
-   - [奇数長の腕を混ぜた木](lean/edge-loss/OddSpider.md)では腕長に対して指数的な周期が現れる。偶数長の腕を混ぜる場合と、任意の反復での最終周期性を調べる。
+   - [奇数長の腕を混ぜた木](lean/edge-loss/OddSpider.md)では腕長に対して指数的な周期が現れる。[腕が全て六以上の偶数](lean/edge-loss/EvenSpider.md)なら三本で一組にできる。両方を混ぜる場合と、任意の反復での最終周期性を調べる。
    - [固定の外側に腕を繰り返すときの価格](lean/edge-loss/ExteriorPrice.md)を使い、多角形の原点に近い頂点で生じる障害と、有限本の腕での手順の順序による障害を分ける。
    - [根の各隣点が切断点である最小反例](lean/edge-loss/MoveToLeaf.md)に絞り、隣点の先に分離される成分を、根の D と L を消費して処理できるか。
    - **次の有限な範囲。** [閉路階数三以下](lean/edge-loss/Tricyclic.md)は全て解決した。[根を除いた残りの閉路階数が二以下](lean/edge-loss/BranchApex.md)なら葉数を問わない。階数四でも[葉なし](lean/edge-loss/RankFourLeafless.md)、[一枚](lean/edge-loss/LeafCore.md)、[二枚で根がコア外](lean/edge-loss/TwinRoot.md)・[コア内](lean/edge-loss/TwinCore.md)は解決した。[指定根がコア上にあり、付け根が一つの場合](lean/edge-loss/LongStation.md)は距離と葉数の制限を外した。[未使用辺と一度使った辺の一斉延長](lean/edge-loss/StretchCost.md)では、未使用辺を組にすることで必要な余裕を減らせる。[コア上の全根](lean/edge-loss/RankFourInside.md)に拡張した。根がコア外なら、[二接点の側](lean/edge-loss/OptionalEntry.md)では[両点がともに必須で葉か次数二の場合](lean/edge-loss/PairedContacts.md)を調べる。[指定した初期穴のままの損失](lean/edge-loss/HoleChain.md)が大きくなる木を避けるため、根操作の順を先に選び直す。

@@ -26,13 +26,14 @@ def predict(ks):
     return sum(ks)+max(1, z(s)), sum(ks)+1+z(s-2)
 
 
-def brute(ks):
+def brute(ks, lengths=False):
     n = 1
     edges = []
     for k in ks:
-        p = tuple(range(n, n+2*k+1))
+        length = k if lengths else 2*k+1
+        p = tuple(range(n, n+length))
         edges.extend(zip((0,)+p, p))
-        n += 2*k+1
+        n += length
     adj = [set() for _ in range(n)]
     for a, b in edges:
         adj[a].add(b)
