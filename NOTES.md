@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　四角形の二駒増を閉路階数まで指定して作る
+
+[15点以上で閉路階数2から $n-11$ まで](lean/solitaire-gain/SharedSquare.md#4閉路階数を指定する)を実現。辺を任意に足す範囲を決め、削除後は元の一列、削除前は全辺を足した盤での到達不能性を用いる。[749列の検査器](lean/solitaire-gain/check_square_twins.py)で同じ隣点を持つ群の占有も同時に抑えた。次はより小さい例とより大きな階数を調べる。
+
 ## 2026-12-27　第27巡　問題13　取り出しの交換と D・U の到達関係を Lean で検証
 
 [形式化](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は操作に任意のラベルを付け、通常手の多重集合を保つ。[証明との対応](lean/solitaire-gain/RemovalSwap.md#5lean-で検証した範囲)を記録した。Lean 4.33.1 で `lake build` と `lake env lean SolitaireGain.lean` が通り、三定理とも標準三公理のみ。次は四成分を独立に動かす部分と四角形の結論をつなぐ。
