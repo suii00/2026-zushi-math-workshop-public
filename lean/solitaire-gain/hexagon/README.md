@@ -14,8 +14,10 @@
 
 ## 入力の準備
 
+[同じワークショップから生まれた掲載例](https://hexagonmath.org/2611.00579v1)を参考に、要旨、数学分類、キーワード、証明、AI の貢献、参考文献を整理しました。今回の原稿は個人名義です。問題に取り組む機会をくれたワークショップの運営者・参加者と、発表を後押ししてくださった洞先生への謝辞を設けています。証明の検証を謝辞の方々に帰していません。
+
 1. [Hexagon の Submit](https://hexagonmath.org/submit) から ORCID でサインインします。初めてなら [ORCID iD の登録](https://orcid.org/register)ができます。
-2. 原稿の著者欄は [CITATION.cff](../../../CITATION.cff) に合わせて `suii00` と仮置きしています。公表名を変えるときは `main.tex` の3行目で `\newcommand{\byline}{suii00}` の最後の波括弧内を変更します。ここを変えると PDF の著者情報も変わります。出典欄のリポジトリ名義はそのままにします。
+2. 著者欄と PDF の著者情報は **Hideto Iitsuka**、1ページ下部の ORCID iD は [0009-0004-2208-7343](https://orcid.org/0009-0004-2208-7343) です。投稿画面の表示と照らし合わせます。所属や連絡用メールは原稿に入れていません。
 3. ソースに `main.tex` を指定します。入力用の題名と要旨は下にあります。分類の候補は **math.CO**（組合せ論）、MSC2020 は **[05C57](https://hexagonmath.org/api/v1/msc?q=05C57&scope=assignable)**（グラフ上のゲーム）です。
 
 **Title**
@@ -27,7 +29,7 @@ How much can edge deletion increase the fool's solitaire number?
 **Abstract**
 
 ~~~text
-In fool's solitaire, one chooses a single initial hole and tries to leave as many pegs as possible when no jump remains. Deleting one edge while keeping the graph connected can increase this maximum by at most two. Equality holds for a family of graphs of every order at least nine. The upper bound follows by repairing a terminal position in at most two jumps. For sharpness we reverse the play and examine just four pegs.
+In fool's solitaire the player chooses one initial hole and maximizes the number of pegs left when no jump remains. Deleting an edge while preserving connectivity can increase this number by at most two. We prove this by restoring the edge and finishing in at most two more jumps. For each order at least nine, we give an example attaining the bound.
 ~~~
 
 ## 公開前に決めること
@@ -44,12 +46,40 @@ In fool's solitaire, one chooses a single initial hole and tries to leave as man
 **Provenance の文例**
 
 ~~~text
-OpenAI Codex drafted the English text from the cited Japanese workshop notes and assisted with the proofs and their verification. The general upper bound and the nine-vertex example were checked locally in Lean 4.33.1. The extension to every order at least nine is proved in Section 2 by a direct argument.
+This paper builds on the author's Japanese research notes dated 25 December 2026. AI tools helped develop the mathematical arguments. OpenAI Codex drafted the English text and prepared the Lean proofs. The general upper bound and the nine-vertex example were checked locally in Lean 4.33.1. Section 2 proves sharpness for all orders at least nine by a direct argument.
 ~~~
+
+**人が確認した範囲**は上の文例に含めていません。たとえば「元の盤でも全ての手を再現できる理由」「一手か二手で $Z$ を一点縮められる理由」「四駒からの表が全ての初手を尽くす理由」を自分でたどり、実際に確認した内容に沿って申告してください。
 
 まず投稿者だけが見られる **Preview** で、著者表記、図の破線、表の四行、引用番号を確認します。ここで止めて構いません。最終提出前には正しさ、数学的な関心、引用の適切さ、提出・配布する権限を確認します。公開された版は取り下げても書誌情報と版の履歴が残ります。Hexagon への掲載は専門査読を意味しません。
 
 [公式投稿規定](https://hexagonmath.org/about)と[公開仕様](https://hexagonmath.org/api/v1/openapi.json)に基づく準備用メモです（2026年12月27日確認）。[Prove2Me を参照している掲載例](https://hexagonmath.org/2612.05979v1)もあります。
+
+## 数学的な点検と追試
+
+2026年12月27日に AI で再点検しました。次の三点を区別しています。
+
+1. **上界**　削除後の盤 $H$ で打てた手は、消した辺を戻した $G$ でも全て打てます。着地点と出発点が辺で結ばれていても構いません。$H$ の終局の各駒には空いた隣点があります。一手目で入った点に隣駒がなければ、ほかの駒が使っていた空点は失われません。隣駒があれば跳び返すと、もとの配置から二駒が消えるだけです。どちらでも新たに隣り合う駒は生じず、出発点を被覆 $Z$ から外せます。[Lean の再生手順と公理](../README.md)も参照してください。
+2. **等号例**　独立集合は一辺を戻しても片端を除けば独立です。駒数が二つも変わるのは、独立な配置の一部に一穴から到達できないためです。表の「二駒か三駒で終わる」は、逆向きの証明で $C=\{0,1,3,5\}$ に駒を置いたときに限ります。九点の $G$ で通常どおり 0 だけを空けると、$(8,1,0),(5,0,1),(2,1,0),(6,0,1),(4,3,2),(2,1,0),(7,0,1)$ の七手で 1 の一駒だけにできます。
+3. **既報との差**　[Beeler–Rodriguez, pp.474–475](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=3) の系1.2と定理2.1は補集合からの逆向きの手順と終局の独立性に関係します。[同論文 §5(i), p.479](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=8) の問いは減少幅です。[先行研究の調査](../../edge-loss/PriorSolitaire.md)に加え、公開文献・arXiv・Hexagon を `fool's solitaire`、`edge deletion`、`edge addition`、`solvability range` などで照合しました。増加の二駒上界とその達成を示す別の報告は確認できませんでした。公開済みの[日本語ノート](https://github.com/suii00/2026-zushi-math-workshop-public/blob/eb461e4d13d5f26bda175e6f5df8d2fb54c84809/lean/edge-loss/Reverse.md)を明記し、初出は主張していません。
+
+[表と到達局面の検査](../check_example.py)は Python 3.12 の標準ライブラリで実行できます。九〜十三点で全ての初期穴と合法手をたどり、逆向きの表については各行の遷移先も照合します。リポジトリ直下で次を実行します。
+
+~~~sh
+python3.12 -B lean/solitaire-gain/check_example.py
+~~~
+
+左から頂点数、削除前の最大駒数、削除後の最大駒数、四駒から逆にたどったときの終局駒数の一覧です。
+
+~~~text
+9 4 6 [2, 3]
+10 5 7 [2, 3]
+11 6 8 [2, 3]
+12 7 9 [2, 3]
+13 8 10 [2, 3]
+~~~
+
+この検査は有限です。全ての $n\ge9$ で成り立つ根拠は、追加の葉が表の最初の二行にしか現れず、どちらでも初手で独立になることです。
 
 ## 手元で PDF を作り直す場合
 

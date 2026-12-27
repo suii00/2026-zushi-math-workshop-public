@@ -116,7 +116,7 @@ python3.12 -B scripts/check_publication.py
 | 発表先と一次情報 | 向いているもの | 条件と保留理由 |
 |---|---|---|
 | [GitHub 利用規約 D](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)・[利用方針](https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies) | **研究ノートと再現資料の第一候補**。3原稿、反例、失敗例、検証コード、訂正履歴をまとめられる | 公開物の権利と内容は提供者が確認する。公開時は閲覧とフォークを伴う。このリポジトリの独自部分の [Apache 2.0](LICENSE) と第三者資料の条件を区別する |
-| [Hexagon の投稿・撤回条件](https://hexagonmath.org/about) | **13が最有力**。原典との違いと証明を人が説明でき、正しさと関心について合理的な確信を持てた段階で検討 | ORCID、誠実な引用、pdfLaTeX ソースが必要。AI は貢献者欄に入れない。コードは同梱不可で形式証明先も指定あり。13は pdfLaTeX でのビルド未確認。01・14は TeX 化が必要。保存等の許諾は撤回不能で、取り下げ後も記録が残る |
+| [Hexagon の投稿・撤回条件](https://hexagonmath.org/about) | **13が最有力**。原典との違いと証明を人が説明でき、正しさと関心について合理的な確信を持てた段階で検討 | ORCID、誠実な引用、pdfLaTeX ソースが必要。AI は貢献者欄に入れない。コードは同梱不可で形式証明先も指定あり。12月27日に13の[増加幅を扱う短報](lean/solitaire-gain/hexagon/README.md)を pdfLaTeX で組版確認。01・14は TeX 化が必要。保存等の許諾は撤回不能で、取り下げ後も記録が残る |
 | [anonymath.ai の概要](https://anonymath.ai/about)・[規約 §§2, 4](https://anonymath.ai/terms) | AI 主体の数学という趣旨には合う。**権利と匿名性を確認するまで保留** | 対象の学術メールか招待、主に AI 生成であること、CC0 で提供する権限が必要。現行のライセンスだけで全素材を CC0 にできるとは判断しない。仮名でも PDF 属性・名称や公開原稿との照合で結び付く可能性がある。自動審査に誤りは残り得る |
 | [arXiv の審査と生成 AI 規定](https://info.arxiv.org/help/moderation/index.html)・[推薦制度](https://info.arxiv.org/help/endorsement.html) | 13・14には分野の読者がいる。**現時点では保留** | 自己完結性、独創性、学術的重要性を説明し、実質的な AI 利用を開示する。AI を著者にせず、人間の著者が全内容に責任を負う。初回・新カテゴリーの推薦要件も確認する |
 
