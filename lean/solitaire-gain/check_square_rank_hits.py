@@ -56,7 +56,7 @@ def neighbouring(layers):
 @cache
 def expected_counts(n):
     """Count eligible extensions from layer sizes, without listing any chords."""
-    totals = [0]*4
+    totals = [0]*5
     for i, j, k in combinations(range(1, n), 3):
         parts = map(trees, [i, j-i, k-j, n-k])
         for labels in product(*parts):
@@ -67,7 +67,7 @@ def expected_counts(n):
             free = neighbouring(all_levels) - n
             internal = sum(map(neighbouring, levels)) - (n-4)
             totals[0] += 1
-            for q in range(1, 4):
+            for q in range(1, 5):
                 totals[q] += comb(free, q) - comb(internal, q)
     return totals
 
@@ -86,8 +86,9 @@ def main():
             assert (bases, tests) == (expected[0], expected[rank-1])
             assert num == (0 if n < 15 else rank)
             rows[rank, n] = tests
-    assert set(rows) == {(r, n) for r in (2, 3, 4) for n in range(4, 16-(r == 4))}
-    for r in (2, 3, 4):
+    ranks = (2, 3, 4, 5) if '--rank5' in sys.argv[1:] else (2, 3, 4)
+    assert set(rows) == {(r, n) for r in ranks for n in range(4, 16-(r >= 4))}
+    for r in ranks:
         print("rank", r, "through 14", sum(rows[r,n] for n in range(4, 15)))
     # X A B Y, five points on the tail, four inside the other cycle, two leaves.
     base = {(0, 1), (1, 2), (2, 3), (1, 4), (1, 9), (2, 12), (12, 13), (2, 14)}

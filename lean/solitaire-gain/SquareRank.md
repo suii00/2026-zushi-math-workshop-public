@@ -23,6 +23,9 @@
 | 2 | 1,520,348 | 0 | 3,163,038 | 2 |
 | 3 | 39,289,633 | 0 | 99,695,516 | 3 |
 | 4 | 620,882,212 | 0 | 未実施 | — |
+| 5 | 7,531,914,906 | 0 | 未実施 | — |
+
+階数五の行は[階数を固定しない十五点までの分類](SquareMinimum.md)の別検査として後で加えた。階数五の十五点での達成は[七穴の九例](SevenEight.md)の一つにある。ここで未実施としたのはこの方法による十五点の全列挙である。
 
 ## 3　検査範囲と五件の照合
 
@@ -41,7 +44,7 @@ $$
 
 ## 4　追試
 
-このディレクトリで標準 C++20、Python 3.12 を使う。階数四の再計算には時間を要する。
+このディレクトリで標準 C++20、Python 3.12 を使う。階数四と五の再計算には時間を要する。階数五の別検査を省くときはその実行行・入力ファイルと `--rank5` を除く。
 
 ~~~sh
 set -e
@@ -49,7 +52,8 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_square_rank.cpp -o /tmp
 /tmp/check_square_rank 2 4 15 > /tmp/square-rank-2.txt
 /tmp/check_square_rank 3 4 15 > /tmp/square-rank-3.txt
 /tmp/check_square_rank 4 4 14 > /tmp/square-rank-4.txt
-cat /tmp/square-rank-2.txt /tmp/square-rank-3.txt /tmp/square-rank-4.txt | python3.12 -B check_square_rank_hits.py
+/tmp/check_square_rank 5 4 14 > /tmp/square-rank-5.txt
+cat /tmp/square-rank-2.txt /tmp/square-rank-3.txt /tmp/square-rank-4.txt /tmp/square-rank-5.txt | python3.12 -B check_square_rank_hits.py --rank5
 c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic check_cycle_gain.cpp -o /tmp/check_cycle_gain
 /tmp/check_cycle_gain 7 15 3 8
 ~~~
