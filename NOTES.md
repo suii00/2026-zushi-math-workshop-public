@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題01　差109では偶数でも解なし、差131では存在判定の周期に大きな下限
+
+[道五山の解を三山の逆転から求める証明](research-round-27/simplicial/Inversions.md)と[六山の二つの反例](research-round-27/simplicial/Spikes.md)を得た。[上下からの計算](research-round-27/simplicial/inversions.py)で254行が合流し、[別の有限状態計算](research-round-27/simplicial/spikes.cpp)で50,921,472組を確認。差131の $h=256k+247$ では十分先で $k\equiv91\pmod{128}$ のときだけ解がある。次はこの差の全体の有界性と周期を調べる。
+
 ## 2026-12-27　第27巡　問題13　指定根を外した後の閉路階数が二以下なら葉数を問わず五分の一
 
 [θ 型の外にある最も遠い接点を切る証明](lean/edge-loss/BranchApex.md)を得た。階数四で二連結なコアの分岐点に根がある場合を含む。[有限表の検査](lean/edge-loss/check_branch_apex.cpp)では2,149,131組のうち126組を切り直し、[直接検査](lean/edge-loss/check_branch_apex_small.py)も31,382入力で違反なし。次は根を消して階数三が残る場合を調べる。
