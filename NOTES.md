@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-27　第27巡　問題13　四角形で二駒増えるなら六穴以上、六穴の全例を決定
+
+[盤を手順から復元する分類](lean/solitaire-gain/SixHoles.md)を得た。[六穴の475,290列](lean/solitaire-gain/check_six_holes.cpp)で失敗は反転の二列だけ。[別検算](lean/solitaire-gain/check_six_holes.py)で余分な辺39本を除き、追加点をいくつ付けても396状態で一駒への不達を示した。次は七穴で、埋めようとする独立集合自体から追加辺を絞る。
+
 ## 2026-12-27　第27巡　問題13　指定穴の損失の三倍は十八点まで点数足す一以下
 
 [接点と隣点の損失を組み合わせる証明](lean/edge-loss/HoleShift.md)で十二点の損失四を九盤に分類し、十四点の等号を除いた。[累計6,197,509件の検査](lean/edge-loss/check_hole_shift.cpp)と[十四点の候補69,632件の別検算](lean/edge-loss/check_hole_shift_small.py)を実行。次は十七点以上で等号穴が集まる可能性、特に木での等号を調べる。
