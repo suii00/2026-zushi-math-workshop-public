@@ -202,6 +202,7 @@ struct Anchors {
     }
 };
 
+#ifndef CHECK_THETA_PATTERNS
 Family multiply(const Family &left,const Family &right) {
     Family out;
     for (const auto &p:left) for (const auto &q:right) add_ac(out,merge_at_root(p,q));
@@ -214,8 +215,10 @@ void check_products(const Family &left,const Family &right,const Family &target)
     cout << "verified " << left.size() << " by " << right.size() << " = "
          << left.size()*right.size() << endl;
 }
+#endif
 } // namespace
 
+#ifndef CHECK_THETA_PATTERNS
 int main(int argc,char **argv) {
     assert(argc==2);
     Family f;
@@ -250,3 +253,4 @@ int main(int argc,char **argv) {
     out.close();
     assert(out);
 }
+#endif
