@@ -208,6 +208,8 @@
 'EdgeLoss.MoveToLeaf.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.MoveToLeaf.forget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.MoveToLeaf.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.PriceTransfer.Certificate.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeLoss.PriceTransfer.Certificate.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.FixedHole.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Margin.project_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EdgeLoss.Margin.project' depends on axioms: [propext, Classical.choice, Quot.sound]

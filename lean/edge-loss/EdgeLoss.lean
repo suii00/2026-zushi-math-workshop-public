@@ -54,6 +54,7 @@ public import EdgeLoss.Active
 public import EdgeLoss.Fork
 public import EdgeLoss.StrictThird
 public import EdgeLoss.MoveToLeaf
+public import EdgeLoss.PriceTransfer
 public import EdgeLoss.FixedHole
 public import EdgeLoss.Margin
 public import EdgeLoss.MarkedShift
@@ -274,6 +275,8 @@ public import EdgeLoss.StretchCover
 #print axioms EdgeLoss.MoveToLeaf.restore
 #print axioms EdgeLoss.MoveToLeaf.forget
 #print axioms EdgeLoss.MoveToLeaf.compare
+#print axioms EdgeLoss.PriceTransfer.Certificate.jump
+#print axioms EdgeLoss.PriceTransfer.Certificate.bound
 #print axioms EdgeLoss.FixedHole.sharp
 #print axioms EdgeLoss.Margin.project_jump
 #print axioms EdgeLoss.Margin.project
