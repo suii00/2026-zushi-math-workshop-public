@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　終了時の再開点
+
+[総括](research-round-29/Review.md)・[索引](research-round-29/README.md)。公開版 `7388104` からの研究。原問の半分下界は[外部で解決済み](lean/solitaire-half-audit/README.md)。[係数](research-round-29/paired/Paired.md)は $7/2+1/2410\le\gamma\le5$、上端の成否は未決。五文書の同期は `dd31ea0`、価格・帰属等の訂正を含む公開候補は `85b7614`。その後の[全根の等号分類](research-round-29/half/TwinEnd.md)は `8c04fc0`、[木の七つの極小元](research-round-29/rank/MinimalTrees.md)は `44580ca`。次は[価格を $(1,0)$ に固定](research-round-29/spectrum/Budget.md)し、[移動を残した輸送](research-round-29/spectrum/Transport.md)で $O+2U\le n-\alpha+n/5$ を任意の根で実現できるかを調べる。階数五は距離 3〜34 の葉根が残る。再検査は各稿の手順と `python3.12 -B scripts/check_publication.py` を使う。
+
 ## 2026-12-28　第29巡　問題13　どの基盤にも同じ木を使える
 
 [付加木の七つの極小元](research-round-29/rank/MinimalTrees.md)。I・II 型の挿入の加点を最後まで数えると、基盤を見ずに置換先を固定できる。別の木を選び直しても七候補が必要。最少個数だけなら法五による別証明もある。次は根から離れた場所への付加に必要な情報を調べる。

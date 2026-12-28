@@ -6,11 +6,13 @@
 
 [読者向けの選集](RESULTS.md) · [評価基準](QUALITY.md) · [次に調べる問い](RESEARCH_PRIORITIES.md) · [各巡の時系列](NOTES.md)
 
+[第29巡の評価と限界](research-round-29/Review.md)。全ての指定根を一つの根の存在に替え、[非零の価格対を一つ固定しても同じ上限になる](research-round-29/spectrum/Budget.md)ことを示した。[根付き超過の等号分類](research-round-29/half/TwinEnd.md)で、二点以上の $2d=\alpha-1$ は二点の盤と四角形の葉根に限る。[任意の付加木を全基盤で比較した七つの極小元](research-round-29/rank/MinimalTrees.md)も A とした。これらは根の選択、価格の固定、木の選択の順を変えられる範囲を定める。
+
 問題13で引用した直径4の木の下界には[訂正と等号分類](lean/edge-loss/DiameterFour.md)がある。既報の厳密値から出る鋭い評価は $6F\ge5\alpha-5$。十点の既報例で比は $5/7$ になる。
 
 [問題13の既報の再点検](lean/edge-loss/PriorSolitaire.md)で、線グラフの最大終局残数と、到達の整数計画を確認した。[取り出しの順序によらない最小費用](lean/edge-loss/Army.md)は後者の応用である。[木の根への最大補給数](lean/edge-loss/Service.md)は、任意の初期配置から二次時間で求まる。[指定集合の取り出し順](lean/solitaire-gain/RemovalSwap.md)は、既に合法な手順があれば、最終配置と各手の回数を変えずに自由に入れ替えられる。[任意の並べ替えとグラフ上の D・U への対応](lean/solitaire-gain/SolitaireGain/RemovalSwap.lean)は Lean でも確認した。[通常手に許せる条件の特徴付け](lean/solitaire-gain/ExchangeCriterion.md)は、出力が空でない各手での独立な必要十分条件と、出力のない条件付きの手を混ぜるときの型の判定を区別する。通常手が一手の試験で足りることと、左右二つの交換原理を Lean でも検証した。さらに[取り出しごとに手順を分け、駒と穴を使い分ける](lean/solitaire-gain/BatchFactor.md)と、最初の D と末尾の U を交換した後に D を末尾に指定できる。一般の集合での包含条件を外すと五点の道で失敗する。取り出しのない厳密な終局の存在判定には別の議論が要る。
 
-[一出力の手を一周させる判定](lean/solitaire-gain/Balanced.md)は、各点での釣り合いと終端成分ごとの二条件だけで、指定開始の可否、実行可能な開始配置の数、各点の最小変動幅と取り出し順を決める。容量一で開始を選べる版は Lean でも確認。一般の入出力や終点を自由に決める問題には広げていない。
+[一出力の手を一周させる判定](lean/solitaire-gain/Balanced.md)は、各点での釣り合いと終端成分ごとの二条件だけで、指定開始の可否、実行可能な開始配置の数、各点の最小変動幅と取り出し順を決める。容量一で開始を選べる版は Lean でも確認。第29巡では[任意の初期・最終配置に対する判定](research-round-29/exchange/Open.md)に拡張した。入出力の台は交わらず、出力は高々一個という条件を使う。
 
 [任意の外側の根に付ける成分の合成](lean/edge-loss/RootBundles.md)では、入口条件を満たすクリークの積の族について、五本までの検査から何本でも丸めは一度でよいと証明した。最小反例での部分和の制限が出るが、根から離れた分岐には未適用。
 
