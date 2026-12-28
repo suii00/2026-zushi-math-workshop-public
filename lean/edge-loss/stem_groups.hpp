@@ -2,6 +2,9 @@
 // Build a finite family closed under the addition of any rooted tree by a
 // bridge, then recheck with insertion turned off. Include after the profile
 // operations in check_cactus_ears.cpp.
+#ifdef CHECK_JOINT_ARMS
+#include "arm_pair_scores.hpp"
+#endif
 namespace {
 // Shared terminal adjustments and the two previously verified input files.
 [[maybe_unused]] bool large(const Profile &z) { return z.v[0]==missing; }
@@ -64,6 +67,9 @@ struct StemGroups {
     bool accept(const Profile &z) {
         if (covered(z)) return true;
         if (frozen || !good(z)) return false;
+#ifdef CHECK_JOINT_ARMS
+        if (!arm_candidate(z)) return false;
+#endif
         Family local;
         deque<Profile> pending{z};
         while (!pending.empty()) {
@@ -74,6 +80,9 @@ struct StemGroups {
             for (const auto &p:trees) {
                 auto next=merge_at_root(p,head);
                 if (!good(next)) return false;
+#ifdef CHECK_JOINT_ARMS
+                if (!arm_candidate(next)) return false;
+#endif
                 if (!covered(next) && !covers(local,next)) pending.push_back(next);
             }
         }
