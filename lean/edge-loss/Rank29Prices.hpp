@@ -89,9 +89,12 @@ void insert_price(Prices &v,const Price &z) {
 
 struct Wires {
     array<vector<pair<int,int>>,S> use;
-    Wires() {
+    explicit Wires(bool right=false) {
         assert(W==17 && index_of("D")==anchor[0] && index_of("U_")==anchor[1]);
-        for (auto [k,a,i]:single_rules) use[a].emplace_back(k,i);
+        for (auto [k,a,i]:single_rules) {
+            if (right) swap(a,i);
+            use[a].emplace_back(k,i);
+        }
     }
 };
 
@@ -115,16 +118,22 @@ struct Source {
 
 struct Bridge {
     int t;
+    bool right;
     vector<Triple> rules;
     array<Line,2> a;
     vector<pair<int,int>> stronger;
 
-    explicit Bridge(const Profile &p):t(p.t) {
+    // M(T,V) by default. The same calculation also works for M(V,T)
+    // after swapping the input indices and changing the output bit.
+    explicit Bridge(const Profile &p,bool r=false):t(p.t),right(r) {
         Table tab;
         for (auto &r:tab) r.fill(missing);
         for (int i=0;i<N;++i)
             assert(p.v[i]==missing || (-32<=p.v[i] && p.v[i]<=24));
-        for (auto [k,s,j]:single_rules) tab[k][j]=max(tab[k][j],p.v[s]);
+        for (auto [k,s,j]:single_rules) {
+            if (right) swap(s,j);
+            tab[k][j]=max(tab[k][j],p.v[s]);
+        }
         for (int i=0;i<S;++i) for (int j=0;j<S;++j) if (tab[i][j]!=missing)
             rules.push_back({i,j,tab[i][j]});
         for (int k:{0,1}) a[k]=tab[anchor[k]];
@@ -134,13 +143,15 @@ struct Bridge {
         }
     }
 
+    int output(int b) const { return right?b*(1-t):t*(1-b); }
+
     Price apply(const Source &src,int b) const {
         Line u,x,y;
         u.fill(missing);
         x.fill(missing);
         y.fill(missing);
         const auto &c=src.c;
-        assert(t*(1-b)==c.t);
+        assert(output(b)==c.t);
         for (auto [k,i,f]:rules) {
             u[i]=max(u[i],c.d[k]+f);
             x[i]=max(x[i],c.h[0][k]+f);
@@ -166,18 +177,20 @@ struct Certificate {
     int rounds=0;
     long products=0;
 
-    explicit Certificate(const Rows &outer) {
-        Wires w;
+    explicit Certificate(const Rows &outer,bool right=false,
+                         Prices start={Price::base(1),Price::base(0)}) {
+        Wires w(right);
         vector<Bridge> maps;
-        for (const auto &t:outer) maps.emplace_back(t);
-        prices={Price::base(1),Price::base(0)};
+        for (const auto &t:outer) maps.emplace_back(t,right);
+        assert(!start.empty());
+        prices=start;
         Prices added=prices;
         while (!added.empty()) {
             Prices next=prices;
             for (const auto &p:added) {
                 Source src(w,p);
                 for (const auto &m:maps) for (int b:{0,1})
-                    if (m.t*(1-b)==p.t) insert_price(next,m.apply(src,b));
+                    if (m.output(b)==p.t) insert_price(next,m.apply(src,b));
             }
             added.clear();
             for (const auto &p:next) if (!covers_price(prices,p)) added.push_back(p);
@@ -185,10 +198,10 @@ struct Certificate {
             ++rounds;
         }
         // Check the resulting certificate from scratch, without insertions.
-        for (int b:{0,1}) assert(covers_price(prices,Price::base(b)));
+        for (const auto &p:start) assert(covers_price(prices,p));
         for (const auto &p:prices) {
             Source src(w,p);
-            for (const auto &m:maps) for (int b:{0,1}) if (m.t*(1-b)==p.t) {
+            for (const auto &m:maps) for (int b:{0,1}) if (m.output(b)==p.t) {
                 ++products;
                 assert(covers_price(prices,m.apply(src,b)));
             }

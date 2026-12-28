@@ -7,12 +7,14 @@
 namespace {
 struct RootPatch {
     int n,root,ports=0,repair;
+    bool pair_repair;
     vector<int> adj;
     int tab[S][S];
 
     RootPatch(int order,int x,const vector<pair<int,int>> &edges,
-              const vector<int> &contacts,int removed=-1)
-        : n(order),root(1<<x),repair(removed<0?0:1<<removed),adj(order) {
+              const vector<int> &contacts,int removed=-1,bool joint=false)
+        : n(order),root(1<<x),repair(removed<0?0:1<<removed),
+          pair_repair(joint),adj(order) {
         assert(1<=n && n<=10 && 0<=x && x<n && removed<n);
         for (auto [a,b]:edges) {
             assert(0<=a && a<n && 0<=b && b<n && a!=b);
@@ -22,6 +24,10 @@ struct RootPatch {
         for (int a:contacts) {
             assert(0<=a && a<n);
             ports|=1<<a;
+        }
+        if (pair_repair) {
+            assert(n==3 && root==1 && ports==4 && !repair);
+            assert(adj==vector<int>({6,1,1}));
         }
         for (auto &row:tab) for (auto &v:row) v=missing;
         for (int i=0;i<W;++i)
@@ -35,6 +41,13 @@ struct RootPatch {
         for (int star=0;star<=!(root&s);++star) {
             for (int empty=!!(s&ports);empty<=1;++empty) {
                 int cost=0;
+                if (pair_repair) {
+                    // TwoContacts.md. Vertices 1 and 2 share the root.
+                    // At most one omitted edge out of vertex 2 enters
+                    // the other board. They can be repaired together.
+                    int held=popcount(static_cast<unsigned>(s&6));
+                    if (held) cost=held==1 && !star ? 1 : 2;
+                }
                 if (s&repair) {
                     cost=2;
                     // A colliding peg in the other board can jump over
