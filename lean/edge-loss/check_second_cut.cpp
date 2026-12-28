@@ -23,6 +23,7 @@ P left_price(const P &q,const P &c) {
     return d;
 }
 
+#ifndef CHECK_NEXT_CONTACT
 void test(const TwinInput &g,const F &costs,int j) {
     F side,rows,hard;
     for (const auto &q:g.at(j)) if (q.t) add_ac(side,reserve(q));
@@ -102,8 +103,10 @@ void cycle_case(const TwinInput &g,const Sweep &sweep) {
     }
     cout<<"rebuild "<<inner<<" "<<outer<<" "<<branch<<" "<<plain<<endl;
 }
+#endif
 } // namespace
 
+#ifndef CHECK_NEXT_CONTACT
 int main(int argc,char **argv) {
     assert(argc==2);
     TwinInput g(argv[1]);
@@ -113,3 +116,4 @@ int main(int argc,char **argv) {
     test(g,sweep.costs,1);
     test(g,sweep.costs,0);
 }
+#endif
