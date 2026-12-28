@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　問題13　二穴の等号から二接点を同時に除く
+
+[二接点の必須性](research-round-29/half/TwoRequired.md)。葉と隣点を外した内部には接点が二つ以上必要で、五点の等号例以外はその任意の二点を同時に除くと独立数が二下がる。個別の必須性からは出ない。次は二接点に対する最遠の隣点を調べる。
+
 ## 2026-12-28　第29巡　固定盤での価格の範囲と射影の費用を訂正
 
 [手数予算](research-round-29/spectrum/Budget.md)第1節の価格は、盤を変える場合に限って一様上限がない。二点以上の固定盤では $\eta+\theta\le\alpha-2\delta$。第7節の Lean 証明書の最短費用と射影の実費を分け、六点で異なる例を[再現](research-round-29/spectrum/check_budget.py)した。下流には下界だけで足り、係数の変更はない。[補集合への双対性の帰属](research-round-29/half/FreeDegree.md)を定理と系に分け、README の盤の仮定と[橋の検査](research-round-29/rank/check_bridge_side.cpp)の閾値も照合した。次は葉根で一穴と二穴の対が鋭くなる場合を調べる。
