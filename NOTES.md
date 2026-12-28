@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　問題13　共通の二葉から任意個の並行路へ
+
+[並行な道を何度でも渡る](research-round-29/rank/Parallel.md)。階数四以下から長さ二の並行路を二回以上まとめて渡れば、橋で木を挟み、最後に任意の木を付けて根を移してもよい。四角形を一回渡る場合も全距離を解決した。次は一回だけ直結なしの三〜六本の場合に残る距離一と点数の合同条件を調べる。
+
 ## 2026-12-28　第29巡　指数の下限と読者向け資料の照合
 
 `fa59b00` の[一穴・二穴の評価](research-round-29/paired/Paired.md)と [Lean の仮定](research-round-29/paired/Transfer.lean)を再照合した。$n\ge2$ で $4218d+1602\le1205n$、$7/2+1/2410\le\gamma\le5$。この範囲を [README](README.md)、[選集](RESULTS.md)、[評価](RESEARCH_REVIEW.md)、[次の問い](RESEARCH_PRIORITIES.md)、[検証の入口](lean/edge-loss/README.md)に反映した。公開ソースと定義断片の照合、追加定理のカーネル再検査、原規則 164,030 根の再検算、EdgeLoss の公理ログの一致を確認した。次は[価格を一組に固定した問題](research-round-29/spectrum/Budget.md)で通常の跳躍と二点同時除去の費用を調べる。
