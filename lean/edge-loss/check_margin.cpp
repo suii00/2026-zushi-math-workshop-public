@@ -226,6 +226,10 @@ void aliasFree(int q,Kids tags){
     }
 }
 
+#ifdef MARGIN_CHARGES
+#include "charge_sides.hpp"
+#endif
+
 // Same productions as the final stage of check_active.cpp.
 void buildFree(){
     for(int round=1;;round++){
@@ -296,6 +300,9 @@ void buildFree(){
             break;
         }
     }
+#ifdef MARGIN_CHARGES
+    original=freeSet;
+#endif
     // In the other closure, all free side branches may be charged width.
     for(int q=0;q<types;q++){
         Kids old;
@@ -513,7 +520,11 @@ void buildLayers(){
                     // of the optional side cost (at most eleven).
                     int h=load[i]+(!role(q,0)&&q!=Rt);
                     check(fixed<=int(x.size()));
+#ifdef MARGIN_CHARGES
+                    h+=charge(r,x,fixed);
+#else
                     if(!x.empty())h+=11+12*fixed;
+#endif
                     x.insert(x.begin(),i);
                     ++work;
                     auto z=product(q,x);
@@ -581,7 +592,14 @@ void buildLayers(){
         check(paidSkips+freeSkips==saved);
         if(!count)cout<<"witnesses "<<paidSkips<<" "<<freeSkips<<endl;
 #endif
-        if(!count){check(maxLoad<=226);return;}
+        if(!count){
+#ifdef MARGIN_CHARGES
+            check(maxLoad<=108);
+#else
+            check(maxLoad<=226);
+#endif
+            return;
+        }
     }
     check(false);
 }
@@ -600,6 +618,9 @@ int main(){
     twoPieces();
     marks.resize(T.size());
     buildFree();
+#ifdef MARGIN_CHARGES
+    charges();
+#endif
     buildLayers();
     cout<<"retained products checked directly "<<verified<<endl;
 }

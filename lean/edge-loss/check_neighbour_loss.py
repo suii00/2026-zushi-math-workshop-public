@@ -68,6 +68,7 @@ def inspect(n, edges, counts, stats, seed):
         assert 6*loss+2+extra <= 4*tau
         if ordinary > 34:
             assert 6*loss+2+(ordinary+192+559)//560 <= 4*tau
+            assert 6*loss+2+(ordinary+74+300)//301 <= 4*tau
         if 3*alpha+extra >= 4*tau-4:
             assert 2*loss <= alpha
     assert 17*loss+7 <= 6*n
@@ -138,7 +139,10 @@ def inspect(n, edges, counts, stats, seed):
                 assert 6*d <= 4*tau and 3*d <= n
                 forced = int(all(r in p for p in independent if len(p) == alpha))
                 assert 6*560*d+ordinary+774 <= 4*560*tau
+                assert 1806*d+ordinary+397 <= 1204*tau
+                assert 7231*d+3204 <= 2410*n
                 if ordinary <= 12:
+                    assert 1806*d+ordinary+590 <= 1204*tau
                     assert 6*560*d+ordinary+1108 <= 4*560*tau
                 assert (3*4482+1)*d+2241*(1+forced) <= 4482*n
                 assert 3*d+2 <= 2*alpha and 3*d+2 <= n

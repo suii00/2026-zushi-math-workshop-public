@@ -6,7 +6,7 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/4482\le\gamma\le5$](lean/edge-loss/Margin.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
+1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/2410\le\gamma\le5$](lean/edge-loss/ChargeSides.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
    - [一穴の最悪の不足率を使う同値条件](lean/edge-loss/PriceTransfer.md)から、局所手順を三種類混ぜるときの二つの費用を抑える。反例探索では根の費用が既知の上界内でも双対価格を替え、一本の腕から無限族を作れるか調べる。
    - [奇数長の腕を混ぜた木](lean/edge-loss/OddSpider.md)では腕長に対して指数的な周期が現れる。[腕が全て六以上の偶数](lean/edge-loss/EvenSpider.md)なら三本で一組にできる。[固定した反復盤の一般定理](lean/edge-loss/ReplicaPeriod.md)で等差列上の最終周期性は分かった。[偶奇の混合](lean/edge-loss/MixedSpider.md)で長さ六以上なら厳密値を得た。[分岐点二つの木](lean/edge-loss/TwoStars.md)は一次係数が整数で最小周期を任意にできる。[分岐点一つのときの丸め](lean/edge-loss/ArmRounding.md)は六以上の混合で二駒差と周期を決める。[任意個の分岐点を中央につないだ場合](lean/edge-loss/ManyStars.md)は同じ奇数長で本数が多ければ決まる。短い腕や、場所ごとに長さが違う場合に何が変わるか。
    - [星形の腕を複数の場所で組にする最大流](lean/edge-loss/StarMatching.md)の誤差を抑え、長い道や四角形を含む腕も扱えるか。損失率 $1/9$ の必要条件を腕の形を指定せずに導けるか。

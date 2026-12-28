@@ -14,7 +14,7 @@ $$
  d(A,x)=m(A,x)+\alpha(A)-|A|,\quad
  \rho=\sup_{A,x}\frac{d(A,x)}{|A|},\qquad \gamma=1/\rho
 $$
-と置く。[交互道と分岐を使う方法](ForkThird.md)に[通常の対の数による改善](Margin.md)を加えて $3+1/4482\le\gamma\le5$ となる。
+と置く。[交互道と分岐を使う方法](ForkThird.md)に[通常の対の数](Margin.md)と[同時に付く枝の費用](ChargeSides.md)による改善を加えて $3+1/2410\le\gamma\le5$ となる。
 
 **定理。** 正整数 $k=k(n)$ が $k\to\infty$、$k=o(n)$ を満たすとき
 $$
