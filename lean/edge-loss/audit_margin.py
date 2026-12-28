@@ -1,4 +1,4 @@
-"""Compare normal, full and per-skip runs of check_margin.cpp (Margin.md, §8)."""
+"""Compare normal, full and per-skip runs of check_margin.cpp for Margin and ChargeSides."""
 from pathlib import Path
 import argparse
 import re
@@ -29,6 +29,12 @@ def read(path, *, full=False, witnesses=False):
     require([int(s.split()[1]) for s in prefix if s.startswith("inputs ")] ==
             [542591, 809685, 7062996, 26111147, 37572704, 51323279],
             f"{path}: basic tables")
+    peak = 226
+    # Earlier charge runs did not yet print the two separate restart bounds.
+    if lines[start:start+1] in (["side maximum 11"], ["side maximum 11 base 32 reset 53"]):
+        peak = 108
+        prefix.append("side maximum 11")
+        start += 1
     require(len(lines)-start == 57, f"{path}: expected 57 steps")
     require(not any(line.startswith(("step ", "witnesses ", "retained ")) for line in prefix),
             f"{path}: unexpected earlier results")
@@ -39,12 +45,12 @@ def read(path, *, full=False, witnesses=False):
         require(match, f"{path}: malformed step {i}")
         step, size, products, cached, load = map(int, match.groups())
         require(step == i and (size == 0) == (i == 57), f"{path}: termination at {i}")
-        require(products >= prev and cached >= skipped and high <= load <= 226,
+        require(products >= prev and cached >= skipped and high <= load <= peak,
                 f"{path}: cumulative counts at {i}")
         require(not full or cached == 0, f"{path}: reuse in full run at {i}")
-        rows.append((size, products+cached, load))
+        rows.append((size, products+cached, load, cached))
         prev, skipped, high = products, cached, load
-    require(rows[-1] == (0, 144388474, 226), f"{path}: final totals")
+    require(rows[-1][:3] == (0, 144388474, peak), f"{path}: final totals")
     require(full or skipped > 0, f"{path}: no proposed skips")
     if counts is not None:
         require(sum(counts) == skipped, f"{path}: incomplete witness accounting")
@@ -57,7 +63,9 @@ def compare(normal, full, witnessed):
         before, other, skipped, counts = read(path, full=exhaustive, witnesses=not exhaustive)
         require(prefix == before, f"{path}: different first closure")
         for i, (a, b) in enumerate(zip(rows, other, strict=True), 1):
-            require(a == b, f"{path}: step {i} differs: {a} vs {b}")
+            require(a[:3] == b[:3], f"{path}: step {i} differs: {a} vs {b}")
+            if not exhaustive:
+                require(a[3] == b[3], f"{path}: different skip count at {i}")
         if counts is not None:
             print("verified skips", skipped, "paid", counts[0], "returned", counts[1])
     print("steps", len(rows), "total inputs", rows[-1][1], "peak load", rows[-1][2])

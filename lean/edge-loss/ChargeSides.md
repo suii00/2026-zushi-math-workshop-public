@@ -88,8 +88,11 @@ $$
 `lean/edge-loss/` で C++20、Python 3.12 を使う。確認時は Apple clang 21.0.0 と Python 3.12.16。
 
 ~~~sh
-c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_CHARGES check_margin.cpp -o /tmp/charges
-/tmp/charges
+set -e
+d=$(mktemp -d)
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_CHARGES check_margin.cpp -o "$d/charges"
+"$d/charges" > "$d/normal.log"
+tail -60 "$d/normal.log"
 python3.12 -B check_neighbour_loss.py
 ~~~
 
@@ -101,6 +104,30 @@ retained products checked directly 95368
 ~~~
 
 `MARGIN_CHARGES` を付けなければ従来の計算を行う。基本表の最後の入力数は 51,323,279。二手順を直積で照合したのは延べ 95,368 件の合成表である。[小盤の検算](check_neighbour_loss.py)は二〜六点の全ラベル付き連結盤 27,475 個で四操作を直接計算し、根付き 164,030 件で (1) を確認した。(2) の $a>34$ には達しない。
+
+### 第二種の省略の追試
+
+[従来の照合](Margin.md#8検算と範囲)を今回の費用でも行った。前のコマンドと同じ作業用ディレクトリを使う。
+
+~~~sh
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_CHARGES -DMARGIN_RECHECK check_margin.cpp -o "$d/full"
+c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic -DMARGIN_CHARGES -DMARGIN_CHECK_SKIPS check_margin.cpp -o "$d/proof"
+"$d/full" > "$d/full.log"
+"$d/proof" > "$d/proof.log"
+python3.12 -B audit_margin.py "$d/normal.log" "$d/full.log" "$d/proof.log"
+~~~
+
+~~~text
+verified skips 137817397 paid 102590692 returned 35226705
+steps 57 total inputs 144388474 peak load 108
+normal products 6571077 normal skips 137817397
+~~~
+
+[照合器](audit_margin.py)は三通りの実行で第一種までの出力、各段階の状態数、累積入力数と最大負荷、最後の直積検査数を比較する。二番目は第二種で前の段階の結果を再利用しない。三番目は省略する全件で余裕を得るか第一種へ戻れるかの証拠をその入力で作る。通常版と三番目の省略数も段階ごとに一致した。
+
+初回の追試二本は `base 32 reset 53` の出力と上限の検査を追加する前に開始した。そこで `side maximum 11` の行だけは追記の有無を区別しない。通常版は追記の前後でこの行以外の全出力が一致し、上限を検査する現行版でも別に再実行して照合した。三通りとも入力生成・基本表・同じ段階内の表の比較などは共通であり、表の帰納と独立した別証明にはならない。
+
+### 形式化の範囲
 
 [Lean 4.37.0-rc1](EdgeLoss/ChargeSides.lean) では `groups`、`combine` が再出発と復帰の算術、`root`、`ratio`、`free` が仮定した表の評価と既存の不等式から (1)、(2) と半分の十分条件を導く。`free` には天井関数のうち必要な片側だけを与えた。[ビルドと公理の照合](README.md)を参照。木の構成、局所手順の結合、C++ の閉包計算は Lean の範囲外である。
 
