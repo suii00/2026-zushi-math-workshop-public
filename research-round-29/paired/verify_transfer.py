@@ -38,20 +38,26 @@ def verify(project, tmp):
     lean = lake + ["lean", "-t0", "-DwarningAsError=true"]
     assert subprocess.check_output(lean + ["Final.lean"]) == Path("verification/Final.txt").read_bytes()
     print("release", len(files), "files, Final.lean output matches")
+    prove(src, tmp, lake, lean,
+          ["Transfer29." + x for x in ("rooted", "rigidity", "charge", "free", "bundle")])
+    prove(HERE / "Leaf.lean", tmp, lake, lean, ["Leaf29.half"])
+
+
+def prove(src, tmp, lake, lean, targets):
+    text = src.read_text()
     bridge = tmp / src.name
     shutil.copyfile(src, bridge)
     result = subprocess.check_output(lean + ["-R", tmp, "-o", bridge.with_suffix(".olean"), bridge],
                                      text=True)
-    targets = ["Transfer29." + x for x in ("rooted", "rigidity", "charge", "free", "bundle")]
     assert result.splitlines() == [
         f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]" for t in targets]
     assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", text)
     print(result.strip())
     lib = subprocess.check_output(lake + ["printenv", "LEAN_PATH"], text=True).strip()
-    export = tmp / "Proof.ndjson"
+    export = tmp / (src.stem + ".ndjson")
     with export.open("xb") as out:
         subprocess.run(lake + ["env", f"LEAN_PATH={tmp}{os.pathsep}{lib}",
-                               "leanexport", "Transfer", "--", *targets], stdout=out, check=True)
+                               "leanexport", src.stem, "--", *targets], stdout=out, check=True)
     for checker in ("leanchecker", "leanchecker-paranoid"):
         status = subprocess.check_output(lake + [checker, "--from-export", export], text=True)
         assert "accepts the solution" in status
