@@ -125,7 +125,9 @@ struct Reader:Arcs{
 };
 }
 
+#ifndef CHECK_BALANCED_OWNER
 int main(){
     balanced_owner::Reader verifier;
     verifier.run();
 }
+#endif
