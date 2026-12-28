@@ -42,6 +42,11 @@ struct Contacts : StemGroups {
                 auto rem=refine(raw,alternate);
                 if (rem.empty()) continue;
                 for (int count:{2,3}) {
+#ifdef CHECK_PRIVATE_ARM
+                    // A singleton P and only two contacts have total rank
+                    // three. This case is already in the base family.
+                    if (i==2 && count==2) continue;
+#endif
                     if (count==3 && a && j==2 && i==2) continue;
                     Family second;
                     for (const auto &r:(count==2?left[i]:l)) if (r.t*(1-h)==a)

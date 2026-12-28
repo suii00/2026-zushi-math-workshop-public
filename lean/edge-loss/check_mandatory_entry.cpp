@@ -69,6 +69,21 @@ struct Mandatory : StemGroups {
             need=refine(need,via);
         }
         size_t after=need.size();
+#ifdef CHECK_PRIVATE_ARM
+        if (mode && type==2 && !need.empty()) {
+            // Here P=Q=e. Keep p-v and repair all q-S edges at the end.
+            static RootPatch small(2,0,{{0,1}},{0},1);
+            Family cuts;
+            for (const auto &w:k) if (!w.t) {
+                auto x=merge_at_root(merge_at_root(e,reserve(e)),w);
+                auto y=merge_at_root(merge_at_root(e,w),reserve(e));
+                add_ac(cuts,max_v(max_v(x,y,1),small.use(w,1,1),1));
+            }
+            auto old=need.size();
+            need=refine(need,cuts);
+            cout<<"small patch "<<old<<" via "<<cuts.size()<<" -> "<<need.size()<<endl;
+        }
+#endif
         if (!need.empty()) {
             Family last;
             for (const auto &w:l) if (!w.t)
@@ -117,7 +132,25 @@ struct Mandatory : StemGroups {
             if (u.t) {
                 if (!accept(both_leaves(u))) add_ac(need,u);
             } else {
+#ifdef CHECK_PRIVATE_ARM
+                // Split on the true U* value. In the low branch, the lower
+                // bound on U* + DL* improves the DL* lower bound.
+                assert(slots[5]==make_pair(5,11));
+                auto x=u;
+                if (u.v[39]!=missing && u.v[5]<-2) {
+                    auto y=u;
+                    y.v[5]=max(y.v[5],-2);
+                    y.v[4]=max(y.v[4],-2);
+                    y.normalize();
+                    add_ac(patch,four().use(y,2,1));
+                    x.v[11]=max(x.v[11],u.v[39]+3);
+                    x.v[10]=max(x.v[10],x.v[11]);
+                    x.normalize();
+                }
+                add_ac(patch,four().use(x,2,1));
+#else
                 add_ac(patch,four().use(u,2,1));
+#endif
             }
         }
         cout<<"weak inner rows "<<need.size()<<endl;

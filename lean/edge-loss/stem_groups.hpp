@@ -5,6 +5,9 @@
 #ifdef CHECK_JOINT_ARMS
 #include "arm_pair_scores.hpp"
 #endif
+#ifdef CHECK_PRIVATE_ARM
+#include "private_arm_scores.hpp"
+#endif
 namespace {
 // Shared terminal adjustments and the two previously verified input files.
 [[maybe_unused]] bool large(const Profile &z) { return z.v[0]==missing; }
@@ -70,6 +73,9 @@ struct StemGroups {
 #ifdef CHECK_JOINT_ARMS
         if (!arm_candidate(z)) return false;
 #endif
+#ifdef CHECK_PRIVATE_ARM
+        if (!private_candidate(z)) return false;
+#endif
         Family local;
         deque<Profile> pending{z};
         while (!pending.empty()) {
@@ -82,6 +88,9 @@ struct StemGroups {
                 if (!good(next)) return false;
 #ifdef CHECK_JOINT_ARMS
                 if (!arm_candidate(next)) return false;
+#endif
+#ifdef CHECK_PRIVATE_ARM
+                if (!private_candidate(next)) return false;
 #endif
                 if (!covered(next) && !covers(local,next)) pending.push_back(next);
             }
