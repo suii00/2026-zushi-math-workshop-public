@@ -56,6 +56,7 @@ public import EdgeLoss.StrictThird
 public import EdgeLoss.MoveToLeaf
 public import EdgeLoss.PriceTransfer
 public import EdgeLoss.TwoStars
+public import EdgeLoss.CombStars
 public import EdgeLoss.FixedHole
 public import EdgeLoss.Margin
 public import EdgeLoss.MarkedShift
@@ -284,6 +285,10 @@ public import EdgeLoss.StretchCover
 #print axioms EdgeLoss.TwoStars.occupied
 #print axioms EdgeLoss.TwoStars.residues
 #print axioms EdgeLoss.TwoStars.slots
+#print axioms EdgeLoss.CombStars.capacity
+#print axioms EdgeLoss.CombStars.cost
+#print axioms EdgeLoss.CombStars.groups
+#print axioms EdgeLoss.CombStars.packing
 #print axioms EdgeLoss.FixedHole.sharp
 #print axioms EdgeLoss.Margin.project_jump
 #print axioms EdgeLoss.Margin.project
