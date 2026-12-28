@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2026-12-28　第28巡　総括と第29巡の出発点
+
+[第28巡の評価](research-round-28/Review.md)と[証明・検査の索引](research-round-28/README.md)。第27巡の終点 `e385d9e` 以後を通して、[反復盤と $\gamma$ の同値](lean/edge-loss/PriceTransfer.md)、[階数四全根](lean/edge-loss/RankFourAll.md)、[一般下界](lean/edge-loss/ChargeSides.md)を得た。一般の $\gamma=5$、初期穴を選べる半分予想の差三、四角形の向かいが橋のときの二駒増、六山の任意差の有界性は未決。
+
+次は[階数五の入口を除いた連結な階数四の盤](lean/edge-loss/AvoidableContact.md)で、二接点の終点を同時に記録する。入力表は [NextContact 第6節](lean/edge-loss/NextContact.md#6検証と残る場合)から再生成する。次点は[差三の二腕](lean/edge-loss/ExposedExternal.md)の全点被覆と[差131で高さ602を超える位置](research-round-28/simplicial/Reset602.md)。検算と査読は AI による。外部には送信していない。
+
 ## 2026-12-28　第28巡　問題13　反復盤で根の先を一度ずつ開く場合
 
 根操作を D と U(CU) の繰り返し（最初の U の後で CU を零回以上）に制限すると、[二種類だけで最適になる式](lean/edge-loss/OpeningMix.md)を得る。根を消すと独立な辺と孤立点になり、辺が一本以上、三角形または孤立点があれば、独立数まで達する一次係数を与える。全連結盤六点までの全接続点集合を調べ、制限が真に弱い場合も記録した。

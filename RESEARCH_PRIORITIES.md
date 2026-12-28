@@ -1,13 +1,13 @@
 # 次の研究で何を確かめるか
 
-2026年12月27日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。続く二件は異なる方向に研究を進める場合の候補とする。
+2026年12月28日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最初に取り組むのは13。[第28巡から引き継ぐ三つの問い](research-round-28/Review.md#5第29巡への引き継ぎ)のうち、階数五で距離二の葉から見た二つの必須点を優先する。続く二件は異なる方向に研究を進める場合の候補とする。
 
 ## 1　問題13　指数の極限を決める一成分と半分予想
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
 1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/2410\le\gamma\le5$](lean/edge-loss/ChargeSides.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
-   - [一穴の最悪の不足率を使う同値条件](lean/edge-loss/PriceTransfer.md)から、局所手順を三種類混ぜるときの二つの費用を抑える。反例探索では根の費用が既知の上界内でも双対価格を替え、一本の腕から無限族を作れるか調べる。
+   - [一穴の最悪の不足率を使う同値条件](lean/edge-loss/PriceTransfer.md)から、局所手順を三種類混ぜるときの二つの費用を抑える。反例探索では根の費用が既知の上界内でも双対価格を替え、一本の腕から無限族を作れるか調べる。[二系列による価格の制約](lean/edge-loss/OpeningMix.md)で候補を減らし、残るものでは C と L の使用数を追う。[一般下界からの隔たり](lean/edge-loss/CutResidual.md)では一つの大きな成分で二つの下界が同時に鋭くなるかを問う。
    - [奇数長の腕を混ぜた木](lean/edge-loss/OddSpider.md)では腕長に対して指数的な周期が現れる。[腕が全て六以上の偶数](lean/edge-loss/EvenSpider.md)なら三本で一組にできる。[固定した反復盤の一般定理](lean/edge-loss/ReplicaPeriod.md)で等差列上の最終周期性は分かった。[偶奇の混合](lean/edge-loss/MixedSpider.md)で長さ六以上なら厳密値を得た。[分岐点二つの木](lean/edge-loss/TwoStars.md)は一次係数が整数で最小周期を任意にできる。[分岐点一つのときの丸め](lean/edge-loss/ArmRounding.md)は六以上の混合で二駒差と周期を決める。[任意個の分岐点を中央につないだ場合](lean/edge-loss/ManyStars.md)は同じ奇数長で本数が多ければ決まる。短い腕や、場所ごとに長さが違う場合に何が変わるか。
    - [星形の腕を複数の場所で組にする最大流](lean/edge-loss/StarMatching.md)の誤差を抑え、長い道や四角形を含む腕も扱えるか。損失率 $1/9$ の必要条件を腕の形を指定せずに導けるか。
    - [固定の外側に腕を繰り返すときの価格](lean/edge-loss/ExteriorPrice.md)を使い、多角形の原点に近い頂点で生じる障害と、有限本の腕での手順の順序による障害を分ける。
