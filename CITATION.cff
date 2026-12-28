@@ -1,9 +1,20 @@
 cff-version: "1.2.0"
 message: "引用の際は、原問の出典と、この研究ノートで参照したファイル名・コミット ID を併記してください。"
 title: "ずしフェス数学 Workshop の16問を追う"
+version: "1.0.0"
+date-released: "2026-12-28"
+abstract: >-
+  ずしフェス数学 Workshop の16問とそこから生まれた問いを追った第29巡までの研究ノートです。
+  六山の円環ゲームの周期性、数列の最終周期性、グラフ上のソリティアで辺を一本消したときの最大残存駒数の変化などを扱います。
+  証明草稿、検算用コードとデータ、一部の結果の Lean 4 形式証明を収録しています。
+  AI が発見・執筆・検証に関わっており、人による専門査読と初出の確認は未了です。
+keywords:
+  - combinatorial game theory
+  - graph theory
+  - integer sequences
+  - Lean 4
 authors:
   - name: "suii00"
     website: "https://github.com/suii00"
 repository-code: "https://github.com/suii00/2026-zushi-math-workshop-public"
-date-released: "2026-12-24"
 license: Apache-2.0
