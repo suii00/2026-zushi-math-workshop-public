@@ -40,4 +40,21 @@ theorem free {a b D τ α q : Int} (branch : a - 301*b ≤ -74)
     (ceil : 301*(q-1) < a+74) :
     6*D + 2 + q ≤ 4*τ ∧ (4*τ-4 ≤ 3*α+q → 2*D ≤ α) := by omega
 
+/-- Exact accounting with the one-hole plays after deleting the root.
+A, N, F are sums of independence numbers, matching numbers and scores.
+The graph inequalities giving nonnegative residuals are inputs. -/
+theorem residual {n τ ν d A N F t : Int}
+    (split : n - τ = A + t)
+    (margin : 1806*d + (2*ν-τ) + 397 ≤ 1204*τ)
+    (plan : d ≤ t - 1 + A - F)
+    (avoid : t ≤ 1) (sub : N ≤ ν)
+    (third : A ≤ 3*F) (matched : A-F ≤ N) :
+    2410*n - 7231*d - 3204 =
+      1209*(1-t) + 4*(ν-N) + 1205*(3*F-A) + 4*(N-A+F) +
+      3619*(t-1+A-F-d) + 2*(1204*τ-1806*d-(2*ν-τ)-397) ∧
+    7231*d + 3204 + 1209*(1-t) + 4*(ν-N) + 1205*(3*F-A) +
+      4*(N-A+F) + 3619*(t-1+A-F-d) ≤ 2410*n ∧
+    7231*d + 3204 ≤ 2410*n ∧
+    (t = 0 → 7231*d + 4413 ≤ 2410*n) := by omega
+
 end EdgeLoss.ChargeSides

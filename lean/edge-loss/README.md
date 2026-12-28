@@ -8,9 +8,9 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true EdgeLoss.lean | diff -u axioms.log -
 ~~~
 
-最後の差分が空なら、[248件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
+最後の差分が空なら、[274件の依存公理の記録](axioms.log)と一致する。使うのは `propext`、`Classical.choice`、`Quot.sound` のみ。Lean の実数対数は 0 にも値を持つため、分子と分母の正値性を `ed_bits`、`class_bits`、`connected_bits` で別に確認する。
 
-カーネルで再検査するには次を実行する。対象は `EdgeLoss` とその配下の全137モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
+カーネルで再検査するには次を実行する。対象は入口 `EdgeLoss` 一件とその配下の142モジュール。各モジュールが読み込んだ環境に対して、そのモジュールの宣言を再生する。Mathlib 自体を一から再検査する操作は含まない。
 
 [自動検証の edge-loss ジョブ](../../.github/workflows/verify.yml)では、上記のビルドと公理の照合に加え、全モジュールを一件ずつ再生する。新しいファイルがビルドから漏れると、対応するオブジェクトを読み込めず検査が失敗する。Lean の版を変えるときは [Linux x64 用アーカイブの SHA-256](https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1) も更新する。Mathlib のキャッシュは固定した依存関係で取得し、圧縮ファイル用に作った一時ディレクトリだけを片付ける。
 
@@ -86,7 +86,7 @@ $$
 - [マッチングに入る目標の重みを増やす](Ninth.md)と $6d\le4\nu+5t$、有限盤では $29(\alpha-F)+10\le10n$。$t>0$ で $3\alpha\ge4\nu+5t-7$ なら半分を保証する。
 - [特別な対での長さ三の増加路を除く](Alternating.md)と $6d\le4(n-\alpha)+\lfloor t/2\rfloor$、有限盤では $53(\alpha-F)+6\le18n$。[Lean](EdgeLoss/Alternating.lean) では未被覆点の制約、追加の加点を使う対の個数と係数の計算を検証した。
 - [交互道が二方向から届く場合を区別する](Active.md)と $16d\le11(n-\alpha)$、有限盤では $65(\alpha-F)+10\le22n$。[Lean](EdgeLoss/Active.lean) ではマッチングの交換、同時に未被覆となる二点の共通隣点の補題、係数の算術を検証した。
-- **[通常の対の数に比例する余裕](Margin.md)** と[枝の同時の費用](ChargeSides.md)により $3+1/2410\le\gamma\le5$。根付き連結盤では $n\ge2$ なら $3d+2\le n$。最小頂点被覆数を $\tau$、最大マッチング数を $\nu$ とすると、[根での加点](Origin.md)の改良により二点以上で $1806d+(2\nu-\tau)+397\le1204\tau$。[新しい係数の算術](EdgeLoss/ChargeSides.lean)は Lean。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
+- **[通常の対の数に比例する余裕](Margin.md)** と[枝の同時の費用](ChargeSides.md)により $3+1/2410\le\gamma\le5$。根付き連結盤では $n\ge2$ なら $3d+2\le n$。最小頂点被覆数を $\tau$、最大マッチング数を $\nu$ とすると、[根での加点](Origin.md)の改良により二点以上で $1806d+(2\nu-\tau)+397\le1204\tau$。[根を除いた成分ごとの増分](CutResidual.md)も得た。[新しい係数の算術](EdgeLoss/ChargeSides.lean)は Lean。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
 - **[分岐を使う一般の上界](ForkThird.md)** は $6d\le4(n-\alpha)$、$3d\le n$、二点以上で $3(\alpha-F)+1\le n$。$3\alpha\ge4(n-\alpha)-4$ なら $2F\ge\alpha$。[Lean](EdgeLoss/Fork.lean) は異なる道での同時未被覆からの帰結と係数の算術を検証する。[根の位置を使う](StrictThird.md)と $3d+1\le n$。[Lean](EdgeLoss/StrictThird.lean) では葉の射影と成分内の手順も検証した。[一点に集めた盤での射影](EdgeLoss/Margin.lean)は、各成分の手数を合計しても全体の費用を超えないことを示す。
 - **[任意の連結盤、任意の指定穴で $3F_h\ge\alpha$](PairThird.md)**（二点以上）。指定穴では最良。[三駒差が出る最小の木](FixedHole.md)は八点。[隣接する穴による差](HoleChain.md)は最大次数三の木でも点数の三分の一に漸近する。[穴を除くと二点以上の成分が二つ以上残る場合](CuttingHole.md)は $6(\alpha-F_h)\le4(n-\alpha)+4$ で、4 は最良。[葉と隣点を除くと分かれる場合](AdjacentCut.md)には葉を穴として $3(\alpha-F_h)\le n$。割当を持つ駒どうしの辺が互いに端点を共有しない場合まで広げ、初期穴による一駒差を解消。
 - **[全ての連結盤で $3F\ge\alpha$](OneThird.md)**（二点以上）。指定穴でも $3F_h\ge\alpha-1$。途中局面で片側の駒と割当のある穴を合わせて三分の一を残す。盤全体の二部性は不要で、途中局面の係数は最良。
