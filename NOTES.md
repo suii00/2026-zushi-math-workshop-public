@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　問題13　最小頂点被覆の中の最多の対
+
+[第29巡の索引](research-round-29/README.md)。[最多の対を除く分解](research-round-29/half/CoverMax.md)で、残りの成分を二種類に絞り、対の個数の下界の等号を分類した。次は、両端が別の狭義の成分に接する対を含めて手順を合成できるかを調べる。最多の対の本数を $\tau-\nu$ と同一視しない。
+
 ## 2026-12-28　第28巡　総括と第29巡の出発点
 
 [第28巡の評価](research-round-28/Review.md)と[証明・検査の索引](research-round-28/README.md)。第27巡の終点 `e385d9e` 以後を通して、[反復盤と $\gamma$ の同値](lean/edge-loss/PriceTransfer.md)、[階数四全根](lean/edge-loss/RankFourAll.md)、[一般下界](lean/edge-loss/ChargeSides.md)を得た。一般の $\gamma=5$、初期穴を選べる半分予想の差三、四角形の向かいが橋のときの二駒増、六山の任意差の有界性は未決。
