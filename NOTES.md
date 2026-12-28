@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第28巡　問題13　中央の対から二本の腕
+
+[三対を中央の一対と二本の腕でつなぐ場合](lean/edge-loss/PairAxis.md)に、両腕が正の偶数点で最小接続、内部完全被覆があり、中央寄り二点の片方を残りの最大独立集合から外せれば $2F\ge\alpha$。腕の長さに制限はない。計算機援用証明で道 200,100、分岐 45,252 と 93,150 入力を確認。次は両端とも必須になるときの外部の指定先を調べる。
+
 ## 2026-12-28　第28巡　問題01　比較交換の過渡と下界例の既報を反映
 
 [Feder (1992) pp.249–250](https://www.sciencedirect.com/science/article/pii/002200009290048N/pdf#page=17) の Subramanian の例、二入力ゲートの上界、scatter-free の二次上界を確認。[三値で残る $m$ 本への適用](research-round-28/simplicial/Ternary.md)では $s+m(m+1)/2$ が使える。[個数別の上界](research-round-28/simplicial/Monotone.md)と[周期点の判定に要る評価回数](research-round-28/simplicial/Observation.md)を別に評価する。対応する四つの Python 検算を再実行した。
