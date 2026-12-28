@@ -85,6 +85,7 @@ $\delta\le i$ でも $2\delta\le\alpha$ より成立する。$i,p,q$ は任意�
 * `rooted` は (1) の第一式、`rigidity` はその等号での $X,Y,Z$ を示す。穴表示の一手は駒表示の `Jump` に移し、終局までの通常手数を両表示で数えた。
 * `charge` は上記二つの既報の不等式を仮定して (1) の第二式を導く。組合せ的な費用の推定や変分式はこの形式化に含まない。
 * `free` は外部の `solitaire_witness` を、ここで使ってきた `EdgeLoss.F` と任意の独立集合 $I$ について $|I|\le2F$ に移す。これには連結性も不要。指定穴での切り上げは主張しない。
+* `bundle` は外部証明の同時帰納の五項をそのまま取り出す。[葉の一穴と二穴の等号](../half/PairedContact.md)で枝の条件にも使用する。
 
 [公開ソースの固定版](https://github.com/avigshragai/fools-solitaire-lean/tree/944a5b489ec923bffc78b57ec8b39298c44d12b5) を別の作業ディレクトリに展開し、[再ビルド手順](../../lean/solitaire-half-audit/README.md)で `lake build LeanPractice` まで行う。Lean と Mathlib は v4.38.0-rc2。下記の `release` はそのビルド先。外部のコードや生成物は本稿に同梱しない。
 
@@ -97,7 +98,7 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic \
 "$d/direct"
 ~~~
 
-この巡の環境で別途ソースからビルドした。公開入力 140 ファイルのハッシュと `Final.lean` の出力が一致。上流ビルドには警告七件がある。抽出した定義の長さは 714 と 1,211、追加四定理は警告をエラーとした検査を通り、依存公理は全て `propext, Classical.choice, Quot.sound`。四定理を根に依存先を含めて書き出し、`leanchecker` と `leanchecker-paranoid` がともに受理した。これは外部の対不等式と独立な数学的証明を意味しない。
+この巡の環境で別途ソースからビルドした。公開入力 140 ファイルのハッシュと `Final.lean` の出力が一致。上流ビルドには警告七件がある。抽出した定義の長さは 714 と 1,211、追加五定理は警告をエラーとした検査を通り、依存公理は全て `propext, Classical.choice, Quot.sound`。五定理を根に依存先を含めて書き出し、`leanchecker` と `leanchecker-paranoid` がともに受理した。これは外部の対不等式と独立な数学的証明を意味しない。
 
 [原規則からの検算](check_direct.cpp)は二〜六点の全ラベル付き連結盤を生成する。通常手は占有数順、根操作は非負の二費用を使った反復緩和で別に解いた。価格 $(2\eta,2\theta)$ は $(1,1),(0,0),(2,0),(0,2),(1,3),(3,2),(8,1)$。各辺で (4) を、各価格で (5) の非厳密部分を検査した。
 

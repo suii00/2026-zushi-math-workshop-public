@@ -185,9 +185,14 @@ theorem free [Fintype V] (size : 2 ≤ Fintype.card V) (I : Finset V)
         Classical.byContradiction (fun h => hc (mem_sdiff.mpr ⟨mem_univ _,h⟩))⟩
   exact le_trans (bound I ⟨subset_univ _,hi⟩) (Nat.mul_le_mul_left _ (EdgeLoss.le_F term))
 
+/-- 公開版の同時帰納の五項を同じ仮定で全て取り出す。 -/
+theorem bundle (conn : Connected G S) (size : 2 ≤ S.card) : Bundle G S :=
+  bundle_of_producers (all_producers G) conn size
+
 end Transfer29
 
 #print axioms Transfer29.rooted
 #print axioms Transfer29.rigidity
 #print axioms Transfer29.charge
 #print axioms Transfer29.free
+#print axioms Transfer29.bundle

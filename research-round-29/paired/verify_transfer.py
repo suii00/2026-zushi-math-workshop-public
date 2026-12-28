@@ -42,7 +42,7 @@ def verify(project, tmp):
     shutil.copyfile(src, bridge)
     result = subprocess.check_output(lean + ["-R", tmp, "-o", bridge.with_suffix(".olean"), bridge],
                                      text=True)
-    targets = ["Transfer29." + x for x in ("rooted", "rigidity", "charge", "free")]
+    targets = ["Transfer29." + x for x in ("rooted", "rigidity", "charge", "free", "bundle")]
     assert result.splitlines() == [
         f"'{t}' depends on axioms: [propext, Classical.choice, Quot.sound]" for t in targets]
     assert not re.search(r"\b(sorry|admit|axiom|native_decide|unsafe)\b", text)
