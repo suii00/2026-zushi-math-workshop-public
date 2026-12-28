@@ -27,7 +27,7 @@ $n$ 点の有限単純連結盤の独立数を $\alpha$、被覆数を $\tau=n-\
 * **全域道。** [対の端を外した残りに全域道がある場合](../lean/edge-loss/TraceableKE.md)は二部性を外せる。元の盤の全域道だけでこの仮定を満たすとは限らない。
 * **対の復元。** [同じ点に二対以上を加えても残数が減らない定理](../lean/edge-loss/PairInsertion.md)は初期穴を保ち、追加辺を問わない。一対の場合に破れる無限族もある。
 * **マッチングの構造。** [指定集合に残せる未被覆点と誘導部分への制限](../lean/edge-loss/RestrictedMatching.md)、[被覆側の道の両端を独立集合に付ける方法](../lean/edge-loss/PathForest.md)はいずれも一般のグラフについての定理。これだけでは途中の得点を保証しない。
-* **正確な最大残数。** [異なる完全二部グラフの接合](../lean/edge-loss/PetalHole.md)。道を束ねた木は[奇数長が全て三以上](../lean/edge-loss/OddSpider.md)ならフィボナッチ数による価格、[偶数長が全て六以上](../lean/edge-loss/EvenSpider.md)なら腕数の三による余りで、自由な穴と中心固定の両方を決めた。[長さ六以上の偶奇の混合](../lean/edge-loss/MixedSpider.md)でも両方の厳密値を得た。[腕数が多項式なら小数部分から周期が決まる](../lean/edge-loss/ArmRounding.md)。[二つの分岐点の木](../lean/edge-loss/TwoStars.md)では、整数の一次項を引いた残りに任意の最小周期を実現できる。
+* **正確な最大残数。** [異なる完全二部グラフの接合](../lean/edge-loss/PetalHole.md)。道を束ねた木は[奇数長が全て三以上](../lean/edge-loss/OddSpider.md)ならフィボナッチ数による価格、[偶数長が全て六以上](../lean/edge-loss/EvenSpider.md)なら腕数の三による余りで、自由な穴と中心固定の両方を決めた。[長さ六以上の偶奇の混合](../lean/edge-loss/MixedSpider.md)でも両方の厳密値を得た。[腕数が多項式なら小数部分から周期が決まる](../lean/edge-loss/ArmRounding.md)。[二つの分岐点の木](../lean/edge-loss/TwoStars.md)では、整数の一次項を引いた残りに任意の最小周期を実現できる。[任意個の分岐点と中央の一点](../lean/edge-loss/ManyStars.md)では奇数の同長の腕を十分多数付けると、余りから追加の一駒を得る費用を読める。
 
 ## 3　問題13　四角形と取り出しの順序
 
