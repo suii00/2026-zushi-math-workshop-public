@@ -115,7 +115,9 @@ struct Hub:two_trees::Join<Reader>{
 };
 }
 
+#ifndef CHECK_ONE_MORE
 int main(){
     one_more::Hub solver;
     solver.verify_all();
 }
+#endif
