@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　固定盤での価格の範囲と射影の費用を訂正
+
+[手数予算](research-round-29/spectrum/Budget.md)第1節の価格は、盤を変える場合に限って一様上限がない。二点以上の固定盤では $\eta+\theta\le\alpha-2\delta$。第7節の Lean 証明書の最短費用と射影の実費を分け、六点で異なる例を[再現](research-round-29/spectrum/check_budget.py)した。下流には下界だけで足り、係数の変更はない。[補集合への双対性の帰属](research-round-29/half/FreeDegree.md)を定理と系に分け、README の盤の仮定と[橋の検査](research-round-29/rank/check_bridge_side.cpp)の閾値も照合した。次は葉根で一穴と二穴の対が鋭くなる場合を調べる。
+
 ## 2026-12-28　第29巡　問題13　一つの盤列で実現する全指数の曲線
 
 [同時に実現できる曲線](research-round-29/dual/Profiles.md)。手数予算 $n^6\varphi^{sn}$ と価格和 $n^{-8}\varphi^{-sn}$ で、五点節の全二分木における極限曲線を跳びの値まで分類。最大は $(1/5-s/2)_+$。一般盤については実現の十分条件があり、必要条件にはならない。次は違う指数の間の制約をこの族の外で調べる。

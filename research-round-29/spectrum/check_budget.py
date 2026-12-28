@@ -54,6 +54,29 @@ def audit(n, edges):
         yield best, min(dist[p] for p in stable if p.bit_count() == alpha)
 
 
+def detour():
+    """A projection need not be a shortest play to the current state."""
+    x, r, a, aa, b, bb = [1 << j for j in range(6)]
+    legal = set(rules(6, [(0, 1), (0, 2), (2, 3), (0, 4), (4, 5)], 1))
+    p = (1 << 6)-1
+    local = set(rules(2, [(0, 1)], 0))
+    bill = [0, 0]
+    for mask, target, kind in [(r, 0, "D"), (a | x, r, "O"),
+                               (bb | b, x, "O"), (r | x, a, "O")]:
+        assert (mask, target, kind) in legal and p & (mask | target) == mask
+        for i, j in enumerate((2, 4)):
+            out, into = (mask >> j) & 3, (target >> j) & 3
+            if out or into:
+                k, = [t for u, v, t in local if u == out and v == into]
+                bill[i] += int(k != "C")
+        p ^= mask | target
+    assert p == a | aa
+    dist = costs(2, [(0, 1)], 0)
+    best = [dist[(p >> j) & 3] for j in (2, 4)]
+    assert bill == [1, 1] and best == [0, 1]
+    print("projected", bill, "shortest", best)
+
+
 def project(arms, t):
     """Use distances to every arm state. Test every legal move, not only optimal paths."""
     fib = [0, 1]
@@ -92,6 +115,7 @@ def project(arms, t):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("enable assertions")
+    detour()
     number = 0
     total = 0
     maxima = {}

@@ -35,6 +35,6 @@ int main(int argc,char **argv) {
         }
         cout<<"bit "<<t<<" count "<<count<<" negative "<<negative
             <<" bridge "<<bridge<<" shared "<<shared<<endl;
-        assert(bridge>=-2*t && shared>=0);
+        assert(bridge>=-2*t && shared>=1);
     }
 }
