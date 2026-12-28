@@ -2,7 +2,7 @@
 
 [REGS 2013 の Problem 2](https://dwest.web.illinois.edu/regs/foolsol.html) は、初期穴と合法手順を選んで残せる最大駒数 $F(G)$ を独立数 $\alpha(G)$ の半分で下から押さえられるかを問う。[原論文 §1](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=3) の有限単純無向連結グラフのうち、ここでは2頂点以上とする。1頂点まで拡張すると $F=0,\alpha=1$ になる。
 
-**原問に近い S は被覆数とマッチング数の差が高々二つのときの半分下界。辺削除の頻度も S とした。** 一般の連結グラフについては未解決である。[de Wiljes–Kreh の総説 §7.1](https://hilpub.uni-hildesheim.de/server/api/core/bitstreams/07e85a55-88c5-4977-827a-c31bc92faf9e/content#page=122) は2021年12月までの結果を基に一般下界を課題に挙げる。[今回の文献照合](../research-round-21/solitaire/literature.md)でも全木・単閉路全体に同じ下界を示す先行箇所を確認できなかった。AI による再検証であり、人による査読と優先権の確定は残る。
+**原問に近い S は被覆数とマッチング数の差が高々二つのときの半分下界。辺削除の頻度も S とした。** [2026年12月28日の追試](../lean/solitaire-half-audit/README.md)で、二頂点以上の一般の半分下界を外部の Lean 証明から確認した。ここでの特殊な場合は別証明として読む。[de Wiljes–Kreh の総説 §7.1](https://hilpub.uni-hildesheim.de/server/api/core/bitstreams/07e85a55-88c5-4977-827a-c31bc92faf9e/content#page=122) は2021年12月までの結果を基に一般下界を課題に挙げる。[今回の文献照合](../research-round-21/solitaire/literature.md)でも全木・単閉路全体に同じ下界を示す先行箇所を確認できなかった。AI による再検証であり、人による査読と優先権の確定は残る。
 
 ## 全木定理が与えるもの
 

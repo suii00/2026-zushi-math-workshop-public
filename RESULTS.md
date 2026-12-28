@@ -90,7 +90,7 @@ $$
 
 [日本語の解説と追試](research-round-21/solitaire/README.md) · [日本語PDF](output/pdf/edge-loss-ja.pdf) · [図を操作できる日本語HTML](output/html/edge-loss-ja.html) · [英語原稿・図は5ページ](output/pdf/edge-loss.pdf) · [先行研究との比較](research-round-21/solitaire/literature.md)
 
-**半分予想についての追記（2026年12月28日）**　[外部の一般証明の報告](lean/solitaire-gain/literature/recheck/report.md)があります。定理文と検証ログを確認し、独立の再ビルドはまだ行っていません。以下はこのリポジトリで調べた範囲です。
+**原問の結論（2026年12月28日）**　[外部の Lean 証明を再ビルド](lean/solitaire-half-audit/README.md)し、二頂点以上なら独立数の半分を切り上げた数の駒を残せる初期穴と手順があると確認しました。一頂点は反例です。以下には、このリポジトリで得た個別の場合の別証明を記します。
 
 ワークショップの原問は、隣り合わないように置ける最大個数の半分を必ず残せるか、というものです。**2 頂点以上の連結盤で、最小頂点被覆数と最大マッチング数の差が [0](lean/edge-loss/KonigHalf.md)、[1](lean/edge-loss/OneGap.md)、[2](lean/edge-loss/AllTwoGaps.md) の全ての場合に半分を証明しました。** 二点までを除いて二部グラフになる場合も含みます。差が 2 のときには、二つの特別な辺を結ぶ道を考えます。反例ならどこで道を切っても両側の手順がつながらないはずです。この条件で候補を絞ると、最後に残った全ての組で手順がつながります。
 
@@ -100,7 +100,7 @@ $$
 
 [全ての連結二部グラフ](lean/edge-loss/Half.md)では最小頂点被覆数と最大マッチング数が一致します。二部性を使う別証明では、二つの最大独立集合を選び、共通する点をどちらの手順でも守ります。完全マッチングのない場合、同じ穴から始める二手順の得点の和が独立数以上になることを、木の帰納と有限表で示しました。
 
-全連結盤で半分を残せるかは未解決です。最小頂点被覆数と最大マッチング数の差を $t$ とすると、反例があるなら $t\ge3$ です。$t=3$ でも、[被覆を分解したときの三対](lean/edge-loss/CoverMatch.md)について、[九点以下での保証](lean/edge-loss/ThreeConnectors.md)を広げ、[六端点を含む十点以下の連結な部分グラフがあれば半分を保証できます](lean/edge-loss/FourConnectors.md)。さらに[追加点数を最小にする選び方の一つで二対が隣り合えば](lean/edge-loss/PivotArmSweep.md)、追加点が何個でも半分を残せます。[ある一対から他の二対への距離が三以下](lean/edge-loss/CrossingArms.md)なら十分で、[線グラフの直径が四以下のとき](lean/edge-loss/TwoMatchedArms.md)を含みます。[前巡の二形](lean/edge-loss/ThreeShortArms.md)も解け、[ある一点から各対までの距離が二以下なら半分を残せます](lean/edge-loss/RadiusTwo.md)。特に半径二以下の反例には $t\ge4$ が必要です。[中央の対に集まる二本の腕](lean/edge-loss/ExposedExternal.md)と[対の外で分かれる三本の腕](lean/edge-loss/ExposedAxes.md)では、各腕の内部点が二つ以上で、最小接続の内部の組数、次に覆われる点数を最大にしても未被覆点が残る場合を解決しました。[二点が対になる場合](lean/edge-loss/MatchedJoin.md)と[別々の相手を持つ場合](lean/edge-loss/OuterJoin.md)を経て、二点が離れている場合も解決しました。そのような三対を一組選べれば十分です。さらに、[三対を順に通る道で追加点の全てを外とマッチできれば、長さの制限を外せます](lean/edge-loss/LongJoin.md)。[追加点の個数を最小に保つとその内部にマッチング辺を一本も取れない場合](lean/edge-loss/StarJoin.md)には、分岐も含めて長さは自由です。一般の $t\ge3$ でも [独立数の半分からの不足を $t$ で抑える証明](lean/edge-loss/MatchingGap.md)で $2F\ge\alpha-5t+3$ まで保証できます。
+一般の証明を知る前には、最小頂点被覆数と最大マッチング数の差 $t$ で盤を分類していました。$t=3$ でも、[被覆を分解したときの三対](lean/edge-loss/CoverMatch.md)について、[九点以下での保証](lean/edge-loss/ThreeConnectors.md)を広げ、[六端点を含む十点以下の連結な部分グラフがあれば半分を保証できます](lean/edge-loss/FourConnectors.md)。さらに[追加点数を最小にする選び方の一つで二対が隣り合えば](lean/edge-loss/PivotArmSweep.md)、追加点が何個でも半分を残せます。[ある一対から他の二対への距離が三以下](lean/edge-loss/CrossingArms.md)なら十分で、[線グラフの直径が四以下のとき](lean/edge-loss/TwoMatchedArms.md)を含みます。[前巡の二形](lean/edge-loss/ThreeShortArms.md)も解け、[ある一点から各対までの距離が二以下なら半分を残せます](lean/edge-loss/RadiusTwo.md)。特に半径二以下の反例には $t\ge4$ が必要です。[中央の対に集まる二本の腕](lean/edge-loss/ExposedExternal.md)と[対の外で分かれる三本の腕](lean/edge-loss/ExposedAxes.md)では、各腕の内部点が二つ以上で、最小接続の内部の組数、次に覆われる点数を最大にしても未被覆点が残る場合を解決しました。[二点が対になる場合](lean/edge-loss/MatchedJoin.md)と[別々の相手を持つ場合](lean/edge-loss/OuterJoin.md)を経て、二点が離れている場合も解決しました。そのような三対を一組選べれば十分です。さらに、[三対を順に通る道で追加点の全てを外とマッチできれば、長さの制限を外せます](lean/edge-loss/LongJoin.md)。[追加点の個数を最小に保つとその内部にマッチング辺を一本も取れない場合](lean/edge-loss/StarJoin.md)には、分岐も含めて長さは自由です。一般の $t\ge3$ でも [独立数の半分からの不足を $t$ で抑える証明](lean/edge-loss/MatchingGap.md)で $2F\ge\alpha-5t+3$ まで保証できます。
 
 [二連結な平面二部グラフでも、一辺で残せる駒数が大きく変わります](lean/edge-loss/DoubleHub.md)。53点の例では、辺を消しても独立数は35のままですが、どの初期穴でも31駒から29駒に減ります。この族では45点増やすたびに差がさらに二駒広がります。
 
@@ -110,7 +110,7 @@ $$
 
 固定した盤を $s$ 個複写して中心の一点につなぐと、どの穴 $h$ からも $F_h=sf+O(1)$ です。[一つの盤での二つの不等式](lean/edge-loss/RepeatedArms.md)から有理数 $f$ を求められます。例えば端でつないだ四点道では $f=7/4$ で、最適な混合に三種類の手順が必ず要ります。各手順を一手ずつずらして実際の一穴の手に戻すと、腕の本数によらない定数の誤差に収まります。さらに[この一穴の族だけで、損失幅の指数の係数 $\gamma$ を決められます](lean/edge-loss/PriceTransfer.md)。一個の盤が $n$ 点で独立数 $\alpha$ なら、$(\alpha-f)/n$ の全ての盤と接続方法にわたる上限が $1/\gamma$ です。
 
-**[二頂点以上の全連結盤で、どの初期穴からでも $3F_h\ge\alpha$](lean/edge-loss/PairThird.md)** が得られました。[満杯の成分を開くごとに穴の割当を替える証明](lean/edge-loss/OneThird.md)を拡張し、割り当てた駒どうしが隣り合う場合も扱います。**指定穴では五頂点の木で等号となり、最良です。** [英語原稿](output/pdf/fixed-hole.pdf)では二部盤の等号分類を同時に導き、手順表も手で確かめられます。[読み方と追試](research-round-22/solitaire/README.md)を添えました。[最大マッチング数を $\nu$ とすると、全ての指定穴で $F_h\ge\alpha-\nu$](lean/edge-loss/NeighbourLoss.md) も成り立ちます。従って $\alpha\ge2\nu$ ならどの初期穴からでも半分残せます。差 $t$ を制限しなくても、[全ての特別な対が一点に接し、その点を除くと対が互いに三辺以上離れる場合](lean/edge-loss/ManySpokes.md)から、[中心と結ぶ側の端だけが独立な場合](lean/edge-loss/InducedSpokes.md)を経て、[対の外の一点が各対の一端と隣り合う場合](lean/edge-loss/CommonCentre.md)は端の独立性も外せました。[中心自身を対の一端にしてもよい](lean/edge-loss/InsideCentre.md)ため、ある最大独立集合とある閉近傍との和集合が辺を全て覆えば十分です。[中心から各対まで三辺以内で、中心を除くと各対が別々の成分になる場合](lean/edge-loss/SeparatedSpokes.md)にも同じ保証があります。原問の半分予想は未解決です。
+**[二頂点以上の全連結盤で、どの初期穴からでも $3F_h\ge\alpha$](lean/edge-loss/PairThird.md)** が得られました。[満杯の成分を開くごとに穴の割当を替える証明](lean/edge-loss/OneThird.md)を拡張し、割り当てた駒どうしが隣り合う場合も扱います。**指定穴では五頂点の木で等号となり、最良です。** [英語原稿](output/pdf/fixed-hole.pdf)では二部盤の等号分類を同時に導き、手順表も手で確かめられます。[読み方と追試](research-round-22/solitaire/README.md)を添えました。[最大マッチング数を $\nu$ とすると、全ての指定穴で $F_h\ge\alpha-\nu$](lean/edge-loss/NeighbourLoss.md) も成り立ちます。従って $\alpha\ge2\nu$ ならどの初期穴からでも半分残せます。差 $t$ を制限しなくても、[全ての特別な対が一点に接し、その点を除くと対が互いに三辺以上離れる場合](lean/edge-loss/ManySpokes.md)から、[中心と結ぶ側の端だけが独立な場合](lean/edge-loss/InducedSpokes.md)を経て、[対の外の一点が各対の一端と隣り合う場合](lean/edge-loss/CommonCentre.md)は端の独立性も外せました。[中心自身を対の一端にしてもよい](lean/edge-loss/InsideCentre.md)ため、ある最大独立集合とある閉近傍との和集合が辺を全て覆えば十分です。[中心から各対まで三辺以内で、中心を除くと各対が別々の成分になる場合](lean/edge-loss/SeparatedSpokes.md)にも同じ保証があります。[公開証明の途中結果](lean/solitaire-half-audit/README.md)からは、指定穴でも独立数の半分を切り捨てた数を保証できます。
 
 [一点を消すと森になる全ての連結盤](review/trees.md)では、半分下界の別証明もあります（2頂点以上）。[英文証明](review/apex.md)は全木の結果を使います。また、$n$ 点のどんな連結盤でも $n\ge2$ なら [少なくとも $2\alpha-n+1$ 駒残す方法](lean/edge-loss/General.md)が分かりました。これで $3\alpha+2\ge2n$ なら半分に届きます。
 
@@ -199,7 +199,7 @@ Lean で検証したのは、[重みの不等式から素因数の個数を抑�
 
 最小次数3以上、辺数 $m$ の有限単純連結グラフで、各辺の途中に頂点を一つずつ加えて盤を作ります。初めに空ける場所を自由に選んでも、終局に残せる駒は **高々 $m-1$ 個**。この数を達成できるための必要十分条件は、元のグラフに全頂点を一度ずつ通る道があることです。
 
-[第17巡の定理3](research-round-17/13-solitaire/subdivision.md)を [Lean で証明](lean/round17/Workshop17/Solitaire.lean#L620-L625)しました。また $3n\le4\alpha+4$ を満たす連結盤（$n\ge2$）で[独立数の半分下界](lean/edge-loss/Cover.md)を得ました。2頂点以上の全ての連結グラフで独立数の半分以上の駒を残せるかは未解決です。
+[第17巡の定理3](research-round-17/13-solitaire/subdivision.md)を [Lean で証明](lean/round17/Workshop17/Solitaire.lean#L620-L625)しました。また $3n\le4\alpha+4$ を満たす連結盤（$n\ge2$）で[独立数の半分下界](lean/edge-loss/Cover.md)を得ました。その後、[二頂点以上の一般の半分下界](lean/solitaire-half-audit/README.md)を外部の証明で確認しました。
 
 ### 14　60頂点で辺を何本まで引けるか
 
