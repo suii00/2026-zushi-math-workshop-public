@@ -160,12 +160,55 @@ void verify(int unit) {
         assert(right.empty() == (k == 4));
     }
 }
+// For Openings.md the first weight changes to n+5(g-alpha).
+// Evaluate both directions of the cut, even when one side is a single point.
+void openings() {
+    correction = 5;
+    const Set stars = read_set(), all = read_set();
+    Vector p;
+    p.t = p.leaf = 1;
+    p.v[0] = p.v[6] = 1;
+    p.v[2] = p.v[3] = -4;
+    assert(p.covered_by(stars));
+    for (auto &x : stars) {
+        assert(attach(x,p).covered_by(stars));
+        assert(x.covered_by(all));
+    }
+    int closed = 0, paired = 0;
+    array<int,3> uses{};
+    for (auto &x : all) for (auto &y : all) {
+        const auto l = attach(x,y);
+        if (!y.leaf) {
+            assert(l.covered_by(all));
+            ++closed;
+        }
+        if (l.v[4] >= 0) {
+            ++uses[0];
+        } else if (2*l.v[2] + l.v[4] >= 0 || l.v[2] + l.v[38] >= 0) {
+            ++uses[1];
+            paired += 2*l.v[2] + l.v[4] < 0;
+        } else {
+            const auto r = attach(y,x);
+            assert(l.v[2] + r.v[2] >= 0);
+            ++uses[2];
+        }
+    }
+    cout << "stars " << stars.size() << " trees " << all.size()
+         << " closed " << closed << " ordered " << all.size()*all.size()
+         << "\nU " << uses[0] << " DU " << uses[1] << " DE " << uses[2]
+         << " need sum " << paired << '\n';
+}
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
     inputs();
-    verify(6);
-    verify(10);
+    if (argc == 2 && string(argv[1]) == "openings") {
+        openings();
+    } else {
+        assert(argc == 1);
+        verify(6);
+        verify(10);
+    }
     std::string extra;
     assert(!(std::cin >> extra));
 }
