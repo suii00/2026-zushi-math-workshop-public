@@ -7,7 +7,7 @@
 $n$ 点の有限単純連結盤の独立数を $\alpha$、被覆数を $\tau=n-\alpha$ とし、$d=m-\tau$。[未解決の係数](../lean/edge-loss/Slope.md)は $1/\gamma=\sup d/n$ で、$\gamma=5$ は全ての指定根で $5d\le n$ と同値。
 
 * **全ての盤での下限。** [同時に付く枝の組から費用を求める](../lean/edge-loss/ChargeSides.md)と、二点以上の全ての根で $7231d+3204\le2410n$。従って $3+1/2410\le\gamma\le5$。木の帰納は計算機援用で、[第二種の省略の有無と全件の証拠](../lean/edge-loss/ChargeSides.md#第二種の省略の追試)を照合した。[不等式の結合と再出発の算術](../lean/edge-loss/EdgeLoss/ChargeSides.lean)を Lean で検証した。[成分ごとの余りの等式](../lean/edge-loss/CutResidual.md)から根が必須でなければ定数 3204 を 4413 にできる。
-* **原問との接続。** [同じ盤を繰り返した一穴での極限](../lean/edge-loss/RepeatedArms.md)は三種類以下の局所手順の混合で決まる。[不足率の極限の上限がちょうど $1/\gamma$](../lean/edge-loss/PriceTransfer.md)。指定根だけに許した操作を、二つの価格と有限の道で扱える。各有限盤での $F$ の同じ上界を主張しない。
+* **原問との接続。** [同じ盤を繰り返した一穴での極限](../lean/edge-loss/RepeatedArms.md)は三種類以下の局所手順の混合で決まる。[不足率の極限の上限がちょうど $1/\gamma$](../lean/edge-loss/PriceTransfer.md)。指定根だけに許した操作を、二つの価格と有限の道で扱える。[D と U から始まる二系列](../lean/edge-loss/OpeningMix.md)では最適な混合は二種類以下で足り、根を消して辺と孤立点だけになる一族で完全な値を与える。各有限盤での $F$ の同じ上界を主張しない。
 * **複数接続・コピー同士の辺。** [反復盤の一般定理](../lean/edge-loss/ReplicaFlow.md)で一穴の損失と指定根の手数の一次項を求めた。コピーの各配置の個数と、固定部では各点の収支だけを使う。型間の比率も任意である。[等差列上では誤差も最終周期的](../lean/edge-loss/ReplicaPeriod.md)で、全個数に対する最良定数と達成の有無が決まる。
 * **付け根と腕の大きさを同時に増やす。** [各点に星を付ける定理](../lean/edge-loss/StarMatching.md)では、元の盤の点数以内の誤差で全ての初期穴の残数を一つの最大流で求められる。元の盤が $o(n)$ 点なら、辺削除で $n/9+o(n)$ を失う形の必要十分条件がある。
 * **頂点ごとの置換。** [独立な群に置換したときの全初期穴](../lean/edge-loss/Blowup.md)では、元の次数より大きい群なら $F_h=\alpha$ か $\alpha-1$ を判別でき、全根で $d\le0$。森の次数による精密な十分条件に鋭い例がある。
