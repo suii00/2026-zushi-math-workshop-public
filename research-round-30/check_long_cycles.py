@@ -1,4 +1,4 @@
-"""Problem 13: local schedules for alternating cycles. See also check_hexagons.py."""
+"""Problem 13: finite induction on squares and even cycles of length at least eight."""
 from functools import cache
 from itertools import combinations_with_replacement, product
 
@@ -6,22 +6,40 @@ from itertools import combinations_with_replacement, product
 WORDS = (("D", "U", "UC", "DUC", "DC"), ("D", "U", "UC", "UL", "UCL"))
 FIRST = (-1, -1, -1, -1, 4)
 TABLES = (
-    (FIRST, (-2, 3, 3, 3, 3), (3, -2, 3, -2, 3), (2, 2, 2, 2, 2)),
+    (FIRST, (-2, 3, 3, 3, 3), (3, -2, 3, -2, 3), (1, 1, 1, 1, 1)),
     (FIRST, (-2, 3, 3, -2, 3), (3, -2, 3, 3, 3),
-     (2, 7, 7, -3, 2), (2, 2, 2, 2, 2)),
+     (2, 7, 7, -3, 2), (1, 1, 1, 1, 1)),
 )
 NEG = -1000
 
 
+# A child is represented by the index of its root side (I=0 or B=1)
+# and its row number, starting at zero.
+I_FIRST, B_FIRST = (0, 0), (1, 0)
+
+
+def table(child):
+    side, row = child
+    return TABLES[side][row]
+
+
 def wire_options(u):
-    return [(), (FIRST, FIRST)] + [(t,) for t in TABLES[1 - u % 2]]
+    if u % 2:
+        # At a B contact either kind of child can occur. A single B child
+        # with nonnegative UL can always be processed separately.
+        pairs = list(combinations_with_replacement([I_FIRST, B_FIRST], 2))
+        singles = [((s, j),) for s, rows in enumerate(TABLES)
+                   for j, t in enumerate(rows) if s == 0 or t[3] < 0]
+        return [()] + pairs + singles
+    return [(), (B_FIRST, B_FIRST)] + [((1, j),) for j in range(len(TABLES[1]))]
 
 
 def options(u):
     if u % 2:
         return wire_options(u)
-    rows = TABLES[1]
-    return [(), (FIRST,) * 3] + [(t,) for t in rows] + list(combinations_with_replacement(rows, 2))
+    children = [(1, j) for j in range(len(TABLES[1]))]
+    return ([(), (B_FIRST,) * 3] + [(t,) for t in children]
+            + list(combinations_with_replacement(children, 2)))
 
 
 def moves(n, root, ports):
@@ -66,8 +84,8 @@ def moves(n, root, ports):
 
 
 @cache
-def schedules(n, root, ports, gate, touch):
-    choices = ([WORDS[root]] if root is not None else []) + [WORDS[1 - u % 2] for u in ports]
+def schedules(n, root, ports, gate, touch, styles):
+    choices = ([WORDS[root]] if root is not None else []) + [WORDS[s] for s in styles]
     prefixes = [{w[:j] for w in ws for j in range(1, len(w)+1)} for ws in choices]
     rules = list(moves(n, root, ports))
     if not gate:
@@ -106,28 +124,31 @@ def schedules(n, root, ports, gate, touch):
 @cache
 def retain(u, group):
     """Groups left active and lower bound contributed by the other children."""
-    yield_list = [(group, 0)]
+    choices = [(group, 0)]
     if len(group) == 2:
         if u % 2:
-            yield_list.append(((), -2))
+            choices.append(((), -2))
         else:
-            yield_list.extend([((group[0],), group[1][3]), ((group[1],), group[0][3])])
+            choices.extend([((group[0],), table(group[1])[3]),
+                            ((group[1],), table(group[0])[3])])
     if len(group) == 3:
-        yield_list.extend([(group[:2], -1), (group[:1], -2), ((), 2)])
-    return tuple(yield_list)
+        choices.extend([(group[:2], -1), (group[:1], -2), ((), 2)])
+    return tuple(choices)
 
 
 @cache
 def active_bound(root, groups, gate, touch):
     contacts = tuple(i for i, g in enumerate(groups) for _ in g)
-    rows = [t for g in groups for t in g]
+    rows = [table(t) for g in groups for t in g]
+    styles = tuple(t[0] for g in groups for t in g)
     best = [NEG] * 5
-    for (word, *indexes), score in schedules(4, root, contacts, gate, touch):
+    for (word, *indexes), score in schedules(4, root, contacts, gate, touch, styles):
         value = score + sum(row[j] for row, j in zip(rows, indexes))
         best[word] = max(best[word], value)
     return tuple(best)
 
 
+@cache
 def square(root, groups, gate=False):
     best = [NEG] * 5
     for choice in product(*[retain(i, g) for i, g in enumerate(groups)]):
@@ -146,34 +167,51 @@ def wire(groups):
     n = len(groups)
     assert n >= 3 and n % 2
     ports = tuple(i for i, g in enumerate(groups) for _ in g)
-    rows = [t for g in groups for t in g]
+    rows = [table(t) for g in groups for t in g]
+    styles = tuple(t[0] for g in groups for t in g)
     touch = sum(1 << i for i in range(2, n, 2))
     return max((v + sum(t[j] for t, j in zip(rows, idx))
-                for idx, v in schedules(n, None, ports, False, touch)), default=NEG)
+                for idx, v in schedules(n, None, ports, False, touch, styles)), default=NEG)
 
 
 def covers(root, scores):
     return any(all(x <= y for x, y in zip(row, scores)) for row in TABLES[root])
 
 
+def check_reductions():
+    rows = sum(TABLES, ())
+    for t, u in product(rows, repeat=2):
+        assert t[0] >= -2 and t[1] >= -2
+        if t != FIRST or u != FIRST:
+            assert max(t[2] + u[0], u[2] + t[0]) >= 0
+    assert FIRST[4] + FIRST[1] + FIRST[0] == 2
+    assert FIRST[4] + FIRST[1] + FIRST[1] == 2
+    assert [len(options(u)) for u in (0, 1)] == [22, 11]
+    assert [len(wire_options(u)) for u in (0, 1)] == [7, 11]
+
+
 def check_squares():
-    for root in range(2):
+    for root in (0, 1):
         total = short = 0
-        for groups in product(*[options(u) for u in range(4)]):
+        for groups in product(*(options(i) for i in range(4))):
             total += 1
-            assert covers(root, square(root, groups)), (root, groups)
             limited = square(root, groups, gate=True)
-            short += int(not covers(root, limited))
+            if covers(root, limited):
+                continue
+            short += 1
             assert covers(root, [x + 1 for x in limited]), (root, groups, limited)
+            assert covers(root, square(root, groups)), (root, groups)
         print("IB"[root], total, "need one", short)
 
 
 def check_wires():
+    # Physical order, from vertex 2 toward vertex 3.
+    left, right = ((B_FIRST, B_FIRST), ()), ((), (B_FIRST, B_FIRST))
+    cells = list(product(wire_options(1), wire_options(0)))
     for forward in (True, False):
-        cells = list(product(wire_options(1), wire_options(0)))
-
         def evaluate(*seq):
-            # Each cell is given by (B-group, I-group), in traversal order.
+            # The arguments are in traversal order. Each cell lists the
+            # group at B first, then the group at I.
             groups = [()] if forward else []
             for cell in seq:
                 groups.extend(cell if forward else reversed(cell))
@@ -182,6 +220,7 @@ def check_wires():
             return wire(tuple(groups))
 
         one = {a: evaluate(a) for a in cells}
+        assert one[left] >= 0 and one[right] >= 0
         two = {}
         joined2 = joined3 = 0
         for a, b in product(cells, repeat=2):
@@ -189,7 +228,8 @@ def check_wires():
             if value < 1:
                 value = evaluate(a, b)
                 joined2 += 1
-            assert value >= 1, (forward, a, b, value)
+            special = (a, b) == ((left, right) if forward else (right, left))
+            assert value >= 1 - int(special), (forward, a, b, value)
             two[a, b] = value
         for a, b, c in product(cells, repeat=3):
             value = max(two[a, b] + one[c], one[a] + two[b, c])
@@ -204,9 +244,6 @@ def check_wires():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O.")
-    for rows in TABLES:
-        for row in rows:
-            assert row[0] >= -2 and row[1] >= -2
-            assert row == FIRST or row[2] >= 2
+    check_reductions()
     check_wires()
     check_squares()

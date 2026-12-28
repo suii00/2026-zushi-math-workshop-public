@@ -1,7 +1,7 @@
 """Close the six-cycle case of the nine-row induction in LongCycles.md."""
 from functools import cache
 from itertools import product
-from check_long_cycles import (FIRST, NEG, TABLES, covers, options, retain,
+from check_long_cycles import (B_FIRST, table, NEG, TABLES, covers, options, retain,
                                schedules, square, wire)
 
 
@@ -19,9 +19,11 @@ def constrained(root, a, b, c, f):
 
 def choices(u, group):
     possible = retain(u, group)
-    if u % 2 == 0 and group == (FIRST, FIRST):
+    if u % 2 == 0 and group == (B_FIRST, B_FIRST):
         # Two children can be processed when a hole appears here (UC and D).
         possible += (((), -2),)
+    if group == (B_FIRST,):
+        possible += (((), table(group[0])[3]),)
     return possible
 
 
@@ -34,8 +36,9 @@ def direct(root, groups):
         touch = sum(1 << i for i, (g, _) in enumerate(chosen)
                     if i % 2 == 0 and groups[i] and not g)
         bonus = sum(value for _, value in chosen)
-        rows = [t for g, _ in chosen for t in g]
-        for (word, *indices), value in schedules(6, root, ports, False, touch):
+        rows = [table(t) for g, _ in chosen for t in g]
+        styles = tuple(t[0] for g, _ in chosen for t in g)
+        for (word, *indices), value in schedules(6, root, ports, False, touch, styles):
             total = bonus + value + sum(t[j] for t, j in zip(rows, indices))
             best[word] = max(best[word], total)
     return best
@@ -46,9 +49,13 @@ def check(root):
     # decomposition can be chosen for each of the five boundary words.
     short = reflected = remaining = total = 0
     pairs = list(product(options(3), options(4)))
+    weakest = min(step(d, e) for d, e in pairs)
     for a, b, c, f in product(options(0), options(1), options(2), options(5)):
         primary = constrained(root, a, b, c, f)
         need = min(max(x - y for x, y in zip(row, primary)) for row in TABLES[root])
+        if need <= weakest:
+            total += len(pairs)
+            continue
         for d, e in pairs:
             total += 1
             first = step(d, e)
@@ -65,7 +72,7 @@ def check(root):
                 continue
             remaining += 1
             assert covers(root, direct(root, groups)), (root, groups)
-    assert total == 22**3 * 6**3 and short == reflected + remaining
+    assert total == 22**3 * 11**3 and short == reflected + remaining
     print("IB"[root], total, "short", short, "reflected", reflected, "direct", remaining)
 
 
