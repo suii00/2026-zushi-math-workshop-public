@@ -5,8 +5,11 @@
 #ifdef CHECK_JOINT_ARMS
 #include "arm_pair_scores.hpp"
 #endif
-#ifdef CHECK_PRIVATE_ARM
+#if defined(CHECK_PRIVATE_ARM) && !defined(CHECK_RANK29_CACTUS)
 #include "private_arm_scores.hpp"
+#endif
+#ifdef CHECK_RANK29_CACTUS
+#include "Rank29Cactus.hpp"
 #endif
 namespace {
 // Shared terminal adjustments and the two previously verified input files.
@@ -49,6 +52,9 @@ struct ContactGraphs {
         b >> ws;
         assert(b.eof());
         assert(rank_three::pack(trees)==rank_three::pack(find_tree_family()));
+#ifdef CHECK_RANK29_CACTUS
+        rank29::prepare(cactus,low);
+#endif
         both=theta;
         for (const auto &z:cactus) if (large(z)) add_ac(both,z);
     }
@@ -62,12 +68,19 @@ struct StemGroups {
     StemGroups(const Family &trees_,const Family &base) : trees(trees_),basis(base) {}
 
     bool covered(const Profile &z) const {
+#ifdef CHECK_RANK29_CACTUS
+        return rank29::allows(z);
+#else
         return covers(basis,z) || covers(extra,z);
+#endif
     }
 
     // This search only decides whether to try a stronger cut. It is not used
     // by the final coverage or closure tests. No failed extension is inserted.
     bool accept(const Profile &z) {
+#ifdef CHECK_RANK29_CACTUS
+        return covered(z);
+#else
         if (covered(z)) return true;
         if (frozen || !good(z)) return false;
 #ifdef CHECK_JOINT_ARMS
@@ -97,6 +110,7 @@ struct StemGroups {
         }
         for (const auto &w:local) add_ac(extra,w);
         return true;
+#endif
     }
 
     Family unresolved(const Family &rows) {
@@ -118,6 +132,10 @@ struct StemGroups {
     }
 
     void freeze() {
+#ifdef CHECK_RANK29_CACTUS
+        // The exterior price certificate was checked before the first pass.
+        frozen=true;
+#else
         for (const auto &z:extra) add_ac(basis,z);
         extra.clear();
         frozen=true;
@@ -128,6 +146,7 @@ struct StemGroups {
         cout << "closed " << basis.size() << " products " << basis.size()*trees.size() << endl;
 #ifdef CHECK_RANK_FOUR_ROWS
         rank_three::write(clog,basis);
+#endif
 #endif
     }
 };

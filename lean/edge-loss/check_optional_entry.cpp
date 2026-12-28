@@ -32,7 +32,11 @@ struct Optional : EntryGroups {
         auto ss=large_rows(right);
         auto need=initial[i][0];
         if (need.empty()) return;
-        if (i!=2 || j!=2) {
+        if (i!=2 || j!=2
+#ifdef CHECK_RANK29_CACTUS
+            || mode==0 // Also resolve an optional leaf via its mandatory parent.
+#endif
+        ) {
             auto inner=products(qs,ss,[&](const auto &q,const auto &s){
                 auto z=merge_at_root(q,s);
                 return mode==1 || mode==3?lift_B(z,z.t):z;

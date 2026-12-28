@@ -3,6 +3,9 @@
 #define CHECK_CACTUS_ALL
 #include "check_cactus_ears.cpp"
 #include "stem_groups.hpp"
+#ifdef CHECK_RANK29_CACTUS
+#include "Rank29Theta.hpp"
+#endif
 
 namespace {
 struct Contacts : StemGroups {
@@ -56,6 +59,13 @@ struct Contacts : StemGroups {
                             add_ac(second,z);
                         }
                     auto pending=refine(rem,second);
+#ifdef CHECK_RANK29_CACTUS
+                    if (!pending.empty()) {
+                        assert(i==2 && !h && !a && j==2 && count==3);
+                        rank29::LeafRecut(pending,trees,f,both,l).run();
+                        pending.clear();
+                    }
+#endif
                     cout<<"first "<<i<<" "<<h<<" "<<a<<" "<<j<<" "<<count
                         <<" rem "<<rem.size()<<" unresolved "<<pending.size()<<endl;
                     assert(pending.empty());
