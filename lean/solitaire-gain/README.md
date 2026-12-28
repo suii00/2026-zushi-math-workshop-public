@@ -72,7 +72,7 @@ lake env lean SolitaireGain.lean
 lake env leanchecker --verbose SolitaireGain
 ~~~
 
-[入口](SolitaireGain.lean)の五定理の依存公理は各々 `[propext, Classical.choice, Quot.sound]`。最後の再生では入口を含む六モジュールが表示され、終了コードは 0 となる。これはローカルでの検証である。AI を使って移植・証明・検算した。人による専門査読と新規性の確認は残っている。
+[入口](SolitaireGain.lean)で表示する十六定理の依存公理は各々 `[propext, Classical.choice, Quot.sound]`。最後の再生では入口を含む十モジュールが表示され、終了コードは 0 となる。これはローカルでの検証である。AI を使って移植・証明・検算した。人による専門査読と新規性の確認は残っている。
 
 ## Prove2Me 形式での追試
 
