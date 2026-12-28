@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第29巡　指数の下限と読者向け資料の照合
+
+`fa59b00` の[一穴・二穴の評価](research-round-29/paired/Paired.md)と [Lean の仮定](research-round-29/paired/Transfer.lean)を再照合した。$n\ge2$ で $4218d+1602\le1205n$、$7/2+1/2410\le\gamma\le5$。この範囲を [README](README.md)、[選集](RESULTS.md)、[評価](RESEARCH_REVIEW.md)、[次の問い](RESEARCH_PRIORITIES.md)、[検証の入口](lean/edge-loss/README.md)に反映した。公開ソースと定義断片の照合、追加定理のカーネル再検査、原規則 164,030 根の再検算、EdgeLoss の公理ログの一致を確認した。次は[価格を一組に固定した問題](research-round-29/spectrum/Budget.md)で通常の跳躍と二点同時除去の費用を調べる。
+
 ## 2026-12-28　第29巡　問題13　自由穴の等号と次数二の点
 
 [次数二の点による等号の制約](research-round-29/half/FreeDegree.md)。二連結盤で自由穴の半分が等号なら、四角形か、全ての次数二の点がどの最大独立集合にも入らず、その両隣を結ぶ辺が森になる。補集合を逆にたどる検査で七点までの標識付き全連結盤も照合。次は次数二の点が全て外れる場合の必須点から始める。
