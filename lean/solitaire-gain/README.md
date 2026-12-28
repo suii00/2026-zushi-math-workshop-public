@@ -43,6 +43,8 @@ $$
 
 ## 先行研究と公開データ
 
+[12月28日の再調査](literature/recheck/report.md)に、公開補題から上界を導く方法、九点への縮約、[独立数と最大残数の差の検算](check_gain_gap.py)を記した。短報と同じ一般定理の初出は未確定である。
+
 [調査報告](literature/report.md)と[図の番号を切り替えられる HTML](literature/report.html)で、既知の二手、削除後の木の公式、九〜十四点での Harish の数値を照合した。報告の付録 B に [Python の照合](check_atlas.py)と [C++ の独立計算](replay_atlas.cpp)の入力、実行手順、集計を記す。単閉路グラフ上の検査は一般上界の証明とは別である。
 
 ## 追試

@@ -4,6 +4,8 @@
 
 ## 1　問題13　指数の極限を決める一成分と半分予想
 
+**半分予想の現状（2026年12月28日）**　[二頂点以上の全ての盤を扱う外部の解決報告](lean/solitaire-gain/literature/recheck/report.md)がある。下記の個別の場合を未解決と扱う前に、公開された定義と証明の再現性を独立に確かめる。
+
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
 1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$3+1/2410\le\gamma\le5$](lean/edge-loss/ChargeSides.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。

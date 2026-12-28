@@ -9,6 +9,7 @@
 ## 読み始めるには
 
 - **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。
+- **問題13の先行研究**　[公開された Lean 証明との比較](lean/solitaire-gain/literature/recheck/report.md)を追加しました。原問の半分予想には外部の解決報告があります。ここでは定理文と公開ログを確認し、再ビルドはしていません。同じ資料の補題を使うと、一辺の削除で増えるのが高々二駒であることも短く示せます。
 - **原問の半分予想**　初期穴を選んで独立数の半分以上の駒を残せるでしょうか。[最小頂点被覆数と最大マッチング数の差が二以下なら半分を残せます](lean/edge-loss/AllTwoGaps.md)（二頂点以上の連結盤）。差が三でも、[被覆の分解で得た三対の六端点が、あと四点以内でつながれば半分を残せます](lean/edge-loss/FourConnectors.md)。さらに[追加点数を最小にする選び方の一つで二対が隣り合えば](lean/edge-loss/PivotArmSweep.md)、追加点が何個でも半分を残せます。[ある一対から残り二対への距離がどちらも三以下](lean/edge-loss/CrossingArms.md)なら十分で、直径三以下の盤もここに含まれます。[共通の一点から各対までの距離が二以下の場合](lean/edge-loss/RadiusTwo.md)も解け、半径二以下の全てを含みます。[三対をつなぐ追加点数を最小にすると追加点どうしをマッチできない場合](lean/edge-loss/StarJoin.md)も証明できました。差を問わず、[ある一点とその隣点の中に各対の少なくとも一端がある場合](lean/edge-loss/InsideCentre.md)も解決しました。一般の場合は未解決です。
 - **対を加えるとき**　[一つの点に二対以上のそれぞれの片端を結べば](lean/edge-loss/PairInsertion.md)、追加点にどんな辺を加えても、元の各初期穴で最大残数が減りません。一対だけでは減る例が無限にあります。
 - **遠く離れた対**　[交互路でつながるとき](lean/edge-loss/AlternatingTree.md)や[片端が単体的で、残りが連結なとき](lean/edge-loss/SimplicialPairs.md)には、対の本数と距離に上限を置かずに半分予想の十分条件が得られます。後者は[各対の共通隣点を一つの目標集合から選ぶ条件](lean/edge-loss/TriangleCover.md)に緩められます。

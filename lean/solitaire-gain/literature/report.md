@@ -2,6 +2,8 @@
 
 問題13　Fool’s Solitaire ／ 2026年12月27日調査 ／ 同日までの公開資料と投稿前の提案
 
+> **12月28日追記**　[再調査](recheck/report.md)で、上界と頂点被覆による一般化が別の公開証明の補題から導けることが分かった。新規性の評価と引用案は再調査を参照。以下は12月27日時点の記録である。
+
 ## 要約
 
 連結な盤から、盤を分断せずに辺を一本消すと、最後に残せる駒はいくつ増えるのか。短報 [How much can edge deletion increase the fool’s solitaire number?](../../../output/pdf/solitaire-gain.pdf) のどこまでが先行研究に含まれているのか。

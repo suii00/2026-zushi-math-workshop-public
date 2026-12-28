@@ -103,6 +103,8 @@ node lean/solitaire-gain/check_lesson.mjs
 
 ### 引用を補う候補
 
+**2026年12月28日追記**　[再調査の第2章と第5章](../literature/recheck/report.md)で、公開補題 `repair_jump` から上界が出ることと、追加の引用案を示しました。投稿前にこの補題と下記の資料を併せて確認してください。
+
 [関連論文の調査報告](../literature/report.md)の第5章に、本文二か所に入れる英文案を置きました。以下は検討用です。現在の `main.tex` と PDF には未反映です。
 
 - [Beeler–Hoilman、2012年、定理3.1の証明](https://ajc.maths.uq.edu.au/pdf/53/ajc_v53_p127.pdf#page=6)は、二重星で跳び返して両端の駒を消します。既に引用している2011年の論文とは別の文献です。
