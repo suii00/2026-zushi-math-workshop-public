@@ -1,4 +1,7 @@
 // A tricyclic core entered next to a junction. See TricyclicContact.md.
+#ifdef CHECK_RANK_FOUR_ROWS
+#include "rank_three_rows.hpp"
+#endif
 #define CHECK_CACTUS_LOCAL
 #include "check_cactus_all.cpp"
 
@@ -164,6 +167,10 @@ bool stems(const Family &f, const Family &a, const Family &b) {
         for (const auto &p : f) if (!covered(merge_at_root(p,q))) return false;
     }
     cout << "extra " << extra.size() << " stem_pairs " << f.size()*extra.size() << '\n';
+#ifdef CHECK_RANK_FOUR_ROWS
+    rank_three::write(clog,f);
+    rank_three::write(clog,extra);
+#endif
     return true;
 }
 } // namespace

@@ -108,6 +108,9 @@ struct StemGroups {
             for (const auto &p:trees) assert(covers(basis,merge_at_root(p,z)));
         }
         cout << "closed " << basis.size() << " products " << basis.size()*trees.size() << endl;
+#ifdef CHECK_RANK_FOUR_ROWS
+        rank_three::write(clog,basis);
+#endif
     }
 };
 } // namespace
