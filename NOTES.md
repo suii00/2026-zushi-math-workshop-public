@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-28　第28巡　問題01　比較交換の過渡と下界例の既報を反映
+
+[Feder (1992) pp.249–250](https://www.sciencedirect.com/science/article/pii/002200009290048N/pdf#page=17) の Subramanian の例、二入力ゲートの上界、scatter-free の二次上界を確認。[三値で残る $m$ 本への適用](research-round-28/simplicial/Ternary.md)では $s+m(m+1)/2$ が使える。[個数別の上界](research-round-28/simplicial/Monotone.md)と[周期点の判定に要る評価回数](research-round-28/simplicial/Observation.md)を別に評価する。対応する四つの Python 検算を再実行した。
+
 ## 2026-12-28　第28巡　問題01　反転を含む比較交換回路の全初期点
 
 [三値で反復して残る未定位置](research-round-28/simplicial/Ternary.md)が $s$ 巡後に $m$ 個なら、全初期点が $s+m^2$ 巡で周期に入る。$m=0$ と一つの固定点への全域収束は同値。高さ142では $m=1$ で、全ての境界が 140 巡以内に同じ二周期に達する。高さ 2〜259 と幅三以下の固定幅回路を照合した。次は未定位置が多くても実際の周期点だけが少ない場合を扱う。
