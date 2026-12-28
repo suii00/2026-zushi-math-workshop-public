@@ -37,7 +37,7 @@ P obligatory(const P &p,const P &q) {
     z.t=1;
     return z;
 }
-int square(const P &z,bool empty=false) {
+[[maybe_unused]] int square(const P &z,bool empty=false) {
     return bound(z,empty?empty_square:open_square,0)+5*z.t;
 }
 
