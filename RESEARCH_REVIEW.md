@@ -6,7 +6,7 @@
 
 [読者向けの選集](RESULTS.md) · [評価基準](QUALITY.md) · [次に調べる問い](RESEARCH_PRIORITIES.md) · [各巡の時系列](NOTES.md)
 
-[第30巡](research-round-30/README.md)では、[全域二因子があり独立数が点数の半分の盤](research-round-30/LongCycles.md)で、閉路数を限らず全根で $5d\le n-3$ を得た。四角形の多い場合を含み、二部性も要らない。[六閉路での有限検査](research-round-30/Hexagons.md)は証明の一部で、別検算は入力の抽出まで独立ではない。[一点が複数の成分をつなぐ場合](research-round-30/Hub.md)にも広げた。[四角形の鎖の最少手数](research-round-30/AllChains.md)は両側の接続が同じ点で根が端の接点の場合に限る。[飛び越しを含む輸送の等式](research-round-30/CutTransport.md)は個数一定の区間に限る。一般の係数の範囲と原問の評価は変わらない。新規性は未確定である。
+[第30巡](research-round-30/README.md)では、[全域二因子があり独立数が点数の半分の盤](research-round-30/LongCycles.md)で、閉路数を限らず全根で $5d\le n-3$ を得た。四角形の多い場合を含み、二部性も要らない。[六閉路での有限検査](research-round-30/Hexagons.md)は証明の一部で、別検算は入力の抽出まで独立ではない。[一点が複数の成分をつなぐ場合](research-round-30/Hub.md)にも広げた。[閉路の木の各辺に一点を置く場合](research-round-30/Connectors.md)は独立数が半分の切り上げを超える族にも届く。長さ16以上の閉路には接続位置の制約がある。[四角形の鎖の最少手数](research-round-30/AllChains.md)は両側の接続が同じ点で根が端の接点の場合に限る。[飛び越しを含む輸送の等式](research-round-30/CutTransport.md)は個数一定の区間に限る。一般の係数の範囲と原問の評価は変わらない。新規性は未確定である。
 
 [第29巡の評価と限界](research-round-29/Review.md)。全ての指定根を一つの根の存在に替え、[非零の価格対を一つ固定しても同じ上限になる](research-round-29/spectrum/Budget.md)ことを示した。[根付き超過の等号分類](research-round-29/half/TwinEnd.md)で、二点以上の $2d=\alpha-1$ は二点の盤と四角形の葉根に限る。[任意の付加木を全基盤で比較した七つの極小元](research-round-29/rank/MinimalTrees.md)も A とした。これらは根の選択、価格の固定、木の選択の順を変えられる範囲を定める。
 
