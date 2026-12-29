@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-29　第31巡　問題13　マッチングの不足数を残し一般下限を更新
+
+[任意穴の一般証明](research-round-31/matching/Deficiency.md)。指定一穴・隣接二穴から $n-2\nu$ 駒以上、任意の空でない真部分集合 $H$ からは補正 $\min(|H|-2\nu_H,\alpha_H-1)$ で足りる。二点以上で $d+1\le2\nu-\tau$、$4215d+1602\le1204n$。従って **$7/2+1/1204\le\gamma\le5$**。上端は未決。[別実装](research-round-31/matching/CheckDeficiency.md)・[係数の Lean 検証](research-round-31/matching/Deficiency.lean)。次は未対応の奇成分で保証する一駒を、独立数と接続に応じて増やせるか。
+
 ## 2026-12-29　第31巡　問題13　被覆数とマッチング数が等しい全グラフで指定根の四倍評価
 
 [二通りの終点条件と順序付きの和](research-round-31/matching/Quarter.md)で、二部グラフを含む $\tau=\nu$ の全根について $4d\le n-1$。二点以上なら D または U を一度だけ使えばよい。閉包の全入力と[八点までの原規則](research-round-31/matching/Small.md)を検査。次は独立差を最大にする集合とその隣点を除いた残りの成分を接続する。
