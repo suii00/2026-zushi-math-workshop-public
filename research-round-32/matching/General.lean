@@ -45,6 +45,16 @@ theorem six {α τ c t r d b : ℤ}
     (2*d+2 ≤ α → 67*d + 43 ≤ 19*(α+τ)) := by
   omega
 
+theorem twelve {α τ c t r d b : ℤ}
+    (cover : τ = c + 2*t) (ordinary : 12*b ≤ c+r) (singles : r ≤ t)
+    (proved : 4*d ≤ 2*(c+r) + 6*(t-r) + 4*r + 2*b)
+    (half : 2*d+1 ≤ α) (matching : d+1 ≤ c) :
+    24*d ≤ 13*c + 36*t + r ∧
+    48*d + 11*c ≤ 37*τ ∧ 133*d + 48 ≤ 37*(α+τ) ∧
+    (2*d+2 ≤ α → 133*d + 85 ≤ 37*(α+τ)) := by
+  omega
+
+#print axioms twelve
 #print axioms combine_credit
 #print axioms end_play
 #print axioms word
