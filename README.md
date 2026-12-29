@@ -11,6 +11,7 @@
 - **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。
 - **問題13の原問は二頂点以上で解決**　二頂点以上の連結盤では初期穴を一つ選んで、独立数の半分以上の駒を残せます。[@avigshragai の公開 Lean 証明を再ビルドし、駒を動かす規則と照合](lean/solitaire-half-audit/README.md)しました。一頂点は反例です。[辺削除の上界との関係](lean/solitaire-gain/literature/recheck/report.md)も調べました。
 - **使う手が決まっているとき**　各点に置ける個数に上限があっても、一手で一個だけを消費する操作には[全ての手を実行できる必要十分条件](research-round-31/exchange/Entries.md)があります。穴を数えると、ソリティアの跳躍もこの形です。[途中で余分な一枠を置ける場所と最小費用](research-round-31/exchange/Shared.md)も決まります。
+- **一個を二個に、二個を一個に移すとき**　一か所から一か所へ移すこの二種類だけでも、[指定点に一個置けるかの判定は PSPACE 完全です](research-round-32/counts/Dyadic.md)。途中の個数に上限は設けません。量化ブール式の二つの分岐を、同じグラフの両側から検査します。
 - **枝を一つの中心に集めるとき**　[各枝が三手以下なら五つの共通価格](research-round-31/arms/FivePrices.md)から全体の最少価格が求まります。四手からは全価格を調べても切り上げだけでは足りません。[誤差の最大値](research-round-31/arms/Gap.md)と[順序を含む厳密な合成](research-round-31/arms/Quota.md)を求めました。
 - **六山から安定結婚へ**　[一つの層で強制される周期](research-round-31/nim/Rotation.md)から、[周期的な希望順を持つ任意次元の格子での解の増え方](research-round-31/nim/Frozen.md)を調べました。六山の固定差ごとの高さの有界性は未解決です。
 - **半分を下回る初期穴**　二頂点以上の連結盤では、初期穴を指定して半分に届かないのは[隣点が葉一枚か二枚と非葉一点である場合](research-round-29/half/LowSupport.md)に限られます。最小次数が二以上なら、どの穴からでも半分を残せます。[木で初期穴を選べば、独立数の三分の二以上を残せます](research-round-29/dual/FreeTrees.md)。
