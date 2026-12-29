@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-29　第31巡　問題13　任意の根を外す公式と、対数長の道で一手順の二収支を制限
+
+[復元公式](research-round-31/arms/Lift.md)は接続点が複数でも局所回数、終点、最後の境界操作で必要な単独除去数を決める。[道上の漸化式](research-round-31/arms/Handle.md)で一つの整数手順に $P\le2,\ B\le6,\ \alpha-g\le \rho n+O(\log n)$ を同時に課せる。次は復元後の最後の文字も制御し、再帰で増える誤差を調べる。
+
 ## 2026-12-29　第31巡　問題13　マッチングの不足数を残し一般下限を更新
 
 [任意穴の一般証明](research-round-31/matching/Deficiency.md)。指定一穴・隣接二穴から $n-2\nu$ 駒以上、任意の空でない真部分集合 $H$ からは補正 $\min(|H|-2\nu_H,\alpha_H-1)$ で足りる。二点以上で $d+1\le2\nu-\tau$、$4215d+1602\le1204n$。従って **$7/2+1/1204\le\gamma\le5$**。上端は未決。[別実装](research-round-31/matching/CheckDeficiency.md)・[係数の Lean 検証](research-round-31/matching/Deficiency.lean)。次は未対応の奇成分で保証する一駒を、独立数と接続に応じて増やせるか。
