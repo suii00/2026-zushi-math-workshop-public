@@ -1,5 +1,7 @@
 # 問題13　黄金比と一辺の削除
 
+**第31巡の続編。** [任意の枝の最大差](../../research-round-31/arms/Gap.md)、[二収支を一手順で抑える射影](../../research-round-31/arms/Handle.md)、[指定穴とマッチング](../../research-round-31/matching/Deficiency.md)の一部を、このプロジェクトのツールチェーンで[個別に検証した](../../research-round-31/Verify.md)。[複数中継点](../../research-round-31/cycles/Branches.md)、[等号サボテンの分類](../../research-round-31/extreme/Critical.md)、[任意個の細分](../../research-round-31/arms/Simultaneous.md)は計算機援用証明。$\gamma=5$ は未解決。
+
 [第21巡の原稿](../../research-round-21/solitaire/README.md)の検証。Lean 4.37.0-rc1 と Mathlib の版を固定した。初回は依存物の取得が必要になる。このディレクトリから次を実行する。
 
 ~~~sh
@@ -48,7 +50,7 @@ $$
 - [六段ずつ節約するために交換が必要な枝の数](ArmBarrier.md)では、元の最大独立集合が一意でも、損失数に比例する本数の枝で目標を替える必要がある。局所得点表と必要な本数の計算を [Lean](EdgeLoss/ArmBarrier.lean) で検証した。
 - [密な部分で最後の駒の位置を全て指定する](DenseTarget.md)。任意の短い要求列の実行と合わせて [Lean](EdgeLoss/DenseTarget.lean) で検証した。
 - **[頂点数と損失幅を同時に増やすときの個数](Joint.md)**。$k\to\infty,\ k=o(n)$ なら、一駒以上失える盤のうち $k$ 駒以上失える割合は $2^{-(\gamma+o(1))kn}$。$\gamma$ は次の極限と同じ。
-- **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限である。[交互道と分岐で得た範囲](ForkThird.md)を経て、[第29巡で $7/2+1/2410\le\gamma\le5$](../../research-round-29/paired/Paired.md)。$\gamma=5$ は未解決。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
+- **[損失幅で割った指数の極限が存在する](Slope.md)**。$-\log_\varphi\Theta_k/k$ の極限は、根付きグラフ一つの手数から作る比の下限である。[交互道と分岐で得た範囲](ForkThird.md)を経て、[第31巡で $7/2+1/1204\le\gamma\le5$](../../research-round-31/matching/Deficiency.md)。$\gamma=5$ は未解決。[層の比較と極限の導出](EdgeLoss/Slope.lean)を Lean で検証した。単閉路グラフでの条件 $5d(A,x)\le |A|$ は、[閉路長五までの 1-port 閉包](UnicyclicCost.md)を経て[全ての閉路長と全ての指定点](UnicyclicAll.md)で証明し、さらに[五点の四角形の枝を除けば $5d(A,x)\le |A|-1$ となることと二閉路十五点での新たな等号例](UnicyclicSharp.md)を示した。この十五点盤を[二分木に沿って拡張すると、等号例が点数に対して指数的に増える](BinarySquares.md)。[その二本だけを使う厳密式](BinaryFans.md)から、偶数 $k$ で $\Theta_k\ge\varphi^{1-5k}$、奇数 $k\ge3$ で $\Theta_k\ge2\varphi^{-5k-2}$ を得た。[二十六点の木の構成](BlockCost.md)を経て、[木での最大値を全ての位数で決定](TreeOptimal.md)した。$\max d=\lfloor(6n-1)/31\rfloor$ であり、木に限った極限は $31/6$ である。
 - [森にするために取り除く最少頂点数](Feedback.md)が $a$ なら $31d\le6n-1+62a$。特に $310a\le n+5$ の全ての盤で $5d\le n$ となる。[この点数を制限した頭部の極限](FeedbackSlope.md)は二種類までの成分の凸結合で表せる。$a=o(k)$ では木と同じ $31/6$ になる。
 - [十五点以下の全ての連結盤の有限検査](FifteenAll.md)では、五点の一例と十五点の二例だけが等号となる。[三例の照合](check_fifteen.py)では十五点の九手を本文と C++ の両方の番号で再生する。
 - [五点の節に二つ以上の子を付け、さらに任意の辺を加えた場合](SquareExtensions.md)も、元の根で $5d\le n$ である。任意の独立集合を指定し、その部分集合に到達する手順を使う。さらに[この範囲で等号を保つ辺の全分類](SquareEquality.md)を得た。
@@ -86,7 +88,8 @@ $$
 - [マッチングに入る目標の重みを増やす](Ninth.md)と $6d\le4\nu+5t$、有限盤では $29(\alpha-F)+10\le10n$。$t>0$ で $3\alpha\ge4\nu+5t-7$ なら半分を保証する。
 - [特別な対での長さ三の増加路を除く](Alternating.md)と $6d\le4(n-\alpha)+\lfloor t/2\rfloor$、有限盤では $53(\alpha-F)+6\le18n$。[Lean](EdgeLoss/Alternating.lean) では未被覆点の制約、追加の加点を使う対の個数と係数の計算を検証した。
 - [交互道が二方向から届く場合を区別する](Active.md)と $16d\le11(n-\alpha)$、有限盤では $65(\alpha-F)+10\le22n$。[Lean](EdgeLoss/Active.lean) ではマッチングの交換、同時に未被覆となる二点の共通隣点の補題、係数の算術を検証した。
-- **[指定根での等号の全分類](../../research-round-29/half/TwinEnd.md)**。二点以上で $2d=\alpha-1$ は二点の盤と四角形に葉を一枚付けた盤の葉根だけ。それ以外では $4218d+2807\le1205n$。等号の分類には手証明を使う。根に付ける木は[全基盤に共通する七候補](../../research-round-29/rank/MinimalTrees.md)で足り、これが最少である。
+- **[第31巡のマッチングの不足数](../../research-round-31/matching/Deficiency.md)**。指定一穴・隣接二穴のいずれからでも $n-2\nu$ 駒以上を残せる。任意の非空真部分集合の穴にも、全点が空の奇成分の補正で拡張する。二点以上で $d+1\le2\nu-\tau$、$4215d+1602\le1204n$。[数値の合成](../../research-round-31/matching/Deficiency.lean)だけを Lean 4.37.0-rc1 で確認した。[全ての König–Egerváry グラフでの $4d\le n-1$](../../research-round-31/matching/Quarter.md) は別の計算機援用証明である。
+- **[指定根での等号の全分類](../../research-round-29/half/TwinEnd.md)**。二点以上で $2d=\alpha-1$ は二点の盤と四角形に葉を一枚付けた盤の葉根だけ。それ以外では $4215d+2806\le1204n$。等号の分類には手証明を使う。根に付ける木は[全基盤に共通する七候補](../../research-round-29/rank/MinimalTrees.md)で足り、これが最少である。
 - **[一穴と二穴の対を使う第29巡の下限](../../research-round-29/paired/Paired.md)**。根付き連結盤で $n\ge2$、$d=m+\alpha-n$ とすると、全ての根で $2d+1\le\alpha$。これと $d\le\nu$、次項の枝の費用から $4218d+1602\le1205n$ が従う。[公開証明の再検証](../solitaire-half-audit/README.md)と[指定根への移植](../../research-round-29/paired/Transfer.lean)は Lean 4.38.0-rc2 を使い、このディレクトリのビルドとは別に行う。後者の `charge` は既存の二つの不等式を仮定する。[各盤で一つの根を選ぶ同値](../../research-round-29/spectrum/Separate.md)と[手数制限・固定価格による同値](../../research-round-29/spectrum/Budget.md)も得た。
 - **[通常の対の数に比例する余裕](Margin.md)** と[枝の同時の費用](ChargeSides.md)。根付き連結盤では $n\ge2$ なら $3d+2\le n$。最小頂点被覆数を $\tau$、最大マッチング数を $\nu$ とすると、[根での加点](Origin.md)の改良により二点以上で $1806d+(2\nu-\tau)+397\le1204\tau$。[根を除いた成分ごとの増分](CutResidual.md)も得た。[新しい係数の算術](EdgeLoss/ChargeSides.lean)は Lean。木の帰納には C++ の有限検査を使う。[Lean](EdgeLoss/Margin.lean) では手順の射影と不等式の結合を検証した。
 - **[分岐を使う一般の上界](ForkThird.md)** は $6d\le4(n-\alpha)$、$3d\le n$、二点以上で $3(\alpha-F)+1\le n$。$3\alpha\ge4(n-\alpha)-4$ なら $2F\ge\alpha$。[Lean](EdgeLoss/Fork.lean) は異なる道での同時未被覆からの帰結と係数の算術を検証する。[根の位置を使う](StrictThird.md)と $3d+1\le n$。[Lean](EdgeLoss/StrictThird.lean) では葉の射影と成分内の手順も検証した。[一点に集めた盤での射影](EdgeLoss/Margin.lean)は、各成分の手数を合計しても全体の費用を超えないことを示す。

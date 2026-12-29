@@ -6,6 +6,8 @@
 
 ## 01　六山 Circular Nim と周辺の三つの問い
 
+**第31巡の追記。** [一層の強制周期](../research-round-31/nim/Rotation.md)と、そこから派生した[任意次元のエントロピー](../research-round-31/nim/Frozen.md)を区別する。[後者を S 候補とした理由と限界](../research-round-31/Review.md)を参照。六山の全分類は残る。
+
 [出題元の参考文献 Kadam–Dufour–Heubach §8、p.29](https://arxiv.org/pdf/2604.02587#page=29) の Open Problem 3 は隣り合う三山と孤立した一山。孤立山を除いた三山の Grundy 値と孤立山が等しいことがこの四山の P 条件になる。六山全体、三山の値、不変ベクトル、一般の単体複体の問いを分けて読む。
 
 ### S　倍加の逆を崩す六頂点から、四頂点と六山の例へ

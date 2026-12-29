@@ -4,12 +4,15 @@
 
 [主催者の問題一覧](https://zushi-math-workshop.hora-algebra.chatgpt.site/#problems) · [公開論文と参加者の報告](https://zushi-math-workshop.hora-algebra.chatgpt.site/outcomes/) · [研究の始め方](https://zushi-math-workshop.hora-algebra.chatgpt.site/start/)
 
-[**厳選した3件と具体例**](RESULTS.md) · [第30巡の結果と検算](research-round-30/README.md) · [第29巡の評価](research-round-29/Review.md) · [結果と検算](research-round-29/README.md) · [第28巡の評価](research-round-28/Review.md) · [同巡の検算](research-round-28/README.md) · [第27巡の結果と独立検算](research-round-27/README.md) · [全16問の再評価](RESEARCH_REVIEW.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
+[**厳選した3件と具体例**](RESULTS.md) · [第31巡の結果](research-round-31/README.md) · [評価](research-round-31/Review.md) · [追試](research-round-31/Verify.md) · [第30巡の結果と検算](research-round-30/README.md) · [第29巡の評価](research-round-29/Review.md) · [結果と検算](research-round-29/README.md) · [第28巡の評価](research-round-28/Review.md) · [同巡の検算](research-round-28/README.md) · [第27巡の結果と独立検算](research-round-27/README.md) · [全16問の再評価](RESEARCH_REVIEW.md) · [全16問の一覧](#問題一覧) · [手元での検算](#手元で検算する) · [引用方法](#出典とライセンス)
 
 ## 読み始めるには
 
 - **一つだけ読むなら**　[辺を一本消すと、なぜ黄金比が現れるのか](research-round-21/solitaire/README.md)。四角形の例から出発して、ゲームで例外が起きる頻度と、例外に共通する形を結び付けます。[日本語PDF（全10ページ）](output/pdf/edge-loss-ja.pdf)と[英語原稿](output/pdf/edge-loss.pdf)に証明と図があります。[日本語HTML](output/html/edge-loss-ja.html)をダウンロードしてブラウザで開くと、一手ずつ盤面を見比べられます。[定理1・2の Lean 証明と追試](lean/edge-loss/README.md)もあります。
 - **問題13の原問は二頂点以上で解決**　二頂点以上の連結盤では初期穴を一つ選んで、独立数の半分以上の駒を残せます。[@avigshragai の公開 Lean 証明を再ビルドし、駒を動かす規則と照合](lean/solitaire-half-audit/README.md)しました。一頂点は反例です。[辺削除の上界との関係](lean/solitaire-gain/literature/recheck/report.md)も調べました。
+- **使う手が決まっているとき**　各点に置ける個数に上限があっても、一手で一個だけを消費する操作には[全ての手を実行できる必要十分条件](research-round-31/exchange/Entries.md)があります。穴を数えると、ソリティアの跳躍もこの形です。[途中で余分な一枠を置ける場所と最小費用](research-round-31/exchange/Shared.md)も決まります。
+- **枝を一つの中心に集めるとき**　[各枝が三手以下なら五つの共通価格](research-round-31/arms/FivePrices.md)から全体の最少価格が求まります。四手からは全価格を調べても切り上げだけでは足りません。[誤差の最大値](research-round-31/arms/Gap.md)と[順序を含む厳密な合成](research-round-31/arms/Quota.md)を求めました。
+- **六山から安定結婚へ**　[一つの層で強制される周期](research-round-31/nim/Rotation.md)から、[周期的な希望順を持つ任意次元の格子での解の増え方](research-round-31/nim/Frozen.md)を調べました。六山の固定差ごとの高さの有界性は未解決です。
 - **半分を下回る初期穴**　二頂点以上の連結盤では、初期穴を指定して半分に届かないのは[隣点が葉一枚か二枚と非葉一点である場合](research-round-29/half/LowSupport.md)に限られます。最小次数が二以上なら、どの穴からでも半分を残せます。[木で初期穴を選べば、独立数の三分の二以上を残せます](research-round-29/dual/FreeTrees.md)。
 - **このリポジトリでの別証明**　[最小頂点被覆数と最大マッチング数の差が二以下なら半分を残せます](lean/edge-loss/AllTwoGaps.md)（二頂点以上の連結盤）。差が三でも、[被覆の分解で得た三対の六端点が、あと四点以内でつながれば半分を残せます](lean/edge-loss/FourConnectors.md)。さらに[追加点数を最小にする選び方の一つで二対が隣り合えば](lean/edge-loss/PivotArmSweep.md)、追加点が何個でも半分を残せます。[ある一対から残り二対への距離がどちらも三以下](lean/edge-loss/CrossingArms.md)なら十分で、直径三以下の盤もここに含まれます。[共通の一点から各対までの距離が二以下の場合](lean/edge-loss/RadiusTwo.md)も解け、半径二以下の全てを含みます。[三対をつなぐ追加点数を最小にすると追加点どうしをマッチできない場合](lean/edge-loss/StarJoin.md)も証明できました。差を問わず、[ある一点とその隣点の中に各対の少なくとも一端がある場合](lean/edge-loss/InsideCentre.md)も解決しました。
 - **対を加えるとき**　[一つの点に二対以上のそれぞれの片端を結べば](lean/edge-loss/PairInsertion.md)、追加点にどんな辺を加えても、元の各初期穴で最大残数が減りません。一対だけでは減る例が無限にあります。
@@ -24,11 +27,12 @@
 - **指定根の位置**　[いくつかの種類の腕を一点に集める](lean/edge-loss/ExteriorPrice.md)と、根操作を許す手数の一次部分について、外側の盤からは指定根までの距離と、最短路の最初の辺が三角形に入るかどうかだけ分かれば十分です。
 - **損失の頻度**　[二本腕から外れる形](lean/edge-loss/SecondShape.md)も、そのほとんどが三本腕になると分かりました。[二つの形に戻る盤](lean/edge-loss/MixedShape.md)や、[どちらにも入らない盤](lean/edge-loss/ThirdRelative.md)の数も求めました。[英語稿（全12ページ）](output/pdf/oscillation.pdf)で黄金比の次の項が振動する理由を示します。[図の作り方と独立検算](research-round-25/solitaire/README.md)も用意しました。
 - **損失の大きさ**　[一駒](lean/edge-loss/Oscillation.md)と比べて、[二駒以上](lean/edge-loss/Save6.md)は $2^{-6n+o(n)}$ 倍、[三駒以上](lean/edge-loss/Seventeen.md)は $2^{-11n+o(n)}$ 倍です。[任意の固定した損失幅どうしの比](lean/edge-loss/AllExponent.md)についても、指数が収束するかを有限計算で判定できます。[端部を指定すると振動が残る例](lean/edge-loss/Lag.md)、[個数を近似する有限和](lean/edge-loss/AllRelative.md)、[不足のある盤との個数比](lean/edge-loss/AllK.md)、[もう一駒失うごとの減り方](lean/edge-loss/Spacing.md)も調べました。
-- **一駒当たりの指数**　[極限](lean/edge-loss/Slope.md)を $\gamma$ とすると、[$7/2+1/2410\le\gamma\le5$](research-round-29/paired/Paired.md) です。[頭部を木に限った場合の極限は $31/6$](lean/edge-loss/TreeOptimal.md) です。この下限には公開された一穴と二穴の対不等式と、[枝の費用の評価](lean/edge-loss/ChargeSides.md)を使います。$\gamma=5$ は未解決です。[どの連結盤でも根を一つ選んで手数の超過を点数の五分の一以下にできること](research-round-29/spectrum/Separate.md)と同値です。
+- **一駒当たりの指数**　[極限](lean/edge-loss/Slope.md)を $\gamma$ とすると、[$7/2+1/1204\le\gamma\le5$](research-round-31/matching/Deficiency.md) です。[頭部を木に限った場合の極限は $31/6$](lean/edge-loss/TreeOptimal.md) です。この下限には第31巡で示した指定一穴・隣接二穴からの残数の下界 $n-2\nu$（$\nu$ は最大マッチング数）、公開された一穴と二穴の対不等式、[枝の費用の評価](lean/edge-loss/ChargeSides.md)を使います。$\gamma=5$ は未解決です。[どの連結盤でも根を一つ選んで手数の超過を点数の五分の一以下にできること](research-round-29/spectrum/Separate.md)と同値です。
 - **根を指定した手数の等号**　二点以上の連結盤で、根を指定した最少有料手数 $m$ と独立数 $\alpha$ から $d=m+\alpha-n$ とすると $2d+1\le\alpha$ です。[等号は二点の盤と、四角形に葉を一枚付けてその葉を根にした盤だけです](research-round-29/half/TwinEnd.md)。[根に木を付けたときの $n-5d$ の最小値は七候補で決まります](research-round-29/rank/MinimalTrees.md)。
 - **閉路で全点を覆えるとき**　互いに頂点を共有しない閉路で全点を覆え、独立数が点数の半分なら、[どの根でも $5d\le n-3$](research-round-30/LongCycles.md) となります。四角形がいくつあっても成り立つ計算機援用証明です。[偶閉路の外に一点だけ残り、独立数が $(n+1)/2$ の場合も $5d\le n$](research-round-30/Hub.md) です。[閉路どうしを一点ずつ介して木の形につなぐ場合](research-round-30/Connectors.md)も、長さ16以上の各閉路で接続位置を三か所までに限れば、どの根でも $5d\le n-4$ です。一般の $\gamma=5$ は未解決です。
 - **五分の一の上界**　[全ての単閉路成分での五分の一上界](lean/edge-loss/UnicyclicAll.md)と[等号分類](lean/edge-loss/UnicyclicSharp.md)、[閉路階数二の θ 型](lean/edge-loss/Theta.md)と[閉路階数三以下の全ての成分での上界](lean/edge-loss/Tricyclic.md)があります。[根の除去後の閉路階数が二以下なら葉数を問いません](lean/edge-loss/BranchApex.md)。階数四では[二連結な盤の十七種類の核](lean/edge-loss/RankFourKernels.md)から[葉のない全連結盤での厳密な不等式](lean/edge-loss/RankFourLeafless.md)に進みました。[葉が一枚](lean/edge-loss/LeafCore.md)でも[二枚](lean/edge-loss/TwinCore.md)でも、任意の根で五分の一以下です。[指定根が 2-コア上にあれば](lean/edge-loss/RankFourInside.md)、付け根の数や位置も、木の形も問いません。さらに[根の位置の制限を外し、階数四までを解決しました](lean/edge-loss/RankFourAll.md)。[階数五で根が 2-コア上にある場合](lean/edge-loss/RankFiveCore.md)に加え、コアから[距離一の全ての根](research-round-29/rank/BridgeSide.md)、[距離二の葉](research-round-29/rank/Leaves.md)、[距離35以上の全ての根](research-round-29/rank/Distance.md)も解決しました。
 - **閉路の数を限らない場合**　[閉路が辺を共有しない全ての成分での上界](lean/edge-loss/CactusAll.md)と[閉路数に応じた係数](lean/edge-loss/CactusRank.md)、[独立数を変えずに一点を除いてサボテンの森になる場合の上界](lean/edge-loss/CactusOptional.md)、[一点を除くと森になる全盤での上界](lean/edge-loss/CactusWood.md)、[二点間の道の本数によらない上界](lean/edge-loss/ParallelPaths.md)があります。
+- **指定した独立集合の外に残す駒**　[複数の中継点と交互偶閉路](research-round-31/cycles/Branches.md)では長さ34以下なら接続位置を問いません。長い閉路では[唯一の最大独立集合の内側だけを使うと五分の一を超える例](research-round-31/cycles/Ring.md)があります。[サボテンでの $5d=n$ の全等号例](research-round-31/extreme/Critical.md)も分類しました。
 - **サボテンの最大値**　[点数と閉路数の上限を指定した最大超過](lean/edge-loss/CactusParity.md)と[閉路数をちょうど指定した場合の最大超過](lean/edge-loss/CactusExact.md)、[その指数の誤差が有界になること](lean/edge-loss/CactusPrice.md)を示しました。
 - **損失幅を増やすとき**　[頂点数と損失幅を同時に増やした場合の定理](lean/edge-loss/Joint.md)、[枝を束ねる構成](lean/edge-loss/FansFull.md)、[一駒当たり五点に近付く四角形の構成](lean/edge-loss/SquareFan.md)、[六駒以上の損失でこれを上回る二本の枝](lean/edge-loss/BinaryFans.md)もあります。
 - **増える向き**　[一辺を消して増える最大駒数](lean/edge-loss/Reverse.md)は、3〜8点では一駒、9点以上では二駒です。[二駒の上界と9点で四駒から六駒になる例](lean/solitaire-gain/README.md)を Lean で確認しました。[英語の短報（図入り・2ページ）](output/pdf/solitaire-gain.pdf)では9点以上の例を手で追えます。[日本語の教材](output/html/solitaire-gain-ja.html)で駒を動かして証明をたどれます。[関連論文と公開データの調査](lean/solitaire-gain/literature/report.md)では、同じ例の先行データと、全ての点数に通じる証明を区別しました。[単閉路グラフでは閉路長3と5以上の全てで二駒増える例があります](lean/solitaire-gain/OddCycleGain.md)。[四角形が唯一の閉路なら増加は高々一駒と Lean でも確認しました](lean/solitaire-gain/SharedSquare.md#5四角形の上界の形式化)。[四角形と六角形が一辺を共有すると二駒増える例があります](lean/solitaire-gain/SharedSquare.md)。[四角形での最小例は15点で全13種類です](lean/solitaire-gain/SquareMinimum.md)。15点以上で[閉路階数を点数の二次まで一つずつ指定できます](lean/solitaire-gain/DenseSquare.md)。[終局の穴数を固定して例を数えると、六・七・八穴ではそれぞれ点数の8乗・16乗・24乗の速さで増えます](lean/solitaire-gain/TwinGrowth.md)。
@@ -46,6 +50,13 @@
 - **途中の試行をたどる**　[研究記録](NOTES.md)から各巡の報告、証拠、行き詰まった点に進めます。[初期の記録](RESEARCH_HISTORY.md)には、11月から12月上旬の計算と集中研究の要約を残しています。
 
 ## 手元で検算する
+
+> [!CAUTION]
+> **セキュリティと利用上の注意**
+>
+> ここで公開しているプログラムは数学研究と追試のために作成しました。コード作成には生成 AI を利用しており、包括的なセキュリティ監査は行っていません。Lean で数学の定理を検証しても、ビルドや実行の安全性までは保証されません。
+>
+> 本番環境や機密情報を扱う環境での利用は想定していません。事前に GitHub 上などでコードと依存関係を確認し、必要に応じて仮想マシンなどの隔離環境を使ってください。[実行時の注意と脆弱性の非公開報告先](SECURITY.md)もご覧ください。
 
 リポジトリのルートから実行します。以下の3例は Python 3.12 の標準ライブラリだけで動き、ネットワーク接続や API キーは不要です。`assert` を使う検算があるため、最適化オプション `-O` は外してください。
 
