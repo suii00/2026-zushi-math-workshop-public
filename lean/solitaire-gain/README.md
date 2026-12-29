@@ -18,6 +18,8 @@ $$
 
 ## 取り出しを任意の順に行う
 
+[第31巡の二流入定理](../../research-round-31/exchange/Entries.md)では、任意の有限容量と始点・終点で、全ての手を指定回数ちょうど使える条件を得た。[予備の一枠](../../research-round-31/exchange/Shared.md)と[複数の末尾指定](../../research-round-31/cycles/Last.md)にも拡張。[移し替え](../../research-round-31/extreme/Lean.md)と[二流入判定の一部](../../research-round-31/exchange/Necessity.md)はこのプロジェクトのツールチェーンで個別に検証している。
+
 [取り出し順の定理](RemovalSwap.md)の[Lean 証明](SolitaireGain/RemovalSwap.lean)では、任意の一出力の手に対して二回の取り出しを交換し、手の多重集合も終点も変えずに指定した順へ移す。既存の `Jump` への対応と `DU` と `UD` の同値までを含む。[四角形への適用](SharedSquare.md#5四角形の上界の形式化)も[Lean で検証](SolitaireGain/Square.lean)した。四辺の削除で四頂点が分かれるときは同じ初期穴で終局の駒を高々一つ除けばよい。特に連結で辺数と点数が等しければ、四角形上の一辺の削除による増加は高々一駒。
 
 [一周する手順の必要十分条件](Balanced.md)は入力と出力が各点で釣り合うことから始めます。容量一で開始点を選べる場合は[Lean でも検証](SolitaireGain/Balanced.lean)しました。任意の有限容量で、指定した開始配置からの可否と全ての点での最小変動幅が分かります。

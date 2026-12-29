@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2026-12-29　第31巡のまとめ　問題13と問題01
+
+[索引](research-round-31/README.md)・[評価](research-round-31/Review.md)・[追試](research-round-31/Verify.md)。第30巡末の公開版を基にした。自由穴の原問は[外部で解決済み](lean/solitaire-half-audit/README.md)。派生予想 $\gamma=5$ は未解決で、[指定穴とマッチング](research-round-31/matching/Deficiency.md)から $7/2+1/1204\le\gamma\le5$。[二十八点](research-round-31/arms/Four.md)は $a=12,m=11$。三手までは[五価格](research-round-31/arms/FivePrices.md)で A1 偽、A2 真、A3 偽。[全ての枝の最大差](research-round-31/arms/Gap.md)と[整数の順序差の一枝への帰着](research-round-31/arms/Quota.md)を区別する。[指定側だけの反例](research-round-31/cycles/Ring.md)、[等号サボテン](research-round-31/extreme/Critical.md)、[全ての細分](research-round-31/arms/Simultaneous.md)、[周期的な安定結婚](research-round-31/nim/Realize.md)も参照。
+
+**再開時の一問。** [穴を用いる整数計画](research-round-31/exchange/Flow.md)第2節で U を零とし、O,C,D,L の回数と終点の頂点被覆を選ぶ。全点の収支と各消費点への二単位の流れを満たし、$O\le\tau+n/5+o(n)$ を一様に実現できるか。[二流入定理](research-round-31/exchange/Entries.md)で順序が付き、[固定価格の極限](research-round-29/spectrum/Budget.md)で十分。独立集合を固定せず、[近い下限に必要な条件](research-round-31/matching/Deficiency.md)も使う。閉路階数五はコアから距離3〜34の葉根が残る。
+
 ## 2026-12-29　第31巡　問題13　順序による差を一枝の D 禁止だけに帰着
 
 [初めの受け手と送る量](research-round-31/arms/Quota.md)。枝ごとに D なしと D 一回の $(h,P)$ を分ければ前後関係は不要。任意の跳躍上限で整数下界が一致することと、一枝での二つの費用が常に一致することが同値。七点以下の枝で差はない。次は混合の一枝で $J^- > J$ が起こるか。

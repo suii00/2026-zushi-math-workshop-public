@@ -1,5 +1,7 @@
 # 問題13　黄金比と一辺の削除
 
+**第31巡の続編。** [任意の枝の最大差](../../research-round-31/arms/Gap.md)、[二収支を一手順で抑える射影](../../research-round-31/arms/Handle.md)、[指定穴とマッチング](../../research-round-31/matching/Deficiency.md)の一部を、このプロジェクトのツールチェーンで[個別に検証した](../../research-round-31/Verify.md)。[複数中継点](../../research-round-31/cycles/Branches.md)、[等号サボテンの分類](../../research-round-31/extreme/Critical.md)、[任意個の細分](../../research-round-31/arms/Simultaneous.md)は計算機援用証明。$\gamma=5$ は未解決。
+
 [第21巡の原稿](../../research-round-21/solitaire/README.md)の検証。Lean 4.37.0-rc1 と Mathlib の版を固定した。初回は依存物の取得が必要になる。このディレクトリから次を実行する。
 
 ~~~sh

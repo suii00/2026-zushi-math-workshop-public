@@ -1,10 +1,12 @@
 # 全16問の研究評価
 
-2026年12月29日。[第28巡の評価](research-round-28/Review.md)に続き、[第29巡の検証済みの進展](research-round-29/README.md)を反映した。公開版 `05f4401` までの初期ノート・第1〜20巡・集中研究を読み直し、第21巡で加えた成果と問題13の続編を併記した。判定と再検証は AI による。人間の専門家による査読、優先権の認定、全プログラムの再実行は行っていない。
+2026年12月29日。[第28巡の評価](research-round-28/Review.md)に続き、[第29巡](research-round-29/README.md)から[第31巡](research-round-31/README.md)までの進展を反映した。公開版 `05f4401` までの初期ノート・第1〜20巡・集中研究を読み直し、第21巡で加えた成果と問題13の続編を併記した。判定と再検証は AI による。人間の専門家による査読、優先権の認定、全プログラムの再実行は行っていない。
 
 **一つだけ読むなら、問題13の[一辺の削除が効く頻度と典型形](research-round-21/solitaire/README.md)。** 問いは「いつか一例もなくなるか」から「例外はどんな形で、どれほど少ないのか」へ変わる。駒を遠くまで送るのに必要な手数と、遠くの駒に残る影響力を反対側から見積もると、同じ黄金比が現れる。その距離が、ほとんど全ての例外に共通する道の長さまで決める。原問は[外部の公開証明](lean/solitaire-half-audit/README.md)で二頂点以上の全てについて解決済みである。以前の特殊な場合は別証明として評価する。
 
 [読者向けの選集](RESULTS.md) · [評価基準](QUALITY.md) · [次に調べる問い](RESEARCH_PRIORITIES.md) · [各巡の時系列](NOTES.md)
+
+[第31巡の評価](research-round-31/Review.md)では、[有限容量で一入力の全ての手を並べるための二流入判定](research-round-31/exchange/Entries.md)と[周期的な安定結婚のエントロピーと値域](research-round-31/nim/Realize.md)を S 候補とした。いずれも一般証明があり、独立の有限検査と共通の補題を使う別証明を区別した。初出と人による査読は未確認。問題13の $\gamma=5$ は未決着で、[新下界](research-round-31/matching/Deficiency.md)を含め $7/2+1/1204\le\gamma\le5$。[三手の枝の五価格](research-round-31/arms/FivePrices.md)、[任意の枝の最大差](research-round-31/arms/Gap.md)、[等号サボテンの分類](research-round-31/extreme/Critical.md)、[同時細分](research-round-31/arms/Simultaneous.md)は A。正しさと先行研究との距離は[追試](research-round-31/Verify.md)と各稿で分けた。
 
 [第30巡](research-round-30/README.md)では、[全域二因子があり独立数が点数の半分の盤](research-round-30/LongCycles.md)で、閉路数を限らず全根で $5d\le n-3$ を得た。四角形の多い場合を含み、二部性も要らない。[六閉路での有限検査](research-round-30/Hexagons.md)は証明の一部で、別検算は入力の抽出まで独立ではない。[一点が複数の成分をつなぐ場合](research-round-30/Hub.md)にも広げた。[閉路の木の各辺に一点を置く場合](research-round-30/Connectors.md)は独立数が半分の切り上げを超える族にも届く。長さ16以上の閉路には接続位置の制約がある。[四角形の鎖の最少手数](research-round-30/AllChains.md)は両側の接続が同じ点で根が端の接点の場合に限る。[飛び越しを含む輸送の等式](research-round-30/CutTransport.md)は個数一定の区間に限る。一般の係数の範囲と原問の評価は変わらない。新規性は未確定である。
 
@@ -70,6 +72,7 @@
 | [第18巡](research-round-18/README.md)・[第19巡](research-round-19/README.md)・[第20巡](research-round-20/README.md) | 概素数円の族、03の同時勝利、04の別予想の既報、07のブロック、13の細分、14の逆算、15の残存点、16の射影 |
 | 集中研究 [02・04](sprint-p04-p02/sprint_report.md)、[13](sprint-p13/sprint_report.md)と[別証明](sprint-p13-newproof/sprint_report.md)、[14](sprint-p14/sprint_report.md)と[最小次数3](sprint-p14-d3/sprint_report.md) | 固定行の周期、木の同時帰納、頂点追加の障害、平面グラフのカットの仮定と延長の順序 |
 | [第21巡](research-round-21/) | 3原稿と検算、分野別の検証・訂正、追加定理。[奇数総数](review/games.md)・[二次誤差](review/words.md)・[一頂点拡張](review/apex.md)・[折れ線の例](review/geometry.md)も参照 |
+| [第31巡](research-round-31/README.md) | 指定穴とマッチング、枝の価格と順序、有限容量、複数の中継点、サボテンの等号、細分、六山から格子上の安定結婚 |
 
 ## 検証記録と訂正
 
