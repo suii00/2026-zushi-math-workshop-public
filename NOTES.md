@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　最大マッチング数と被覆数が等しければ一穴と二穴の和を強化
+
+[証明・有限表・六点までの直接検査](research-round-32/matching/CoverPair.md)。$\nu=\tau$ の二点以上の連結盤では $f_x+\max_{y\sim x} f_{xy}\ge\alpha+n-2\nu-1$。初手 D か U の選択だけで $2d\le\tau$、D 禁止でも木での上界が成立する。二穴目を指定すると六点の木で失敗。次は $\tau>\nu$ の場合、被覆側で組にできない点の費用を調べる。
+
 ## 2026-12-30　第32巡　木の被覆数ごとの超過手数の最大値
 
 [上界と達成例](research-round-32/matching/CoverTree.md)・[別の検算](research-round-32/verification/trees.py)。木での $m-\tau$ は最大 $\lfloor\tau/2\rfloor$。$\tau=1$ を除けば D 禁止で最大 $\lceil\tau/2\rceil$ となり両方を同じ木で達成できる。上界は有限表の閉性、下界は基底と合成の状態遷移で検査。次は $\nu=\tau$ を保ったまま閉路を許せるか。
