@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-29　第31巡　問題13　一か所から二個の消費で、回数が一意でも NP 完全
+
+[三リテラルの充足可能性からの帰着](research-round-31/exchange/Threshold.md)。容量二、初期一個、出力先は一点か二点、依存グラフから一辺を消せば非巡回、実数収支が一意でも順序の判定が NP 完全になる。[一個消費の多項式判定](research-round-31/exchange/Entries.md)の境界である。次は二個消費手の数によるパラメータ化。
+
 ## 2026-12-29　第31巡　問題13　一入力の固定回数実行を多項式時間で判定し、予備の最小費用も決定
 
 [二流入の必要十分条件](research-round-31/exchange/Entries.md)。各手で一個を消費し他点に任意個を出す。各非空の消費点部分集合で外から届く手、初期の正、終点の空きの合計が二以上で、収支が合えばよい。[別証明](research-round-31/exchange/Counting.md)、[予備一枠と最適な許可位置](research-round-31/exchange/Shared.md)、[独立検査](research-round-31/exchange/Checks.md)がある。次は原規則の費用最小化をこの条件の下で解く。
