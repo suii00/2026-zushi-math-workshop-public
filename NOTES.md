@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　問題13　一辺で二手増す最小盤と任意の枝の合成
+
+[独立数を保つ辺の追加](research-round-32/counter/Edge.md)で $d$ が二増す最小盤は九点。五点の枝を $s\ge1+\sum m_i$ 本加えた中心根では、元の枝が任意でも $m=m^-=a=3s+\sum m_i$。二部カクタスで任意個の辺の増分を同時に実現できる。[全八点まで](research-round-32/counter/check_small_edge.cpp)と[局所値、合成列](research-round-32/counter/check_edge.py)を検算した。次は最少手数の増分を支払えるだけの余裕が、辺を足す前の盤のどこにあるかを問う。
+
 ## 2026-12-30　第32巡　問題13　特別な組と未被覆点を分けられるとき
 
 [特別な組が未被覆目標に交互路で届かない場合](research-round-32/matching/SpecialPairs.md)に、指定一穴と隣点との二穴の和から $4d\le 2(2\nu-\tau)+6(\tau-\nu)$ を得た。[検算](research-round-32/matching/check_special.py)では全 337445 通りの生成を再確認した。次は仮定をグラフの不変量で表し、交互路で組を解いた後の単点を扱う。
