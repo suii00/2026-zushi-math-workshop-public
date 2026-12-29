@@ -1,6 +1,6 @@
 # 次の研究で何を確かめるか
 
-2026年12月29日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最優先は問題13の $\gamma=5$。[第28巡から引き継いだ](research-round-28/Review.md#5第29巡への引き継ぎ)距離二の葉の二必須点は[第29巡](research-round-29/README.md)で解決した。
+2026年12月30日。[全体評価](RESEARCH_REVIEW.md)に基づく優先順。最優先は問題13の $\gamma=5$。[第28巡から引き継いだ](research-round-28/Review.md#5第29巡への引き継ぎ)距離二の葉の二必須点は[第29巡](research-round-29/README.md)で解決した。
 
 ## 1　問題13　指数の極限を決める一成分と半分予想
 
@@ -8,9 +8,11 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$7/2+1/1204\le\gamma\le5$](research-round-31/matching/Deficiency.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
+1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$67/19\le\gamma\le5$](research-round-32/matching/General.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
    - **最初の問い。** 満杯から独立配置まで、通常の跳躍を一手、根と隣点の同時除去を二手とし、根の補給・単独除去・隣への移動は無料とする。この費用を全ての盤・根で $n-\alpha+n/5$ 以下にできるか。[価格を $(1,0)$ に固定した同値](research-round-29/spectrum/Budget.md)で十分である。個々の盤で元の最適値との一致は不要。別の同値として、[元の費用で各盤に一つ良い根があること](research-round-29/spectrum/Separate.md)を示してもよい。
    - **第32巡の最優先。** [二流入の条件を穴に適用した整数計画](research-round-31/exchange/Flow.md)で、[U を省き](research-round-30/NoU.md)、終点の穴が頂点被覆となる O,C,D,L の整数回数を、全ての盤・根で $O\le\tau+n/5+o(n)$ に選べるか。誤差は一様とする。収支と各消費点への二単位の流れを同時に満たせば、順序は[一般定理](research-round-31/exchange/Entries.md)で付く。[各点数での極限](research-round-29/spectrum/Budget.md)からこの漸近形で十分である。
+   - [有料手の回数だけを指定した後の必要十分条件](research-round-32/counts/Project.md)が分かった。根の隣点に辺がなければ各領域で代表を個別に選べばよい。辺がある場合も、[個別に選べる最少費用 $q_2$ との差は $\lfloor q_2/8\rfloor$ 以下](research-round-32/counter/Representatives.md)。最初に、二点の極小集合の置換が別の切断で止まる二例で、代表を含む最大の一流入集合をまとめて処理できるか。正の流入だけなら[木で線形にずれる](research-round-32/counter/Weak.md)。
+   - [二点以上の連結盤の一般評価](research-round-32/matching/General.md)で $67d+24\le19n$ を得た。普通の六組ごとの補正をなくせるか。特殊な場合に使えるのは [最大マッチング数 $\nu$ が $\tau$ に一致する盤での $2d\le\tau$](research-round-32/matching/CoverPair.md)。$\nu<\tau$ で二穴目の選択を生かし、$2d\le\tau+(\tau-\nu)$ を補正なしで示せるか。終点を固定できない環状の例では、[最大独立集合を保つ全ての辺の追加](research-round-32/counts/FullRing.md)にも $5d\le n-6$ が成立する。
    - [複数の中継点](research-round-31/cycles/Branches.md)では長さ34以下なら接続位置自由。長い閉路の[唯一の最大独立集合に終点を固定すると破れる](research-round-31/cycles/Ring.md)。[等号サボテン](research-round-31/extreme/Critical.md)と[全二部グラフを含む四倍評価](research-round-31/matching/Quarter.md)の間を調べる。枝では[五価格と三手の限界](research-round-31/arms/FivePrices.md)・[最大差](research-round-31/arms/Gap.md)が決まった。[順序だけで一手損する例の有無](research-round-31/arms/Quota.md)は各一枝の D 禁止に帰着した。
    - [全根での $2d+1\le\alpha$](research-round-29/paired/Paired.md)、[二点以上での $d+1\le2\nu-\tau$ と $4215d+1602\le1204n$](research-round-31/matching/Deficiency.md)と[二つの等号例の分類](research-round-29/half/TwinEnd.md)により、反例には $5\alpha>2n+10$、独立数が奇数なら $5\alpha>2n+15$ が必要。[輸送の消去](research-round-29/dual/Transport.md)や[移動の禁止](research-round-29/dual/NoMove.md)で生じた違反は元の問題の反例に数えない。
    - [一穴の最悪の不足率を使う同値条件](lean/edge-loss/PriceTransfer.md)から、二つの収支をともに非正にする混合を探す。最適な台は高々三種類だが、どの手順を使うかは盤ごとに選ぶ。反例探索では根の費用が既知の上界内でも双対価格を替え、一本の腕から無限族を作れるか調べる。[二系列による価格の制約](lean/edge-loss/OpeningMix.md)で候補を減らし、残るものでは C と L の使用数を追う。[従来の成分ごとの分解](lean/edge-loss/CutResidual.md)に一穴と二穴の対の評価を組み込めるか。

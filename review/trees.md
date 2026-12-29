@@ -1,6 +1,6 @@
 # 13　木の半分下界と初期穴による差
 
-**第31巡の追記。** [指定穴でマッチングの未被覆点数を残す方法](../research-round-31/matching/Deficiency.md)により、現在の範囲は $7/2+1/1204\le\gamma\le5$。以下の旧下限はそれぞれの証明時点のもの。[二流入定理](../research-round-31/exchange/Entries.md)と[枝の最大差](../research-round-31/arms/Gap.md)、[サボテンの等号分類](../research-round-31/extreme/Critical.md)の[評価](../research-round-31/Review.md)も参照。
+**第32巡の追記。** [マッチングの各組と指定穴の得点和](../research-round-32/matching/General.md)により、現在の範囲は $67/19\le\gamma\le5$。以下の旧下限はそれぞれの証明時点のもの。[二流入定理](../research-round-31/exchange/Entries.md)と[枝の最大差](../research-round-31/arms/Gap.md)、[サボテンの等号分類](../research-round-31/extreme/Critical.md)の[評価](../research-round-31/Review.md)も参照。
 
 [REGS 2013 の Problem 2](https://dwest.web.illinois.edu/regs/foolsol.html) は、初期穴と合法手順を選んで残せる最大駒数 $F(G)$ を独立数 $\alpha(G)$ の半分で下から押さえられるかを問う。[原論文 §1](https://msp.org/involve/2012/5-4/involve-v5-n4-p08-p.pdf#page=3) の有限単純無向連結グラフのうち、ここでは2頂点以上とする。1頂点まで拡張すると $F=0,\alpha=1$ になる。
 
