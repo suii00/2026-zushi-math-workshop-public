@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-29　問題07　均衡2文字ブロックの全因子で最小語を分類
+
+[定理と証明](lean/problem07-balanced-blocks/README.md)・[Lean](lean/problem07-balanced-blocks/BalancedBlocks.lean)・[公理一覧](lean/problem07-balanced-blocks/audit.log)。01 と 10 の連結語から切り出した長さ $n\ge1$ の語では、異なる非空アーベル平方の最小個数は $\lfloor n/4\rfloor+\lfloor(n-1)/4\rfloor$。長さ4では6語、長さ5では10語、それ以外の正の長さでは交互語2語だけが達成する。全長を Lean で証明し、[別実装](lean/problem07-balanced-blocks/check.py)で長さ24までの40,903語を確認した。次は交互語を除いたときの最小値と達成語を調べる。
+
 ## 2026-12-29　第31巡のまとめ　問題13と問題01
 
 [索引](research-round-31/README.md)・[評価](research-round-31/Review.md)・[追試](research-round-31/Verify.md)。第30巡末の公開版を基にした。自由穴の原問は[外部で解決済み](lean/solitaire-half-audit/README.md)。派生予想 $\gamma=5$ は未解決で、[指定穴とマッチング](research-round-31/matching/Deficiency.md)から $7/2+1/1204\le\gamma\le5$。[二十八点](research-round-31/arms/Four.md)は $a=12,m=11$。三手までは[五価格](research-round-31/arms/FivePrices.md)で A1 偽、A2 真、A3 偽。[全ての枝の最大差](research-round-31/arms/Gap.md)と[整数の順序差の一枝への帰着](research-round-31/arms/Quota.md)を区別する。[指定側だけの反例](research-round-31/cycles/Ring.md)、[等号サボテン](research-round-31/extreme/Critical.md)、[全ての細分](research-round-31/arms/Simultaneous.md)、[周期的な安定結婚](research-round-31/nim/Realize.md)も参照。

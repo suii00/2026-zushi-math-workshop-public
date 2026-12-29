@@ -1,0 +1,9 @@
+name = "balancedBlocks"
+defaultTargets = ["BalancedBlocks"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "BalancedBlocks"
