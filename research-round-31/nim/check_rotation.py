@@ -325,6 +325,13 @@ def nim():
         q, t, width, live, cycles = rotations(rows[:p])
         observed = lcm(period(out[b][start:]), p) // p
         assert observed % q == t % observed == 0
+        if b == 35:
+            # The displacement sums count even the rotations fixed by symmetry.
+            seq = chain(prefs(rows[:p]))
+            steps = [sum(j-i for i, j in zip(a, c) if i != j)
+                     for a, c in zip(seq, seq[1:])]
+            assert steps == [p*w for w in width]
+            assert width.count(2) == 4 and live == [2, 2]
         if t != 1 or b in [2, 26]:
             print(b, p, observed, q, t, lcm(*width), live, cycles)
 
