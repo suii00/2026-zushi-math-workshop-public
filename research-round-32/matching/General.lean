@@ -54,6 +54,17 @@ theorem twelve {α τ c t r d b : ℤ}
     (2*d+2 ≤ α → 133*d + 85 ≤ 37*(α+τ)) := by
   omega
 
+/-- No credit at any size. F and G are the D and best U endpoints. -/
+theorem odd {α τ c t r u d F G : ℤ}
+    (cover : τ = c + 2*t) (indep : α = c+u)
+    (scores : -4 ≤ 2*(2*(c+r)+6*(t-r)+4*r)+4*(F+G-2*α))
+    (playD : d ≤ α-F) (playU : d ≤ α-G-1)
+    (half : 2*d+1 ≤ α) (matching : d+1 ≤ c) :
+    α+u-1-3*t ≤ F+G ∧ 2*d ≤ c+3*t ∧ 5*d+1 ≤ 3*τ ∧
+    11*d+4 ≤ 3*(α+τ) ∧ (2*d+2 ≤ α → 11*d+7 ≤ 3*(α+τ)) := by
+  omega
+
+#print axioms odd
 #print axioms twelve
 #print axioms combine_credit
 #print axioms end_play
