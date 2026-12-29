@@ -1,20 +1,33 @@
 cff-version: "1.2.0"
-message: "引用の際は、原問の出典と、この研究ノートで参照したファイル名・コミット ID を併記してください。"
+message: >-
+  引用の際は、原問の出典、参照した版、ファイル名とコミット ID を併記してください。
+  独自の文章と図表には CC BY 4.0、コード・計算データ・形式証明などには Apache License 2.0 を適用します。
+  詳細は README.md の「出典とライセンス」を参照してください。
 title: "ずしフェス数学 Workshop の16問を追う"
-version: "1.0.0"
-date-released: "2026-12-28"
+version: "1.1.0"
+date-released: "2026-12-29"
 abstract: >-
-  ずしフェス数学 Workshop の16問とそこから生まれた問いを追った第29巡までの研究ノートです。
-  六山の円環ゲームの周期性、数列の最終周期性、グラフ上のソリティアで辺を一本消したときの最大残存駒数の変化などを扱います。
+  ずしフェス数学 Workshop の16問と、そこから生まれた問いを追った第31巡までの研究ノートです。
+  組合せゲーム、整数列、グラフ理論、極値問題を扱います。
+  グラフ上のソリティアで辺を一本消したときの損失、有限容量で操作を実行できる必要十分条件、
+  枝の合成における整数化誤差、六山の円環ゲームから派生した周期的な安定結婚のエントロピーなどを研究しています。
   証明草稿、検算用コードとデータ、一部の結果の Lean 4 形式証明を収録しています。
   AI が発見・執筆・検証に関わっており、人による専門査読と初出の確認は未了です。
 keywords:
   - combinatorial game theory
   - graph theory
+  - extremal combinatorics
   - integer sequences
+  - peg solitaire
+  - Petri nets
+  - integer programming
+  - stable matching
+  - symbolic dynamics
+  - topological entropy
+  - formal verification
   - Lean 4
 authors:
   - name: "suii00"
     website: "https://github.com/suii00"
 repository-code: "https://github.com/suii00/2026-zushi-math-workshop-public"
-license: Apache-2.0
+url: "https://github.com/suii00/2026-zushi-math-workshop-public/releases/tag/v1.1.0"
