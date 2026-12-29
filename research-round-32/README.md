@@ -1,0 +1,19 @@
+# 第32巡　穴の回数と、終点に残す駒の選択
+
+2026年12月30日。[第31巡](../research-round-31/README.md)からの継続。[ずしフェスの問題13](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/)と [REGS Problem 2](https://dwest.web.illinois.edu/regs/foolsol.html) の自由な一穴からの不等式 $2F\ge\alpha$ は二点以上の連結盤で[外部の公開証明](../lean/solitaire-half-audit/README.md)がある。ここでは指定根に操作を加えた派生問題を扱う。
+
+## 一般評価
+
+有限単純無向連結グラフ $G$ の点数を $n$、独立数を $\alpha$、最小頂点被覆数を $\tau=n-\alpha$ とする。指定根 $x$ で満杯から始め、三点の道の跳躍 O と、根での補給 C、単独除去 D、隣点との同時除去 U、隣の穴への移動 L を使う。独立な終点までの $h=O+D+U+L$ の最小値を $m$、$d=m-\tau$ とする。**$\gamma=5$ は未解決**。第31巡の[下界](../research-round-31/matching/Deficiency.md)と[五点の枝による上界](../lean/edge-loss/Slope.md)は
+$$
+ \frac72+\frac1{1204}\le \gamma=\frac1{\sup_{G,x}d/n}\le5.
+$$
+[価格の変更](../research-round-29/spectrum/Budget.md)と [U の除去](../research-round-30/NoU.md)により、全ての盤で $a=\min(O+2U)\le\tau+n/5$ を示してもよい。一つの盤で $m=a$ と置くことはできない。
+
+## 確認した結果
+
+* [根を消した判定と、収支だけでは失う手数](counter/Balance.md)（B）。有料の跳躍回数を指定すれば、正の流入と互いに素な集合からの独立な代表選択で、無料手と終点を決められる。収支だけの最小値と $a$ の差は六点で初めて現れ、$5r+1$ 点で $r$ に達する。指定した回数で代表同士が衝突する最小例は五点六手。[検算器](counter/check_projection.py)。
+
+次は、正の流入を課して回数を最適化した後にも、独立な代表のために追加費用を要するか。最小値の差と特定の回数での障害を分けて調べる。
+
+評価は今回の研究内での暫定評価。手証明・検算は AI による。初出、人による査読、全体の Lean 形式化は未確認。各項目に再現手順と検証範囲を記した。
