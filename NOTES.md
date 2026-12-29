@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　問題07　最小語の分類を別の数え方で検証
+
+[別証明と短語の検算](lean/problem07-balanced-blocks/README.md#別検証同じ長さのブロック列を数える)。内部のブロックが変われば、偶数個の連続ブロックの種類数と切替の向きから、帰納法を使わずに交互語との厳密な差が出る。端の議論は既存の証明と共通。次は非交互語でこの数え方の下界に等号を与える条件を調べる。
+
 ## 2026-12-29　問題07　均衡2文字ブロックの全因子で最小語を分類
 
 [定理と証明](lean/problem07-balanced-blocks/README.md)・[Lean](lean/problem07-balanced-blocks/BalancedBlocks.lean)・[公理一覧](lean/problem07-balanced-blocks/audit.log)。01 と 10 の連結語から切り出した長さ $n\ge1$ の語では、異なる非空アーベル平方の最小個数は $\lfloor n/4\rfloor+\lfloor(n-1)/4\rfloor$。長さ4では6語、長さ5では10語、それ以外の正の長さでは交互語2語だけが達成する。全長を Lean で証明し、[別実装](lean/problem07-balanced-blocks/check.py)で長さ24までの40,903語を確認した。次は交互語を除いたときの最小値と達成語を調べる。
