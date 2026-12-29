@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　木の被覆数ごとの超過手数の最大値
+
+[上界と達成例](research-round-32/matching/CoverTree.md)・[別の検算](research-round-32/verification/trees.py)。木での $m-\tau$ は最大 $\lfloor\tau/2\rfloor$。$\tau=1$ を除けば D 禁止で最大 $\lceil\tau/2\rceil$ となり両方を同じ木で達成できる。上界は有限表の閉性、下界は基底と合成の状態遷移で検査。次は $\nu=\tau$ を保ったまま閉路を許せるか。
+
 ## 2026-12-30　第32巡　正の流入を課して最適化した後にも線形の差
 
 [木の一般族](research-round-32/counter/Weak.md)・[十二点までの検算](research-round-32/counter/check_weak.cpp)。$q_1<a$ は木では十二点で初めて現れ、二例ある。任意の本数を同じ根から伸ばすと差は枝数に等しい。五倍評価は満たす。次は三角形を持つ盤で、個別には代表があるという制約を足した最小値 $q_2$ にも $q_2<a$ が起こるかを調べる。
