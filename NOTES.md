@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　五倍評価を破るには補グラフも連結である必要がある
+
+[結合グラフの定理](research-round-32/matching/Join.md)。補グラフが非連結なら全根で $m\le\tau$、D 禁止でも $\tau$ を超え得るのは葉の根で $\tau$ が偶数の場合のみ。任意の空でない穴集合から、初めに埋まっていた独立集合の点を高々一つの損失で残せる。六点までの全ての二側の内部辺で検算した。次は[分数マッチング数による二手順の和](research-round-32/Review.md#5次に確かめる一つの不等式)で、四つ以上の入口が必要な成分に結合がある場合を調べる。全巡の[索引](research-round-32/README.md)・[検証](research-round-32/Verify.md)。
+
 ## 2026-12-30　第32巡　個数の列から指定した占有集合に戻せる条件
 
 [群ごとの復元](research-round-32/matching/Lift.md)。追加・削除が一度でもあれば、新しい点の数と、追加・交換の回数の和を比較すればよい。完全二部グラフでは二側の文字列の数も決まり、九点まで 2,679,696 組の到達を照合した。次は両側それぞれに辺を許した結合で、固定した根に使う。
@@ -12,7 +16,7 @@
 
 [索引](research-round-32/README.md)・[分野別の評価](research-round-32/Review.md)・[追試](research-round-32/Verify.md)。**$\gamma=5$ は未解決**。[奇閉路での交換](research-round-32/matching/Odd.md)により二点以上の全ての指定根で $11d+4\le3n$、従って $11/3\le\gamma\le5$。第31巡の下界は $4215/1204$。上端は四角形に葉一枚を付ける例で変わらない。[根を消した回数の必要十分条件](research-round-32/counts/Project.md)と[同時に選べる代表への補修](research-round-32/counter/Collision.md)で $0\le a-q_2\le\lfloor q_2/12\rfloor$。固定回数での衝突は五点で起きるが、回数を選び直しても差が出る例は未発見。[指定穴での最良値](research-round-32/counter/Sharp.md)は穴数が二以上なら占有部分の独立数の半分の切り上げである。
 
-**S 確定なし。** [一個消費での直線文法](research-round-32/counts/SLP.md)、[倍と半分での PSPACE 完全性](research-round-32/counts/Dyadic.md)、一出力点での[包含](research-round-32/counts/Progressions.md)と[一致](research-round-32/counts/Equality.md)、[線形桁の閾値](research-round-32/verification/Frontiers.md)、[半線形ホーム集合](research-round-32/counts/GcfHome.md)の五件を暫定 A の S 候補とした。数表55件と Lean 三ファイルの照合を分けて完了。依存公理は標準三公理のみ。AI による検査であり、人による査読と既報との重複確認は残る。
+**S 確定なし。** [一個消費での直線文法](research-round-32/counts/SLP.md)、[倍と半分での PSPACE 完全性](research-round-32/counts/Dyadic.md)、一出力点での[包含](research-round-32/counts/Progressions.md)と[一致](research-round-32/counts/Equality.md)、[線形桁の閾値](research-round-32/verification/Frontiers.md)、[半線形ホーム集合](research-round-32/counts/GcfHome.md)の五件を暫定 A の S 候補とした。数表56件と Lean 三ファイルの照合を分けて完了。依存公理は標準三公理のみ。AI による検査であり、人による査読と既報との重複確認は残る。
 
 次は[分数マッチング数による二手順の和](research-round-32/Review.md#5次に確かめる一つの不等式)を全ての盤に延ばせるか。まず各残余成分に四点以上の入口が必要な例を作り、一穴と最良の隣接二穴の実際の得点を別々に求める。
 
