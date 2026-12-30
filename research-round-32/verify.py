@@ -34,6 +34,7 @@ GROUPS = {
         "Three": "three three_small",
         "TwoHoles": "two_holes",
         "Union": ":union union_small",
+        "Lift": "lift",
     },
     "counter": {
         "Weak": ":weak",
