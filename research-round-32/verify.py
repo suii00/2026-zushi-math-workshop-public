@@ -33,6 +33,7 @@ GROUPS = {
         "Stable": "stable",
         "Three": "three three_small",
         "TwoHoles": "two_holes",
+        "Union": ":union union_small",
     },
     "counter": {
         "Weak": ":weak",
