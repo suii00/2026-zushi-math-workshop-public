@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　個別代表の補修の分母を十四に改善
+
+問題13の根の価格 $a=\min(\mathrm O+2\mathrm U)$ について [代表の衝突一辺につき十四手を割り当てた](research-round-33/counts/Seventh.md)。$q_2\le a\le q_2+\lfloor q_2/14\rfloor$ で、差が出るなら少なくとも十七点。六手の候補を局所データ336,553件に整理し、残る四件を二型の手証明で処理した。[C++20 の再計算](research-round-33/counts/check_seventh.cpp)で全十二行が一致した。次は七手以上を割り当てた領域にも無料の交換を見つけられるか。
+
 ## 2026-12-30　第33巡　葉根の終点だけを変えると最小費用が一増える九点例
 
 [葉根の交換の限界](research-round-33/counter/LeafSwap.md)は独立終点を固定したときの反例で、費用 $2\mathrm O+2\mathrm U+\mathrm D+\mathrm L$ が 16 から 17 になる。[原規則の検査](research-round-33/counter/check_leaf_swap.py)は八点以下の最小性と任意枚の葉への帰着を確認。独立終点を選び直す場合の交換と、緩和した価格の最適値に差が出るかは残る。
