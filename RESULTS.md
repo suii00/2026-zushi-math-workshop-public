@@ -58,6 +58,12 @@ $$
 
 **なぜ一穴と二穴を組にするのでしょう。** 二点以上の連結盤で、根を一つ空けた後の最大残数を $X$、根と隣点を二つとも空けた後の最大残数を $Y$ とします。以後は通常の跳躍だけを使います。公開定理により $X+Y\ge\alpha$ です。最初の一手で二駒を同時に除けるので、$m\le n-\max(X,Y+1)$。従って全ての根で $2d+1\le\alpha$ です。第31巡では、最大マッチングの本数を $\nu$ として [一穴でも隣接二穴でも $n-2\nu$ 駒を残せる](research-round-31/matching/Deficiency.md)ことを示しました。特に $Y\ge n-2\nu$ なので $d+1\le2\nu-\tau$。[枝の費用の評価](lean/edge-loss/ChargeSides.md)を合わせると $4215d+1602\le1204n$ です。$1/\gamma$ は $d/n$ の上限なので、$\gamma\ge4215/1204=7/2+1/1204$ です。マッチングによる残数の保証は手証明です。係数の計算は [Lean](research-round-31/matching/Deficiency.lean) で検証し、枝の評価には有限表を用いた帰納法を使います。
 
+一穴と二穴を別々に見ても、どちらも独立数の半分の切り捨て以上を残せます。さらに [穴が二つ](research-round-32/verification/Occupied.md)のときから[任意個の穴](research-round-32/counts/OccupiedMany.md)まで、穴の集合を $S$、そこから残せる最大駒数を $f_S$ とすると、通常の跳躍だけで
+$$
+ 2 f_S\ge\max\{\alpha(G)-|S|+1,\ \alpha(G-S)\}\qquad(|S|\ge2)
+$$
+です。第一項は盤全体、第二項は駒が並んでいる部分だけを見たものです。どちらが大きい場合にも等号例があります。
+
 最大マッチング数が最小頂点被覆数 $\tau=n-\alpha$ に等しければ、[第32巡の対不等式](research-round-32/matching/CoverPair.md)があります。根をどこに置いても、もう一つの穴を隣点の中から選ぶと $X+Y\ge\alpha+(n-2\nu)-1$ です。マッチングで覆えない点が二つ以上あるときに保証が増えます。これで $2d\le\tau$ です。二つ目の穴を自由に選べないと、六点の木でこの和の不等式は破れます。
 
 さらに[一般の連結盤](research-round-32/matching/Odd.md)では、奇閉路に沿ってマッチングの覆わない点を選び直します。これで、盤をつないでおくためにどの辺を残せばよいかが分かります。最大マッチング数が最小頂点被覆数に届かないときも $2d\le\tau+(\tau-\nu)$ です。上の $d+1\le2\nu-\tau$ と $2d+1\le\alpha$ を合わせて $11d+4\le3n$、従って $\gamma\ge11/3$ です。[結合の全検査](research-round-32/matching/Odd.md#6追試)を使った帰納法で、[Lean での検証](research-round-32/matching/General.lean)は数値部分です。

@@ -12,7 +12,7 @@ int main() {
         unsigned full = (1u << n) - 1;
         unsigned m = n * (n - 1) / 2;
         Count graphs = 0, pairs = 0, tight = 0, even = 0, nonedge = 0;
-        Count more = 0, bad = 0;
+        Count more = 0, bad = 0, stronger = 0, exact = 0, strict = 0;
         std::array<unsigned, 128> order{};
         unsigned size = 0;
         for (int k = 1; k < static_cast<int>(n); ++k)
@@ -39,11 +39,12 @@ int main() {
             if (seen != full) continue;
             ++graphs;
             int alpha = 0;
-            std::array<int, 128> score{};
+            std::array<int, 128> score{}, occupied{};
             for (unsigned i = 0; i < size; ++i) {
                 unsigned s = order[i];
                 unsigned u = s & -s;
                 if (s != u) adj[s] = adj[u] | adj[s ^ u];
+                occupied[s] = std::max(occupied[s ^ u], 1 + occupied[s & ~adj[u] & ~u]);
                 if (!(adj[s] & s)) {
                     score[s] = std::popcount(s);
                     alpha = std::max(alpha, score[s]);
@@ -65,6 +66,12 @@ int main() {
             for (unsigned x = 1; x <= full; ++x) {
                 int k = std::popcount(x);
                 int lhs = 2 * score[full ^ x];
+                if (k >= 2) {
+                    int target = occupied[full ^ x];
+                    stronger += lhs < target;
+                    exact += lhs == target && x != full;
+                    strict += (target + 1) / 2 > std::max(0, (alpha - k + 2) / 2);
+                }
                 if (k == 2) {
                     ++pairs;
                     assert(lhs >= alpha - 1);
@@ -79,6 +86,7 @@ int main() {
             }
         }
         std::cout << n << ' ' << graphs << ' ' << pairs << ' ' << tight << ' '
-                  << even << ' ' << nonedge << ' ' << more << ' ' << bad << std::endl;
+                  << even << ' ' << nonedge << ' ' << more << ' ' << bad << ' '
+                  << stronger << ' ' << exact << ' ' << strict << std::endl;
     }
 }

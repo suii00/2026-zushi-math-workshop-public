@@ -8,6 +8,8 @@
 
 [第32巡](research-round-32/README.md)では、[全ての根で $11d+4\le3n$（二点以上）](research-round-32/matching/Odd.md)を示し、$\gamma$ の下界を $11/3$ へ上げた（A）。[指定回数から合法列を直線文法で出力する一般定理](research-round-32/counts/SLP.md)は独立した S 候補として検討中である。最大マッチング数と被覆数が一致する連結盤で[指定一穴と最良の隣接二穴の残数の和](research-round-32/matching/CoverPair.md)を強めた。別経路では、[有料手の回数から出る独立代表の判定](research-round-32/counts/Boundary.md)、[一入力系の端点と補給・消費の射影計数](research-round-32/counts/Count.md)、[補給点で切断を満たす方法の計数](research-round-32/cuts/Supplies.md)を A とした。指定回数の判定と最少手数を求める問題は区別する。正の流入だけに条件を緩めると木でも差が線形に増えるが、元の指数への反例ではない。
 
+**A**　[二穴の占有部分](research-round-32/verification/Occupied.md)と[任意の多穴への拡張](research-round-32/counts/OccupiedMany.md)では、どの途中局面でも空点が二つ以上なら占有部分の独立数の半分を保証した。両接点が必須のときに、接点を含む最大独立集合を使って一方の接点を外し、二穴への帰納を保つ。一穴での反例、二穴以上での等号例を含む。外部証明の対不等式と第29巡の低点の定理を用いる。自由な一穴の原問とは別に評価した。
+
 [一個を二個、二個を一個にする移動だけでの PSPACE 完全性](research-round-32/counts/Dyadic.md)を S 候補とする。一般の重み付き系の困難性は既知。多重度を二以下に落とす問いが [Weihmann の博士論文](https://mediatum.ub.tum.de/doc/1197299/281001.pdf#page=124)で明記されている。移動する量を全て二の冪にそろえても、二つの部分式を同じグラフで検査できる点が核である。到達と被覆を扱い、[二つの収支の含意](research-round-32/counts/Parity.md)は Lean で検証した。近年の文献との重なりと、許容状態からの必要性の査読が残る。
 
 [第31巡の評価](research-round-31/Review.md)では、[有限容量で一入力の全ての手を並べるための二流入判定](research-round-31/exchange/Entries.md)と[周期的な安定結婚のエントロピーと値域](research-round-31/nim/Realize.md)を S 候補とした。いずれも一般証明があり、独立の有限検査と共通の補題を使う別証明を区別した。初出と人による査読は未確認。第31巡時点で問題13の $\gamma=5$ は未決着で、[新下界](research-round-31/matching/Deficiency.md)を含め $7/2+1/1204\le\gamma\le5$。[三手の枝の五価格](research-round-31/arms/FivePrices.md)、[任意の枝の最大差](research-round-31/arms/Gap.md)、[等号サボテンの分類](research-round-31/extreme/Critical.md)、[同時細分](research-round-31/arms/Simultaneous.md)は A。正しさと先行研究との距離は[追試](research-round-31/Verify.md)と各稿で分けた。
