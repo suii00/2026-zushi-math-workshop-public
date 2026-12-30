@@ -70,13 +70,17 @@ $$
 
 第33巡では[余る奇成分ごとに三点の道を予約](research-round-33/pairs/Barrier.md)し、さらに[三点の中央から入り、奇成分の間を通る向きを区別](research-round-33/pairs/Center.md)しました。これで、各道のどこかに一駒を残す条件と外側の木での得点を両立できます。全ての連結盤と指定根で $12d+1\le7\tau$、$26d+8\le7n$ となり、$\gamma\ge26/7$ に改善しました。[Lean の検証](research-round-33/pairs/Center.lean)は得点と係数の計算に限ります。
 
+指定穴だけでも別の改善があります。各点に接する辺の重みの和がちょうど一となるように、全ての辺に非負の重みを付けられるとします。このとき三つ以上の穴 $S$ について、[穴をマッチングに沿って移す手順](research-round-33/branches/Transport.md)から $2f_S\ge\alpha(G)-|S|+2$ を得ました。従って独立数が偶数なら、どの三点を空けても独立数の半分以上の駒を残せます。
+
 ここで $2d+1\le\alpha$ が等号になるのは、[二点の盤と、四角形に葉を一枚付けてその葉を根にした盤だけ](research-round-29/half/TwinEnd.md)です。他の根では $26d+15\le7n$ まで強まります。有限盤の定数が改善し、指数の下限は同じです。等号の分類は手証明です。さらに、根にどんな木を付けると五分の一の上界に対する余裕が最も小さくなるかは、[基盤によらない七つの候補](research-round-29/rank/MinimalTrees.md)で決まります。七は最少です。
 
 [手数に予算を設けても同じ係数が現れます](research-round-29/spectrum/Budget.md)。全ての盤と指定根で、有料手数を $n^2$ 以下にして独立な配置に $\alpha-n/5$ 駒以上残せることも、$\gamma=5$ と同値です。
 
+別の数え方では、通常の跳躍に一、根と隣駒の同時除去に二を払い、ほかの手を無料にします。この最少費用を $a$ とし、[終点の代表を別々に選べばよい緩和](research-round-32/counts/Project.md)の値を $q_2$ とします。[差は $\lfloor q_2/14\rfloor$ 以下](research-round-33/counts/Seventh.md)で、[全ての整数予算でこの上限に届く例](research-round-33/counts/Gap.md)があります。例えば[四十一点で $q_2=14,\ a=15$](research-round-33/counter/Price.md)です。元の手数 $m$ との違いは[葉を根にした直径二の盤](research-round-33/pairs/Hub.md)でも現れます。
+
 [形の違う腕を同じ点に何本もつないだとき](lean/edge-loss/ExteriorPrice.md)、手数の一次部分に外側の盤がどう効くかも分かりました。三点道の中央をつないだ腕で、指定根が中心の隣にある例では、中心と根を結ぶ辺が三角形に入ると、一腕当たりの手数の極限が $4/3$ から $5/4$ に下がります。[道の端をつないだ場合](lean/edge-loss/ArmDistance.md)、例えば長さ七の腕なら指定根までの距離を 0 から 4 まで延ばすと一次係数が $7/2,11/3,19/5,31/8,35/9$ と変わり、それ以上離しても変わりません。
 
-[閉路を一つだけ持つ全ての連結グラフ](lean/edge-loss/UnicyclicAll.md)で $5d\le n$ を証明し、[等号に達する単閉路盤は五点の四角形の枝に限られる](lean/edge-loss/UnicyclicSharp.md)ことも分かりました。次に等号が現れるのは十五点です。二本の枝を支える幹に辺を一本加える前と後で、閉路階数が二から三に増えても同じ九手が使えます。[十五点以下で等号になるのは根を保つ同型を除き、この三例だけ](lean/edge-loss/FifteenAll.md)と有限検査で確認しました。[五倍評価自体は二十点以下の全盤で確認しました](research-round-33/counter/Short.md)。二十点の等号分類は未了です。
+[閉路を一つだけ持つ全ての連結グラフ](lean/edge-loss/UnicyclicAll.md)で $5d\le n$ を証明し、[等号に達する単閉路盤は五点の四角形の枝に限られる](lean/edge-loss/UnicyclicSharp.md)ことも分かりました。次に等号が現れるのは十五点です。二本の枝を支える幹に辺を一本加える前と後で、閉路階数が二から三に増えても同じ九手が使えます。[十五点以下で等号になるのは根を保つ同型を除き、この三例だけ](lean/edge-loss/FifteenAll.md)と有限検査で確認しました。[五倍評価自体は二十一点以下の全連結盤と全ての根で確認しました](research-round-33/counter/Short.md)。二十点の等号分類は未了です。
 
 [十五点の例を二分木に沿って拡張](lean/edge-loss/BinarySquares.md)すると、$10j+5$ 点で根付き同型を除き少なくとも $2^j$ 個の等号例が得られます。[辺を加えても等号を保つ条件](lean/edge-loss/SquareEquality.md)まで調べると、$j\ge1$ で少なくとも $2\cdot3^{j-1}$ 個に増えます。[中央の一点を四本の腕で共有する構成](lean/edge-loss/EvenSquares.md)と合わせると、50以上の全ての5の倍数で等号が起こります。[閉路が辺を共有しない場合の等号の点数](lean/edge-loss/CactusOrder.md)は、これと 5, 15, 25, 35, 45 点で尽きます。さらに、[点数と閉路数の上限を指定した場合にも、手数が $n-\alpha$ を何手まで超えるかを決定しました](lean/edge-loss/CactusParity.md)。[点数と閉路数をちょうど指定した場合の最大値](lean/edge-loss/CactusExact.md)も求めました。例えば五十点のサボテンでは、[閉路が八つある四本の腕の例だけが等号を達成します](lean/edge-loss/CactusUnique.md)。閉路数を十に指定すると最大超過は九に下がります。
 

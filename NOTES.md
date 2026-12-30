@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　全根での一般下界と次の一問
+
+[結果一覧](research-round-33/README.md)・[評価](research-round-33/Review.md)・[追試](research-round-33/Verify.md)。[三点道の中央から入る方法](research-round-33/pairs/Center.md)で二点以上の全根で $26d+8\le7n$、$26/7\le\gamma\le5$。[三穴条件 (T)](research-round-33/branches/Triple.md)は証明し、[多穴](research-round-33/branches/Transport.md)まで拡張した。五倍評価は[二十一点まで](research-round-33/counter/Short.md)確認し、一般の (P) と $\gamma=5$ は未決。[代表の緩和誤差](research-round-33/counts/Gap.md)は全予算で決着。独立した候補は[通常の文法長](research-round-33/counts/Delta.md)と[循環のある手順の圧縮](research-round-33/counts/General.md)。人の査読と初出確認は未了。
+
+次は **[連結な五点に接点を集められる場合の (P)](research-round-33/Review.md#5次に確かめる一問)**。橋だけで結べない五点の道で二局の終点を組にし、不足した組は実際の盤から全隣点を検査する。
+
 ## 2026-12-30　第33巡　一般下界と独立テーマの追試をまとめる
 
 [追試手順](research-round-33/Verify.md)。主要な十七表の全部または一部と Lean 七定理の依存公理を照合した。二十一点では根付き木の総数と八分割の記録の集計を照合し、全探索の再実行とは区別した。独立な追試には、[二十一点の入力分割](research-round-33/counter/Short.md)で初手を限定した上界の判定を別の実装に移せる。
