@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　直径四の木で三穴から二部に残る駒数を完全に決定
+
+[枝の本数を変えられる木](research-round-32/matching/Spider.md)では、独立数 $h$ の半分以上を残すには、指定した最大独立集合の外に最低 $\lfloor(h+1)/4\rfloor+1$ 駒が必要である。終局ごとに選び直せばどれも最大独立集合に含まれる。[標識付き配置の全探索](research-round-32/matching/check_spider.py)で二十二点までのこの族を検算。次は[分数完全マッチングがある成分の三穴条件](research-round-32/matching/Four.md#6分数完全マッチングがある場合の十三点まで)で、被覆を一つに固定せず、中央の穴に接する枝の処理を組み合わせる。十四点以上は未決。$11/3\le\gamma\le5$。
+
 ## 2026-12-30　第32巡　分数完全マッチングがあれば十三点まで三穴条件が成立
 
 [十二・十三点の三穴](research-round-32/matching/Four.md#6分数完全マッチングがある場合の十三点まで)。独立数六の候補をマッチングで五通りに分け、[三駒以上残す手順を逆に再生](research-round-32/matching/check_triple.cpp)し、[連結な辺集合の個数](research-round-32/matching/check_four_dual.py)を別に照合した。次は十四点以上で、中央の穴だけに接する非自明な占有成分が一つあるときの手順を作る。[得点和の目標](research-round-32/Review.md#5次に確かめる一つの不等式)は未解決で $11/3\le\gamma\le5$。
