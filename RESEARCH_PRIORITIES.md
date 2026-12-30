@@ -8,9 +8,9 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$11/3\le\gamma\le5$](research-round-32/matching/Odd.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
+1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$100/27\le\gamma\le5$](research-round-33/pairs/Barrier.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
    - **最初の問い。** 満杯から独立配置まで、通常の跳躍を一手、根と隣点の同時除去を二手とし、根の補給・単独除去・隣への移動は無料とする。この費用を全ての盤・根で $n-\alpha+n/5$ 以下にできるか。[価格を $(1,0)$ に固定した同値](research-round-29/spectrum/Budget.md)で十分である。個々の盤で元の最適値との一致は不要。別の同値として、[元の費用で各盤に一つ良い根があること](research-round-29/spectrum/Separate.md)を示してもよい。
-   - **指定穴からの問い。** 分数マッチング数 $\nu^*$ に対し全指定根で $f_x+\max_{y\sim x} f_{xy}\ge\alpha+n-2\nu^*-1$ が成立するか。[四点の道の三穴条件](research-round-33/branches/Triple.md)は分数完全マッチングのある成分で証明できた。次は四点の道の途中に子が付く場合、星や長い道の場合に、内部で残す駒数と外の子の得点和を同じ二手順で評価する。[得点和の不等式が成立すれば](research-round-32/Review.md#5次に確かめる一つの不等式) $4d+1\le n$ である。
+   - **指定穴からの問い。** 分数マッチング数 $\nu^*$ に対し全指定根で $f_x+\max_{y\sim x} f_{xy}\ge\alpha+n-2\nu^*-1$ が成立するか。[四点の道の三穴条件](research-round-33/branches/Triple.md)は分数完全マッチングのある成分で証明できた。[四点までの連結な接点集合](research-round-33/pairs/Four.md)では途中の枝と星も扱えた。次は[余る奇成分に一駒を取る方法](research-round-33/pairs/Barrier.md)を強め、長い道でも内部で残す駒数と外の子の得点和を同じ二手順で評価する。[得点和の不等式が成立すれば](research-round-32/Review.md#5次に確かめる一つの不等式) $4d+1\le n$ である。
    - **回数からの経路。** [二流入の条件を穴に適用した整数計画](research-round-31/exchange/Flow.md)で、[U を省き](research-round-30/NoU.md)、終点の穴が頂点被覆となる O,C,D,L の整数回数を、全ての盤・根で $O\le\tau+n/5+o(n)$ に選べるか。誤差は一様とする。収支と各消費点への二単位の流れを同時に満たせば、順序は[一般定理](research-round-31/exchange/Entries.md)で付く。[各点数での極限](research-round-29/spectrum/Budget.md)からこの漸近形で十分である。
    - [有料手の回数だけを指定した後の必要十分条件](research-round-32/counts/Project.md)が分かった。根の隣点に辺がなければ各領域で代表を個別に選べばよい。辺がある場合も、[個別に選べる最少費用 $q_2$ との差は $\lfloor q_2/12\rfloor$ 以下](research-round-32/counter/Collision.md)。三、四点の領域では外への出力を保って隣の代表に渡せる場合がある。より大きな領域でも費用を増やさず互いに渡せるか。正の流入だけなら[木で線形にずれる](research-round-32/counter/Weak.md)。
    - 手順の独立の問いとして、[一個消費で合法列を直線文法にする定理](research-round-32/counts/SLP.md)と[倍と半分だけでの PSPACE 完全性](research-round-32/counts/Dyadic.md)の境界を調べる。保存重みの種類数と比により、どこまで多項式個の規則で実行例を記述できるか。

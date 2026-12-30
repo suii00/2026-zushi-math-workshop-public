@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　全ての根で $100d+29\le27n$、一般下界 $100/27$
+
+[奇成分ごとに一駒を確保する分割](research-round-33/pairs/Barrier.md)と臨界独立集合の近傍数 $s$ を使い、$F+M\ge 2u+s-\lfloor s/4\rfloor-1$ を得た。前巡の二評価と合わせて $46d+2\le27\tau$ となる。[有限表](research-round-33/pairs/check_barrier.py)の結合 54,038 通り、[通常手](research-round-33/pairs/check_barrier_small.py)で六点以下と十七、二十三点の例、[Lean で係数](research-round-33/pairs/Barrier.lean)を検査。次は余る成分以外で同時に保証できる駒を増やし、$2d\le\tau$ を目指す。
+
 ## 2026-12-30　第33巡　得点和で隣接を距離二に替えると木でも不足する
 
 [木の構成と一般上界](research-round-33/counter/Distance.md)で、同じ残余成分内の距離二の相手を指定したときの不足の最大値が $n/3+O(1)$ と分かる。[原規則での検算](research-round-33/counter/check_distance.cpp)では十六点以下の木に同じ成分内での不足はなく、十七点で一不足する。実際の隣点との二穴ではこの構成は最大数を残す。次は長い道でも隣接した初手を選べることを使い、各枝の得点を組み合わせたい。

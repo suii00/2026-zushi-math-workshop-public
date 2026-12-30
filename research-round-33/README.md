@@ -2,6 +2,8 @@
 
 2026年12月30日。[ずしフェス問題13](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/)の自由な一穴の問題は[外部の公開証明](../lean/solitaire-half-audit/README.md)で解決済み。ここでは指定根の費用 $m$ と独立数 $\alpha$、点数 $n$ に対し $d=m+\alpha-n$ と置く。[前巡](../research-round-32/matching/Odd.md)の範囲は $11/3\le\gamma=1/\sup(d/n)\le5$ である。
 
+- [余る奇成分と臨界独立集合を同時に数える評価](pairs/Barrier.md)で全ての根に $100d+29\le27n$ を得た。一般の範囲は **$100/27\le\gamma\le5$** となる。[Lean](pairs/Barrier.lean) は得点からの数値の導出を扱う。
+
 - [三穴条件の一般証明](branches/Triple.md)では、半分を割るには全ての最大独立集合に必ず入る三点が二点にしか接しないことを示した。分数完全マッチングのある成分で、四点の道の初めの三点を空にすれば、独立数が偶数のときその半分以上を残せる。
 - [三つの穴の間にちょうど一辺ある場合](branches/Edge.md)には、マッチングの仮定を外しても、どの盤でも独立数の半分の切り捨て以上を残せる。
 - [各残余成分で四点までの連結な集合を使う得点和](pairs/Four.md)を示した。四点の道の途中にも子を接続でき、星の形も含む。接点数の制限は残る。
