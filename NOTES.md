@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　葉根の終点だけを変えると最小費用が一増える九点例
+
+[葉根の交換の限界](research-round-33/counter/LeafSwap.md)は独立終点を固定したときの反例で、費用 $2\mathrm O+2\mathrm U+\mathrm D+\mathrm L$ が 16 から 17 になる。[原規則の検査](research-round-33/counter/check_leaf_swap.py)は八点以下の最小性と任意枚の葉への帰着を確認。独立終点を選び直す場合の交換と、緩和した価格の最適値に差が出るかは残る。
+
 ## 2026-12-30　第33巡　全指定根で $26d+8\le7n$、一般下界 $26/7$
 
 [奇成分への入口を三点道の中央に置く証明](research-round-33/pairs/Center.md)で前の補正を除き、$F+M\ge2u+s-1$、$12d+1\le7\tau$ を得た。[有限表](research-round-33/pairs/check_center.py)は 37,974 結合、11,875 根を再検査。[通常手](research-round-33/pairs/check_center_small.py)は最大二十六点の例、[Lean](research-round-33/pairs/Center.lean) は算術三定理を確認。残余の独立数 $j$ が $2r$ 以下なら接点を問わず (P)、$2t+r$ 以下なら $2d\le\tau$ が従う。次は大きい奇成分で一駒より多く保証する条件を探す。
