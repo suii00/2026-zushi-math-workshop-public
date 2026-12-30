@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　部分ごとの最小回数だけで文法を抑える
+
+[重み付きマークグラフの一般定理](research-round-33/counts/General.md)で正の循環を持つ系の到達、最短手順の構成、活性判定を入力長と $\Pi$ の値の多項式時間に収めた。祖先の切断位置を子の一巡に射影すると、例外となる反復番号が互いに入れ子か非交差の合同類になる。[下界](research-round-33/grammar/Blocks.md)と合わせ、既約な辺の小さい側が多項式以内なら、全入力で多項式長の文法を保証する必要十分条件を与える。[参照実装](research-round-33/counts/marked_slp.py)と[直接探索](research-round-33/counts/check_general.py)の比較を再実行し、別の AI も証明を点検。巨大な多重度での下界と、同期データフロー等の既報との差を更に調べる。
+
 ## 2026-12-30　第33巡　ブロックグラフでの終局の和集合
 
 [クリークを一点でつないだ盤](research-round-33/counter/BlockUnion.md)では、任意の辺 $xy$ について一穴 $x,y$ と二穴 $xy$ の異なる二欄で終局の和集合が独立数に達する。同じ欄でも独立数より一小さい下界がある。臨界集合を除いた残余がこの形なら近傍の係数を二にできる。[閉性検査](research-round-33/counter/check_block_union.cpp)の三者 950,520 件と[通常手からの小盤検算](research-round-33/counter/check_block_union_small.py)を再現した。次は残余が任意の二連結成分を含む場合を扱う。
