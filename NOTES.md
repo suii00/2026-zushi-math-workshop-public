@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　一般下界に近づく列では三葉の星を $(8/100+o(1))n$ 個取れる
+
+[余裕を五つに分けた必要条件](research-round-33/pairs/Near.md)により、$d/n\to27/100$ なら $s/n,t/n,r/n\to8/100$ かつ $|T|/n\to24/100$。中心が $S$、葉が $T$ の頂点素な三葉の星で $T\cup S$ のほとんどを覆える。[Lean](research-round-33/pairs/Near.lean) で算術二定理を検証。列の存在は未決であり、次は目標外同士の辺が一本だけの奇閉路で露出する点を終点に合わせて動かせるかを調べる。
+
 ## 2026-12-30　第33巡　全ての根で $100d+29\le27n$、一般下界 $100/27$
 
 [奇成分ごとに一駒を確保する分割](research-round-33/pairs/Barrier.md)と臨界独立集合の近傍数 $s$ を使い、$F+M\ge 2u+s-\lfloor s/4\rfloor-1$ を得た。前巡の二評価と合わせて $46d+2\le27\tau$ となる。[有限表](research-round-33/pairs/check_barrier.py)の結合 54,038 通り、[通常手](research-round-33/pairs/check_barrier_small.py)で六点以下と十七、二十三点の例、[Lean で係数](research-round-33/pairs/Barrier.lean)を検査。次は余る成分以外で同時に保証できる駒を増やし、$2d\le\tau$ を目指す。
