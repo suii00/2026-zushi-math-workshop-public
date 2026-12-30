@@ -427,6 +427,7 @@ void three() {
          << count << " minimum " << minimum << '\n';
 }
 #include "check_overlay.hpp"
+#include "check_mixed.hpp"
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -434,6 +435,10 @@ int main(int argc, char** argv) {
     cout << "rules " << rules.size() << " " << double_rules.size() << '\n';
     if (argc == 2 && string(argv[1]) == "--overlay") {
         overlay();
+        return 0;
+    }
+    if (argc == 2 && string(argv[1]) == "--mixed") {
+        mixed();
         return 0;
     }
     assert(argc == 1);
