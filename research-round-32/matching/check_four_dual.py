@@ -1,5 +1,6 @@
 """Seven marked vertices. Play from vertex covers to the three prescribed pegs."""
 
+from functools import cache
 from itertools import combinations, permutations
 
 
@@ -24,6 +25,25 @@ def paths(pegs):
             edges = inside((i, j)) | inside((j, k))
             for suffix in paths((pegs - {i, j}) | {k}):
                 yield edges | suffix
+
+
+def completions(blocks):
+    # Each required component is a tree on i independent and j other vertices.
+    a = sum(i for i, j in blocks)
+    b = sum(j for i, j in blocks)
+    fixed = a + b - len(blocks)
+    return 1 << (a*b + b*(b-1)//2 - fixed)
+
+
+@cache
+def connected_count(blocks):
+    total = completions(blocks)
+    # Choose the proper component containing the first block.
+    for mask in range(1, (1 << len(blocks)) - 1, 2):
+        left = tuple(t for i, t in enumerate(blocks) if mask >> i & 1)
+        right = tuple(t for i, t in enumerate(blocks) if not (mask >> i & 1))
+        total -= connected_count(left) * completions(right)
+    return total
 
 
 def main():
@@ -60,6 +80,10 @@ def main():
                 expected.add(base | branch | extra)
     assert bad == expected
     print("dual", 1 << (len(EDGES) - 3), connected, four, len(bad))
+    pairs = ((1, 1),) * 4
+    twelve = [((2, 2),) + pairs, ((3, 3),) + pairs[:3]]
+    thirteen = [blocks + ((0, 1),) for blocks in twelve] + [((2, 3),) + pairs]
+    print("connected", *map(connected_count, twelve + thirteen))
 
 
 if __name__ == "__main__":

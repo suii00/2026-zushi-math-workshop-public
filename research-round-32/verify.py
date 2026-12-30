@@ -32,7 +32,7 @@ GROUPS = {
         "SpecialPairs": "special",
         "Stable": "stable",
         "Three": "three three_small",
-        "Four": "four four_dual",
+        "Four": "four four_dual :triple",
         "TwoHoles": "two_holes",
         "Union": ":union union_small",
         "Join": "join",
