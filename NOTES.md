@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　橋で結べる接点の数と分岐を自由にする
+
+[橋での結合](research-round-33/branches/Bridges.md)により、残余成分で接点を橋だけで結べれば $f_x+\max_{y\sim x} f_{xy}\ge\alpha+\Delta-1$。残余成分のマッチングを仮定せず、接点の外には任意の盤を貼れる。[橋の表](research-round-33/branches/check_bridges.py)で同一語の単独得点を二局の和に流用しないよう直した後、126,313 積と [小盤](research-round-33/branches/check_bridges_small.py)を再検算した。次は橋のない部分を通る接続を扱う。
+
 ## 2026-12-30　第33巡　部分ごとの最小回数だけで文法を抑える
 
 [重み付きマークグラフの一般定理](research-round-33/counts/General.md)で正の循環を持つ系の到達、最短手順の構成、活性判定を入力長と $\Pi$ の値の多項式時間に収めた。祖先の切断位置を子の一巡に射影すると、例外となる反復番号が互いに入れ子か非交差の合同類になる。[下界](research-round-33/grammar/Blocks.md)と合わせ、既約な辺の小さい側が多項式以内なら、全入力で多項式長の文法を保証する必要十分条件を与える。[参照実装](research-round-33/counts/marked_slp.py)と[直接探索](research-round-33/counts/check_general.py)の比較を再実行し、別の AI も証明を点検。巨大な多重度での下界と、同期データフロー等の既報との差を更に調べる。
