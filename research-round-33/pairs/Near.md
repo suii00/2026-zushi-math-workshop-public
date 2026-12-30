@@ -32,4 +32,6 @@ $$
 (cd lean/edge-loss && lake env lean -DwarningAsError=true ../../research-round-33/pairs/Near.lean)
 ~~~
 
-二定理とも未証明箇所なし。依存公理は propext, Classical.choice, Quot.sound。極限への適用と Hall の定理の利用は手証明。このような列の存在も不在も未決である。AI による研究で、初出確認と人による査読は未了。
+二定理とも未証明箇所なし。依存公理は propext, Classical.choice, Quot.sound。極限への適用と Hall の定理の利用は手証明。AI による研究で、初出確認と人による査読は未了。
+
+**追記。** [同じ巡の改良](Center.md)で $26/7>100/27$ が下界になり、本稿の仮定を満たす列は存在しないと分かった。新しい下界に近づく列への必要条件も改良稿第4節にある。

@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　全指定根で $26d+8\le7n$、一般下界 $26/7$
+
+[奇成分への入口を三点道の中央に置く証明](research-round-33/pairs/Center.md)で前の補正を除き、$F+M\ge2u+s-1$、$12d+1\le7\tau$ を得た。[有限表](research-round-33/pairs/check_center.py)は 37,974 結合、11,875 根を再検査。[通常手](research-round-33/pairs/check_center_small.py)は最大二十六点の例、[Lean](research-round-33/pairs/Center.lean) は算術三定理を確認。残余の独立数 $j$ が $2r$ 以下なら接点を問わず (P)、$2t+r$ 以下なら $2d\le\tau$ が従う。次は大きい奇成分で一駒より多く保証する条件を探す。
+
 ## 2026-12-30　第33巡　任意の接点で外の穴を戻すか一穴同士の和を増やせる
 
 [枝の二択と葉の系](research-round-33/branches/Return.md)は必須の接点を含む。葉の辺では一穴同士の残数和が独立数を超す。独立数が奇数の盤および木を含む閉路条件の下では、任意の根に厳密な相手がある。[検査](research-round-33/branches/check_return.py)は六点までの標識付き連結盤と十三点までの根付き木。次は独立な三穴を隣点へマッチできるときに、穴を共有する枝へ二択を使う。
