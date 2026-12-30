@@ -45,7 +45,7 @@ $$
 
 ## 3　反例が決めた範囲
 
-- [被覆数を固定した木](../research-round-32/matching/CoverTree.md)で $\tau=4,\ d=2$ が実現する。従って $3d\le\tau+1$ という強化は木でも破れる。被覆数だけを使う一様な一次評価には限界がある。
+- [被覆数を固定した木](../research-round-32/matching/CoverTree.md)で $\tau=4,\ d=2$ が実現する。従って $3d\le\tau+1$ という強化は木でも破れる。[十一点の例とそれ未満の除外](Verify.md#5被覆数だけで抑える案の最小反例)を確認した。被覆数だけを使う一様な一次評価には限界がある。
 - [二つ目の穴を距離二に置く例](counter/Distance.md)では (P) の右辺に対する不足が $n/3+O(1)$ に達する。隣点の最大値を取る条件が違う。[九点の葉の交換](counter/LeafSwap.md)は終点を固定した失敗である。いずれも五倍評価の反例にはならない。
 - $a=\min(\mathrm O+2\mathrm U)$ とし、[有料手を決めた後の代表](../research-round-32/counts/Project.md)を個別に選べばよい緩和の最適値を $q_2$ とする。第32巡では上界 $\lfloor q_2/12\rfloor$ があり、最適化後にも差が残るかは未決だった。[六手の補修](counts/Seventh.md)と[木二本の局所下界と増幅](counts/Gap.md)から、すべての整数 $q\ge0$ で
   $$

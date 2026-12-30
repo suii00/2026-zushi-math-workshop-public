@@ -60,3 +60,46 @@ recorded 21 35221832 36503832 67798689491
 - [一次の部分語数](counts/Delta.md)と[多項式の場合](counts/Factor.md)は分割の実装を共有する。[文字数の制限](counts/Alphabet.md)では符号の復号や周期区間も検査する。有限語での照合は、最小文法の探索、確率的な上界の証明、先行研究の網羅調査を兼ねない。
 
 検算と相互点検は AI による。人による査読は未了である。
+
+## 5　被覆数だけで抑える案の最小反例
+
+[指定根の定義](pairs/Center.md#1主張)で $3d\le\tau+1$ を検討する。$n\ge2$ の全連結盤で、この式を破る最小点数は **十一** である。
+
+実際、十点以下では[十五点までの五倍評価と等号分類](../lean/edge-loss/FifteenAll.md)により $d\le1$。十点では $d=2$ が等号になり、分類にその例がない。$\tau=1$ なら盤は星で、どの根からでも U 一手で中心を空けて独立にでき、$d=0$。従って $d=1$ なら $\tau\ge2$ で、$3d\le\tau+1$。$d\le0$ は明らかである。
+
+一方、[既報の木の構成](../research-round-32/matching/CoverTree.md#3偶数の被覆数を持つ木)の $T_3$ を使う。根 $0$ と点 $1$ を結び、$1$ から長さ三の道を三本、互いに内部が交わらないように出す。道上の新しい点を順に $(2,3,4),(5,6,7),(8,9,10)$ とする。$\{1,3,6,9\}$ が被覆で、互いに素な辺 $01,23,56,89$ があるので $\tau=4$。既報では $m=6$ であり、下の直接検査でも同じ値を得る。従って $3d=6>5=\tau+1$ だが、$5d=10<11$ である。
+
+[全操作の 0–1 最短路](counter/check_short_small.py)で満杯から全ての独立配置までの距離の最小値を取る。さらに U で $0,1$ を空け、五回の O を行う達成列を再生する。リポジトリ直下から Python 3.12 で実行する。上の一括照合とは別の入力である。
+
+~~~sh
+(cd research-round-33/counter && python3.12 -B - <<'PY'
+from check_short_small import independent, distances
+edges = [(0, 1)]
+for i in [2, 5, 8]:
+    edges.extend([(1, i), (i, i+1), (i+1, i+2)])
+masks = {(1 << i) | (1 << j) for i, j in edges}
+ends = independent(11, masks)
+dist = distances(11, masks, True)
+alpha = max(p.bit_count() for p in ends)
+m = min(dist[p] for p in ends)
+print(alpha, 11-alpha, m, m+alpha-11)
+p = (1 << 11) - 1 - 3
+for i, j, k in [(3,2,1), (5,1,0), (9,8,1), (7,6,5), (0,1,2)]:
+    a, b, c = 1 << i, 1 << j, 1 << k
+    assert a | b in masks and b | c in masks and i != k
+    assert p & a and p & b and not p & c
+    p ^= a | b | c
+assert p in ends and dist[p] == m == 6
+print([i for i in range(11) if p >> i & 1])
+PY
+)
+~~~
+
+期待出力は順に $\alpha,\tau,m,d$ と、示した手順の終局である。
+
+~~~text
+7 4 6 2
+[2, 4, 5, 10]
+~~~
+
+木の値は第32巡の既報である。ここでの追加は最小点数の確認と達成列の直接照合で、十点以下の除外は既存の有限検査に依存する。
