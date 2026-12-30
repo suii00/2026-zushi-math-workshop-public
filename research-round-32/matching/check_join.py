@@ -11,7 +11,7 @@ def bits(s):
         s -= a
 
 
-def audit(n, k, mask):
+def audit(n, k, mask, only_leaf=False):
     v = (1 << n)-1
     left = (1 << k)-1
     edges = []
@@ -42,17 +42,6 @@ def audit(n, k, mask):
             out.update(ends(q))
         return out or {p}
 
-    tested = 0
-    for p in range(v):
-        for i in independent:
-            if not i & ~p:
-                assert any((i & ~q).bit_count() <= 1 for q in ends(p))
-                tested += 1
-    if k >= 2:
-        for a in bits(left):
-            for b in bits(v-left):
-                assert max(q.bit_count() for q in ends(v-a-b)) >= n-tau-1
-
     def shortest(x, ban):
         distance = {v: 0}
         todo = [(0,v)]
@@ -79,10 +68,41 @@ def audit(n, k, mask):
                 offer(q)
         raise AssertionError("No path found")
 
+    def stars(x):
+        if len(adj[x]) != 1:
+            return False
+        # A graph is a star forest iff no edge has both degrees >= 2.
+        c, = adj[x]
+        assert len(adj[c]) == n-1
+        return all(c in (u,w) or min(len(adj[u]),len(adj[w])) <= 2
+                   for u,w in edges)
+
+    if only_leaf:
+        assert k == 1 and adj[2] == [1]
+        b = shortest(2, True)
+        assert (b > tau) == (stars(2) and tau % 2 == 0)
+        if stars(2):
+            assert b == tau + (tau % 2 == 0) and shortest(2, False) == tau
+        return 1, int(tau == 4), int(tau == 4 and b > tau), int(b > tau)
+
+    tested = 0
+    for p in range(v):
+        for i in independent:
+            if not i & ~p:
+                assert any((i & ~q).bit_count() <= 1 for q in ends(p))
+                tested += 1
+    if k >= 2:
+        for a in bits(left):
+            for b in bits(v-left):
+                assert max(q.bit_count() for q in ends(v-a-b)) >= n-tau-1
+
     gap = 0
     for x in bits(v):
         a, b = shortest(x, False), shortest(x, True)
         assert a <= tau and b <= tau+1
+        assert (b > tau) == (stars(x) and tau % 2 == 0 and n != 4)
+        if stars(x):
+            assert a == tau
         if b > tau:
             assert len(adj[x]) == 1 and tau % 2 == 0 and a == tau
             gap += 1
@@ -97,3 +117,7 @@ if __name__ == "__main__":
         boards = (audit(n,k,m) for k in range(1,n//2+1)
                   for m in range(1 << (n*(n-1)//2-k*(n-k))))
         print(n, *map(sum, zip(*boards)))
+    for n in (7, 8):
+        roots = (audit(n, 1, m << (n-2), True)
+                 for m in range(1 << ((n-2)*(n-3)//2)))
+        print("leaf", n, *map(sum, zip(*roots)))
