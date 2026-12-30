@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　線形の部分語数制限で通常の最小文法の上下界が合う
+
+[反復の底ごとの最大指数](research-round-33/counts/Delta.md)を数えて、長さ $N$ で各長さ $h$ の異なる部分語が $Ch$ 種類以下なら、通常文法長の最悪値は $\Theta(C\Lambda^2/\log(1+\Lambda))$、$\Lambda=1+\log(N/C)$、$2\le C\le N$ とした。上界が Kociumaka ほかの下界の次数に合う。別の AI が論証を点検し、[分割](research-round-33/counts/check_factor.py)と[単射・変換](research-round-33/counts/check_delta.py)を再検算した。次は文字数制約と後続論文・別証明を調べる。初出と人による査読は未確認。
+
 ## 2026-12-30　第33巡　余る成分の外側に五駒を取り置く
 
 [接点を結ぶ部分以外を満杯に残す](research-round-33/pairs/Reserve.md)手順で、中央から入る評価の一駒を成分ごとの下界に置き換えた。九点以上の非完全な因子臨界成分で、入口込み二接点までなら二駒以上。九閉路を $r$ 個使う例で旧式より $2r$ 改善する。[全66,278積](research-round-33/pairs/check_reserve.py)と[短い盤の直接計算](research-round-33/pairs/check_reserve_small.py)を照合した。次は三接点以上で取り置く位置を選ぶ。
