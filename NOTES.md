@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　分数完全マッチングのある成分で三穴条件を八点まで確認
+
+[四点の道の検査](research-round-32/matching/Four.md)。七点の反例を除く条件で調べた。八点で残る連結な452,520入力で、二駒以上の終局を原規則で確認した。[一般下界](research-round-32/matching/Odd.md)は $11/3$、$\gamma=5$ は未解決。[索引](research-round-32/README.md)・[評価と次の不等式](research-round-32/Review.md#5次に確かめる一つの不等式)・[追試60件](research-round-32/Verify.md)。次は九点以上で三穴の両端が必須な残余成分に絞り、ほかの穴の得点との関係を調べる。
+
 ## 2026-12-30　第32巡　四点の道で入口側の三穴が半分を割る最小例
 
 [七点の木](research-round-32/matching/Four.md)では独立数四に対し三穴で一駒だけ残る。六点以下を手で除外し、穴の全15通りを直接照合した。これは補助仮定だけを破る例で、分数完全マッチングがない。[今巡の一般下界](research-round-32/matching/Odd.md)は $11/3$、$\gamma=5$ は未解決。[索引](research-round-32/README.md)・[評価](research-round-32/Review.md)・[追試](research-round-32/Verify.md)。次は分数完全マッチングがある残余成分でこの三穴の失敗が起きるかを検査し、[二手順の得点和](research-round-32/Review.md#5次に確かめる一つの不等式)に使う。
