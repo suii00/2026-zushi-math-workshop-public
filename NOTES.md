@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第33巡　任意の途中配置で必ず一駒になる条件
+
+[全分類](research-round-33/branches/ForcedOne.md)を手証明した。非完全連結盤で四駒のとき、五点の例外三型を除くと、占有辺二本の外部近傍が交わらず互いに完全隣接する場合に限る。五駒では六点の二型だけ、六駒以上では例がない。[別計算](research-round-33/branches/check_forced_one.cpp)で七点までの全標識付き連結盤の各駒数を照合。次は残余成分で二駒目を保証するのに使えるか調べる。
+
 ## 2026-12-30　第33巡　橋で結べる接点の数と分岐を自由にする
 
 [橋での結合](research-round-33/branches/Bridges.md)により、残余成分で接点を橋だけで結べれば $f_x+\max_{y\sim x} f_{xy}\ge\alpha+\Delta-1$。残余成分のマッチングを仮定せず、接点の外には任意の盤を貼れる。[橋の表](research-round-33/branches/check_bridges.py)で同一語の単独得点を二局の和に流用しないよう直した後、126,313 積と [小盤](research-round-33/branches/check_bridges_small.py)を再検算した。次は橋のない部分を通る接続を扱う。
