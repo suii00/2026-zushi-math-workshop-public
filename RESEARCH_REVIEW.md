@@ -12,6 +12,8 @@
 
 [一個を二個、二個を一個にする移動だけでの PSPACE 完全性](research-round-32/counts/Dyadic.md)を S 候補とする。一般の重み付き系の困難性は既知。多重度を二以下に落とす問いが [Weihmann の博士論文](https://mediatum.ub.tum.de/doc/1197299/281001.pdf#page=124)で明記されている。移動する量を全て二の冪にそろえても、二つの部分式を同じグラフで検査できる点が核である。到達と被覆を扱い、[二つの収支の含意](research-round-32/counts/Parity.md)は Lean で検証した。近年の文献との重なりと、許容状態からの必要性の査読が残る。
 
+[第32巡の個別評価](research-round-32/Review.md)では **S 確定なし** とした。[一出力点の到達集合の包含](research-round-32/counts/Progressions.md)は coNEXP 完全、[一致](research-round-32/counts/Equality.md)は PSPACE 完全となり、非包含と不一致では反例の桁数にも差が出る。[一入力点かつ一出力点での途中の個数と周期の閾値](research-round-32/verification/Frontiers.md)、[一入力点または一出力点での半線形ホーム集合](research-round-32/counts/GcfHome.md)とともに、前記二件を含む五件を S 候補、暫定 A とした。既報の分解との依存関係と[再検査の範囲](research-round-32/Verify.md)を区別した。
+
 [第31巡の評価](research-round-31/Review.md)では、[有限容量で一入力の全ての手を並べるための二流入判定](research-round-31/exchange/Entries.md)と[周期的な安定結婚のエントロピーと値域](research-round-31/nim/Realize.md)を S 候補とした。いずれも一般証明があり、独立の有限検査と共通の補題を使う別証明を区別した。初出と人による査読は未確認。第31巡時点で問題13の $\gamma=5$ は未決着で、[新下界](research-round-31/matching/Deficiency.md)を含め $7/2+1/1204\le\gamma\le5$。[三手の枝の五価格](research-round-31/arms/FivePrices.md)、[任意の枝の最大差](research-round-31/arms/Gap.md)、[等号サボテンの分類](research-round-31/extreme/Critical.md)、[同時細分](research-round-31/arms/Simultaneous.md)は A。正しさと先行研究との距離は[追試](research-round-31/Verify.md)と各稿で分けた。
 
 [第30巡](research-round-30/README.md)では、[全域二因子があり独立数が点数の半分の盤](research-round-30/LongCycles.md)で、閉路数を限らず全根で $5d\le n-3$ を得た。四角形の多い場合を含み、二部性も要らない。[六閉路での有限検査](research-round-30/Hexagons.md)は証明の一部で、別検算は入力の抽出まで独立ではない。[一点が複数の成分をつなぐ場合](research-round-30/Hub.md)にも広げた。[閉路の木の各辺に一点を置く場合](research-round-30/Connectors.md)は独立数が半分の切り上げを超える族にも届く。長さ16以上の閉路には接続位置の制約がある。[四角形の鎖の最少手数](research-round-30/AllChains.md)は両側の接続が同じ点で根が端の接点の場合に限る。[飛び越しを含む輸送の等式](research-round-30/CutTransport.md)は個数一定の区間に限る。一般の係数の範囲と原問の評価は変わらない。新規性は未確定である。
@@ -79,7 +81,7 @@
 | 集中研究 [02・04](sprint-p04-p02/sprint_report.md)、[13](sprint-p13/sprint_report.md)と[別証明](sprint-p13-newproof/sprint_report.md)、[14](sprint-p14/sprint_report.md)と[最小次数3](sprint-p14-d3/sprint_report.md) | 固定行の周期、木の同時帰納、頂点追加の障害、平面グラフのカットの仮定と延長の順序 |
 | [第21巡](research-round-21/) | 3原稿と検算、分野別の検証・訂正、追加定理。[奇数総数](review/games.md)・[二次誤差](review/words.md)・[一頂点拡張](review/apex.md)・[折れ線の例](review/geometry.md)も参照 |
 | [第31巡](research-round-31/README.md) | 指定穴とマッチング、枝の価格と順序、有限容量、複数の中継点、サボテンの等号、細分、六山から格子上の安定結婚 |
-| [第32巡](research-round-32/README.md) | 穴の回数と独立な代表、射影計数と切断、被覆数と指定穴、環状の例への任意の辺の追加条件 |
+| [第32巡](research-round-32/README.md) | 穴の回数と独立な代表、射影計数と切断、被覆数と指定穴、指定穴での最良値、合法列の圧縮、ペトリネットの到達・包含・一致とホーム集合 |
 
 ## 検証記録と訂正
 

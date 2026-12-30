@@ -2,6 +2,10 @@
 
 2026年12月30日。[第31巡](../research-round-31/README.md)からの継続。[ずしフェスの問題13](https://zushi-math-workshop.hora-algebra.chatgpt.site/problems/fools-solitaire/)と [REGS Problem 2](https://dwest.web.illinois.edu/regs/foolsol.html) の自由な一穴からの不等式 $2F\ge\alpha$ は二点以上の連結盤で[外部の公開証明](../lean/solitaire-half-audit/README.md)がある。ここでは指定根に操作を加えた派生問題を扱う。
 
+[評価と次の問い](Review.md) · [数表と Lean の追試](Verify.md) · [全盤での係数](matching/Odd.md) · [指定穴での最良値](counter/Sharp.md) · [倍と半分の手](counts/Dyadic.md) · [包含](counts/Progressions.md)と[一致](counts/Equality.md)
+
+**S 確定なし。** 候補とした五件は暫定 A。既報のどこを超えるかと、独立に確認できた範囲は[個別評価](Review.md#3独立の発見の評価)に記した。
+
 ## 一般評価
 
 有限単純無向連結グラフ $G$ の点数を $n$、独立数を $\alpha$、最小頂点被覆数を $\tau=n-\alpha$ とする。指定根 $x$ で満杯から始め、三点の道の跳躍 O と、根での補給 C、単独除去 D、隣点との同時除去 U、隣の穴への移動 L を使う。独立な終点までの $h=O+D+U+L$ の最小値を $m$、$d=m-\tau$ とする。**$\gamma=5$ は未解決**。第32巡の[一般下界](matching/Odd.md)と[五点の枝による上界](../lean/edge-loss/Slope.md)は
@@ -61,7 +65,7 @@ $$
 
 * [一般評価の補正を十二組ごとに減らす](matching/Twelve.md)（A）。$133d+48\le37n$、指定一穴と最良の隣接二穴の残数の和も評価した。組の分解は六組での証明と共通である。
 
-* [一か所から一か所への倍と半分だけで PSPACE 完全](counts/Dyadic.md)（S 候補）。強連結で正の保存量を持つときにも、到達と被覆の両方に成り立つ。[構成](counts/dyadic.py)・[検算](counts/check_dyadic.py)・[二つの収支の Lean 検証](counts/Parity.md)。
+* [一か所から一か所への倍と半分だけで PSPACE 完全](counts/Dyadic.md)（A、S 候補）。強連結で正の保存量を持つときにも、到達と被覆の両方に成り立つ。[構成](counts/dyadic.py)・[検算](counts/check_dyadic.py)・[二つの収支の Lean 検証](counts/Parity.md)。
 
 * [分数マッチング数が一減る辺で二穴を指定する](matching/Prescribed.md)（B）。両端の各一穴と二穴の三手順のうち、どの二つでも残数の和を保証する。D 禁止の手数にも適用できる。
 
@@ -77,11 +81,11 @@ $$
 
 * [有向の計数における次数の境界](cuts/Parameter.md)（A）。各点の入出次数の和が $2k$ 以下なら多項式時間、$2k+1$ 以下でもしきい値 $k$ に関し #W[1] 困難。[切断と補間の照合](cuts/check_parameter.py)。
 
-* [一入力点・一出力点の到達集合に共通の周期](counts/GssPeriod.md)（S 候補）。二進の任意の多重度、非有界な場合も含めて包含と一致は PSPACE 完全。[局所増加と剰余の照合](counts/check_gss_period.py)。
+* [一入力点・一出力点の到達集合に共通の周期](counts/GssPeriod.md)（A、S 候補）。二進の任意の多重度、非有界な場合も含めて包含と一致は PSPACE 完全。[局所増加と剰余の照合](counts/check_gss_period.py)。
 
 * [長さ四以上、または全て正の三の倍数の細分](counter/Subdivide.md)（B）。任意の連結ループなし多重グラフから作っても全指定根で $5d\le n-1$。[有限表の閉性](counter/check_subdivide.cpp)と[元の操作での検査](counter/check_subdivide_small.py)。
 
-* [一出力点での到達集合の包含は coNEXP 完全](counts/Progressions.md)（S 候補）。多項式空間で条件を与えた等差数列の和集合を一本の軸上に実現する。各手の取り出し合計は二個まででよい。[軸上の到達と合同式の照合](counts/check_progressions.py)。
+* [一出力点での到達集合の包含は coNEXP 完全](counts/Progressions.md)（A、S 候補）。多項式空間で条件を与えた等差数列の和集合を一本の軸上に実現する。各手の取り出し合計は二個まででよい。[軸上の到達と合同式の照合](counts/check_progressions.py)。
 
 * [単独除去を禁じた場合と指定二穴](matching/Kernel.md)（B）。$2(m^--\tau)\le2\tau-\nu$ に一を加える必要があり得る根は最大の差を与える独立集合に共通の葉だけである。
 
@@ -123,6 +127,8 @@ $$
 
 * [指定穴での最良性](counter/Sharp.md)（A）。穴数と占有部分の独立数を別々に指定しても、最大次数三以下の木で半分を切り上げた値が最良。占有部分も連結な等号例がある。
 
-次は、全ての極小一流入集合に個別に代表があるところまで課した最適値が、同時に選べることを課した最適値より小さくなり得るか。木では根の隣点同士が隣接しないので差はない。
+次は、[分数マッチング数による得点和](Review.md#5次に確かめる一つの不等式)を、連結な三点までに入口を限らず示せるかを調べる。まず四点以上の入口が要る残余成分で、初手を変えた二通りの穴集合を比較する。
+
+回数の選び方からは、全ての極小一流入集合に個別に代表があるところまで課した最適値が、同時に選べることを課した最適値より小さくなり得るか。木では根の隣点同士が隣接しないので差はない。
 
 評価は今回の研究内での暫定評価。手証明・検算は AI による。初出、人による査読、全体の Lean 形式化は未確認。各項目に再現手順と検証範囲を記した。

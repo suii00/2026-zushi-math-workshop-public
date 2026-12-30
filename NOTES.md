@@ -1,5 +1,13 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　一般下界と独立の成果の検証
+
+[索引](research-round-32/README.md)・[分野別の評価](research-round-32/Review.md)・[追試](research-round-32/Verify.md)。**$\gamma=5$ は未解決**。[奇閉路での交換](research-round-32/matching/Odd.md)により二点以上の全ての指定根で $11d+4\le3n$、従って $11/3\le\gamma\le5$。第31巡の下界は $4215/1204$。上端は四角形に葉一枚を付ける例で変わらない。[根を消した回数の必要十分条件](research-round-32/counts/Project.md)と[同時に選べる代表への補修](research-round-32/counter/Collision.md)で $0\le a-q_2\le\lfloor q_2/12\rfloor$。固定回数での衝突は五点で起きるが、回数を選び直しても差が出る例は未発見。[指定穴での最良値](research-round-32/counter/Sharp.md)は穴数が二以上なら占有部分の独立数の半分の切り上げである。
+
+**S 確定なし。** [一個消費での直線文法](research-round-32/counts/SLP.md)、[倍と半分での PSPACE 完全性](research-round-32/counts/Dyadic.md)、一出力点での[包含](research-round-32/counts/Progressions.md)と[一致](research-round-32/counts/Equality.md)、[線形桁の閾値](research-round-32/verification/Frontiers.md)、[半線形ホーム集合](research-round-32/counts/GcfHome.md)の五件を暫定 A の S 候補とした。数表53件と Lean 三ファイルの照合を分けて完了。依存公理は標準三公理のみ。AI による検査であり、人による査読と既報との重複確認は残る。
+
+次は[分数マッチング数による二手順の和](research-round-32/Review.md#5次に確かめる一つの不等式)を全ての盤に延ばせるか。まず各残余成分に四点以上の入口が必要な例を作り、一穴と最良の隣接二穴の実際の得点を別々に求める。
+
 ## 2026-12-30　第32巡　穴の数と占有部分の独立数を指定した最小値を決定
 
 [等号族](research-round-32/counter/Sharp.md)により、穴数が二以上で占有部分の独立数が $\beta$ のとき、終局に残せる最大駒数の最小値は $\lceil\beta/2\rceil$。道に葉を付けた木で、初めて辺を使う手を空点と駒数の区間ごとの不等式により強制する。二穴の族では二十六点まで[全合法手を比較](research-round-32/counter/check_sharp.py)。次は一穴からの得点が低いとき、同じ盤での二穴の余裕を調べる。
