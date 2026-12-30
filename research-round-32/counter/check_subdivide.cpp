@@ -167,12 +167,12 @@ Table join(const Table& a, const Table& b) {
     return r;
 }
 
-// 根が占有なら一手分を引く。空を強制するときはその欄だけ使う。
-Table reserve(const Table& p, bool force_empty = false) {
+// 根が占有なら指定量を引く。空を強制するときはその欄だけ使う。
+Table reserve(const Table& p, bool force_empty = false, int amount = 20) {
     Table q;
     for (int i = 0; i < singles; i += 2) {
         q.f[i] = q.f[i + 1] = p.f[i + 1];
-        if (!force_empty) q.f[i] = max(q.f[i], add(p.f[i], -20));
+        if (!force_empty) q.f[i] = max(q.f[i], add(p.f[i], -amount));
     }
     for (int i = singles; i < slots; ++i) {
         auto [u, v] = pairs[i - singles];
@@ -180,7 +180,7 @@ Table reserve(const Table& p, bool force_empty = false) {
         int k = pair_slot(u | 1, v | 1);
         if (k >= 0) value = max(value, p.f[k]);
         if (!force_empty)
-            value = max(value, add(p.f[i], -20 * ((u % 2 == 0) + (v % 2 == 0))));
+            value = max(value, add(p.f[i], -amount * ((u % 2 == 0) + (v % 2 == 0))));
         q.f[i] = value;
     }
     return q;
@@ -426,11 +426,17 @@ void three() {
          << X.size() << " " << Y.size() << " " << inclusions << " "
          << count << " minimum " << minimum << '\n';
 }
+#include "check_overlay.hpp"
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
     make_rules();
     cout << "rules " << rules.size() << " " << double_rules.size() << '\n';
+    if (argc == 2 && string(argv[1]) == "--overlay") {
+        overlay();
+        return 0;
+    }
+    assert(argc == 1);
     Certificate d = generate();
     cout << "families " << d.stars.size() << " " << d.pending.size() << " "
          << d.two.size() << " " << d.E.size() << " " << d.F.size() << " "
