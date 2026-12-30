@@ -93,6 +93,32 @@ RULE = r"""
             for (const auto& f:gains) put(PATH,corridor(p,f));"""
 
 
+def example():
+    # Direct play on the seven-vertex tree, without the external words.
+    from functools import cache
+    from itertools import combinations, permutations
+
+    edges = ("ab", "bc", "cd", "dg", "be", "ef")
+    vertices = frozenset("abcdefg")
+
+    def adjacent(u, v):
+        return u+v in edges or v+u in edges
+
+    paths = [(u, v, w) for u, v, w in permutations(vertices, 3)
+             if adjacent(u, v) and adjacent(v, w)]
+
+    @cache
+    def score(p):
+        return max((score((p-{u, v}) | {w}) for u, v, w in paths
+                    if u in p and v in p and w not in p), default=len(p))
+
+    alpha = max(k for k in range(8) for a in combinations(vertices, k)
+                if all(not adjacent(u, v) for u, v in combinations(a, 2)))
+    print("tree", alpha, *(score(vertices-{v for j, v in enumerate("abcd")
+                                            if mask & (1 << j)})
+                           for mask in range(1, 16)), flush=True)
+
+
 def main():
     folder = Path(__file__).resolve().parent
     previous = folder.parents[1] / "research-round-31/matching/check_quarter.cpp"
@@ -116,4 +142,5 @@ def main():
 
 
 if __name__ == "__main__":
+    example()
     main()

@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2026-12-30　第32巡　四点の道で入口側の三穴が半分を割る最小例
+
+[七点の木](research-round-32/matching/Four.md)では独立数四に対し三穴で一駒だけ残る。六点以下を手で除外し、穴の全15通りを直接照合した。これは補助仮定だけを破る例で、分数完全マッチングがない。[今巡の一般下界](research-round-32/matching/Odd.md)は $11/3$、$\gamma=5$ は未解決。[索引](research-round-32/README.md)・[評価](research-round-32/Review.md)・[追試](research-round-32/Verify.md)。次は分数完全マッチングがある残余成分でこの三穴の失敗が起きるかを検査し、[二手順の得点和](research-round-32/Review.md#5次に確かめる一つの不等式)に使う。
+
 ## 2026-12-30　第32巡　残余成分を四点の道で通る場合
 
 [四点の道の両端](research-round-32/matching/Four.md)なら、独立数が奇数の成分では三点までの得点和を維持できる。偶数では入口側の三穴で半分残ることを仮定した。全70,600生成、根27,338件を再検査。[全体の評価](research-round-32/Review.md)と[追試60件](research-round-32/Verify.md)。$\gamma=5$ は未解決で、[一般下界](research-round-32/matching/Odd.md)は $11/3$。次は偶数でその三穴が半分を割るとき、ほかの穴の得点が同時にどうなるかを調べる。
