@@ -8,8 +8,8 @@
 
 第22巡で[二駒の指数 6](lean/edge-loss/Save6.md)、[三駒の指数 11](lean/edge-loss/Seventeen.md)、[固定した幅の振動式](lean/edge-loss/AllExponent.md)が得られた。次の問いを優先する。
 
-1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$274/73\le\gamma\le5$](research-round-34/root/Five.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
-   - **最初の問い。** [細分木と交互偶閉路](research-round-34/matching/Mixed.md)を出発点に、白黒の間の辺でできる閉路に分岐がある場合も五倍評価を示せるか。一般の下界では[五点成分の入口での二択](research-round-34/root/Five.md)を、入口以外の一点から別の枝に出る場合に広げられるか。[二色の同時帰納](research-round-34/paired/Delta.md)で黒点ごとに白い相手がある場合に、その組の寄与を一つ上げられるか。
+1. **指数の係数を決める。** [同時極限](lean/edge-loss/Joint.md)の係数は [$109/29\le\gamma\le5$](research-round-34/root/Charges.md)。$\gamma=5$ は、全ての根付き連結グラフで[最少手数の超過](lean/edge-loss/Slope.md) $d=m+\alpha-n$ が $5d\le n$ を満たすことと同値である。
+   - **最初の問い。** [各木で一つの黒点の次数を自由にする定理](research-round-34/matching/Hub.md)を白黒の森一般に広げられるか。[白い葉に短い偶閉路を付けたときの検査](research-round-34/root/Rings.md)を一般化できるか。全盤では[下界近くで必要な二葉の星と交互路の森](research-round-34/root/Charges.md#4係数と極限で必要な形)の両方を使い、一穴と二穴の得点和を上げることが課題になる。
    - **一穴と二穴の得点和。** [第33巡で証明した四点までの得点和](research-round-33/pairs/Four.md)を、各残余成分で入口と外への接点を連結な五点以内に集められる場合へ広げられるか。[橋だけで結べる場合](research-round-33/branches/Bridges.md)は点数に制限がない。まず[五点の道と二局の終点の組](research-round-33/Review.md#5次に確かめる一問)を調べる。
    - **費用を直接抑える経路。** 満杯から独立配置まで、通常の跳躍を一手、根と隣点の同時除去を二手とし、根の補給・単独除去・隣への移動は無料とする。この費用を全ての盤・根で $n-\alpha+n/5$ 以下にできるか。[価格を $(1,0)$ に固定した同値](research-round-29/spectrum/Budget.md)で十分である。個々の盤で元の最適値との一致は不要。別の同値として、[元の費用で各盤に一つ良い根があること](research-round-29/spectrum/Separate.md)を示してもよい。
    - **指定穴からの問い。** 分数マッチング数 $\nu^*$ に対し全指定根で $f_x+\max_{y\sim x} f_{xy}\ge\alpha+n-2\nu^*-1$ が成立するか。[四点の道の三穴条件](research-round-33/branches/Triple.md)は分数完全マッチングのある成分で証明できた。[三穴の位置は任意でよく、多穴にも拡張した](research-round-33/branches/Transport.md)。[四点までの連結な接点集合](research-round-33/pairs/Four.md)では途中の枝と星も扱えた。[余る奇成分に中央から入る方法](research-round-33/pairs/Center.md)では、残余の独立数が $4(\nu^*-\nu)$ 以下なら接点の制限も外れた。[余る成分と対応した成分での上積み](research-round-33/pairs/Arms.md)を、各成分の独立数に応じて増やせるか。[得点和の不等式が成立すれば](research-round-32/Review.md#5次に確かめる一つの不等式) $4d+1\le n$ である。

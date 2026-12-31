@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2027-01-01　第34巡　成分の独立数による取り出しと交互閉路
+
+[全根で $109d+32\le29n$](research-round-34/root/Charges.md) を示した。[交互路の森](research-round-34/root/Exchange.md)で[対応した成分](research-round-34/counter/Attached.md)を親と合わせ、[四接点の一般定理](research-round-34/paired/Four.md)を出口の数に使った。$109/29\le\gamma\le5$ で五倍評価は未決。[白黒間の各木で一つの黒点の次数を自由にする場合](research-round-34/matching/Hub.md)と[同じ白点に複数の偶閉路を付けた族](research-round-34/matching/Bouquet.md)では全根で成立。[サボテンの反復損失](research-round-34/counter/CactusGap.md)で最大と次点の差は $1/15$。[二十三点](research-round-34/counter/TwentyThree.md)は先頭256分割まで保存。次は同じ木で複数の黒点の次数を自由にすることと、二葉の星を使った二局の強化。[第34巡の索引](research-round-34/README.md)。
+
 ## 2027-01-01　第34巡　指定辺での二局の得点和と五点の入口
 
 [第34巡](research-round-34/README.md)の[二色の同時帰納](research-round-34/paired/Delta.md)で、指定辺の一穴・二穴の得点和は $\alpha+\delta_2$ 以上。計算機援用の[七点の印](research-round-34/root/MarkedPort.md)、[係数の再計算](research-round-34/root/Combined.md)、[五点の入口での二択](research-round-34/root/Five.md)を合わせて全根で $274d+81\le73n$、$274/73\le\gamma\le5$。五倍評価は[黒い葉を持つ森](research-round-34/matching/Leaf.md)でも成立した。[二十三点の検査](research-round-34/counter/TwentyThree.md)は途中。次は五点成分から入口と異なる一点で枝に出るときの手順と、白い相手を持つ黒点を使った (P) の強化。
