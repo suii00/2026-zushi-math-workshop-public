@@ -1,5 +1,9 @@
 # 研究の再開記録
 
+## 2027-01-01　第34巡　指定辺での二局の得点和と五点の入口
+
+[第34巡](research-round-34/README.md)の[二色の同時帰納](research-round-34/paired/Delta.md)で、指定辺の一穴・二穴の得点和は $\alpha+\delta_2$ 以上。計算機援用の[七点の印](research-round-34/root/MarkedPort.md)、[係数の再計算](research-round-34/root/Combined.md)、[五点の入口での二択](research-round-34/root/Five.md)を合わせて全根で $274d+81\le73n$、$274/73\le\gamma\le5$。五倍評価は[黒い葉を持つ森](research-round-34/matching/Leaf.md)でも成立した。[二十三点の検査](research-round-34/counter/TwentyThree.md)は途中。次は五点成分から入口と異なる一点で枝に出るときの手順と、白い相手を持つ黒点を使った (P) の強化。
+
 ## 2026-12-31　第34巡　小さい奇成分の取り置きと子長比を抑えた通常文法
 
 [第34巡](research-round-34/README.md)では[三点と五点の成分に一駒を確保](research-round-34/root/SmallBox.md)し、全根で $119d+34\le32n$、$\gamma\ge119/32$ を得た。[二十二点以下の五倍評価](research-round-34/counter/TwentyTwo.md)を全根で確認。[細分木と交互偶閉路](research-round-34/matching/Mixed.md)と[外部成分付きの族](research-round-34/matching/External.md)でも成立する。$\nu=\tau$ の全域は未決。次は[七点の成分](research-round-34/root/Seven.md)の三接点と、点を指定して終駒を数えない場合の下界を調べる。
