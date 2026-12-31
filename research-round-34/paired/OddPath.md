@@ -87,7 +87,7 @@ Python 3.12.16、Apple Clang 21 の C++20。リポジトリ直下でアサーシ
 python3.12 -B research-round-34/paired/check_odd_path.py
 ~~~
 
-群の閉包までの出力は従来と同じで、その後は以下の通り。
+群の閉包までの出力は従来と同じで、その後のうち以下が本稿に対応する。[十七点版](Seventeen.md)で中央の駒数条件を強化し、指定点の行と末尾の九行を追加した。
 
 ~~~text
 internal, left, right, single 5 7 7 11
@@ -98,6 +98,7 @@ internal closure 7
 internal closure 5
 internal closure 5
 projected groups, matrices 11 14
+specified port 6
 path D 161051
 path U 161051
 path UC 161051
@@ -108,4 +109,4 @@ triangle UC 161051
 
 各行の $161051$ は群の割当て数で、一つごとに十四種全てを覆う。入口の語と五点の群の語を固定して、可能な道の始めと終わりの組を先に求める。左右を入れ替えるとき、道の形では両端とそれぞれの隣点を交換し、三角形の形では両端だけを交換する。各行列ごとに五つの群の語の組を選び直せる。
 
-十九点というしきい値の最適性や一般の予想 (P) は未解決である。AI による導出と検算で、Lean 形式化、先行研究との網羅的な照合、人による査読は未了である。
+[続報](Seventeen.md)でしきい値を十七点に下げた。一般の予想 (P) は未解決である。AI による導出と検算で、Lean 形式化、先行研究との網羅的な照合、人による査読は未了である。

@@ -6,8 +6,9 @@ from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
 
-from check_paired_core import (DUAL, FLAGS, LOW, N, TOP, WORDS, children, closure,
-                               decode, encode, minimal, use)
+from check_paired_core import (DUAL, FLAGS, LOW, N, TOP, WORDS, add_child,
+                               children, closure, decode, encode, make_pair,
+                               minimal, operation, use)
 
 START = ("D", "U")
 END = ("D", "U", "")
@@ -114,9 +115,13 @@ def check(directory, groups, matrices):
     view = encode((i, j) for i in range(N) for j in range(N)
                   if WORDS[i] in LOW and WORDS[j] in LOW)
     short = minimal(g & view for g in groups)
+    # One specified port has at least one matching edge as a child. Add it last.
+    edges = minimal(operation(make_pair, x, y) for x, y in product(groups, repeat=2))
+    special = minimal(operation(add_child, g, p) & view for g, p in product(groups, edges))
     print("projected groups, matrices", len(short), len(matrices), flush=True)
-    lines = [f"{len(short)} {len(matrices)}"]
-    for g in short:
+    print("specified port", len(special), flush=True)
+    lines = [f"{len(short)} {len(special)} {len(matrices)}"]
+    for g in short + special:
         pairs = decode(g)
         items = [LOW.index(WORDS[u]) for pair in pairs for u in pair]
         lines.append(" ".join(map(str, [len(pairs)] + items)))
