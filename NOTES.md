@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2026-12-31　第34巡　指定根と中点間の接続、通常文法の決定的構成
+
+[第34巡の索引](research-round-34/README.md)。[根を避けられる場合の細分](research-round-34/root/Subdivide.md)で枝ごとに半手以上の余裕を得た。[一律に半手を払えない例](research-round-34/matching/Half.md)を踏まえ、[細分木を中点どうしでつないだ盤](research-round-34/matching/Forest.md)で全根の $5d\le n-1$ を証明。$\nu=\tau$ の全域は未決。次は一閉路の成分と、奇閉路での余りを調べる。
+
+[通常の直線文法の論文草稿](research-round-34/grammar/Paper.md)では、分割の順位から乱数を除いた。[追試](research-round-34/grammar/Verify.md)・[先行研究との比較](research-round-34/grammar/Audit.md)。次は全ての二項規則で左右の長さ比を定数にできるか。
+
 ## 2026-12-30　第33巡　全根での一般下界と次の一問
 
 [結果一覧](research-round-33/README.md)・[評価](research-round-33/Review.md)・[追試](research-round-33/Verify.md)。[三点道の中央から入る方法](research-round-33/pairs/Center.md)で二点以上の全根で $26d+8\le7n$、$26/7\le\gamma\le5$。[三穴条件 (T)](research-round-33/branches/Triple.md)は証明し、[多穴](research-round-33/branches/Transport.md)まで拡張した。五倍評価は[二十一点まで](research-round-33/counter/Short.md)確認し、一般の (P) と $\gamma=5$ は未決。[代表の緩和誤差](research-round-33/counts/Gap.md)は全予算で決着。独立した候補は[通常の文法長](research-round-33/counts/Delta.md)と[循環のある手順の圧縮](research-round-33/counts/General.md)。人の査読と初出確認は未了。
