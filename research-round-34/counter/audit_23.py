@@ -8,13 +8,16 @@ from audit_22 import distribution
 
 N = 23
 PARTS = 1024
+UC_PARTS = {262, 487}
 
 
 def audit(total, matching_nine, count):
     rows = {}
     for line in sys.stdin:
         n, label, num, trees, cases, skip, depth, trials, states = line.split()
-        part, parts = map(int, label.split("/"))
+        part, parts = map(int, label.removesuffix("+UC").split("/"))
+        suffix = "+UC" if part in UC_PARTS else ""
+        assert label == f"{part}/{PARTS}{suffix}"
         assert int(n) == N and int(num) == total and parts == PARTS
         assert 0 <= part < count and part not in rows
         trees, cases, skip, depth, trials, states = map(

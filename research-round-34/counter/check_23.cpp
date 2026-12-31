@@ -53,6 +53,7 @@ struct Graph {
 struct Checker {
     int n;
     M full;
+    bool allow_uc;
     Graph required, optional;
     // 連続する6点ずつの集合の近傍を用意する。
     std::array<std::array<M, 64>, 4> neighbours{};
@@ -69,7 +70,7 @@ struct Checker {
     Count trees = 0, intervals = 0, skipped = 0, trials = 0, states = 0;
     int depth_max = 0;
 
-    explicit Checker(int size): n(size), full(bit(n) - 1),
+    explicit Checker(int size, bool uc): n(size), full(bit(n) - 1), allow_uc(uc),
         memo(bit(n), -1), protected_sets(bit(n)), done(bit(n)) {}
 
     void prepare() {
@@ -173,7 +174,14 @@ struct Checker {
         assert(left >= 0);
         for (M y = required.row[0]; y; y -= low(y))
             if (play(p ^ low(y), left, epoch + 2)) return true;
-        return play(p, left, epoch + 1);
+        if (play(p, left, epoch + 1)) return true;
+        // U(根,y) の直後、無料の C で根に戻すと y 一穴になる。
+        // D と同じ一手・一穴なので以後の予算と訪問タグは共通。
+        if (allow_uc) {
+            for (M y = required.row[0]; y; y -= low(y))
+                if (play(full ^ low(y), left, epoch + 1)) return true;
+        }
+        return false;
     }
 
     void interval(Graph base, Graph extra, int upper, int depth) {
@@ -266,7 +274,8 @@ struct Checker {
         }
         assert(trees == number / parts + (number % parts > Count(part)));
         if (n == 23) assert(number == 268282855);
-        std::cout << n << ' ' << part << '/' << parts << ' ' << number << ' '
+        std::cout << n << ' ' << part << '/' << parts << (allow_uc ? "+UC " : " ")
+                  << number << ' '
                   << trees << ' ' << intervals << ' ' << skipped << ' '
                   << depth_max << ' ' << trials << ' ' << states << std::endl;
     }
@@ -274,19 +283,21 @@ struct Checker {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    if (argc != 2 && argc != 3) return 2;
+    bool uc = argc == 3;
+    if (uc && std::string_view(argv[2]) != "uc") return 2;
     std::string_view arg(argv[1]);
     if (arg == "small") {
-        for (int n = 2; n <= 7; ++n) Checker(n).run(0, 1);
+        for (int n = 2; n <= 7; ++n) Checker(n, uc).run(0, 1);
         return 0;
     }
     if (arg == "pilot") {
-        Checker(23).run(0, 32768);
+        Checker(23, uc).run(0, 32768);
         return 0;
     }
     int part = -1;
     auto end = arg.data() + arg.size();
     auto parsed = std::from_chars(arg.data(), end, part);
     if (parsed.ec != std::errc{} || parsed.ptr != end || part < 0 || part >= 1024) return 2;
-    Checker(23).run(part, 1024);
+    Checker(23, uc).run(part, 1024);
 }
