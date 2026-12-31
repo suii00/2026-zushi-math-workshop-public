@@ -21,7 +21,7 @@ $$
 $$
  t=\tau-\nu,\quad c=2\nu-\tau,\quad u=n-2\nu,\quad r=2(\nu^*-\nu),
  \qquad\Delta=u-r
-$
+$$
 とする。$K$ は自由な完全グラフの数、$A$ は自由な対象の重み、$W$ は取り出した部分での余り、$\beta$ は取り出した成分で対応先であるものの数、$e$ は対応部に障壁側から入る数。$\varepsilon=\delta_2-\Delta+s$、$\delta_2=\max_I(|I|-2|N(I)|)$ とする。
 
 前稿 (2) の三式を同時に満たし、さらに
