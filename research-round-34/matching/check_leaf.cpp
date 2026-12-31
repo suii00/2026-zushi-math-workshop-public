@@ -104,6 +104,7 @@ void verify(const Sets& rows) {
 }
 }
 
+#ifndef LEAF_TABLES_ONLY
 int main() {
     make_rules();
     make_tags();
@@ -117,3 +118,4 @@ int main() {
     cout << endl;
     verify(rows);
 }
+#endif
