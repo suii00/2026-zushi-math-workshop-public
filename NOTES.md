@@ -1,5 +1,11 @@
 # 研究の再開記録
 
+## 2027-01-01　第34巡　五本の出口と二十三点の全根、分割の差を抑えた文法
+
+[全根で $64d+19\le17n$](research-round-34/root/FiveContacts.md)、$64/17\le\gamma\le5$。決め手は[九点で入口を指定した検査](research-round-34/root/Nine.md)と[五点での枝の合成](research-round-34/paired/FanPort.md)。[二十三点の全1024分割](research-round-34/counter/TwentyThree.md)を終え、反例は二十四点以上に限られる。[分岐を一本道に置いた森](research-round-34/matching/Routes.md)と[次数二のない木を細分した族](research-round-34/matching/NoTwo.md)で五倍評価を示した。次は[五点を残すマッチングに使った二試行](research-round-34/paired/PairedCore.md)を他の奇成分に広げる。
+
+[直線文法で子長比を二に抑える変換](research-round-34/grammar/Grid.md)を得た。子の長さの**差**を親の長さの固定した一未満の累乗で抑えるときも、[最悪サイズを上下から定めた](research-round-34/grammar/Difference.md)。代表語の格子点を小尺度へ引き継ぎ、切れ目の経路を二通りに数える。次は構成時間と近い先行研究を点検する。
+
 ## 2027-01-01　第34巡　成分の独立数による取り出しと交互閉路
 
 [全根で $109d+32\le29n$](research-round-34/root/Charges.md) を示した。[交互路の森](research-round-34/root/Exchange.md)で[対応した成分](research-round-34/counter/Attached.md)を親と合わせ、[四接点の一般定理](research-round-34/paired/Four.md)を出口の数に使った。$109/29\le\gamma\le5$ で五倍評価は未決。[白黒間の各木で一つの黒点の次数を自由にする場合](research-round-34/matching/Hub.md)と[同じ白点に複数の偶閉路を付けた族](research-round-34/matching/Bouquet.md)では全根で成立。[サボテンの反復損失](research-round-34/counter/CactusGap.md)で最大と次点の差は $1/15$。[二十三点](research-round-34/counter/TwentyThree.md)は先頭256分割まで保存。次は同じ木で複数の黒点の次数を自由にすることと、二葉の星を使った二局の強化。[第34巡の索引](research-round-34/README.md)。
