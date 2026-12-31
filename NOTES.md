@@ -1,5 +1,15 @@
 # 研究の再開記録
 
+## 2027-01-01　第34巡のまとめ　出口数の制限を外し、全根で下界を更新
+
+[問題13の指定根での費用](research-round-34/root/AnyBound.md)について、$d=m-\tau$ とすると $34d+10\le9n$、従って $34/9\le\gamma\le5$。[指定辺での二局の手証明](research-round-34/paired/Delta.md)と、[非完全な奇成分の出口数を問わない計算機援用証明](research-round-34/root/AnyPorts.md)を使った。[極限に必要な星の配置](research-round-34/root/PerfectParts.md)も得た。全盤の五倍評価、$\nu=\tau$ 全体の五倍評価、全盤の (P) は未解決。
+
+五倍評価は[二十二点](research-round-34/counter/TwentyTwo.md)と[二十三点](research-round-34/counter/TwentyThree.md)の全根で成立。[二十四点は標本のみ](research-round-34/root/Sample.md)。違反なら $d\ge5$ なので [二例外を除く評価](research-round-29/half/TwinEnd.md)から $\alpha\ge2d+2\ge12$。従って $\tau=24-\alpha\le12$ であり、[被覆数十二以下の定理](research-round-34/root/ElevenCover.md)から $2d\le\tau\le22-2d$。よって $d=5$、$\tau=10,11,12$。[全根の評価の式 (3)](research-round-34/root/AnyBound.md) で $z\ge2d$ を使うと $52\le7\tau-11(\tau-\nu)$。従って $\tau-\nu$ の上限は順に $1,2,2$ となる。
+
+次は[白い隣点が三つ以上の黒点を空にする定理](research-round-34/matching/Fixed.md)の検査器で結合 833,481 件を再現し、白い隣点が二つだけの黒点どうしにも追加辺を許せるか調べる。追加辺の両端に駒が残るかどうかと費用を同じ表で追う。[白い終駒だけを数える案](research-round-34/root/White.md)は二十二点で破れる。
+
+独立テーマは[通常の直線文法の原稿](research-round-34/grammar/Paper.md)と[子の長さの差を制約した原稿](research-round-34/grammar/Difference.md)にまとめた。[有理数の指数での線形時間構成](research-round-34/grammar/Linear.md)と[先行研究の照合](research-round-34/grammar/Audit.md)を参照。初出は未確認。[第34巡の索引](research-round-34/README.md)・[検証記録](research-round-34/Verify.md)・[到達点と評価](research-round-34/Review.md)。
+
 ## 2027-01-01　第34巡　五本の出口と二十三点の全根、分割の差を抑えた文法
 
 [全根で $64d+19\le17n$](research-round-34/root/FiveContacts.md)、$64/17\le\gamma\le5$。決め手は[九点で入口を指定した検査](research-round-34/root/Nine.md)と[五点での枝の合成](research-round-34/paired/FanPort.md)。[二十三点の全1024分割](research-round-34/counter/TwentyThree.md)を終え、反例は二十四点以上に限られる。[分岐を一本道に置いた森](research-round-34/matching/Routes.md)と[次数二のない木を細分した族](research-round-34/matching/NoTwo.md)で五倍評価を示した。次は[五点を残すマッチングに使った二試行](research-round-34/paired/PairedCore.md)を他の奇成分に広げる。
