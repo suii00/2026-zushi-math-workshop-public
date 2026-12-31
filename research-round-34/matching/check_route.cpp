@@ -88,7 +88,10 @@ Row product(const Row& a, const Row& b, int z) {
     }
     return r;
 }
+}
 
+#ifndef ROUTE_LOCAL_ONLY
+namespace {
 Sets generate() {
     Sets rows;
     rows[W] = {Row{white}};
@@ -173,3 +176,4 @@ int main() {
     cout << endl;
     verify(rows);
 }
+#endif
