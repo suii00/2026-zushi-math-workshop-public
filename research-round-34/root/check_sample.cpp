@@ -1,4 +1,4 @@
-// 問題13　指定根 22 点の一部を必須・可能辺の二分で照合する。
+// 問題13　指定根 22〜24 点の一部を必須・可能辺の二分で照合する。
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -13,7 +13,11 @@
 using namespace std;
 namespace {
 using Set=uint32_t;
-constexpr int n=22;
+#ifndef SAMPLE_SIZE
+#define SAMPLE_SIZE 22
+#endif
+constexpr int n=SAMPLE_SIZE;
+static_assert(n>=22 && n<=24);
 constexpr Set bit(int u){return Set(1)<<u;}
 constexpr Set full=bit(n)-1;
 struct Graph {
@@ -167,16 +171,20 @@ int main(){
         forests[v][k]+=ways(k,r)*rest;
     }
     Count total=forests[n-1][n-1];
-    assert(total==97055181);
-    for(Count rank=0;rank<total;rank+=16384){
+    constexpr Count expected=n==22 ? 97055181 : n==23 ? 268282855 : 743724984;
+    assert(total==expected);
+    constexpr Count step=n==24 ? 65536 : 16384;
+    for(Count rank=0;rank<total;rank+=step){
         pos=0;base={};top={};
         tree(n,rank,0,0);
         assert(pos==n);
         ++trees;
+        if constexpr(n>=23)verify(base,top,14,0);
         verify(base,top,13,0);
         verify(base,top,12,0);
+        if constexpr(n==24)verify(base,top,15,0);
     }
-    assert(pruned+certificates==cuts+2*trees);
+    assert(pruned+certificates==cuts+(n-20)*trees);
     cout<<total<<" "<<trees<<" "<<pruned<<" "<<certificates<<" "
         <<cuts<<" "<<height<<" "<<labels<<" "<<states<<endl;
 }
