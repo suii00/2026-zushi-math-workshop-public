@@ -1,10 +1,10 @@
 # 研究の再開記録
 
-## 2026-12-31　第34巡　指定根と中点間の接続、通常文法の決定的構成
+## 2026-12-31　第34巡　小さい奇成分の取り置きと子長比を抑えた通常文法
 
-[第34巡の索引](research-round-34/README.md)。[根を避けられる場合の細分](research-round-34/root/Subdivide.md)で枝ごとに半手以上の余裕を得た。[一律に半手を払えない例](research-round-34/matching/Half.md)を踏まえ、[細分木を中点どうしでつないだ盤](research-round-34/matching/Forest.md)で全根の $5d\le n-1$ を証明。$\nu=\tau$ の全域は未決。次は一閉路の成分と、奇閉路での余りを調べる。
+[第34巡](research-round-34/README.md)では[三点と五点の成分に一駒を確保](research-round-34/root/SmallBox.md)し、全根で $119d+34\le32n$、$\gamma\ge119/32$ を得た。[二十二点以下の五倍評価](research-round-34/counter/TwentyTwo.md)を全根で確認。[細分木と交互偶閉路](research-round-34/matching/Mixed.md)と[外部成分付きの族](research-round-34/matching/External.md)でも成立する。$\nu=\tau$ の全域は未決。次は[七点の成分](research-round-34/root/Seven.md)の三接点と、点を指定して終駒を数えない場合の下界を調べる。
 
-[通常の直線文法の論文草稿](research-round-34/grammar/Paper.md)では、分割の順位から乱数を除いた。[追試](research-round-34/grammar/Verify.md)・[先行研究との比較](research-round-34/grammar/Audit.md)。次は全ての二項規則で左右の長さ比を定数にできるか。
+[通常の直線文法の論文草稿](research-round-34/grammar/Paper.md)に加え、[左右の長さを制限した上界](research-round-34/grammar/Balanced.md)を得た。[既報の連結法](research-round-34/grammar/Join.md)で子長比 $1+\sqrt2$ を達成。[追試](research-round-34/grammar/Verify.md)と[先行研究との比較](research-round-34/grammar/Audit.md)を参照。
 
 ## 2026-12-30　第33巡　全根での一般下界と次の一問
 
