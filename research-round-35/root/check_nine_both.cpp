@@ -1,5 +1,5 @@
-// One rooted nine-vertex core. The first vertex is the entry.
-// Tables and remaining role assignments come from check_nine_both.py.
+// One rooted core. The first vertex is the entry.
+// Tables and remaining role assignments come from the Python checkers.
 #include <array>
 #include <bit>
 #include <cassert>
@@ -14,7 +14,19 @@
 namespace {
 using namespace std;
 using U = uint64_t;
-using Mask = uint32_t;
+using Mask = uint64_t;
+#ifdef ZUSHI_ELEVEN
+constexpr int ports = 10;
+constexpr bool limited = true;
+#else
+constexpr int ports = 8;
+constexpr bool limited = false;
+#endif
+constexpr int vertices = ports+1;
+constexpr int word_bits = 4*ports;
+constexpr int refill_bit = word_bits+vertices;
+static_assert(refill_bit+5 <= 64); // refill, three bits for goal, one result bit
+static_assert(3*ports <= 30);
 
 // D U UC UD UL DC DD UCU CU C L empty, in this order.
 // Each lower letter has the following effect at a port:
@@ -22,12 +34,12 @@ using Mask = uint32_t;
 constexpr char first[] = "DUUUUDDUCCL";
 constexpr int tail[] = {11,11,9,0,10,9,0,8,1,11,11};
 constexpr int net[] = {0,1,-1,1,0,-2,0,0,-1,-2,-1,0};
-constexpr Mask blank = 0xbbbbbbbbU;
-constexpr int full = 511;
-int adj[512];
+constexpr Mask blank = 0xbbbbbbbbbbULL & ((Mask(1)<<word_bits)-1);
+constexpr int full = (1<<vertices)-1;
+int adj[full+1];
 int low(int x) { return x & -x; }
 
-bool two[512];
+bool two[full+1];
 bool four_ok(int s) {
     for (int z=s; z; z &= z-1) {
         int a=low(z);
@@ -42,17 +54,18 @@ bool four_ok(int s) {
 }
 
 U memo[1<<20];
+int budget, tries;
 bool solve(int s, Mask w, int refill, int goal);
 bool play(int s, Mask w, int refill, int goal) {
     if (!refill && w==blank) return goal==1 ? s>0 && s<full : two[s];
     int upper=popcount(unsigned(s))+refill;
-    for (int i=0; i<8; ++i) {
+    for (int i=0; i<ports; ++i) {
         int d=(w>>(4*i))&15U;
         assert(d<=11);
         upper+=net[d];
     }
     if (upper<goal) return false;
-    for (int i=0; i<8; ++i) {
+    for (int i=0; i<ports; ++i) {
         int d=(w>>(4*i))&15U;
         if (d==11) continue;
         int a=2<<i;
@@ -84,15 +97,20 @@ bool solve(int s, Mask w, int refill, int goal) {
     assert(0<=s && s<=full && (refill==0 || refill==1));
     assert(goal==1 || goal==4);
     // A nonzero key stores every field. A collision can only cause a miss.
-    U key=(U(goal)<<42) | (U(refill)<<41) | (U(s)<<32) | U(w);
+    U key=(U(goal)<<(refill_bit+1)) | (U(refill)<<refill_bit) |
+          (U(s)<<word_bits) | U(w);
     U& slot=memo[(key*0x9e3779b97f4a7c15ULL)>>44];
     if ((slot>>1)==key) return slot&1;
+    if (limited && budget==0) return false;
+    if (limited) --budget;
     bool ok=play(s,w,refill,goal);
-    slot=2*key+ok;
+    // An interrupted search gives no negative certificate.
+    if (!limited || ok || budget>0) slot=2*key+ok;
     return ok;
 }
 
 bool from_entry(Mask w, int op, int goal) {
+    if (limited) budget=128;
     if (op==0) return solve(full^1,w,0,goal);
     for (int b=adj[1]; b; b &= b-1)
         if (solve(full^1^low(b),w,op-1,goal)) return true;
@@ -100,12 +118,14 @@ bool from_entry(Mask w, int op, int goal) {
 }
 
 array<vector<pair<int,int>>,8> options;
-int role[8], rest[9];
+int role[ports], rest[ports+1];
 // Return a mask of the entry operations for which a completion was found.
 int choose(int j, Mask w, int score, int pending) {
     int result=0;
-    if (j==8) {
+    if (limited && tries==0) return 0;
+    if (j==ports) {
         assert(score>=0);
+        if (limited) --tries;
         int goal=score>=2 ? 1 : 4;
         for (int i=0; i<3; ++i)
             if ((pending>>i&1) && from_entry(w,i,goal)) result|=1<<i;
@@ -114,7 +134,7 @@ int choose(int j, Mask w, int score, int pending) {
     for (auto [digit,value]: options[role[j]]) {
         if (score+value+rest[j+1]<0) break;
         result |= choose(j+1,w|(Mask(digit)<<(4*j)),score+value,pending^result);
-        if (result==pending) break;
+        if (result==pending || (limited && tries==0)) break;
     }
     return result;
 }
@@ -140,14 +160,15 @@ int main() {
         two[s]=size>4 || (size==4 && four_ok(s));
     }
     int tests;
-    assert(cin>>tests && 0<tests && tests<=(1<<24));
+    assert(cin>>tests && 0<tests && tests<=(1<<(3*ports)));
     for (int i=0; i<tests; ++i) {
         int code;
-        assert(cin>>code && 0<=code && code<(1<<24));
-        for (int j=7; j>=0; --j) {
+        assert(cin>>code && 0<=code && code<(1<<(3*ports)));
+        for (int j=ports-1; j>=0; --j) {
             role[j]=(code>>(3*j))&7;
             rest[j]=rest[j+1]+options[role[j]][0].second;
         }
+        if (limited) tries=30;
         if (choose(0,0,0,7)!=7) cout<<"miss "<<code<<'\n';
     }
     cout<<"checked "<<tests<<'\n';
