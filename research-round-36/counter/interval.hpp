@@ -6,7 +6,13 @@
 // 'Q' is an alternating four-cycle rooted at a white vertex.
 namespace {
 namespace interval {
-#ifdef BOARD_29
+#ifdef TRIMMED
+#ifndef REMATCH
+#error "TRIMMED needs the S,T labels retained by REMATCH."
+#endif
+constexpr int n=TRIMMED;
+static_assert(23<=n && n<=29);
+#elif defined(BOARD_29)
 constexpr int n=29;
 #else
 constexpr int n=28;
@@ -84,7 +90,7 @@ struct Graph {
     void init() {
         assert(!((white|flex)&~full) && !(white&flex));
         ordinary=full&~(white|flex);
-        goal=popcount(white)-n/5;
+        goal=popcount(white)-5;
         mate.init(pairs);
         for(int i=0;i<n;i++) {
             assert(!(initial[i]&(bit(i)|~full)));
@@ -171,7 +177,13 @@ struct Graph {
     int fewest=none, chosen=-1;
     Mask avoid=0, endpoint=0;
     bool eligible(Mask p,int need,int hit) {
-        if(!(moves.near(p)&p)) {
+#ifdef TRIMMED
+        // Restored white leaves have neighbours only among the S vertices.
+        const Mask ignore=outside;
+#else
+        constexpr Mask ignore=0;
+#endif
+        if(!(moves.near(p)&p) && popcount(p&~ignore)>=need) {
             int count=0;
             for(Mask u=p&ordinary;u;u-=low(u)) count+=popcount(extra[at(u)]&p);
             if(!count) return true;
@@ -189,7 +201,7 @@ struct Graph {
         Mask black=p&ordinary;
         if(moves.near(black)&black) return true;
         Mask targets=(p&~ordinary)|mate.near(black);
-        for(Mask b=black;b;b-=low(b)) {
+        for(Mask b=black&~ignore;b;b-=low(b)) {
             int i=at(b);
             Mask concern=targets&~pairs[i];
             if(g[i]&concern) continue;

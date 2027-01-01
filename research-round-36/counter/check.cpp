@@ -119,7 +119,7 @@ struct Value {
 Value required(int alpha) {
     Value price;
     for(int w=0;w<W;w++) {
-        int g=n/5-alpha;
+        int g=5-alpha;
         for(char c:words[w]) g+=(c=='U')-(c=='L'||c=='C');
         price.a[complete][w]=g;
         price.a[fullJ][w]=g+1;
@@ -169,7 +169,7 @@ struct Inventory {
     int u=0,r=0,p=0;
     Inventory operator+(Inventory b) const { return {u+b.u,r+b.r,p+b.p}; }
     int index() const {
-        assert(0<=u && u<=7 && 0<=r && r<=3 && 0<=p && p<=3);
+        assert(0<=u && u<=15 && 0<=r && r<=3 && 0<=p && p<=3);
         return (u*4+r)*4+p;
     }
 };
@@ -179,16 +179,29 @@ Inventory close(int k) {
 bool viable(int k,int size,Inventory parts) {
     auto [u,r,p]=parts+close(k);
     if(u>targetU || r>targetR || p>targetP) return false;
-    int missing=targetU-u+3*(targetR-r)+2*(targetP-p);
-    if(k==G || k==P || k==D) missing+=2;
-    if(k==O || k==L || k==No || k==Yes || (k>=I && k<=V)) ++missing;
+    int missing=3*(targetR-r)+2*(targetP-p);
+    if(k==P || k==D) missing+=2;
+    if(k==L || k==No || k==Yes || (k>=I && k<=V)) ++missing;
+#ifdef TRIMMED
+    missing+=2*(targetU-u)+(k==G || k==C);
+#else
+    missing+=targetU-u+2*(k==G)+(k==O);
+#endif
     return size+missing<=n;
 }
 bool terminal(int k) {
-    return k==A || k==B || k==F || k==C || k==R || k==Ready || k==M || k==E || k==N;
+#ifdef TRIMMED
+    if(k==O) return true;
+#else
+    if(k==C) return true;
+#endif
+    return k==A || k==B || k==F || k==R || k==Ready || k==M || k==E || k==N;
 }
 bool allowedS(const string &expr) {
     int s=count(expr.begin(),expr.end(),'g'), c=2*nu-tau;
+#ifdef TRIMMED
+    assert(s==targetU);
+#endif
     return 13-c-targetR<=s && s<=2*c-12 && (tau!=12 || s==12);
 }
 
@@ -276,11 +289,11 @@ struct Group {
 };
 vector<Group> bySize[n+1][types];
 // Current size only. No pointers into the vector of previous tables.
-vector<Row> building[types][128];
+vector<Row> building[types][256];
 using Signature=array<int8_t,W*modes>;
 map<Signature,ID> signatures;
 void freeze(int size) {
-    for(int k=0;k<types;k++) for(int i=0;i<128;i++) {
+    for(int k=0;k<types;k++) for(int i=0;i<256;i++) {
         auto &v=building[k][i];
         if(v.empty()) continue;
         Group group{{i/16,i/4%4,i%4},{}};
@@ -437,9 +450,16 @@ void build(int size) {
     add(No,A,Yes); add(Yes,A,Yes);
     for(int h:{A,I,V,P}) add(h,Bare,h);
     add(I,Bare,V);
+#ifdef TRIMMED
+    // One S,T pair at a time. Both ends receive their children before
+    // the pair closes. C and G are incomplete, O and R complete.
+    add(C,G,O,2); add(G,C,R,2);
+    add(G,O,G); add(C,R,C);
+#else
     // Critical trees with exactly two internal neighbours at each g.
     add(C,O,C,2); add(G,C,O,2); add(O,C,R,2);
     add(G,C,G); add(C,R,C);
+#endif
     for(int h:{A,B,F,M}) add(G,h,G);
     // Extra black children with a completed attachment.
     for(int q:{E,N,Ready,R}) {
@@ -490,6 +510,22 @@ void run(int part,int parts) {
 }
 
 int main(int argc,char **argv) {
+#ifdef TRIMMED
+    if(argc!=5 && argc!=7) {
+        cerr<<"Expected tau nu r s [part parts].\n";
+        return 1;
+    }
+    tau=number(argv[1]); nu=number(argv[2]); targetR=number(argv[3]);
+    targetU=number(argv[4]); // Count the surviving S,T pairs, not deleted leaves.
+    targetP=tau-nu-targetR;
+    int part=argc==7?number(argv[5]):0, parts=argc==7?number(argv[6]):1;
+    int c=2*nu-tau;
+    if(n!=2*nu+targetR || nu<11 || tau<12 || tau>15 ||
+       targetR<0 || targetR>3 || targetP<0 || targetP>3 ||
+       targetU<0 || targetU>nu || targetU<13-c-targetR || targetU>2*c-12 ||
+       (tau>nu && targetU>=c+targetR) || (tau==12 && targetU!=12) ||
+       part<0 || part>=parts) return 1;
+#else
     if(argc!=4 && argc!=6) {
         cerr<<"Expected tau nu r [part parts].\n";
         return 1;
@@ -500,5 +536,6 @@ int main(int argc,char **argv) {
     int part=argc==6?number(argv[4]):0, parts=argc==6?number(argv[5]):1;
     if(tau<12 || tau>n-14 || nu<11 || nu>tau || targetU<0 || targetU>7 ||
        targetP<0 || targetP>3 || targetR<0 || targetR>3 || part<0 || part>=parts) return 1;
+#endif
     run(part,parts);
 }

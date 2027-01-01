@@ -18,8 +18,12 @@ def candidates(n):
                     yield tau, nu, r
 
 
-def count(n, cases):
-    targets = {(n - 2 * b - r, r, a - b - r) for a, b, r in cases}
+def count(n, cases, trimmed=False):
+    def inventory(case):
+        a, b, r = case[:3]
+        return (case[3] if trimmed else n - 2 * b - r, r, a - b - r)
+
+    targets = {inventory(case) for case in cases}
     possible = {(i, j, k) for u, r, p in targets for i in range(u + 1)
                 for j in range(r + 1) for k in range(p + 1)}
 
@@ -73,27 +77,32 @@ def count(n, cases):
         next_ready = mul(j, y) + mul(y, j) + mul(y, y)
         roots = white_child + b + f + extras + mul(tree, c)
         g = mul(point, seq(roots))
-        o = mul(g, c)
-        next_c = mul(point, seq(o + mul(tree, rr)))
-        next_r = mul(o, c)
+        if trimmed:
+            # c now records O, the completed pair with a white root.
+            white_end = mul(point, seq(mul(tree, rr)))
+            next_c = mul(white_end, g)
+            next_r = mul(g, white_end)
+        else:
+            o = mul(g, c)
+            next_c = mul(point, seq(o + mul(tree, rr)))
+            next_r = mul(o, c)
         new = (next_a, next_b, next_z, next_f, next_e, next_m, next_n,
                next_bare, next_ready, next_c, next_r)
         if new == prev:
-            return {case: roots[n, n - 2 * nu - r, r, tau - nu - r]
-                    for case in cases for tau, nu, r in (case,)}
+            return {case: roots[(n,) + inventory(case)] for case in cases}
         prev = new
     raise AssertionError("series did not stabilize")
 
 
-def check(n, cases, lines):
-    expected = count(n, cases)
+def check(n, cases, lines, trimmed=False):
+    expected = count(n, cases, trimmed)
     sums = Counter()
     for case in cases:
-        a, b, c = case
         first = next(lines)
         size, tau, nu, r, u, p, made, opened, roots, expressions, low, raw, shapes = map(int, first.split())
-        assert size == n and (tau, nu, r) == case
-        assert (u, p) == (n - 2 * nu - r, tau - nu - r)
+        assert size == n and (tau, nu, r) == case[:3]
+        assert u == (case[3] if trimmed else n - 2 * nu - r)
+        assert p == tau - nu - r
         assert expressions == expected[case] > 0
         assert made >= roots > 0 and 0 <= low <= roots <= expressions
         assert 0 <= shapes <= raw <= expressions and opened >= low
@@ -120,7 +129,7 @@ def check(n, cases, lines):
         totals = [sum(values) for values in zip(*total)]
         assert totals[0] == shapes
         depth = max(row[-1] for row in total)
-        print(a, b, c, expressions, *totals[:3], depth)
+        print(*case, expressions, *totals[:3], depth)
         sums.update(expressions=expressions, shapes=shapes, calls=totals[1], visits=totals[2])
     assert not list(lines)
     print("total", len(cases), sums["expressions"], sums["shapes"], sums["calls"], sums["visits"])
@@ -129,6 +138,14 @@ def check(n, cases, lines):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("assertions are required")
+    if len(argv) == 7 and argv[1] == "trimmed":
+        tau, nu, r, lo, hi = map(int, argv[2:])
+        n = 2 * nu + r
+        assert 23 <= n <= 29 and 11 <= nu <= tau <= 15 and 0 <= r <= tau - nu <= 3
+        assert 0 <= lo <= hi <= nu
+        cases = [(tau, nu, r, s) for s in range(lo, hi + 1)]
+        check(n, cases, iter(stdin.read().splitlines()), trimmed=True)
+        raise SystemExit
     if len(argv) not in (2, 3, 5) or argv[1] not in ("28", "29"):
         raise SystemExit("expected n [equal | odd | pairs | major | tau nu r]")
     n = int(argv[1])
