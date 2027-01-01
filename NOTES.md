@@ -4,9 +4,11 @@
 
 [第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[全ての点数と根で $2d\le z\le\tau$](research-round-35/cover/All.md) を得た。奇閉路で同じ二本の腕に対する二通りの切り方を比較し、[前巡の二局の和](research-round-34/paired/Delta.md)と合わせて $4d+1\le n$、従って $4\le\gamma\le5$。[被覆数ごとの最大値と等号の根](research-round-35/root/Four.md)、[指定辺での改善](research-round-35/cover/Entry.md)、[葉の隣の成分](research-round-35/root/Leaf.md)を調べた。[成分の得点を足す定理](research-round-35/root/Additive.md)で予想 (P) の最小反例を絞った。 [被覆数で等号なら最大独立集合は一意](research-round-35/cover/Forced.md)で、$t=1$ なら $2d\le\nu$。[七点以上では $4d+3\le n$](research-round-35/root/Three.md)で、十一点と十五点に等号がある。
 
-$2d=\tau$ では[根と隣点を除いた二点以上の各成分での一穴と二穴](research-round-35/root/Contacts.md)の値がどの接点でも決まる。[さらに $\tau\ge8$ なら](research-round-35/root/ExtraLeaves.md)根と隣点を共有するほかの葉の数だけ $4d+3\le n$ が強まる。
+$2d=\tau$ では[根と隣点を除いた二点以上の各成分での一穴と二穴](research-round-35/root/Contacts.md)の値がどの接点でも決まる。[さらに $\tau\ge8$ なら](research-round-35/root/ExtraLeaves.md)根と隣点を共有するほかの葉の数だけ $4d+3\le n$ が強まる。 [被覆数十二以上で片方の枝だけ全駒を数える証明](research-round-35/root/OneArm.md)から、二か所に付く葉の合計にも制約がある。
 
-[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点](research-round-35/counter/Surplus.md)、[二十六点](research-round-35/counter/TwentySix.md)、[二十七点](research-round-35/counter/TwentySeven.md)の全ての候補を調べ、五倍評価の違反には二十八点以上が必要と分かった。[全黒点に二つ以上の白い隣点を持つ木](research-round-35/counter/HighBranches.md)に、任意の黒黒辺と、木で白い隣点が三つ以上の黒点への白黒辺を加えても五倍評価が成立する。さらに[白い隣点が二つの黒点一つ](research-round-35/counter/OneMore.md)にも辺を足すときは、根からその点までの木での距離が二十八以下なら五倍評価が成立する。[木と指定点を根ごとに選び直す](research-round-35/counter/Choice.md)と、長さに上限のない閉路の族にも使える。次は選び直しても距離二十九となる場合に五倍評価が成り立つか。
+[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点](research-round-35/counter/Surplus.md)、[二十六点](research-round-35/counter/TwentySix.md)、[二十七点](research-round-35/counter/TwentySeven.md)の全ての候補を調べ、五倍評価の違反には二十八点以上が必要と分かった。[全黒点に二つ以上の白い隣点を持つ木](research-round-35/counter/HighBranches.md)に、任意の黒黒辺と、木で白い隣点が三つ以上の黒点への白黒辺を加えても五倍評価が成立する。さらに[白い隣点が二つの黒点一つ](research-round-35/counter/OneMore.md)にも辺を足すときは、根からその点までの木での距離が二十八以下なら五倍評価が成立する。[木と指定点を根ごとに選び直す](research-round-35/counter/Choice.md)と、長さに上限のない閉路の族にも使える。[黒十六点以下](research-round-35/counter/Route.md)なら距離を問わない。次は黒十七点のとき、根から指定点まで二十九辺以上あるとき、道の外に残る黒一点か二点を処理できるか。
+
+[閉じた歩道で白い穴を一周させる手順](research-round-35/counter/Walk.md)により、交互閉路に付ける葉の間隔の制限が外れた。通常跳躍だけで[目標の補集合に一辺だけあるときの全初期穴](research-round-35/counter/OneEdge.md)を判定した。
 
 直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。子長差を制限する場合にも[許容幅による最悪値](research-round-35/grammar/Tolerance.md)と[許容比が零に近付く場合の一様上界](research-round-35/grammar/RatioBand.md)を得た。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
 

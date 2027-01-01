@@ -14,6 +14,7 @@
 |[葉根](root/Leaf.md)・[複数成分](root/Additive.md)|葉の最後の接点 315,088 結合。複数成分は 75,251、71,202、60,654 出力|直接検査は葉で七点まで、複数成分で八点まで|
 |[各成分の接点](root/Contacts.md)|成分の結合 13,928 件、途中表 1,968 件。最後の二成分 902 件、非葉の検査 205 件|別に 275 盤で延べ 9,150 通りの接点と処理順を検査。奇数の成分に条件を付けた分類|
 |[根と隣点を共有する葉](root/ExtraLeaves.md)|黒点数の和が六の二枝 47 組から三組。七点で 1,504 通り、二局同時に二駒以下は零|$2d=\tau\ge8$ の場合。表の拡張なしの出力は従来通り|
+|[一方の枝からだけ全駒を数える](root/OneArm.md)|二つの下界を小盤 1,032 通りで照合し、大きい方が 72 通りで等号|二枝の表を再使用。白点集合を除いた後に仮定がある|
 |[被覆数十三](cover/Thirteen.md)|縮小した二十四点で 1,157,579、二十五点で 835,396 回の生成。逆順と未定義動作の検査でも一致|元の点数に上限はない。帰着には手証明を使う|
 |[奇閉路と根の位置](cover/OneCycle.md)|327,881 件の結合。二語を組み合わせる全候補を使う場合とも照合|奇閉路をいくら長くしてもよい。入口の仮定あり|
 |[黒黒の組の固定](cover/WhitePairs.md)と[一閉路の全根](cover/OneCycleAll.md)|分解は六点まで照合、一閉路は 783,952 件|前者は手証明、後者は計算機援用|
@@ -27,6 +28,9 @@
 |[白黒間が森](counter/Branches.md)・[白い隣点が三つ以上の黒点](counter/HighBranches.md)|16,573,345、24,535,948 結合。後者は九点以下で 2,624 盤・23,222 根を別検査|任意の黒黒辺を許す。白黒辺を追加できるかは木で判定|
 |[白い隣点が二つの黒点一つにも追加](counter/OneMore.md)|80,770,051 結合。出発点と最終段階 20,742,180 件。十点以下で延べ 30,457 根|木で指定点まで二十八辺以内。木の大きさに制限はない|
 |[根ごとに木と指定点を選ぶ](counter/Choice.md)|白黒間の 1,037 通り、木 9,294 本、延べ 6,970 根。二つの極小集合がある十点も検査|最短距離の式は手証明。根の位置に条件がある|
+|[黒十六点までの距離制限の除去](counter/Route.md)|道の手順 1,160 通り、末端の接続 152 通り|道の外の黒が高々一点の場合を使う。全域木の条件は残る|
+|[交互の閉じた歩道](counter/Walk.md)|252 列で 3,798 初期穴と歩道上の 2,268 根。別に六十二点の例|手証明。白点の再訪を含む|
+|[目標の外の一辺](counter/OneEdge.md)|5,685 盤で 39,147 初期穴。別に交互閉路 28 通りと橋や平行辺など 77 通り|通常跳躍を前向きに全探索。線形時間の判定を使える場合は三通りで比較|
 |[九点の枝](matching/NineSpokes.md)と[複数の付け先](matching/PairedSpokes.md)|512 配置で各一手の不等式、92 独立配置の下界。新根への移動 56 条件|役の割当ては二種類の組が道と偶閉路を作ることによる|
 |[マッチング数十以下](counter/LowMatching.md)|[記録](counter/low.txt)の二十四行の式数を別計数。元の規則の最短路も二点から六点まで調べた|木の外の辺を戻す手順は証明に含めた|
 |[二十四点で $t=0$](counter/Equal.md)|[6,799,233,794,323 式](counter/equal.txt)、1,451 形、13,403 区間|$\tau=\nu=10,11,12$|
@@ -57,6 +61,9 @@ python3.12 -B research-round-35/counter/check_branches_small.py
 python3.12 -B research-round-35/counter/check_high_small.py
 python3.12 -B research-round-35/counter/check_one_more.py
 python3.12 -B research-round-35/counter/check_choice.py
+python3.12 -B research-round-35/counter/check_route.py
+python3.12 -B research-round-35/counter/check_walk.py
+python3.12 -B research-round-35/counter/check_one_edge.py
 python3.12 -B research-round-35/cover/check_protected.py
 python3.12 -B research-round-35/matching/check_repair_cost.py
 ~~~
@@ -71,6 +78,7 @@ python3.12 -B research-round-35/root/check_leaf.py
 python3.12 -B research-round-35/root/check_three.py
 python3.12 -B research-round-35/root/check_contacts.py
 python3.12 -B research-round-35/root/check_extra_leaves.py
+python3.12 -B research-round-35/root/check_one_arm.py
 python3.12 -B research-round-35/root/check_additive.py
 python3.12 -B research-round-35/root/check_insertions.py
 python3.12 -B research-round-35/root/check_bridge_leaves.py
@@ -102,9 +110,10 @@ lake env lean -DwarningAsError=true ../../research-round-35/cover/Width.lean
 lake env lean -DwarningAsError=true ../../research-round-35/cover/Half.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/Four.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/Three.lean
+lake env lean -DwarningAsError=true ../../research-round-35/root/OneArm.lean
 ~~~
 
-順に二、二、四、四、四、七、五、四、三定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。この仮定はその後の全盤の定理で満たされた。
+順に二、二、四、四、四、七、五、四、三、二定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。この仮定はその後の全盤の定理で満たされた。
 
 ## 通常の直線文法
 
