@@ -51,7 +51,11 @@ Choice pending() {
 
 // Q counts unmatched white children added to a black vertex.
 // L and L+1 represent all larger sizes of the same parity.
+#ifdef SUBDIVISION_ONLY
+constexpr int L=16,Q=0;
+#else
 constexpr int L=12,Q=2;
+#endif
 using Grid=array<array<Row,L+2>,Q+1>;
 int bin(int k) {
     assert(0<=k && k<=2*(L+1));
@@ -110,6 +114,7 @@ void build(Grid& rows) {
     cout<<"generation "<<g<<" products "<<products<<endl;
 }
 
+#ifndef SUBDIVISION_ONLY
 // Upper bounds forced by F=alpha-ceil(a/2), M=alpha-1-floor(a/2).
 // An open white root carries one extra unit.
 bool fits(const Table& t,int a,int extra=0) {
@@ -203,8 +208,10 @@ void three(const Grid& r) {
     assert(triples&&left);
     cout<<"triples "<<triples<<" remaining "<<left<<endl;
 }
+#endif
 } // namespace
 
+#ifndef SUBDIVISION_ONLY
 int main() {
     initialize_tables();
     assert((slots[0]==pair{1,2}));
@@ -215,3 +222,4 @@ int main() {
     nonleaf(r);
     three(r);
 }
+#endif
