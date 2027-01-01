@@ -5,8 +5,10 @@
 namespace {
 enum Kind { A,B,Z,F,K,H,I,J,X,Y,V,D,E,P,L,C,G,O,R,types };
 enum Mode { pending, emptyRoot, complete, modes };
-constexpr int imp=-80, n=24, bound=4;
-int singles; // 0 or 1. The pairs contribute two marked vertices each.
+constexpr int imp=-80, n=interval::n, bound=4;
+int singles; // Limit (0 or 1). The pairs contribute two marked vertices each.
+int max_trees() { return n==26?4:bound-singles; }
+int max_marked() { return n==26?2:bound-singles; }
 
 struct Value {
     int8_t a[modes][W];
@@ -24,7 +26,7 @@ struct Value {
 Value required(int alpha) {
     Value p;
     for(int i=0;i<W;i++) {
-        int g=4-alpha;
+        int g=n/5-alpha;
         for(char c:words[i]) g+=(c=='U')-(c=='L'||c=='C');
         p.a[complete][i]=g;
     }
@@ -245,9 +247,10 @@ int extra(int kind) {
     return 0;
 }
 bool fits(int kind,int u,int k) {
-    return u+(kind>=C)<=bound-singles && k+extra(kind)<=bound-singles;
+    return u+(kind>=C)<=max_trees() && k+extra(kind)<=max_marked();
 }
 bool wanted(int u,int k) {
+    if(n==26) return u==k+2 && k<=2;
     if(singles) return u==3 && k==3;
     return (u==2 && k==2) || (u==4 && (k==2 || k==4));
 }
@@ -306,8 +309,8 @@ void run() {
     put(A,4,0,0,square());
     put(D,1,0,0,b);
     // Save only pointers to fixed atoms and rows of smaller sizes.
-    for(int size=2;size<=n;size++) for(int k=0;k<=bound-singles;k++) {
-        for(int u=0;u<=bound-singles;u++) {
+    for(int size=2;size<=n;size++) for(int k=0;k<=max_marked();k++) {
+        for(int u=0;u<=max_trees();u++) {
             auto close=[&](int out,const Row &a,int j) {
                 for(auto &b:rows[j][size-1][u][k]) generate(out,size,u,k,a,b,'1');
             };
@@ -353,8 +356,8 @@ void run() {
             for(int h:{A,B,F}) add(G,h,G);
         }
     }
-    cout<<"singletons "<<singles<<" generated "<<generated<<" opened "<<opened<<"\n";
-    for(auto [u,k]:{pair{2,2},pair{4,2},pair{4,4},pair{3,3}}) if(wanted(u,k)) {
+    cout<<(n==26?"singleton-limit ":"singletons ")<<singles<<" generated "<<generated<<" opened "<<opened<<"\n";
+    for(auto [u,k]:{pair{2,0},pair{3,1},pair{2,2},pair{4,2},pair{4,4},pair{3,3}}) if(wanted(u,k)) {
         auto &s=stats[u][k];
         assert(s.roots);
         interval::Stats v;
@@ -368,6 +371,12 @@ void run() {
 }
 
 int main(int argc,char **argv) {
+    if(n==26) {
+        if(argc!=1) return 1;
+        singles=1;
+        run();
+        return 0;
+    }
     if(argc!=2 || (string(argv[1])!="0" && string(argv[1])!="1")) {
         cerr<<"Expected the singleton count 0 or 1.\n";
         return 1;

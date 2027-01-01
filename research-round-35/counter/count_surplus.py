@@ -3,6 +3,8 @@
 from collections import Counter
 import sys
 
+ORDER = 26 if sys.argv[1:] == ["26"] else 24
+
 
 # n vertices, u critical trees, k marked vertices.
 # The parity of k is the exponent of the singleton variable, whose square is zero.
@@ -10,7 +12,7 @@ def mul(a, b):
     result = Counter()
     for (i, u, k), x in a.items():
         for (j, v, h), y in b.items():
-            if i+j <= 24 and u+v <= 4 and k+h <= 4 and k%2+h%2 <= 1:
+            if i+j <= ORDER and u+v <= 4 and k+h <= 4 and k%2+h%2 <= 1:
                 result[i+j, u+v, k+h] += x*y
     return result
 
@@ -31,7 +33,7 @@ def count():
     single = Counter({(0, 0, 1): 1})
     pair = Counter({(0, 0, 2): 1})
     prev = (Counter(),)*8
-    for _ in range(28):
+    for _ in range(ORDER+4):
         a, b, z, f, d, e, c, r = prev
         p = mul(d, d)
         ell = mul(d, e)+mul(e, d)+mul(e, e)
@@ -70,19 +72,27 @@ def count():
 def main():
     if not __debug__:
         raise RuntimeError("assertions are required")
+    if sys.argv[1:] not in ([], ["26"]):
+        raise SystemExit("expected no argument or 26")
     table = count()
     lines = iter(sys.stdin.read().splitlines())
     sums = [0]*9
-    for singletons, cases in enumerate((((2, 2), (4, 2), (4, 4)), ((3, 3),))):
+    if ORDER == 26:
+        header = "singleton-limit"
+        batches = [(1, ((2, 0), (3, 1), (4, 2)))]
+    else:
+        header = "singletons"
+        batches = [(0, ((2, 2), (4, 2), (4, 4))), (1, ((3, 3),))]
+    for singletons, cases in batches:
         settings = next(lines).split()
-        assert settings[::2] == ["singletons", "generated", "opened"]
+        assert settings[::2] == [header, "generated", "opened"]
         assert int(settings[1]) == singletons and min(map(int, settings[3::2])) > 0
         for expect in cases:
             u, k, *data, depth = map(int, next(lines).split())
             roots, size, low, raw, distinct, calls, protected, whole, visits = data
-            assert (u, k) == expect and table[24, u, k] == size
+            assert (u, k) == expect and table[ORDER, u, k] == size
             assert 0 <= low <= roots <= size and 0 <= distinct <= raw <= size
-            assert distinct <= calls <= visits and 0 <= depth <= 253
+            assert distinct <= calls <= visits and 0 <= depth <= (ORDER-1)*(ORDER-2)//2
             assert 0 <= protected+whole <= calls-distinct
             sums = [x+y for x, y in zip(sums, data, strict=True)]
             print(u, k, size)

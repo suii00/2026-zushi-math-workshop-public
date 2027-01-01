@@ -1,12 +1,16 @@
 #pragma once
 #include "words.hpp"
 
-// All completions of a colored spanning subgraph on 24 vertices.
+// All completions of a colored spanning subgraph.
 // 'w' is white, 'b' ordinary black, 'x' exchangeable black.
 // 'Q' is an alternating four-cycle rooted at a white vertex.
 namespace {
 namespace interval {
+#ifdef SURPLUS_26
+constexpr int n=26;
+#else
 constexpr int n=24;
+#endif
 using Mask=uint32_t;
 constexpr Mask bit(int i) { return Mask(1)<<i; }
 constexpr Mask full=bit(n)-1;
@@ -21,7 +25,7 @@ Mask next_split(Mask p) {
 }
 using Adj=array<Mask,n>;
 struct Table {
-    Mask a[4][64]={};
+    Mask a[(n+5)/6][64]={};
     void init(const Adj &e) {
         for(int i=0;i<n;i++) {
             auto &b=a[i/6];
@@ -30,7 +34,9 @@ struct Table {
         }
     }
     Mask near(Mask p) const {
-        return a[0][p&63]|a[1][(p>>6)&63]|a[2][(p>>12)&63]|a[3][p>>18];
+        Mask result=0;
+        for(int j=0;j<n;j+=6) result|=a[j/6][(p>>j)&63];
+        return result;
     }
 };
 void edge(Adj &g,int i,int j) {
@@ -102,7 +108,7 @@ struct Graph {
     void init() {
         assert(!((white|flex)&~full) && !(white&flex));
         ordinary=full&~(white|flex);
-        goal=popcount(white)-4;
+        goal=popcount(white)-n/5;
         mate.init(pairs);
         for(int i=0;i<n;i++) {
             assert(!(initial[i]&(bit(i)|~full)));
