@@ -1,5 +1,8 @@
-// OnePair.md, TwoPairs.md and Saturation.md. Exceptional pairs, arbitrary root.
+// OnePair.md, TwoPairs.md Saturation.md and Half.md. Exceptional pairs, arbitrary root.
 #include "cycle_tables.hpp"
+#if defined(BLACK_SINGLE) && !defined(SATURATE_Q)
+#define SATURATE_Q
+#endif
 #if defined(SATURATE_Q) && !defined(TWO_Q)
 #define TWO_Q
 #endif
@@ -12,6 +15,9 @@ constexpr int limit=1;
 #endif
 enum Single {A,B,Z,F,K,H,T,E,G,Wait,Seen,BarePair,SpecialPair,
 #ifdef TWO_Q
+#ifdef BLACK_SINGLE
+             M1,MO,MB,
+#endif
              Path,
 #endif
              NS};
@@ -175,7 +181,11 @@ bool outer(int g) {
     auto put=[&](Single c, Table t) {
         round_table(t,0);
         if(g<0)add_count(products);
-        if (c==A || c==B || c==F || c==E || c==T || c==SpecialPair) root(t,outer_roots,g);
+        bool terminal=c==A || c==B || c==F || c==E || c==T || c==SpecialPair;
+#ifdef BLACK_SINGLE
+        terminal|=c==MO;
+#endif
+        if(terminal)root(t,outer_roots,g);
         changed|=offer(single,dst,c,t,g);
     };
     auto choose=[&](Pair c,Choice p) {
@@ -189,6 +199,15 @@ bool outer(int g) {
         changed|=single[0][T].store(t,g);
         put(A,square());
         dst=1;
+#ifdef BLACK_SINGLE
+        // A singleton has weight four. Its peg costs four when present.
+        Table m;
+        m.fill(missing);
+        m[0]=m[3]=0;
+        m[1]=4;
+        clip(m);
+        put(M1,m);
+#endif
         put(Wait,bare);
         dst=0;
         for(Pair c:{I,II,X})choose(c,Choice(i,b));
@@ -240,7 +259,11 @@ bool outer(int g) {
         dst=min(limit,q+rbit);
         // Each endpoint can receive any ordinary branch.
         // Seen and SpecialPair have a white child at one of the endpoints.
-        if(q)for(Single c:{A,B,F,E,SpecialPair}){
+        if(q)for(Single c:{A,B,F,E,SpecialPair
+#ifdef BLACK_SINGLE
+                           ,MO
+#endif
+                           }){
             for(Single l:{Wait,Seen,BarePair,SpecialPair}){
                 // At a pending exceptional endpoint, join an additional
                 // exceptional branch only after the branches with no marks.
@@ -261,6 +284,15 @@ bool outer(int g) {
 #endif
             {H,K,A},{T,G,T},{G,T,E},{G,T,G},{A,E,A},{B,E,B},{F,E,F},{Z,E,Z},
             {K,E,K},{Z,E,K},{G,A,G},{G,B,G},{G,F,G},{G,E,G},
+#ifdef BLACK_SINGLE
+            // MB starts with a designated black child. MO has any first child.
+            {Path,MO,Path},
+            {M1,A,MO},{M1,B,MO},{M1,F,MO},{M1,SpecialPair,MO},{M1,E,MO},
+            {M1,B,MB},{M1,F,MB},{M1,SpecialPair,MB},
+            {MB,A,MB},{MB,B,MB},{MB,F,MB},{MB,E,MB},{MB,SpecialPair,MB},
+            {MO,A,MO},{MO,B,MO},{MO,F,MO},{MO,E,MO},{MO,SpecialPair,MO},
+            {A,MB,A},{B,MO,B},{F,MO,F},{Z,MO,Z},{K,MO,K},{Z,MO,K},{G,MO,G},{Z,MO,B},
+#endif
             {A,BarePair,A},{A,SpecialPair,A},{B,SpecialPair,B},{F,SpecialPair,F},{Z,SpecialPair,Z},
             {K,SpecialPair,K},{Z,SpecialPair,K},{G,SpecialPair,G},{Z,SpecialPair,B},
         }) {
@@ -284,6 +316,9 @@ bool outer(int g) {
 #endif
             {J,F,J},{II,G,II},{X,E,X},{J,E,J},
             {I,E,I},{I,E,V},
+#ifdef BLACK_SINGLE
+            {I,MB,I},{I,MB,V},{X,MO,X},{J,MO,J},
+#endif
             {I,BarePair,I},{I,BarePair,V},{I,SpecialPair,I},{I,SpecialPair,V},{X,SpecialPair,X},{J,SpecialPair,J},
         }) {
             // Process unmarked children first among children of the fixed color.
@@ -323,6 +358,9 @@ int main() {
     std::cout<<"fixed "<<h<<"\n";
     std::cout<<"A B Z F K H T E G Wait Seen BarePair SpecialPair"
 #ifdef TWO_Q
+#ifdef BLACK_SINGLE
+             <<" M1 MO MB"
+#endif
              <<" Path"
 #endif
              <<"\n";
