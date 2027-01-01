@@ -1,5 +1,7 @@
 # 問題13　損失の指数を幅で割った極限は存在する
 
+**第36巡の追記。** [一般下界四の点検](../../research-round-36/cover/Audit.md)で範囲は **$4\le\gamma\le5$** のまま。[最大マッチング数十二以下で $2d\le\nu$](../../research-round-36/cover/Twelve.md)、[二十八点以下で $5d\le n$](../../research-round-36/counter/Trimmed.md)。全域木で各黒点に白い隣点を二つ以上確保し、完成盤で三つ以上あるのに木で二つになる黒点が高々一つなら、白が独立という条件の下で[任意の点数と根で $5d\le n$](../../research-round-36/matching/Exception.md)。[一点の開近傍が最小被覆なら $9d\le n+4$](../../research-round-36/root/Constant.md)。[十六点以上での $4d+3=n$ の必要条件](../../research-round-36/root/Subdivision.md)も強めた。いずれも本稿の変分式への応用であり、Lean で新たに検証した範囲は[検証記録](../../research-round-36/Verify.md)に示した。
+
 **第35巡の追記。** 二点以上の全ての盤と根で[被覆数による評価 $2d\le\tau$](../../research-round-35/cover/All.md)を得た。[第34巡の二局の和](../../research-round-34/paired/Delta.md)と合わせて $4d+1\le n$。一点なら $d=0$ なので、以下の上限の取り方で **$4\le\gamma\le5$** である。[七点以上では $4d+3\le n$](../../research-round-35/root/Three.md) で、十一点と十五点で鋭い。$\gamma=5$ の成否は未決である。
 
 **第34巡の追記。** [自由成分と二局の得点和](../../research-round-34/root/AnyBound.md)により、二点以上で $34d+10\le9n$。この時点の範囲は $34/9\le\gamma\le5$。

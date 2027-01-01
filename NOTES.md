@@ -1,5 +1,15 @@
 # 研究の再開記録
 
+## 2027-01-02　第36巡　二十八点の全根、マッチング数十一・十二と全域木の例外一つ
+
+[第36巡の索引](research-round-36/README.md)・[評価](research-round-36/Review.md)・[検証と再開](research-round-36/Verify.md)。問題13の指定根の派生問題は **$4\le\gamma\le5$**。[一般下界四の点検](research-round-36/cover/Audit.md)では一辺での同期370規則を別に導いた。閉性の全検査には第35巡の実装を用いた。
+
+[最大マッチング数十一で点数を問わず $2d\le\nu$](research-round-36/counter/Trimmed.md)。[二十八点で $\nu\ge12$ の十通り](research-round-36/counter/Pairs.md)と合わせて二十八点以下の全ての根で $5d\le n$。さらに[全根で $10d+3\le7\nu-4(\tau-\nu)$](research-round-36/cover/Twelve.md) を得て、$2d\le\nu$ が成り立つ範囲を $\nu\le12$ に広げた。白が独立で全域木の各黒が白二点以上に接し、完成盤での白い隣点が三つ以上なのに木では二つになる黒が高々一つなら、[距離も黒点数も問わず五倍評価](research-round-36/matching/Exception.md)。[黒十七点以下](research-round-36/matching/Windows.md)なら例外も空にする。別に[一点の開近傍が最小被覆なら $9d\le n+4$](research-round-36/root/Constant.md) で係数と定数が決まった。
+
+$n=4d+3$ で十六点以上なら、[三十一点以上で $\tau=2d+1,\ \alpha=2d+2$](research-round-36/root/Odd.md)、[臨界独立集合の共通部分とその近傍の外に点が残る](research-round-36/root/Subdivision.md)。さらに [$\nu=\tau$ なら根は必須の葉](research-round-36/root/Mandatory.md)。独立した[直線文法の論文草稿](research-round-36/grammar/Rising.md)では、短い部分語の制約を課す長さを全域で動かした。[子長差の許容指数を動かす場合](research-round-36/grammar/ThinGrid.md)も進んだ。
+
+**次の一問。** [二つの例外からの補修](research-round-36/Review.md#4次に判定する一問)が同じ木で合流するとき、二度の損を避けて $5d\le n$ を保てるか。有限側は[二十九点の十九候補](research-round-36/counter/TwentyNine.md)のうち $(\tau,\nu,r)=(15,14,1)$ で最初の22,358形を検査済み。[区画一から再開](research-round-36/Verify.md#4二十九点の再開)する。未検査は七区画156,499形と他の十八候補。
+
 ## 2027-01-01　第35巡　全根で $2d\le\tau$、一般下界 $4$、二十七点までの五倍評価と短い部分語の制約
 
 [第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[全ての点数と根で $2d\le z\le\tau$](research-round-35/cover/All.md) を得た。奇閉路で同じ二本の腕に対する二通りの切り方を比較し、[前巡の二局の和](research-round-34/paired/Delta.md)と合わせて $4d+1\le n$、従って $4\le\gamma\le5$。[被覆数ごとの最大値と等号の根](research-round-35/root/Four.md)、[指定辺での改善](research-round-35/cover/Entry.md)、[葉の隣の成分](research-round-35/root/Leaf.md)を調べた。[成分の得点を足す定理](research-round-35/root/Additive.md)で予想 (P) の最小反例を絞った。 [被覆数で等号なら最大独立集合は一意](research-round-35/cover/Forced.md)で、$t=1$ なら $2d\le\nu$。[七点以上では $4d+3\le n$](research-round-35/root/Three.md)で、十一点と十五点に等号がある。

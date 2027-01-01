@@ -1,10 +1,12 @@
 # 全16問の研究評価
 
-2027年1月1日。[第28巡の評価](research-round-28/Review.md)に続き、[第29巡](research-round-29/README.md)から[第35巡](research-round-35/README.md)までの進展を反映した。公開版 `05f4401` までの初期ノート・第1〜20巡・集中研究を読み直し、第21巡で加えた成果と問題13の続編を併記した。判定と再検証は AI による。人間の専門家による査読、優先権の認定、全プログラムの再実行は行っていない。
+2027年1月2日。[第28巡の評価](research-round-28/Review.md)に続き、[第29巡](research-round-29/README.md)から[第36巡](research-round-36/README.md)までの進展を反映した。公開版 `05f4401` までの初期ノート・第1〜20巡・集中研究を読み直し、第21巡で加えた成果と問題13の続編を併記した。判定と再検証は AI による。人間の専門家による査読、優先権の認定、全プログラムの再実行は行っていない。
 
 **一つだけ読むなら、問題13の[一辺の削除が効く頻度と典型形](research-round-21/solitaire/README.md)。** 問いは「いつか一例もなくなるか」から「例外はどんな形で、どれほど少ないのか」へ変わる。駒を遠くまで送るのに必要な手数と、遠くの駒に残る影響力を反対側から見積もると、同じ黄金比が現れる。その距離が、ほとんど全ての例外に共通する道の長さまで決める。原問は[外部の公開証明](lean/solitaire-half-audit/README.md)で二頂点以上の全てについて解決済みである。以前の特殊な場合は別証明として評価する。
 
 [読者向けの選集](RESULTS.md) · [評価基準](QUALITY.md) · [次に調べる問い](RESEARCH_PRIORITIES.md) · [各巡の時系列](NOTES.md)
+
+[第36巡の評価](research-round-36/Review.md)では、[例外の黒が一つなら距離と黒点数を限らず五倍評価](research-round-36/matching/Exception.md)、[中心の近傍が最小被覆なら $9d\le n+4$ が最良](research-round-36/root/Constant.md)、[短い部分語の制約を動かすときの通常文法の分類](research-round-36/grammar/Rising.md)を暫定 A とした。[マッチング数十一の全点数と二十八点以下の全指定根](research-round-36/counter/Trimmed.md)、[偶奇による一般評価の定数改善とマッチング数十二](research-round-36/cover/Twelve.md)は暫定 B、[二十九点](research-round-36/counter/TwentyNine.md)は未完で暫定 C。[一般下界四の検査](research-round-36/cover/Audit.md)で同期規則を独立に確かめ、全ての盤での係数は $4\le\gamma\le5$ のまま。人の査読、初出確認は未了で、S 確定なし。
 
 [第33巡](research-round-33/README.md)では[余る奇成分と臨界独立集合で同時に残す駒](research-round-33/pairs/Center.md)を数え、二点以上で $26d+8\le7n$、$\gamma\ge26/7$ を得た。全指定根への改善を A とする。計算機援用で、係数を導く算術は Lean で検査した。一般の五倍評価は未決で、初出確認と人による査読は未了である。[三穴から任意の多穴への強化](research-round-33/branches/Transport.md)、[独立代表を緩めた最適値との差の決定](research-round-33/counts/Gap.md)を A、[二十一点までの五倍評価](research-round-33/counter/Short.md)を C とする。
 
@@ -95,6 +97,7 @@
 | [第33巡](research-round-33/README.md) | 三穴と多穴、奇成分への入口、二十一点までの五倍評価、独立代表の価格差、重み付きマークグラフと部分語数による文法長 |
 | [第34巡](research-round-34/README.md) | 指定辺での二局の和、奇成分の出口数に依存しない下界、被覆数十二以下、分岐を空にする手順、二十二・二十三点の全検査、通常文法と子長差を制限する文法の二稿 |
 | [第35巡](research-round-35/README.md) | $\gamma\ge4$、被覆数ごとの最大値、マッチング数十以下、二十七点までの五倍評価、黒黒辺の追加、二局の加点、文字数と短い部分語の制約による通常文法の分類、子長差による最悪値の変化 |
+| [第36巡](research-round-36/README.md) | 例外一つの全域木、中心の近傍での最良定数、マッチング数十一と十二、二十八点までの五倍評価、四倍評価の等号に近い根、短い部分語の制約を動かすときの通常文法の最悪規則数 |
 
 ## 検証記録と訂正
 

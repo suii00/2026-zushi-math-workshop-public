@@ -39,13 +39,14 @@ partial29.txt 1 1 37981110158413 22358 74456 1525771765
 
 いずれも表や規則の出力数をグラフの数と解釈しない。上の有限表を入力サイズの上限なしで使える理由は、各稿の分解、弱い表への置換の単調性、初期値と全結合への閉性、対象の根での不等式にある。
 
-## 3　マッチング数十一と二十八点
+## 3　マッチング数十一、十二と二十八点
 
 * [残部の検査](cover/Rest.md#5別の数え方と再現)では七点の完全成分を別に扱った。23点で4,629,648出力。六行について別計数の合計は2,437,665,655,912式。
 * [細分木の検査](cover/Forest.md#6別計数と再現)では縮小後24点と25点で復元後に得点が不足した式が1,625件と3,090件あり、137,114件と408,001件の辺の選択を扱った。
 * [特別な組を残した縮小](counter/Trimmed.md#3検証)では23点と24点でそれぞれ56形62区間、348形352区間。23点の結果は通常版。[別証明](cover/Pair.md#7再現)では不足する23件について、独立数から必要な追加辺を一つ選び、復元した式での成功手順9,133本を Python でも検証した。分解の一部と同期は共通である。
 * これらの縮小では余る葉を外し、元の盤の全辺で独立にできるように得点を数えた。縮小後と同じ点数の任意の盤を検査した結論とは区別する。
 * 二十八点で $\nu\ge12$ の十通りは[普通の組](counter/Mixed.md#6被覆数とマッチング数が等しい三通り)、[奇閉路](counter/Odd.md#2検算)、[黒黒の組](counter/Pairs.md#3検算)の全手順を参照。[組み直し](counter/Pairs.md#2必須辺を使って終点の組を選び直す)の小例1,658,880件も検査した。訪問記録は32 MiB で、これはプログラム全体の必要メモリではない。
+* [マッチング数十二](cover/Twelve.md)では新たな盤面探索を要しない。二局の和に関する第33〜35巡の定理を同じ分解に適用し、下記の整数計算を検査した。
 
 ## 4　二十九点の再開
 
@@ -70,9 +71,10 @@ cd lean/edge-loss
 lake env lean -DwarningAsError=true ../../research-round-36/root/Odd.lean
 lake env lean -DwarningAsError=true ../../research-round-36/root/Hub.lean
 lake env lean -DwarningAsError=true ../../research-round-36/root/Subdivision.lean
+lake env lean -DwarningAsError=true ../../research-round-36/cover/Twelve.lean
 ~~~
 
-[固定ツールチェーン](../lean/edge-loss/lean-toolchain)は Lean 4.37.0-rc1。[三つの算術命題](root/Odd.lean)、[中心の収支と丸めの四命題](root/Hub.lean)、[二つの接頭手順と二つの算術命題](root/Subdivision.lean)を検査した。`#print axioms` で三手と九手の再生に公理依存はなく、算術は `propext`、`Classical.choice`、`Quot.sound` の範囲であった。未証明項なし。一般の盤の分解、外部の表、定数四への改善は含まない。
+[固定ツールチェーン](../lean/edge-loss/lean-toolchain)は Lean 4.37.0-rc1。[三つの算術命題](root/Odd.lean)、[中心の収支と丸めの四命題](root/Hub.lean)、[二つの接頭手順と二つの算術命題](root/Subdivision.lean)、[障壁の個数と偶奇に関する四命題](cover/Twelve.lean)を検査した。`#print axioms` で三手と九手の再生に公理依存はなく、算術は `propext`、`Classical.choice`、`Quot.sound` の範囲であった。未証明項なし。一般の盤の分解、外部の表、定数四への改善は含まない。
 
 直線文法の検査はリポジトリ直下から次を実行する。
 
