@@ -12,6 +12,13 @@ constexpr Mask bit(int i) { return Mask(1)<<i; }
 constexpr Mask full=bit(n)-1;
 int at(Mask p) { assert(p); return countr_zero(p); }
 Mask low(Mask p) { return p&-p; }
+Mask next_split(Mask p) {
+#ifdef REVERSE_INTERVALS
+    return bit_floor(p);
+#else
+    return low(p);
+#endif
+}
 using Adj=array<Mask,n>;
 struct Table {
     Mask a[4][64]={};
@@ -52,6 +59,11 @@ struct Graph {
     int pos=0, goal;
     size_t idx=0;
     Stats& stats;
+#ifdef INTERVAL_AUDIT
+    bool use_bound=true;
+#else
+    static constexpr bool use_bound=true;
+#endif
 
     int parse(const string &s) {
         assert(idx<s.size() && pos<n);
@@ -143,7 +155,7 @@ struct Graph {
         add_count(stats.states);
         int hit=popcount(p&~ordinary);
         if(eligible(p,need,hit)) return true;
-        if(!left || (hit+left+1<need && fewest<none)) return false;
+        if(!left || (use_bound && hit+left+1<need && fewest<none)) return false;
         Mask mids=moves.near(p)&p&moves.near(full^p);
         for(int k=0;k<2;k++) {
             Mask c=mids&(k?~ordinary:ordinary);
@@ -190,16 +202,28 @@ struct Graph {
         };
         if(p) {
             add_count(stats.endpoint_splits);
-            for(Mask u=p&ordinary;u;u-=low(u)) {
-                int i=at(u);
-                for(Mask t=options[i]&p;t;t-=low(t)) split(i,at(t));
+            for(Mask u=p&ordinary;u;u-=next_split(u)) {
+                int i=at(next_split(u));
+                for(Mask t=options[i]&p;t;t-=next_split(t)) split(i,at(next_split(t)));
             }
         } else {
             add_count(stats.protected_splits);
-            for(;must;must-=low(must)) split(a,at(must));
+            for(;must;must-=next_split(must)) split(a,at(next_split(must)));
         }
     }
-    void verify() { branch(initial,extra,0); }
+    void verify() {
+#ifdef REVERSE_INTERVALS
+        static Count serial=0;
+        add_count(serial);
+        if((serial-1)%1024==0) {
+            cerr<<serial<<' '<<popcount(white)<<' '<<white<<' '<<flex;
+            for(auto v:initial) cerr<<' '<<v;
+            for(auto v:pairs) cerr<<' '<<v;
+            cerr<<'\n';
+        }
+#endif
+        branch(initial,extra,0);
+    }
 };
 } // interval
 } // namespace

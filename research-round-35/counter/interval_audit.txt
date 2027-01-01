@@ -1,0 +1,11 @@
+samples 29 trials 192
+first-failure 3 1
+first-failure 4 4
+first-failure 5 7
+first-failure 6 11
+first-failure 7 5
+first-failure 8 1
+direct-states 139947 155154
+bounded 292 1267927
+unbounded 292 1392417
+verified
