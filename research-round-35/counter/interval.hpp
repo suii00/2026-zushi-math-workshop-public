@@ -48,7 +48,7 @@ void fresh() {
 struct Graph {
     Adj initial{}, pairs{}, g{}, extra{};
     Table moves, mate;
-    Mask white=0, flex=0, ordinary=0;
+    Mask white=0, flex=0, ordinary=0, exposed=0;
     int pos=0, goal;
     size_t idx=0;
     Stats& stats;
@@ -80,12 +80,25 @@ struct Graph {
     Graph(const string &e,int alpha,Stats &s):stats(s) {
         parse(e);
         assert(idx==e.size() && pos==n && popcount(white)==alpha);
+        init();
+        assert(!exposed);
+    }
+    Graph(const Adj &base,const Adj &matching,Mask targets,Mask exchangeable,Stats &s):
+          initial(base),pairs(matching),white(targets),flex(exchangeable),stats(s) {
+        init();
+    }
+    void init() {
+        assert(!((white|flex)&~full) && !(white&flex));
         ordinary=full&~(white|flex);
-        goal=alpha-4;
+        goal=popcount(white)-4;
         mate.init(pairs);
         for(int i=0;i<n;i++) {
+            assert(!(initial[i]&(bit(i)|~full)));
+            for(Mask v=initial[i];v;v-=low(v)) assert(initial[at(v)]&bit(i));
             assert(popcount(pairs[i])<=1 && !(pairs[i]&~initial[i]));
+            if(pairs[i]) assert(pairs[at(pairs[i])]==bit(i));
             if(white&bit(i)) assert(!(initial[i]&white));
+            else if(!pairs[i]) { assert(ordinary&bit(i)); exposed|=bit(i); }
             else assert(pairs[i]&white);
             if(flex&bit(i)) assert((initial[i]&(white|flex))==pairs[i]);
             // The only possible additional edges touch ordinary black.
@@ -106,7 +119,8 @@ struct Graph {
             if(!count) return true;
             if(count<fewest) { endpoint=p; fewest=count; chosen=-1; avoid=0; }
         }
-        if(hit+1<need || (p&mate.near(p))) return false;
+        // The matching-based repairs never land on an exposed black vertex.
+        if(hit+1<need || (p&exposed) || (p&mate.near(p))) return false;
         if(hit>=need) return true;
         Mask black=p&ordinary;
         if(moves.near(black)&black) return true;
