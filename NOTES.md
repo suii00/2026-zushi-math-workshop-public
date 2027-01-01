@@ -1,10 +1,10 @@
 # 研究の再開記録
 
-## 2027-01-01　第35巡　一般下界 $58/15$、二十七点までの五倍評価と短い部分語の制約
+## 2027-01-01　第35巡　全根で $2d\le\tau$、一般下界 $4$、二十七点までの五倍評価と短い部分語の制約
 
-[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数二十以下または四十四点以下なら $2d\le\tau$](research-round-35/cover/Half.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。 [九点の枝](research-round-35/matching/NineSpokes.md)では木だけで使える最小費用を求め、[複数の付け先](research-round-35/matching/PairedSpokes.md)の間の追加辺を途中に使った。
+[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[全ての点数と根で $2d\le z\le\tau$](research-round-35/cover/All.md) を得た。奇閉路で同じ二本の腕に対する二通りの切り方を比較し、[前巡の二局の和](research-round-34/paired/Delta.md)と合わせて $4d+1\le n$、従って $4\le\gamma\le5$。[被覆数ごとの最大値と等号の根](research-round-35/root/Four.md)、[指定辺での改善](research-round-35/cover/Entry.md)、[葉の隣の成分](research-round-35/root/Leaf.md)を調べた。[成分の得点を足す定理](research-round-35/root/Additive.md)で予想 (P) の最小反例を絞った。
 
-$t=\tau-\nu,\ r=2(\nu^*-\nu)$ として[単点への印](research-round-35/cover/Half.md)と[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)から全根で $2d\le\tau+\min(r,t-r)$、特に $4d\le2\tau+t$。[完全成分の補正](research-round-35/root/CliqueBound.md)を併せて $58d+16\le15n$、従って $58/15\le\gamma\le5$。[分数と整数のマッチング数が等しい場合](research-round-35/cover/Saturation.md)と [$t-r\le1$](research-round-35/cover/OnePairCycles.md)で中間予想が成立する。次は $r\ge1,\ t-r\ge2$ で、白入口の奇閉路に特別な組の付いた枝があるときに切断位置を選び直す。
+[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点](research-round-35/counter/Surplus.md)、[二十六点](research-round-35/counter/TwentySix.md)、[二十七点](research-round-35/counter/TwentySeven.md)の全ての候補を調べ、五倍評価の違反には二十八点以上が必要と分かった。[全黒点に二つ以上の白い隣点を持つ木](research-round-35/counter/HighBranches.md)に、任意の黒黒辺と、木で白い隣点が三つ以上の黒点への白黒辺を加えても五倍評価が成立する。次は木で白い隣点が二つの黒点一つにも白黒辺を足せるか。
 
 直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。子長差を制限する場合にも[許容幅による最悪値](research-round-35/grammar/Tolerance.md)と[許容比が零に近付く場合の一様上界](research-round-35/grammar/RatioBand.md)を得た。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
 

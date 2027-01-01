@@ -11,21 +11,22 @@ $$
  d=m-\tau,\quad 1/\gamma=\sup d/n,\quad t=\tau-\nu,\quad r=2(\nu^*-\nu).
 $$
 
-一般には **[$58/15\le\gamma\le5$](cover/Half.md)**。[単点に印を付ける上界](cover/Half.md)と[奇閉路数を差し引く上界](cover/OddCycleGap.md)から $4d\le2\tau+t$ を得た。[完全成分を分けた上界](root/CliqueBound.md)と併用して $58d+16\le15n$。全ての根で $5d\le n$ なら右端に決まる。中間予想は $2d\le\tau$ で、これと $2d+1\le\alpha$ があれば $\gamma\ge4$ である。二つの予想とも全域での決着には至っていない。
+一般には **[$4\le\gamma\le5$](cover/All.md)**。中間予想 $2d\le\tau$ は全ての根について成り立つ。奇閉路を二通りに切ったときの得点を同じ二本の腕で比較し、黒黒の組と奇閉路を同時にいくつでも扱えるようにした。[近傍による二局の評価](../research-round-34/paired/Delta.md)と合わせると、空集合を含む独立集合 $A$ について $\delta_2=\max_A(|A|-2|N(A)|)$ として $4d+1+\delta_2\le n$。$5d\le n$ は $\tau\le2n/5$ なら従うが、一般には未決である。
 
 ### 点数を制限しない結果
 
 |仮定|どの根で何が言えるか|証明の要点|
 |---|---|---|
+|全ての盤|$2d\le z\le\tau$、$2d=\tau$ なら根は葉。各 $\tau$ で最大の $d$ は $\lfloor\tau/2\rfloor$|[二つの切り方](cover/All.md)と[根の型ごとの評価](root/Four.md)|
 |$\tau\le14$|$2d\le\tau$。$\tau=13$ で $d=6$ は鋭い|[露出点を終点から選ぶ](cover/Thirteen.md)|
 |$\tau\le20$ または $n\le44$|$2d\le\tau$。違反なら $r\ge1,\ t-r\ge2$|[余る黒点の数を残して](cover/Half.md)[被覆数の必要条件](cover/Width.md)を使う|
 |$\nu\le10$|$2d\le\nu$|[余る白点も固定せずに組を選ぶ](counter/LowMatching.md)|
 |$t=r$|$2d\le\tau$。一般には $2d\le\tau+t-r$|[黒黒の組を固定する](cover/WhitePairs.md)ことで[一閉路の全根](cover/OneCycleAll.md)、[任意本数の奇閉路](cover/EqualGap.md)、[黒黒の組が残る場合](cover/OddCycleGap.md)を順に扱った|
 |$t-r\le1$|$2d\le\tau$。特に $t=1$ は全て解決|[一つの組に白への辺を残す](cover/OnePair.md)方法と[奇閉路への交互道を同時に扱う](cover/OnePairCycles.md)方法|
 |$r=0$ または $t\le2$|$2d\le\tau$。完全マッチングを持つ全盤を含む|[二組の位置で偶閉路の向きを選び](cover/TwoPairs.md)、[印を三種類にして組数の上限を外す](cover/Saturation.md)|
-|全域木で白は独立、各黒の白隣点は二つ以上。追加辺は下記の二種|$5d\le n$。白隣点が三つ以上の黒は終点で全て空|[衝突を高々二手で補修する](matching/Star.md)|
+|全域木で白は独立、各黒の白隣点は二つ以上。追加辺は下記の二種|$5d\le n-1$、黒根では $5d\le n-2$。木で白隣点が三つ以上の黒は終点で全て空|[黒い終駒の役割に合わせた二通りの補修](counter/HighBranches.md)|
 
-最後の行で、木の黒黒辺は全て許す。白隣点が三つ以上の黒には任意の辺を加えられる。さらに、黒黒辺を外した森の各成分で白隣点が二つの黒を高々一点ずつ指定でき、指定点から他の黒への追加辺は全て許す。この代わりに、成分ごとに[高々三点を指定し、その中の全ての辺を許す](matching/Triples.md)こともできる。従って前巡の仮定に黒黒辺を一本加える問いには肯定的に答えられる。
+最後の行で、**任意の黒黒辺**と、木で白隣点が三つ以上ある黒点への任意の白黒辺を同時に加えられる。[星](matching/Star.md)・[黒三点の間](matching/Triples.md)と範囲を広げ、[白黒間が森なら黒黒辺に制限が要らない](counter/Branches.md)と分かった。最後に白隣点の多い黒点を空にできたので、そこから白黒間に閉路を作ってもよい。
 
 [九点の枝を束ねた族](matching/NineSpokes.md)では木の手順で得られる最小費用に任意のグラフの独立数が現れる。追加辺を使えば全根で五倍評価が成立する。[複数点への取り付け](matching/PairedSpokes.md)では準備と追加辺の使用で異なる二本を組にできる。
 
@@ -33,11 +34,12 @@ $$
 
 ### 二局の和
 
-初めに D または U を使い以降は O のみとしたときの最大残数を $F,M$ とする。$z=2\alpha-1-F-M$ と置くと $2d\le z$。予想 (P) は $F+M\ge\alpha+n-2\nu^*-1$ で、中間予想より強い。
+初めに D または U を使い以降は O のみとしたときの最大残数を $F,M$ とする。$z=2\alpha-1-F-M$ と置くと $2d\le z$。予想 (P) は $F+M\ge\alpha+n-2\nu^*-1$ で、$z\le\tau-2t+r$ と同値である。$t=0$ なら成立するが、一般には未決である。
 
 * 独立集合 $T$ の近傍 $S$ を $T$ にマッチし、残部を $R$ とする。$S$ の二点から $R$ 内で距離二の二点に接続できるとき、[元の占有を戻す三手](root/Insertions.md)を途中に挿入できる。[異なる成分を結ぶ中心](root/BridgeLeaves.md)とも[同じ二局で使える](root/Compose.md)。例えば $|T|-|S|=n-2\nu^*$、$R$ が連結で全ての中心をこのような対に分けられるなら、全根で (P) が成り立つ。 [隣接する接点の処理](root/Adjacent.md)によれば、残部の最小次数が二以上で、全ての接点が相異なり連結な部分を作る場合もよい。
 * [七点](root/SevenBoth.md)、[九点](root/NineBoth.md)、[十一点](root/ElevenBoth.md)を調べ、[長い耳を加える方法](root/LongEars.md)と[残った五点の処理](root/FiveBoth.md)により、非完全な自由成分は大きさや出口の数を問わず二局で二駒の加点を得た。[自由三角形と対応三角形](root/TwoTriangles.md)にも条件付きの加点がある。
-* [対応三角形の重み](root/Triangle.md)を小さくできる別の評価と組み合わせると、[完全成分の数が消える](root/CliqueBound.md)。これが冒頭の下界の一要素である。
+* [対応三角形の重み](root/Triangle.md)を小さくできる別の評価と組み合わせると、[完全成分の数が消える](root/CliqueBound.md)。これは途中の下界 [$58/15$](cover/Half.md) に用いた。
+* [通常と分数の両方で使える辺](cover/Entry.md)、[葉根から各接点への制限](root/Leaf.md)、[一成分への移行](cover/Component.md)に続き、[補給を使う二局の得点和](root/Additive.md)で複数成分の改善を足せた。$t=1$ の (P) に反例があれば、その中で最少点数のものの根は葉ではなく、臨界独立集合の共通部分の外にある。
 
 ### 二十七点までの五倍評価
 
