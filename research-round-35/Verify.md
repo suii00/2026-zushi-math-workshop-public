@@ -9,6 +9,8 @@
 |[全根の $2d\le z\le\tau$](cover/All.md)|2,524,746 出力、根は奇閉路 292,928 件と他 278,100 件。逆順と二局の全組合せ、未定義動作検査も一致|二通りの切り方を同じ三表で保持。入口と切断規則は別検査、腕の復元の 304 例は標本|
 |[被覆数と等号の根](root/Four.md)|根の型で 785 表と 5,613 結合。指定辺で 24,964、隣点で 6,360 結合|六点まで原規則から別検算。Lean は算術のみ|
 |[指定した入口](cover/Entry.md)・[一成分](cover/Component.md)|74,347、51,797 出力。後者は八点まで 2,951 通りを別検査|前者だけでは入口が全て奇閉路にある場合が残る|
+|[奇閉路に必ず入る点](cover/Forced.md)|入口を単点にする場合 106,697 出力。八点以下で隣接二点の回避 2,014 通り、得点 2,072 根|残部が空でなければ $2d<\tau$。残部内の根では二局の和まで強めていない|
+|[七点以上で $4d+3\le n$](root/Three.md)|36,102 出力。4,761 組から六組に絞り、葉の同時等号の分類を使う|三例と二枝の 4,162 通りを別検査。Lean は算術のみ|
 |[葉根](root/Leaf.md)・[複数成分](root/Additive.md)|葉の最後の接点 315,088 結合。複数成分は 75,251、71,202、60,654 出力|直接検査は葉で七点まで、複数成分で八点まで|
 |[被覆数十三](cover/Thirteen.md)|縮小した二十四点で 1,157,579、二十五点で 835,396 回の生成。逆順と未定義動作の検査でも一致|元の点数に上限はない。帰着には手証明を使う|
 |[奇閉路と根の位置](cover/OneCycle.md)|327,881 件の結合。二語を組み合わせる全候補を使う場合とも照合|奇閉路をいくら長くしてもよい。入口の仮定あり|
@@ -21,6 +23,7 @@
 |[追加辺の星](matching/Star.md)|1,948,225 件の結合。逆順と未定義動作の検査も実施|全生成規則で閉じる。指定点を増やす強い課金条件も別に検査|
 |[黒三点の間の辺](matching/Triples.md)|58,431,780 件の生成|一成分に残す一駒を補修費から引く|
 |[白黒間が森](counter/Branches.md)・[白い隣点が三つ以上の黒点](counter/HighBranches.md)|16,573,345、24,535,948 結合。後者は九点以下で 2,624 盤・23,222 根を別検査|任意の黒黒辺を許す。白黒辺を追加できるかは木で判定|
+|[白い隣点が二つの黒点一つにも追加](counter/OneMore.md)|80,770,051 結合。出発点と最終段階 20,742,180 件。十点以下で延べ 30,457 根|木で指定点まで二十八辺以内。木の大きさに制限はない|
 |[九点の枝](matching/NineSpokes.md)と[複数の付け先](matching/PairedSpokes.md)|512 配置で各一手の不等式、92 独立配置の下界。新根への移動 56 条件|役の割当ては二種類の組が道と偶閉路を作ることによる|
 |[マッチング数十以下](counter/LowMatching.md)|[記録](counter/low.txt)の二十四行の式数を別計数。元の規則の最短路も二点から六点まで調べた|木の外の辺を戻す手順は証明に含めた|
 |[二十四点で $t=0$](counter/Equal.md)|[6,799,233,794,323 式](counter/equal.txt)、1,451 形、13,403 区間|$\tau=\nu=10,11,12$|
@@ -46,8 +49,10 @@ python3.12 -B "$p/count_surplus.py" 27 < "$p/surplus27.txt"
 python3.12 -B research-round-35/cover/check_white_pairs.py
 python3.12 -B research-round-35/cover/check_cycle_routes.py --all
 python3.12 -B research-round-35/cover/check_component_small.py
+python3.12 -B research-round-35/cover/check_forced.py
 python3.12 -B research-round-35/counter/check_branches_small.py
 python3.12 -B research-round-35/counter/check_high_small.py
+python3.12 -B research-round-35/counter/check_one_more.py
 python3.12 -B research-round-35/cover/check_protected.py
 python3.12 -B research-round-35/matching/check_repair_cost.py
 ~~~
@@ -59,6 +64,7 @@ python3.12 -B research-round-35/matching/check_repair_cost.py
 ~~~sh
 python3.12 -B research-round-35/root/check_four.py
 python3.12 -B research-round-35/root/check_leaf.py
+python3.12 -B research-round-35/root/check_three.py
 python3.12 -B research-round-35/root/check_additive.py
 python3.12 -B research-round-35/root/check_insertions.py
 python3.12 -B research-round-35/root/check_bridge_leaves.py
@@ -89,9 +95,10 @@ lake env lean -DwarningAsError=true ../../research-round-35/matching/Credit.lean
 lake env lean -DwarningAsError=true ../../research-round-35/cover/Width.lean
 lake env lean -DwarningAsError=true ../../research-round-35/cover/Half.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/Four.lean
+lake env lean -DwarningAsError=true ../../research-round-35/root/Three.lean
 ~~~
 
-順に二、二、四、四、四、七、五、四定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。この仮定はその後の全盤の定理で満たされた。
+順に二、二、四、四、四、七、五、四、三定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。この仮定はその後の全盤の定理で満たされた。
 
 ## 通常の直線文法
 

@@ -1,6 +1,6 @@
 # 問題13　損失の指数を幅で割った極限は存在する
 
-**第35巡の追記。** 二点以上の全ての盤と根で[被覆数による評価 $2d\le\tau$](../../research-round-35/cover/All.md)を得た。[第34巡の二局の和](../../research-round-34/paired/Delta.md)と合わせて $4d+1\le n$。一点なら $d=0$ なので、以下の上限の取り方で **$4\le\gamma\le5$** である。$\gamma=5$ の成否は未決である。
+**第35巡の追記。** 二点以上の全ての盤と根で[被覆数による評価 $2d\le\tau$](../../research-round-35/cover/All.md)を得た。[第34巡の二局の和](../../research-round-34/paired/Delta.md)と合わせて $4d+1\le n$。一点なら $d=0$ なので、以下の上限の取り方で **$4\le\gamma\le5$** である。[七点以上では $4d+3\le n$](../../research-round-35/root/Three.md) で、十一点と十五点で鋭い。$\gamma=5$ の成否は未決である。
 
 **第34巡の追記。** [自由成分と二局の得点和](../../research-round-34/root/AnyBound.md)により、二点以上で $34d+10\le9n$。この時点の範囲は $34/9\le\gamma\le5$。
 

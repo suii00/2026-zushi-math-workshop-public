@@ -72,11 +72,11 @@ $$
 
 第34巡では、[指定した辺での二局の得点和](research-round-34/paired/Delta.md)が、独立数に $\max_A(|A|-2|N(A)|)$ を加えた値以上になることを証明しました。最大は空集合を含む独立集合で取ります。さらに[非完全な自由成分の出口数の制限を外し](research-round-34/root/AnyPorts.md)、[全ての盤と指定根で $16d+1\le9\tau$、$34d+10\le9n$](research-round-34/root/AnyBound.md) を得ました。手順の合成には有限表を使い、[係数計算を Lean で検証](research-round-34/root/AnyBound.lean)しました。[完全マッチングを持つ残余成分](research-round-34/root/PerfectParts.md)一つにつき、両式の左辺を一ずつ強められます。
 
-第35巡では、[二つの初手からの手数の和が $3\tau$ 以下](research-round-35/cover/All.md)になることを、点数と根を問わず示しました。二つのうち少なくとも一方の手数は $3\tau/2$ 以下なので $2d\le\tau$ です。$2d+1\le\alpha$ と加えて $4d+1\le n$、従って $\gamma\ge4$ です。[被覆数を固定したときの最大値 $\lfloor\tau/2\rfloor$ は木だけで達成](research-round-35/root/Four.md)できます。[マッチング数 $\nu$ が十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)も示しました。点数の小さい側では[二十七点以下で $5d\le n$](research-round-35/counter/TwentySeven.md)が成り立ちます。二十四点では、手順が終わったときの駒と穴の位置を見てから組を作り直すと、取り除いた辺を戻したときの衝突を処理しやすくなります。
+第35巡では、[二つの初手からの手数の和が $3\tau$ 以下](research-round-35/cover/All.md)になることを、点数と根を問わず示しました。二つのうち少なくとも一方の手数は $3\tau/2$ 以下なので $2d\le\tau$ です。$2d+1\le\alpha$ と加えて $4d+1\le n$、従って $\gamma\ge4$ です。[被覆数を固定したときの最大値 $\lfloor\tau/2\rfloor$ は木だけで達成](research-round-35/root/Four.md)できます。[マッチング数 $\nu$ が十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)も示しました。[被覆数とマッチング数の差が一なら、点数に関係なく $2d\le\nu$](research-round-35/cover/Forced.md) です。点数の小さい側では[二十七点以下で $5d\le n$](research-round-35/counter/TwentySeven.md)が成り立ちます。二十四点では、手順が終わったときの駒と穴の位置を見てから組を作り直すと、取り除いた辺を戻したときの衝突を処理しやすくなります。
 
 指定穴だけでも別の改善があります。各点に接する辺の重みの和がちょうど一となるように、全ての辺に非負の重みを付けられるとします。このとき三つ以上の穴 $S$ について、[穴をマッチングに沿って移す手順](research-round-33/branches/Transport.md)から $2f_S\ge\alpha(G)-|S|+2$ を得ました。従って独立数が偶数なら、どの三点を空けても独立数の半分以上の駒を残せます。
 
-ここで $2d+1\le\alpha$ が等号になるのは、[二点の盤と、四角形に葉を一枚付けてその葉を根にした盤だけ](research-round-29/half/TwinEnd.md)です。他の根では $4d+2\le n$ まで強まります。有限盤の定数が改善し、指数の下限は同じです。等号の分類は手証明です。さらに、根にどんな木を付けると五分の一の上界に対する余裕が最も小さくなるかは、[基盤によらない七つの候補](research-round-29/rank/MinimalTrees.md)で決まります。七は最少です。
+ここで $2d+1\le\alpha$ が等号になるのは、[二点の盤と、四角形に葉を一枚付けてその葉を根にした盤だけ](research-round-29/half/TwinEnd.md)です。他の根では $4d+2\le n$ まで強まります。この二例の分類は手証明です。さらに、全域木を選び直して二本の枝の駒を別々に数えると、[七点以上で $4d+3\le n$](research-round-35/root/Three.md) となります。こちらは計算機援用証明で、十一点と十五点で等号になります。指数の下限は同じです。さらに、根にどんな木を付けると五分の一の上界に対する余裕が最も小さくなるかは、[基盤によらない七つの候補](research-round-29/rank/MinimalTrees.md)で決まります。七は最少です。
 
 [手数に予算を設けても同じ係数が現れます](research-round-29/spectrum/Budget.md)。全ての盤と指定根で、有料手数を $n^2$ 以下にして独立な配置に $\alpha-n/5$ 駒以上残せることも、$\gamma=5$ と同値です。
 

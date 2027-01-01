@@ -93,4 +93,4 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror -pedantic research-round-35/cover/check
 extended H, entries, G+, T+, E+ 30 75 91 39 108, products 74347
 ~~~
 
-すべての入口が奇閉路に入る場合、または $H$ が空の場合、この定理は $z=\tau$ を除外しない。AI による計算機援用証明で、人による査読、Lean 形式化、初出の確認は未了である。
+すべての入口が奇閉路に入る場合、または $H$ が空の場合、この定理は $z=\tau$ を除外しない。AI による計算機援用証明で、人による査読、Lean 形式化、初出の確認は未了である。 [奇閉路から一点を取り出す方法](Forced.md)で、前者でも $H$ が空でなく根が $S\cup T$ にあれば $z<\tau$、$H$ が空でなければどの根でも $2d<\tau$ と分かった。
