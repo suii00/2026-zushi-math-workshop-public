@@ -8,7 +8,7 @@
 
 [第33巡](research-round-33/README.md)では[余る奇成分と臨界独立集合で同時に残す駒](research-round-33/pairs/Center.md)を数え、二点以上で $26d+8\le7n$、$\gamma\ge26/7$ を得た。全指定根への改善を A とする。計算機援用で、係数を導く算術は Lean で検査した。一般の五倍評価は未決で、初出確認と人による査読は未了である。[三穴から任意の多穴への強化](research-round-33/branches/Transport.md)、[独立代表を緩めた最適値との差の決定](research-round-33/counts/Gap.md)を A、[二十一点までの五倍評価](research-round-33/counter/Short.md)を C とする。
 
-[第35巡の評価](research-round-35/Review.md)では、[二十七点までの五倍評価](research-round-35/counter/TwentySeven.md)と[被覆数十三の決着](research-round-35/cover/Thirteen.md)を分けた。後者は点数を制限しない。[全指定根での下界 $670/177$](research-round-35/matching/Credit.md) は前巡から $12/(9\cdot177)$ の改善で暫定 A。[黒黒辺の追加](research-round-35/matching/Triples.md)も仮定のある一般定理である。通常の直線文法では[実際の文字数を固定して短い部分語を制約した分類](research-round-35/grammar/Exact.md)を査読の候補とした。初出は未確認で、新たな S 判定は保留した。
+[第35巡の評価](research-round-35/Review.md)では、[二十七点までの五倍評価](research-round-35/counter/TwentySeven.md)と[被覆数十三の決着](research-round-35/cover/Thirteen.md)を分けた。後者は点数を制限しない。[黒黒の組が一本までの全根](research-round-35/cover/OnePairCycles.md)に拡張し、[被覆数十六まで](research-round-35/cover/Width.md)を解いた。[全指定根での下界 $670/177$](research-round-35/matching/Credit.md) は前巡から $12/(9\cdot177)$ の改善で暫定 A。[黒黒辺の追加](research-round-35/matching/Triples.md)も仮定のある一般定理である。通常の直線文法では[実際の文字数を固定して短い部分語を制約した分類](research-round-35/grammar/Exact.md)を査読の候補とした。[子長差の許容幅](research-round-35/grammar/Tolerance.md)にも進展があった。初出は未確認で、新たな S 判定は保留した。
 
 [第34巡の評価](research-round-34/Review.md)では、[指定辺での二局の和を $\alpha+\delta_2$ 以上にする手証明](research-round-34/paired/Delta.md)と、[出口数に制限のない奇成分の処理](research-round-34/root/AnyPorts.md)を分けた。後者と既報の計算機援用証明を合わせて [全根で $34d+10\le9n$、$\gamma\ge34/9$](research-round-34/root/AnyBound.md) を得た。第33巡からの上積みは $4/63$。[被覆数十二以下で $2d\le\tau$](research-round-34/root/ElevenCover.md) は元の点数に制限がない。五倍評価は[二十三点まで](research-round-34/counter/TwentyThree.md)確認し、[木の分岐点を空にして追加辺を許す範囲](research-round-34/matching/Fixed.md)を広げた。全盤、$\nu=\tau$ 全体の五倍評価は未決。[通常文法](research-round-34/grammar/Paper.md)と[子長差を制限する文法](research-round-34/grammar/Difference.md)を別の独立稿にした。[子長比二への変換](research-round-34/grammar/Grid.md)と、[有理数の指数での線形時間構成](research-round-34/grammar/Linear.md)も得た。両稿は暫定 A。[既報の下界との照合](research-round-34/grammar/Audit.md)を経て、初出と人の査読は未確認。第34巡は S 確定なし。
 
@@ -94,7 +94,7 @@
 | [第32巡](research-round-32/README.md) | 穴の回数と独立な代表、射影計数と切断、被覆数と指定穴、指定穴での最良値、合法列の圧縮、ペトリネットの到達・包含・一致とホーム集合 |
 | [第33巡](research-round-33/README.md) | 三穴と多穴、奇成分への入口、二十一点までの五倍評価、独立代表の価格差、重み付きマークグラフと部分語数による文法長 |
 | [第34巡](research-round-34/README.md) | 指定辺での二局の和、奇成分の出口数に依存しない下界、被覆数十二以下、分岐を空にする手順、二十二・二十三点の全検査、通常文法と子長差を制限する文法の二稿 |
-| [第35巡](research-round-35/README.md) | $\gamma\ge670/177$、被覆数十四以下、マッチング数十以下、二十七点までの五倍評価、黒黒辺の追加、二局の加点、文字数と短い部分語の制約による通常文法の分類 |
+| [第35巡](research-round-35/README.md) | $\gamma\ge670/177$、被覆数十六以下、マッチング数十以下、二十七点までの五倍評価、黒黒辺の追加、二局の加点、文字数と短い部分語の制約による通常文法の分類、子長差による最悪値の変化 |
 
 ## 検証記録と訂正
 

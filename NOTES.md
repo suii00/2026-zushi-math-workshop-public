@@ -2,11 +2,11 @@
 
 ## 2027-01-01　第35巡　一般下界 $670/177$、二十七点までの五倍評価と短い部分語の制約
 
-[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数十四以下なら $2d\le\tau$](research-round-35/cover/Thirteen.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。
+[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数十六以下なら $2d\le\tau$](research-round-35/cover/Width.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。
 
-[七組ずつの補正](research-round-35/matching/Credit.md)、[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)、[完全成分と非完全成分の合成](research-round-35/root/CliqueBound.md)から、全根で $670d+190\le177n$、従って $670/177\le\gamma\le5$。$t=\tau-\nu$ が $r=2(\nu^*-\nu)$ と等しければ $2d\le\tau$。次は $t=1,r=0$ で黒い一組の一端を終点の減点から外せるか。
+[七組ずつの補正](research-round-35/matching/Credit.md)、[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)、[完全成分と非完全成分の合成](research-round-35/root/CliqueBound.md)から、全根で $670d+190\le177n$、従って $670/177\le\gamma\le5$。$t=\tau-\nu,\ r=2(\nu^*-\nu)$ として [$t-r\le1$ でも $2d\le\tau$](research-round-35/cover/OnePairCycles.md)。次は $t=2,r=0$。白い根に入る最後の枝を組み直せるか。[黒黒の組が両端とも占有なら減点を半分にする案](research-round-35/matching/RepairCost.md)は、満杯から到達できる途中配置でも破れる。
 
-直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
+直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。子長差を制限する場合にも[許容幅による最悪値](research-round-35/grammar/Tolerance.md)と[許容比が零に近付く場合の一様上界](research-round-35/grammar/RatioBand.md)を得た。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
 
 ## 2027-01-01　第34巡のまとめ　出口数の制限を外し、全根で下界を更新
 

@@ -10,6 +10,8 @@
 |[奇閉路と根の位置](cover/OneCycle.md)|327,881 件の結合。二語を組み合わせる全候補を使う場合とも照合|奇閉路をいくら長くしてもよい。入口の仮定あり|
 |[黒黒の組の固定](cover/WhitePairs.md)と[一閉路の全根](cover/OneCycleAll.md)|分解は六点まで照合、一閉路は 783,952 件|前者は手証明、後者は計算機援用|
 |[任意本の奇閉路](cover/EqualGap.md)と[特別な組も使う場合](cover/OddCycleGap.md)|938,884 件と 805,164 件。後者では切り方を内点 4,800 組、端点 96 組で別に判定|最後の規則の全直積を検査。長さ・本数に上限なし|
+|[一組](cover/OnePair.md)と[一組と奇閉路](cover/OnePairCycles.md)|306,316 件と 2,154,765 件。通常・逆順全候補・未定義動作検査で一致|後者の根は奇閉路 205,076 件、ほか 278,298 件|
+|[減点を省く条件](cover/Protected.md)と[一般化の限界](matching/RepairCost.md)|972,693 件の結合。後者は十四点で原規則の最少費用も照合|補修手数は三組まで短い全手順を検査。百組の構成を再生|
 |[七組の補正](matching/Credit.md)|23,446,247 件、根の生成 3,203,444 件。D と U の和の不足なし|特別な組に白への辺を一本残す。未使用の組の下界も表に持つ|
 |[追加辺の星](matching/Star.md)|1,948,225 件の結合。逆順と未定義動作の検査も実施|全生成規則で閉じる。指定点を増やす強い課金条件も別に検査|
 |[黒三点の間の辺](matching/Triples.md)|58,431,780 件の生成|一成分に残す一駒を補修費から引く|
@@ -36,6 +38,8 @@ python3.12 -B "$p/count_cycles.py" 27 < "$p/cycles27.txt"
 python3.12 -B "$p/count_surplus.py" 27 < "$p/surplus27.txt"
 python3.12 -B research-round-35/cover/check_white_pairs.py
 python3.12 -B research-round-35/cover/check_cycle_routes.py
+python3.12 -B research-round-35/cover/check_protected.py
+python3.12 -B research-round-35/matching/check_repair_cost.py
 ~~~
 
 最初の行は旧記録 1,024 区画と根付き木 268,282,855 本の再集計である。二十三点の探索自体は再実行していない。二行目は根を零に固定し、二点から六点の連結標識盤をそれぞれ 1、4、38、728、26,704 件調べる。ループとその後の三行は記録を読む。C++20 で記録自体を作り直す手順は表の左欄からたどれる。
@@ -66,9 +70,10 @@ lake env lean -DwarningAsError=true ../../research-round-34/root/PerfectParts.le
 lake env lean -DwarningAsError=true ../../research-round-35/root/Compose.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/CliqueBound.lean
 lake env lean -DwarningAsError=true ../../research-round-35/matching/Credit.lean
+lake env lean -DwarningAsError=true ../../research-round-35/cover/Width.lean
 ~~~
 
-順に二、二、四、四、四定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。
+順に二、二、四、四、四、七定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。
 
 ## 通常の直線文法
 
@@ -76,6 +81,10 @@ lake env lean -DwarningAsError=true ../../research-round-35/matching/Credit.lean
 python3.12 -B research-round-35/grammar/check_profile.py
 python3.12 -B research-round-35/grammar/check_decay.py
 python3.12 -B research-round-35/grammar/check_exact.py
+python3.12 -B research-round-35/grammar/check_tolerance.py
+python3.12 -B research-round-35/grammar/check_ratio_band.py
 ~~~
 
 [分割・反復・復号](grammar/Review.md)では分割 22,164 件、冪の構成 8,240 件、符号の復号 52,560 件を照合した。[減少する密度](grammar/Decay.md)では直接 5,325 語と符号化例九件、[実際の文字数と短い窓](grammar/Exact.md)では上界側 142,416 語、下界側 23,030 件を調べた。これらは反例探索と実装上の整合性の確認である。次数と構成時間、記憶量の根拠は本文の論証である。
+
+[子長差の許容幅](grammar/Tolerance.md)では候補集合 66,263 件、断片の抽出 61,008 件、三種類の幅での格子と位相を調べた。[一様な上界](grammar/RatioBand.md)では目標指数 25,216 件、加算 643,215 件、連続する区画 834,160 件などを検査した。
