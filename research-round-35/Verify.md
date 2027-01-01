@@ -1,0 +1,60 @@
+# 第35巡　何をどう検算したか
+
+2027年1月1日。[索引](README.md)・[評価](Review.md)。リポジトリ直下から実行する。環境は Python 3.12.16、Apple Clang 21 の C++20、Lean 4.37.0-rc1。アサーションを有効にし、コンパイル先を一時ディレクトリに置く。[追試前の注意](../SECURITY.md#追試を始める前に)も参照。各証明の末尾にコマンド、入力条件、期待する出力を記した。
+
+## 指定根の費用
+
+|対象|照合内容|範囲|
+|---|---|---|
+|[被覆数十三](cover/Thirteen.md)|縮小した二十四点で 1,157,579、二十五点で 835,396 回の生成。逆順と未定義動作の検査でも一致|元の点数に上限はない。帰着には手証明を使う|
+|[奇閉路と根の位置](cover/OneCycle.md)|327,881 件の結合。二語を組み合わせる全候補を使う場合とも照合|奇閉路をいくら長くしてもよい。入口の仮定あり|
+|[追加辺の星](matching/Star.md)|1,948,225 件の結合。逆順と未定義動作の検査も実施|全生成規則で閉じる。指定点を増やす強い課金条件も別に検査|
+|[マッチング数十以下](counter/LowMatching.md)|[記録](counter/low.txt)の二十四行の式数を別計数。元の規則の最短路も二点から六点まで調べた|木の外の辺を戻す手順は証明に含めた|
+|[二十四点で $t=0$](counter/Equal.md)|[6,799,233,794,323 式](counter/equal.txt)、1,451 形、13,403 区間|$\tau=\nu=10,11,12$|
+|[二十四点で $t=r>0$](counter/Cycles.md)|[1,204,385,926,548 式](counter/cycles.txt)、74 形、523 区間|$(\tau,\nu)=(12,11),(11,10),(12,10)$|
+|[二十四点で $t>r$](counter/Surplus.md)|[2,810,478,207,910 式](counter/surplus.txt)、26,215 形、283,457 区間|同じ三組で $r=0$、および $(12,10)$ で $r=1$|
+
+二十四点の最後の三行は通常版と、同期規則を逆順にした未定義動作検査版を照合した。生成式の個数を別の計算で照合した。実際の盤には同じものをいくつもの式で表す重複がある。式の検査で不足したときだけ代表の形を作って追加辺の区間に分ける。区間の件数を全ての根付きグラフの個数と解釈することはできない。
+
+~~~sh
+python3.12 -B research-round-34/counter/audit_23.py < research-round-34/counter/23.txt
+python3.12 -B research-round-35/counter/small.py
+for stage in low equal cycles surplus
+do
+    python3.12 -B "research-round-35/counter/count_$stage.py" < "research-round-35/counter/$stage.txt"
+done
+~~~
+
+最初の行は旧記録 1,024 区画と根付き木 268,282,855 本の再集計である。二十三点の探索自体は再実行していない。二行目は根を零に固定し、二点から六点の連結標識盤をそれぞれ 1、4、38、728、26,704 件調べる。末尾のループは記録を読む。C++20 で記録自体を作り直す手順は表の左欄からたどれる。
+
+## 二局の評価と整数計算
+
+~~~sh
+python3.12 -B research-round-35/root/check_insertions.py
+python3.12 -B research-round-35/root/check_bridge_leaves.py
+python3.12 -B research-round-35/root/check_compose.py
+python3.12 -B research-round-35/root/check_seven_both.py
+python3.12 -B research-round-35/root/check_nine_both.py
+~~~
+
+* [挿入](root/Insertions.md)、[橋](root/BridgeLeaves.md)、[合成](root/Compose.md)は局所手順を順に 18、48、4 件再生した。小盤で 300 盤 2,988 根、6 盤 77 根、8 盤 128 根を O で全探索した。一般証明にこの有限検査は必要ない。
+* [七点](root/SevenBoth.md)、[九点](root/NineBoth.md)の加点には有限検査を使う。外部の 777,047 結合、根 425,391 件に不足なし。七点全体を使う場合は 13 形で 3,407,872 件を扱った。九点では七点への 44 形を経て、入口を区別した 70 形中 66 形の 516,249 件を直接検査した。
+
+~~~sh
+cd lean/edge-loss
+lake env lean -DwarningAsError=true ../../research-round-34/root/AnyBound.lean
+lake env lean -DwarningAsError=true ../../research-round-34/root/PerfectParts.lean
+lake env lean -DwarningAsError=true ../../research-round-35/root/Compose.lean
+~~~
+
+順に二、二、四定理の依存公理は propext、Classical.choice、Quot.sound のみ。未証明項はない。前提となる盤上の手順と有限表の閉性は Lean の対象外である。最後の二定理では、係数を強める仮定を置いている。
+
+## 通常の直線文法
+
+~~~sh
+python3.12 -B research-round-35/grammar/check_profile.py
+python3.12 -B research-round-35/grammar/check_decay.py
+python3.12 -B research-round-35/grammar/check_exact.py
+~~~
+
+[分割・反復・復号](grammar/Review.md)では分割 22,164 件、冪の構成 8,240 件、符号の復号 52,560 件を照合した。[減少する密度](grammar/Decay.md)では直接 5,325 語と符号化例九件、[実際の文字数と短い窓](grammar/Exact.md)では上界側 142,416 語、下界側 23,030 件を調べた。これらは反例探索と実装上の整合性の確認である。次数と構成時間、記憶量の根拠は本文の論証である。
