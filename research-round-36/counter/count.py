@@ -130,11 +130,15 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("assertions are required")
     if len(argv) not in (2, 3, 5) or argv[1] not in ("28", "29"):
-        raise SystemExit("expected n [equal | major | tau nu r]")
+        raise SystemExit("expected n [equal | odd | pairs | major | tau nu r]")
     n = int(argv[1])
     cases = list(candidates(n))
     if argv[2:] == ["equal"]:
         cases = [case for case in cases if case[0] == case[1]]
+    elif argv[2:] == ["odd"]:
+        cases = [(a, b, r) for a, b, r in cases if b >= 12 and a-b == r > 0]
+    elif argv[2:] == ["pairs"]:
+        cases = [(a, b, r) for a, b, r in cases if b >= 12 and a-b > r]
     elif argv[2:] == ["major"]:
         cases = [case for case in cases if case[1] >= 12]
     elif argv[2:]:
