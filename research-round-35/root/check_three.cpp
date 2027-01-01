@@ -156,11 +156,11 @@ bool fits(const Table& t,int s,int extra) {
     return t[1]<=d+extra && t[2]<=-4-d+extra && t[W]<=-4+2*extra;
 }
 
-void compare_arms(const Rows& rows) {
+void compare_arms(const Rows& rows,bool six=false) {
     assert(words[1]=="D" && words[2]=="U" && slots[0]==make_pair(1,2));
     Count tests=0,ties=0,remain=0;
     for(int a=1;a<=last;a++)for(int h=1;h<=last;h++) {
-        if((a+h)%2!=0 || a+h<8)continue;
+        if(six ? a+h!=6 : ((a+h)%2!=0 || a+h<8))continue;
         for(const auto& u:rows[a].white.members)for(const auto& v:rows[h].open.members) {
             int s=a+h+1;
             auto z=join(close_black(v.t,h+1),u.t,s);
@@ -171,13 +171,15 @@ void compare_arms(const Rows& rows) {
             if(strict_cost(x))continue;
             add_count(ties);
             if(!fits(u.t,a,0)||!fits(v.t.x,h,1))continue;
-            assert((a==4||a==6||h==4||h==6) && a%2==0);
+            if(six)assert((a==2&&h==4)||(a==3&&h==3)||(a==4&&h==2));
+            else assert((a==4||a==6||h==4||h==6) && a%2==0);
             add_count(remain);
             cout<<"arms left "<<a<<" "<<h<<'\n';
         }
     }
     assert(tests&&ties&&remain);
     cout<<"pairs "<<tests<<" tied "<<ties<<" remaining "<<remain<<'\n';
+    if(six)return;
     for(int s:{4,6}) {
         Count nonleaf=0;
         for(int a=1;a<s;a++)for(const auto& u:rows[a].white.members)
@@ -197,4 +199,8 @@ int main() {
     build(rows);
     shape(rows);
     compare_arms(rows);
+#ifdef SIX_MORE
+    // ExtraLeaves.md: the two arm sizes add up to six when tau is eight.
+    compare_arms(rows,true);
+#endif
 }
