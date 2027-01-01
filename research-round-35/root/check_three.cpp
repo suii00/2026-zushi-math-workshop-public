@@ -24,6 +24,11 @@ void round4(Choice& p,int w) {
 }
 
 bool strict_cost(const Table& t) {
+#ifdef OPENINGS_ONLY
+    // Also used by research-round-36/root/Openings.md.
+    assert((slots[0]==pair{1,2}));
+    return t[1]>0 || t[2]>-4 || t[W]>-4;
+#else
     array<int,W> correction{};
     for (int i=0; i<W; ++i) {
         for (char c:words[i]) {
@@ -37,6 +42,7 @@ bool strict_cost(const Table& t) {
         if (t[i]!=missing && t[i]+correction[a]+correction[b]>0) return true;
     }
     return false;
+#endif
 }
 
 using Tables=Family<Table>;
