@@ -42,7 +42,13 @@ void build_pairs() {
     }
 }
 
+#ifdef ONE_Q
+// Only the one-pair proof tracks an extra occurrence bit in the table.
+// Every binary operation is checked on disjoint pieces with at most one Q.
+struct Table : array<int,N> {int q_used=0;};
+#else
 using Table = array<int,N>;
+#endif
 array<vector<Double>,N> lefter,righter;
 array<vector<array<int,6>>,2*N-W> lmix,rmix,bothmix;
 bool boosted(const Table& z,int k) {
@@ -62,6 +68,10 @@ void apply_sum(Table& t, int k, int value) {
 }
 Table add(const Table& x, const Table& y, int bonus) {
     Table z;
+#ifdef ONE_Q
+    z.q_used=x.q_used+y.q_used;
+    assert(z.q_used<=1);
+#endif
     z.fill(missing);
     for (auto [k,i,j]:single_rules) {
         if (x[i]==missing || y[j]==missing) continue;
@@ -99,6 +109,9 @@ void clip(Table& z) {
     }
 }
 bool weak(const Table& x, const Table& y) {
+#ifdef ONE_Q
+    if(x.q_used>y.q_used)return false;
+#endif
     for (int k=0; k<N; ++k) if (x[k]>y[k]) return false;
     return true;
 }

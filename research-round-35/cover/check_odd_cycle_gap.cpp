@@ -1,13 +1,43 @@
 // OddCycleGap.md. Odd cycles with a single black-black edge, arbitrary root.
 #include "cycle_tables.hpp"
 
+#if defined(PROTECTED_Q) && defined(ONE_Q)
+#error "Choose one Q rule."
+#endif
+
 namespace {
 // Protected.md adds an independent set of selected Q endpoints.
 enum Single {A,B,Z,F,K,H,T,E,G,Wait,
 #ifdef PROTECTED_Q
              ProtectedWait,
+#elif defined(ONE_Q)
+             Seen,BarePair,
 #endif
              SpecialPair,White,Black,NS};
+// OnePairCycles.md distinguishes Q from an alternating-path mark.
+#ifdef ONE_Q
+constexpr Single first_closed=BarePair;
+constexpr int endpoint_weight=2;
+int occurrences(const Table& t){return t.q_used;}
+Single after_child(Single l,Single c){
+    if(c!=A&&c!=White)return l;
+    return l<first_closed?Seen:SpecialPair;
+}
+#else
+constexpr Single first_closed=SpecialPair;
+constexpr int endpoint_weight=3;
+int occurrences(const Table&){return 0;}
+Single after_child(Single l,Single){return l;}
+#endif
+
+int occurrences(const Choice& p){
+    assert(occurrences(p.x)==occurrences(p.y));
+    return occurrences(p.x);
+}
+template<class... Pieces>bool allowed(const Pieces&... a){
+    return (occurrences(a)+...)<=1;
+}
+
 enum Pair {I,J,X,Y,V,II,CW,CB,NP};
 array<array<Family<Table>,NS>,2> single;
 array<array<Family<Choice>,NP>,2> paired;
@@ -30,12 +60,17 @@ bool offer(Array& f,int marked,int type,const Item& item,int g){
 }
 bool outer(int g) {
     const Table i=leaf(true,true), b=leaf(false,false), r=leaf(true,false);
-    // Each endpoint of Q has weight three, minus four if occupied.
+    // An ordinary endpoint of Q is penalized by four when occupied.
     Table bare;
     bare.fill(missing);
-    bare[0]=bare[3]=-1;
-    bare[1]=3;
+    bare[0]=bare[3]=endpoint_weight-4;
+    bare[1]=endpoint_weight;
     clip(bare);
+    const Table top=bare;
+#ifdef ONE_Q
+    // The child endpoint alone introduces the occurrence of Q.
+    bare.q_used=1;
+#endif
 #ifdef PROTECTED_Q
     // A selected endpoint has weight one, with no penalty when occupied.
     const Table selected=leaf(true,false);
@@ -45,7 +80,7 @@ bool outer(int g) {
     bool changed=false;
     int dst=0;
     auto put=[&](Single c, Table t) {
-        round_table(t,c>=Wait && c<SpecialPair);
+        round_table(t,endpoint_weight%2 && c>=Wait && c<first_closed);
         if(g<0)add_count(products);
         if (c==A || c==B || c==F || c==E || c==T || c==SpecialPair) root(t,outer_roots,g);
         changed|=offer(single,dst,c,t,g);
@@ -80,7 +115,7 @@ bool outer(int g) {
     // across the matching edge, including on a black-black pair.
     for(dst=0;dst<2;++dst){
         for(const auto& [t,h]:prev[dst][Wait].members)if(recent(h)){
-            put(SpecialPair,combine(bare,t));
+            put(first_closed,combine(top,t));
 #ifdef PROTECTED_Q
             put(SpecialPair,combine(selected,t));
 #endif
@@ -88,7 +123,10 @@ bool outer(int g) {
 #ifdef PROTECTED_Q
         // The two endpoints cannot both belong to the independent set.
         for(const auto& [t,h]:prev[dst][ProtectedWait].members)if(recent(h))
-            put(SpecialPair,combine(bare,t));
+            put(SpecialPair,combine(top,t));
+#elif defined(ONE_Q)
+        for(const auto& [t,h]:prev[dst][Seen].members)if(recent(h))
+            put(SpecialPair,combine(top,t));
 #endif
         for(const auto& [p,h]:part[dst][II].members)if(recent(h))put(G,p.close(b,r,0,4));
         for(const auto& [p,h]:part[dst][I].members)if(recent(h)) {
@@ -106,17 +144,14 @@ bool outer(int g) {
     }
     for(int q=0;q<2;++q)for(int rbit=0;rbit<2;++rbit){
         for(Single c:{A,B,F,E,White,Black,SpecialPair}){
-            if(!q||rbit){
-                dst=q||rbit;
-                for(int w=Wait;w<SpecialPair;++w)
-                    for(const auto& a:prev[q][w].members)for(const auto& d:prev[rbit][c].members)
-                        if(recent(max(a.generation,d.generation)))
-                            put(static_cast<Single>(w),combine(a.t,d.t));
-            }
-            if(!(q&&rbit)){
-                dst=q;
-                for(const auto&a:prev[q][SpecialPair].members)for(const auto&d:prev[rbit][c].members)
-                    if(recent(max(a.generation,d.generation)))put(SpecialPair,combine(a.t,d.t));
+            for(int w=Wait;w<=SpecialPair;++w){
+                bool pending=w<first_closed;
+                if((pending&&q&&!rbit)||(!pending&&q&&rbit))continue;
+                dst=pending?(q||rbit):q;
+                auto out=after_child(static_cast<Single>(w),c);
+                for(const auto& a:prev[q][w].members)for(const auto& d:prev[rbit][c].members)
+                    if(recent(max(a.generation,d.generation)) && allowed(a.t,d.t))
+                        put(out,combine(a.t,d.t));
             }
         }
         using Rule=array<Single,3>;
@@ -128,6 +163,9 @@ bool outer(int g) {
             {K,E,K},{Z,E,K},{G,A,G},{G,B,G},{G,F,G},{G,E,G},
             {A,Black,A},{B,Black,B},{F,Black,F},{Z,Black,Z},{K,Black,K},
             {Z,Black,K},{G,Black,G},{Z,Black,B},
+#ifdef ONE_Q
+            {A,BarePair,A},
+#endif
             {A,SpecialPair,A},{B,SpecialPair,B},{F,SpecialPair,F},{Z,SpecialPair,Z},
             {K,SpecialPair,K},{Z,SpecialPair,K},{G,SpecialPair,G},{Z,SpecialPair,B},
             {Z,White,B},{Z,White,Z},{B,White,B},{G,White,G},
@@ -136,7 +174,11 @@ bool outer(int g) {
             if(q&&rbit)continue;
             dst=q;
             for(const auto& a:prev[q][l].members)for(const auto& d:prev[rbit][u].members)
-                if(recent(max(a.generation,d.generation)))put(w,combine(a.t,d.t));
+                if(recent(max(a.generation,d.generation)) && allowed(a.t,d.t)){
+                    // A T child added after Q at G must form E.
+                    if(occurrences(a.t)&&(l==T||(l==G&&u==T&&w==G)))continue;
+                    put(w,combine(a.t,d.t));
+                }
         }
         struct Extend {Pair l; Single u; Pair w;};
         for(auto [l,u,w]:{
@@ -144,6 +186,9 @@ bool outer(int g) {
             {J,F,J},{II,G,II},{X,E,X},{J,E,J},
             {I,E,I},{I,E,V},{I,Black,I},{I,Black,V},
             {J,Black,J},{X,Black,X},{J,White,Y},{Y,White,Y},
+#ifdef ONE_Q
+            {I,BarePair,I},{I,BarePair,V},{CW,BarePair,CW},
+#endif
             {I,SpecialPair,I},{I,SpecialPair,V},{X,SpecialPair,X},{J,SpecialPair,J},
             {CW,SpecialPair,CW},{CB,SpecialPair,CB},
             {CW,Z,CW},{CW,E,CW},{CB,A,CB},{CB,B,CB},{CB,F,CB},{CB,E,CB}
@@ -154,7 +199,10 @@ bool outer(int g) {
             if(q&&!rbit&&(l==I||l==X||(l==J&&w==J)))continue;
             dst=q||rbit;
             for(const auto& a:part[q][l].members)for(const auto& d:prev[rbit][u].members)
-                if(recent(max(a.generation,d.generation)))choose(w,a.t.append(d.t));
+                if(recent(max(a.generation,d.generation)) && allowed(a.t,d.t)){
+                    if(l==II&&occurrences(a.t))continue;
+                    choose(w,a.t.append(d.t));
+                }
         }
     }
     return changed;
@@ -186,6 +234,10 @@ Table small(const vector<Choice>& base){
     const int n=static_cast<int>(base.size()), mid=n/2;
     assert(n==7||n==9);
     Table best;best.fill(missing);
+#ifdef ONE_Q
+    for(const auto& a:base)best.q_used+=occurrences(a);
+    assert(best.q_used<=1);
+#endif
     for(int cut=0;cut<n;++cut)for(int vacant=0;vacant<(cut==n-1?1:2);++vacant){
         auto nodes=base;
         if(cut!=n-1){
@@ -212,6 +264,7 @@ Table small(const vector<Choice>& base){
         };
         for(int side:{1,-1}){
             auto t=addSide(addSide(nodes[mid],side),-side);
+            assert(occurrences(t)==occurrences(best));
             for(int k=0;k<N;++k)best[k]=max(best[k],t.x[k]);
             clip(best);
         }
@@ -243,7 +296,8 @@ bool cycle(int g) {
         }
         for(const auto& z:cb.members) if(g<0 || z.generation==g-1) {
             put(z.t.x[0]==missing?Bother:Bbare,z.t);
-            bool special=z.t.x[W]==-4&&z.t.x[1]>=2;
+            bool extra=occurrences(z.t)&&z.t.x[2]==missing&&z.t.x[W]==0;
+            bool special=(z.t.x[W]==-4||extra)&&z.t.x[1]>=2;
             put(special?Special:Regular,z.t);
             if(!special&&z.t.x[0]==missing)put(NonBareReg,z.t);
         }
@@ -253,11 +307,11 @@ bool cycle(int g) {
     using List=Family<Choice>;
     auto join=[&](const List& l,const List& r,Path out){
         for(const auto& a:l.members)for(const auto& d:r.members)
-            if(recent(max(a.generation,d.generation)))put(out,inner(a.t,d.t));
+            if(recent(max(a.generation,d.generation))&&allowed(a.t,d.t))put(out,inner(a.t,d.t));
     };
     auto connect=[&](const List& l,const List& r,Single out){
         for(const auto& a:l.members)for(const auto& d:r.members)
-            if(recent(max(a.generation,d.generation)))enter(out,inner(a.t,d.t).x);
+            if(recent(max(a.generation,d.generation))&&allowed(a.t,d.t))enter(out,inner(a.t,d.t).x);
     };
     // Unrestricted arms. Normal arms have a regular far endpoint.
     join(cw,cb,ChainW);
@@ -279,10 +333,14 @@ bool cycle(int g) {
     join(prev[Wother],prev[NormalB],SafeW);
     join(prev[Wbare],prev[SafeB],SafeW);
     connect(prev[NormalB],prev[SafeW],Black);
-    // Repeated Wbare or Bbare vertices use the same table, while
-    // the two Near vertices can use different ones.
-    assert(prev[Bbare].members.size()<=1 && prev[Wbare].members.size()<=1);
-    assert(prev[Near].members.size()<=2);
+    // Only Bbare is repeated without making independent choices.
+    assert(prev[Bbare].members.size()<=1);
+    for(const auto& j:prev[Bbare].members)assert(!occurrences(j.t));
+#ifdef ONE_Q
+    assert(prev[Wbare].members.size()<=2 && prev[Near].members.size()<=3);
+#else
+    assert(prev[Wbare].members.size()<=1 && prev[Near].members.size()<=2);
+#endif
     const auto& near=prev[Near].members;
     for(auto& j:prev[Bbare].members)for(size_t u=0;u<near.size();++u)
         for(size_t v=u;v<near.size();++v){
@@ -290,15 +348,17 @@ bool cycle(int g) {
             const auto& b=near[v];
             int last=max({j.generation,a.generation,b.generation});
             auto& t=j.t;
-            for(auto& w:cw.members)if(recent(max(last,w.generation)))
-               enter(White,small({t,a.t,t,w.t,t,b.t,t}));
-            for(auto& w:prev[Wbare].members)for(auto& z:cb.members)
-               if(recent(max({last,w.generation,z.generation})))
-                  enter(Black,small({t,a.t,t,w.t,z.t,w.t,t,b.t,t}));
+            for(auto& w:cw.members)if(recent(max(last,w.generation))&&allowed(a.t,b.t,w.t))
+                enter(White,small({t,a.t,t,w.t,t,b.t,t}));
+            for(auto& w:prev[Wbare].members)for(auto& x:prev[Wbare].members)
+                for(auto& z:cb.members)
+                    if(recent(max({last,w.generation,x.generation,z.generation}))
+                            && allowed(a.t,b.t,w.t,x.t,z.t))
+                        enter(Black,small({t,a.t,t,w.t,z.t,x.t,t,b.t,t}));
         }
     // Keep the black-black edge. Its other endpoint must be empty.
     for(const auto& a:prev[Special].members)for(const auto& d:cb.members)
-        if(recent(max(a.generation,d.generation)))put(Tip,a.t.append(d.t.y));
+        if(recent(max(a.generation,d.generation))&&allowed(a.t,d.t))put(Tip,a.t.append(d.t.y));
     join(cb,prev[FreeW],FreeB);
     join(cw,prev[FreeB],FreeW);
     join(cw,prev[Tip],TurnW);
@@ -318,7 +378,7 @@ bool cycle(int g) {
     // The exceptional triangle. All three cuts are available to each game.
     for(const auto& a:prev[Bbare].members)for(const auto& w:prev[Wbare].members)
         for(const auto& b:prev[Bother].members)
-            if(recent(max({a.generation,w.generation,b.generation}))){
+            if(recent(max({a.generation,w.generation,b.generation}))&&allowed(a.t,w.t,b.t)){
                 const auto& j0=a.t;const auto& x=w.t;const auto& j1=b.t;
                 auto cw=inner(x,j1);round_choice(cw,0);
                 auto t=inner(j0,cw).x;
@@ -356,7 +416,7 @@ bool cycle(int g) {
     join(cb,prev[EndW],EndB);
     for(const auto& a:prev[Bbare].members)for(const auto& w:prev[Wbare].members)
         for(const auto& b:prev[EndB].members)
-            if(recent(max({a.generation,w.generation,b.generation}))) {
+            if(recent(max({a.generation,w.generation,b.generation}))&&allowed(a.t,w.t,b.t)) {
                 auto t=combine(a.t.x,w.t.y);
                 round_table(t,0);
                 enter(Black,combine(t,b.t.x));
@@ -408,6 +468,8 @@ int main() {
     std::cout<<"A B Z F K H T E G Wait "
 #ifdef PROTECTED_Q
                "ProtectedWait "
+#elif defined(ONE_Q)
+               "Seen BarePair "
 #endif
                "SpecialPair White Black\n";
     for(auto& f:single)sizes(f);
