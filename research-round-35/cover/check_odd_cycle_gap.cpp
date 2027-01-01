@@ -2,7 +2,12 @@
 #include "cycle_tables.hpp"
 
 namespace {
-enum Single {A,B,Z,F,K,H,T,E,G,Wait,SpecialPair,White,Black,NS};
+// Protected.md adds an independent set of selected Q endpoints.
+enum Single {A,B,Z,F,K,H,T,E,G,Wait,
+#ifdef PROTECTED_Q
+             ProtectedWait,
+#endif
+             SpecialPair,White,Black,NS};
 enum Pair {I,J,X,Y,V,II,CW,CB,NP};
 array<array<Family<Table>,NS>,2> single;
 array<array<Family<Choice>,NP>,2> paired;
@@ -31,12 +36,16 @@ bool outer(int g) {
     bare[0]=bare[3]=-1;
     bare[1]=3;
     clip(bare);
+#ifdef PROTECTED_Q
+    // A selected endpoint has weight one, with no penalty when occupied.
+    const Table selected=leaf(true,false);
+#endif
     const auto prev=single;
     const auto part=paired;
     bool changed=false;
     int dst=0;
     auto put=[&](Single c, Table t) {
-        round_table(t,c==Wait);
+        round_table(t,c>=Wait && c<SpecialPair);
         if(g<0)add_count(products);
         if (c==A || c==B || c==F || c==E || c==T || c==SpecialPair) root(t,outer_roots,g);
         changed|=offer(single,dst,c,t,g);
@@ -52,6 +61,9 @@ bool outer(int g) {
         changed|=single[1][T].store(t,g);
         put(A,square());
         put(Wait,bare);
+#ifdef PROTECTED_Q
+        put(ProtectedWait,selected);
+#endif
         for(Pair c:{I,II,X})choose(c,Choice(i,b));
         choose(J,Choice(r,b));
         Table wx,we,bx,be;
@@ -67,7 +79,17 @@ bool outer(int g) {
     // On matching a pending root to its parent, the mark passes
     // across the matching edge, including on a black-black pair.
     for(dst=0;dst<2;++dst){
-        for(const auto& [t,h]:prev[dst][Wait].members)if(recent(h))put(SpecialPair,combine(bare,t));
+        for(const auto& [t,h]:prev[dst][Wait].members)if(recent(h)){
+            put(SpecialPair,combine(bare,t));
+#ifdef PROTECTED_Q
+            put(SpecialPair,combine(selected,t));
+#endif
+        }
+#ifdef PROTECTED_Q
+        // The two endpoints cannot both belong to the independent set.
+        for(const auto& [t,h]:prev[dst][ProtectedWait].members)if(recent(h))
+            put(SpecialPair,combine(bare,t));
+#endif
         for(const auto& [p,h]:part[dst][II].members)if(recent(h))put(G,p.close(b,r,0,4));
         for(const auto& [p,h]:part[dst][I].members)if(recent(h)) {
             put(F,p.close(b,i,0,0));
@@ -86,8 +108,10 @@ bool outer(int g) {
         for(Single c:{A,B,F,E,White,Black,SpecialPair}){
             if(!q||rbit){
                 dst=q||rbit;
-                for(const auto&a:prev[q][Wait].members)for(const auto&d:prev[rbit][c].members)
-                    if(recent(max(a.generation,d.generation)))put(Wait,combine(a.t,d.t));
+                for(int w=Wait;w<SpecialPair;++w)
+                    for(const auto& a:prev[q][w].members)for(const auto& d:prev[rbit][c].members)
+                        if(recent(max(a.generation,d.generation)))
+                            put(static_cast<Single>(w),combine(a.t,d.t));
             }
             if(!(q&&rbit)){
                 dst=q;
@@ -381,7 +405,11 @@ int main() {
 #endif
     assert(!outer(-1));
     assert(!cycle(-1));
-    std::cout<<"A B Z F K H T E G Wait SpecialPair White Black\n";
+    std::cout<<"A B Z F K H T E G Wait "
+#ifdef PROTECTED_Q
+               "ProtectedWait "
+#endif
+               "SpecialPair White Black\n";
     for(auto& f:single)sizes(f);
     std::cout<<"I J X Y V II CW CB\n";
     for(auto& f:paired)sizes(f);
