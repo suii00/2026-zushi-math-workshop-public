@@ -8,13 +8,20 @@
 |---|---|---|
 |[被覆数十三](cover/Thirteen.md)|縮小した二十四点で 1,157,579、二十五点で 835,396 回の生成。逆順と未定義動作の検査でも一致|元の点数に上限はない。帰着には手証明を使う|
 |[奇閉路と根の位置](cover/OneCycle.md)|327,881 件の結合。二語を組み合わせる全候補を使う場合とも照合|奇閉路をいくら長くしてもよい。入口の仮定あり|
+|[黒黒の組の固定](cover/WhitePairs.md)と[一閉路の全根](cover/OneCycleAll.md)|分解は六点まで照合、一閉路は 783,952 件|前者は手証明、後者は計算機援用|
+|[任意本の奇閉路](cover/EqualGap.md)と[特別な組も使う場合](cover/OddCycleGap.md)|938,884 件と 805,164 件。後者では切り方を内点 4,800 組、端点 96 組で別に判定|最後の規則の全直積を検査。長さ・本数に上限なし|
+|[七組の補正](matching/Credit.md)|23,446,247 件、根の生成 3,203,444 件。D と U の和の不足なし|特別な組に白への辺を一本残す。未使用の組の下界も表に持つ|
 |[追加辺の星](matching/Star.md)|1,948,225 件の結合。逆順と未定義動作の検査も実施|全生成規則で閉じる。指定点を増やす強い課金条件も別に検査|
+|[黒三点の間の辺](matching/Triples.md)|58,431,780 件の生成|一成分に残す一駒を補修費から引く|
 |[マッチング数十以下](counter/LowMatching.md)|[記録](counter/low.txt)の二十四行の式数を別計数。元の規則の最短路も二点から六点まで調べた|木の外の辺を戻す手順は証明に含めた|
 |[二十四点で $t=0$](counter/Equal.md)|[6,799,233,794,323 式](counter/equal.txt)、1,451 形、13,403 区間|$\tau=\nu=10,11,12$|
 |[二十四点で $t=r>0$](counter/Cycles.md)|[1,204,385,926,548 式](counter/cycles.txt)、74 形、523 区間|$(\tau,\nu)=(12,11),(11,10),(12,10)$|
 |[二十四点で $t>r$](counter/Surplus.md)|[2,810,478,207,910 式](counter/surplus.txt)、26,215 形、283,457 区間|同じ三組で $r=0$、および $(12,10)$ で $r=1$|
+|[区間の切り直し](counter/Intervals.md)|通常順 297,383 区間、逆順 294,739 区間|二十四点の同じ 27,740 形を覆う|
+|[二十六点](counter/TwentySix.md)|[1,485 形、13,308 区間](counter/26.txt)|三通り、逆順 13,350 区間|
+|[二十七点](counter/TwentySeven.md)|[閉路](counter/cycles27.txt)と[残り](counter/surplus27.txt)を合わせ 6,215 形、69,745 区間|九通り、910,106,538 配置|
 
-二十四点の最後の三行は通常版と、同期規則を逆順にした未定義動作検査版を照合した。生成式の個数を別の計算で照合した。実際の盤には同じものをいくつもの式で表す重複がある。式の検査で不足したときだけ代表の形を作って追加辺の区間に分ける。区間の件数を全ての根付きグラフの個数と解釈することはできない。
+二十四点の三つの $t,r$ の場合は通常版と、同期規則を逆順にした未定義動作検査版を照合した。生成式の個数を別の計算で照合した。実際の盤には同じものをいくつもの式で表す重複がある。式の検査で不足したときだけ代表の形を作って追加辺の区間に分ける。区間の件数を全ての根付きグラフの個数と解釈することはできない。
 
 ~~~sh
 python3.12 -B research-round-34/counter/audit_23.py < research-round-34/counter/23.txt
@@ -23,9 +30,15 @@ for stage in low equal cycles surplus
 do
     python3.12 -B "research-round-35/counter/count_$stage.py" < "research-round-35/counter/$stage.txt"
 done
+p=research-round-35/counter
+python3.12 -B "$p/count_surplus.py" 26 < "$p/26.txt"
+python3.12 -B "$p/count_cycles.py" 27 < "$p/cycles27.txt"
+python3.12 -B "$p/count_surplus.py" 27 < "$p/surplus27.txt"
+python3.12 -B research-round-35/cover/check_white_pairs.py
+python3.12 -B research-round-35/cover/check_cycle_routes.py
 ~~~
 
-最初の行は旧記録 1,024 区画と根付き木 268,282,855 本の再集計である。二十三点の探索自体は再実行していない。二行目は根を零に固定し、二点から六点の連結標識盤をそれぞれ 1、4、38、728、26,704 件調べる。末尾のループは記録を読む。C++20 で記録自体を作り直す手順は表の左欄からたどれる。
+最初の行は旧記録 1,024 区画と根付き木 268,282,855 本の再集計である。二十三点の探索自体は再実行していない。二行目は根を零に固定し、二点から六点の連結標識盤をそれぞれ 1、4、38、728、26,704 件調べる。ループとその後の三行は記録を読む。C++20 で記録自体を作り直す手順は表の左欄からたどれる。
 
 ## 二局の評価と整数計算
 
@@ -35,19 +48,27 @@ python3.12 -B research-round-35/root/check_bridge_leaves.py
 python3.12 -B research-round-35/root/check_compose.py
 python3.12 -B research-round-35/root/check_seven_both.py
 python3.12 -B research-round-35/root/check_nine_both.py
+python3.12 -B research-round-35/root/check_eleven_both.py
+python3.12 -B research-round-35/root/check_long_ears.py
+python3.12 -B research-round-35/root/check_five_both.py
+python3.12 -B research-round-35/root/check_triangle.py
+python3.12 -B research-round-35/root/check_two_triangles.py
 ~~~
 
 * [挿入](root/Insertions.md)、[橋](root/BridgeLeaves.md)、[合成](root/Compose.md)は局所手順を順に 18、48、4 件再生した。小盤で 300 盤 2,988 根、6 盤 77 根、8 盤 128 根を O で全探索した。一般証明にこの有限検査は必要ない。
 * [七点](root/SevenBoth.md)、[九点](root/NineBoth.md)の加点には有限検査を使う。外部の 777,047 結合、根 425,391 件に不足なし。七点全体を使う場合は 13 形で 3,407,872 件を扱った。九点では七点への 44 形を経て、入口を区別した 70 形中 66 形の 516,249 件を直接検査した。
+* [十一点](root/ElevenBoth.md)から[長い耳](root/LongEars.md)へ移り、[五点](root/FiveBoth.md)を加えた表で 778,311 件、根 425,717 件を検査した。[対応三角形](root/Triangle.md)は 710,702 件、[二つの三角形](root/TwoTriangles.md)は 201,684 件の役割を調べた。後二者は異なる評価に使う。
 
 ~~~sh
 cd lean/edge-loss
 lake env lean -DwarningAsError=true ../../research-round-34/root/AnyBound.lean
 lake env lean -DwarningAsError=true ../../research-round-34/root/PerfectParts.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/Compose.lean
+lake env lean -DwarningAsError=true ../../research-round-35/root/CliqueBound.lean
+lake env lean -DwarningAsError=true ../../research-round-35/matching/Credit.lean
 ~~~
 
-順に二、二、四定理の依存公理は propext、Classical.choice、Quot.sound のみ。未証明項はない。前提となる盤上の手順と有限表の閉性は Lean の対象外である。最後の二定理では、係数を強める仮定を置いている。
+順に二、二、四、四、四定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。
 
 ## 通常の直線文法
 

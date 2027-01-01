@@ -1,10 +1,10 @@
 # 研究の再開記録
 
-## 2027-01-01　第35巡　被覆数十三、二十五点までの五倍評価と短い部分語の制約
+## 2027-01-01　第35巡　一般下界 $670/177$、二十七点までの五倍評価と短い部分語の制約
 
-[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数十四以下なら $2d\le\tau$](research-round-35/cover/Thirteen.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。二十五点も不等式で済み、違反には二十六点以上が必要である。[白黒間の森で各成分一つの星状の追加辺](research-round-35/matching/Star.md)を許した。一般の $34/9\le\gamma\le5$ は変わらない。
+[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数十四以下なら $2d\le\tau$](research-round-35/cover/Thirteen.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。
 
-点数無制限では[臨界独立集合の近傍をつなぐ方法](research-round-35/root/Compose.md)と[自由成分の両局の加点](research-round-35/root/NineBoth.md)を併用できる。次は $t=\tau-\nu=1$ で $2d\le\tau$ が全根に成立するか。特に分数マッチング数が $\nu$ に等しいとき、黒い組を終点で組み替える。
+[七組ずつの補正](research-round-35/matching/Credit.md)、[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)、[完全成分と非完全成分の合成](research-round-35/root/CliqueBound.md)から、全根で $670d+190\le177n$、従って $670/177\le\gamma\le5$。$t=\tau-\nu$ が $r=2(\nu^*-\nu)$ と等しければ $2d\le\tau$。次は $t=1,r=0$ で黒い一組の一端を終点の減点から外せるか。
 
 直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
 
