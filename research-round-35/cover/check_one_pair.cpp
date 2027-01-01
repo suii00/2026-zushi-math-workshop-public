@@ -1,5 +1,8 @@
-// OnePair.md and TwoPairs.md. One or two exceptional edges, arbitrary root.
+// OnePair.md, TwoPairs.md and Saturation.md. Exceptional pairs, arbitrary root.
 #include "cycle_tables.hpp"
+#if defined(SATURATE_Q) && !defined(TWO_Q)
+#define TWO_Q
+#endif
 
 namespace {
 #ifdef TWO_Q
@@ -27,7 +30,7 @@ void root(const Table& t,Count& count,int g) {
     if(g<0)add_count(count);
 }
 
-// Count the exceptional pairs. A weaker table may forget
+// Count the exceptional pairs (optionally capped at two). A weaker table may forget
 // occurrences but cannot increase their number.
 template<class Array,class Item>
 bool offer(Array& f,int marked,int type,const Item& item,int g){
@@ -230,15 +233,18 @@ bool outer(int g) {
         for(const auto& [p,h]:part[dst][X].members)if(recent(h))put(A,p.close(b,i,0,0));
         for(const auto& [p,h]:part[dst][Y].members)if(recent(h))put(A,p.close(b,i,4,0));
     }
-    for(int q=0;q<=limit;++q)for(int rbit=0;rbit<=limit-q;++rbit){
-        dst=q+rbit;
+    for(int q=0;q<=limit;++q)for(int rbit=0;rbit<=limit;++rbit){
+#ifndef SATURATE_Q
+        if(q+rbit>limit)continue;
+#endif
+        dst=min(limit,q+rbit);
         // Each endpoint can receive any ordinary branch.
         // Seen and SpecialPair have a white child at one of the endpoints.
         if(q)for(Single c:{A,B,F,E,SpecialPair}){
             for(Single l:{Wait,Seen,BarePair,SpecialPair}){
                 // At a pending exceptional endpoint, join an additional
-                // exceptional branch only after every ordinary branch.
-                if(q>1&&(l==Wait||l==Seen))continue;
+                // exceptional branch only after the branches with no marks.
+                if(q>1&&!rbit&&(l==Wait||l==Seen))continue;
                 Single w=l;
                 if(c==A)w=(l==Wait||l==Seen)?Seen:SpecialPair;
                 for(const auto& a:prev[q][l].members)for(const auto& d:prev[rbit][c].members)
@@ -262,12 +268,14 @@ bool outer(int g) {
             // to account for an omitted mark in a second T child.
             if(q&&!rbit&&l==T)continue;
             bool recover=q&&!rbit&&l==G&&u==T&&w==G;
+#ifndef SATURATE_Q
             if(q+rbit+recover>limit)continue;
-            dst=q+rbit+recover;
+#endif
+            dst=min(limit,q+rbit+recover);
             for(const auto& a:prev[q][l].members)for(const auto& d:prev[rbit][u].members)
                 if(recent(max(a.generation,d.generation)))put(w,combine(a.t,d.t));
         }
-        dst=q+rbit;
+        dst=min(limit,q+rbit);
         struct Extend {Pair l; Single u; Pair w;};
         for(auto [l,u,w]:{
             Extend{I,Z,I},{I,Z,V},{X,B,X},{J,B,J},{J,A,Y},{Y,A,Y},
