@@ -299,9 +299,8 @@ void verify(const Sets& t) {
     });
     cout << "closed " << checks << endl;
 }
-}  // namespace
 
-int main() {
+void prepare_branches() {
     make_rules();
     assert(pair_slot(slot("U*"), slot("DU*")) == 53);
     assert(pair_slot(slot("U*"), slot("UD*")) == 54);
@@ -312,5 +311,12 @@ int main() {
     check_arm();
     check_forks();
     make_catalog(clear_high);
+}
+}  // namespace
+
+#ifndef BRANCH_LIBRARY
+int main() {
+    prepare_branches();
     verify(generate());
 }
+#endif
