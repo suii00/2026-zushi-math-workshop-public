@@ -1,10 +1,10 @@
 # 研究の再開記録
 
-## 2027-01-01　第35巡　一般下界 $670/177$、二十七点までの五倍評価と短い部分語の制約
+## 2027-01-01　第35巡　一般下界 $58/15$、二十七点までの五倍評価と短い部分語の制約
 
-[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数十六以下なら $2d\le\tau$](research-round-35/cover/Width.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。
+[第35巡の索引](research-round-35/README.md)・[評価](research-round-35/Review.md)・[検算](research-round-35/Verify.md)。問題13の指定根で、[被覆数二十以下または四十四点以下なら $2d\le\tau$](research-round-35/cover/Half.md)、[マッチング数十以下なら $2d\le\nu$](research-round-35/counter/LowMatching.md)。[二十四点の全ての条件](research-round-35/counter/Surplus.md)を生成式と追加辺の区間で検査した。[二十六点](research-round-35/counter/TwentySix.md)と[二十七点](research-round-35/counter/TwentySeven.md)も済み、五倍評価の違反には二十八点以上が必要である。白黒間の森では各成分で[黒三点までの間の辺](research-round-35/matching/Triples.md)を戻せる。 [九点の枝](research-round-35/matching/NineSpokes.md)では木だけで使える最小費用を求め、[複数の付け先](research-round-35/matching/PairedSpokes.md)の間の追加辺を途中に使った。
 
-[七組ずつの補正](research-round-35/matching/Credit.md)、[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)、[完全成分と非完全成分の合成](research-round-35/root/CliqueBound.md)から、全根で $670d+190\le177n$、従って $670/177\le\gamma\le5$。$t=\tau-\nu,\ r=2(\nu^*-\nu)$ として [$t-r\le1$ でも $2d\le\tau$](research-round-35/cover/OnePairCycles.md)。次は $t=2,r=0$。白い根に入る最後の枝を組み直せるか。[黒黒の組が両端とも占有なら減点を半分にする案](research-round-35/matching/RepairCost.md)は、満杯から到達できる途中配置でも破れる。
+$t=\tau-\nu,\ r=2(\nu^*-\nu)$ として[単点への印](research-round-35/cover/Half.md)と[奇閉路数の減算](research-round-35/cover/OddCycleGap.md)から全根で $2d\le\tau+\min(r,t-r)$、特に $4d\le2\tau+t$。[完全成分の補正](research-round-35/root/CliqueBound.md)を併せて $58d+16\le15n$、従って $58/15\le\gamma\le5$。[分数と整数のマッチング数が等しい場合](research-round-35/cover/Saturation.md)と [$t-r\le1$](research-round-35/cover/OnePairCycles.md)で中間予想が成立する。次は $r\ge1,\ t-r\ge2$ で、白入口の奇閉路に特別な組の付いた枝があるときに切断位置を選び直す。
 
 直線文法は[語ごとの上界](research-round-35/grammar/Profile.md)、[長さで係数が減るときの最悪値](research-round-35/grammar/Decay.md)、[実際に用いる文字数と短い長さの制約](research-round-35/grammar/Exact.md)へ進んだ。子長差を制限する場合にも[許容幅による最悪値](research-round-35/grammar/Tolerance.md)と[許容比が零に近付く場合の一様上界](research-round-35/grammar/RatioBand.md)を得た。[既報と論証の照合](research-round-35/grammar/Review.md)は AI による。人の査読と初出確認は未了。
 

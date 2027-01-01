@@ -11,10 +11,12 @@
 |[黒黒の組の固定](cover/WhitePairs.md)と[一閉路の全根](cover/OneCycleAll.md)|分解は六点まで照合、一閉路は 783,952 件|前者は手証明、後者は計算機援用|
 |[任意本の奇閉路](cover/EqualGap.md)と[特別な組も使う場合](cover/OddCycleGap.md)|938,884 件と 805,164 件。後者では切り方を内点 4,800 組、端点 96 組で別に判定|最後の規則の全直積を検査。長さ・本数に上限なし|
 |[一組](cover/OnePair.md)と[一組と奇閉路](cover/OnePairCycles.md)|306,316 件と 2,154,765 件。通常・逆順全候補・未定義動作検査で一致|後者の根は奇閉路 205,076 件、ほか 278,298 件|
+|[二組](cover/TwoPairs.md)、[本数無制限](cover/Saturation.md)、[単点も含む](cover/Half.md)|順に 375,262、420,178、523,773 出力。根 85,143、92,698、119,962 件|四角形の規則を五点上の跳躍から再構成。逆順全候補と未定義動作を検査|
 |[減点を省く条件](cover/Protected.md)と[一般化の限界](matching/RepairCost.md)|972,693 件の結合。後者は十四点で原規則の最少費用も照合|補修手数は三組まで短い全手順を検査。百組の構成を再生|
 |[七組の補正](matching/Credit.md)|23,446,247 件、根の生成 3,203,444 件。D と U の和の不足なし|特別な組に白への辺を一本残す。未使用の組の下界も表に持つ|
 |[追加辺の星](matching/Star.md)|1,948,225 件の結合。逆順と未定義動作の検査も実施|全生成規則で閉じる。指定点を増やす強い課金条件も別に検査|
 |[黒三点の間の辺](matching/Triples.md)|58,431,780 件の生成|一成分に残す一駒を補修費から引く|
+|[九点の枝](matching/NineSpokes.md)と[複数の付け先](matching/PairedSpokes.md)|512 配置で各一手の不等式、92 独立配置の下界。新根への移動 56 条件|役の割当ては二種類の組が道と偶閉路を作ることによる|
 |[マッチング数十以下](counter/LowMatching.md)|[記録](counter/low.txt)の二十四行の式数を別計数。元の規則の最短路も二点から六点まで調べた|木の外の辺を戻す手順は証明に含めた|
 |[二十四点で $t=0$](counter/Equal.md)|[6,799,233,794,323 式](counter/equal.txt)、1,451 形、13,403 区間|$\tau=\nu=10,11,12$|
 |[二十四点で $t=r>0$](counter/Cycles.md)|[1,204,385,926,548 式](counter/cycles.txt)、74 形、523 区間|$(\tau,\nu)=(12,11),(11,10),(12,10)$|
@@ -50,6 +52,9 @@ python3.12 -B research-round-35/matching/check_repair_cost.py
 python3.12 -B research-round-35/root/check_insertions.py
 python3.12 -B research-round-35/root/check_bridge_leaves.py
 python3.12 -B research-round-35/root/check_compose.py
+python3.12 -B research-round-35/root/check_adjacent.py
+python3.12 -B research-round-35/matching/check_spokes.py
+python3.12 -B research-round-35/matching/check_spoke_transfer.py
 python3.12 -B research-round-35/root/check_seven_both.py
 python3.12 -B research-round-35/root/check_nine_both.py
 python3.12 -B research-round-35/root/check_eleven_both.py
@@ -59,7 +64,7 @@ python3.12 -B research-round-35/root/check_triangle.py
 python3.12 -B research-round-35/root/check_two_triangles.py
 ~~~
 
-* [挿入](root/Insertions.md)、[橋](root/BridgeLeaves.md)、[合成](root/Compose.md)は局所手順を順に 18、48、4 件再生した。小盤で 300 盤 2,988 根、6 盤 77 根、8 盤 128 根を O で全探索した。一般証明にこの有限検査は必要ない。
+* [挿入](root/Insertions.md)、[橋](root/BridgeLeaves.md)、[合成](root/Compose.md)は局所手順を順に 18、48、4 件再生した。小盤で 300 盤 2,988 根、6 盤 77 根、8 盤 128 根を O で全探索した。一般証明にこの有限検査は必要ない。 [隣り合う接点](root/Adjacent.md)は 12 手順と 3,562 盤 31,950 根を照合した。
 * [七点](root/SevenBoth.md)、[九点](root/NineBoth.md)の加点には有限検査を使う。外部の 777,047 結合、根 425,391 件に不足なし。七点全体を使う場合は 13 形で 3,407,872 件を扱った。九点では七点への 44 形を経て、入口を区別した 70 形中 66 形の 516,249 件を直接検査した。
 * [十一点](root/ElevenBoth.md)から[長い耳](root/LongEars.md)へ移り、[五点](root/FiveBoth.md)を加えた表で 778,311 件、根 425,717 件を検査した。[対応三角形](root/Triangle.md)は 710,702 件、[二つの三角形](root/TwoTriangles.md)は 201,684 件の役割を調べた。後二者は異なる評価に使う。
 
@@ -71,9 +76,10 @@ lake env lean -DwarningAsError=true ../../research-round-35/root/Compose.lean
 lake env lean -DwarningAsError=true ../../research-round-35/root/CliqueBound.lean
 lake env lean -DwarningAsError=true ../../research-round-35/matching/Credit.lean
 lake env lean -DwarningAsError=true ../../research-round-35/cover/Width.lean
+lake env lean -DwarningAsError=true ../../research-round-35/cover/Half.lean
 ~~~
 
-順に二、二、四、四、四、七定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。
+順に二、二、四、四、四、七、五定理を確認した。未証明項はなく、依存公理は propext、Classical.choice、Quot.sound 以内である。前提となる盤上の手順と有限表の閉性は Lean の対象外である。Compose の最後の二定理では、係数を強める仮定を置いている。
 
 ## 通常の直線文法
 
