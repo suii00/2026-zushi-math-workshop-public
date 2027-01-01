@@ -2,11 +2,27 @@
 #include "branch_pieces.hpp"
 
 namespace {
-enum Type { White, Free, One, Many, count_types };
+enum Type { White, Free, One, Many, Fixed, First, Complete };
+#ifdef CLEAR_HIGH
+// 白い隣点が木で三つ以上ある黒点を空にする。Fixed, First, Many は
+// その黒点に白い子を零、一、二以上付けた所。Complete は黒根の完成形。
+constexpr bool clear_high = true;
+constexpr int count_types = 7;
+constexpr array<array<Type, 3>, 10> actions{{
+    {White, One, White}, {White, Many, White},
+    {Fixed, White, First}, {First, White, Many}, {Many, White, Many},
+    {Free, White, One}, {Free, Complete, Free}, {Fixed, Complete, Fixed},
+    {One, White, Complete}, {Many, White, Complete}
+}};
+#else
+constexpr bool clear_high = false;
+constexpr int count_types = 4;
 constexpr array<array<Type, 3>, 6> actions{{
     {White, One, White}, {White, Many, White}, {Free, White, One},
     {One, White, Many}, {Many, White, Many}, {Free, Many, Free}
 }};
+#endif
+constexpr Type black_root = clear_high ? Complete : Many;
 
 // matching/check_triples.cpp と同じ選択。和の保証が強い場合に二重の同期を足す。
 using Double = array<int, 7>;
@@ -102,11 +118,12 @@ using Sets = array<array<vector<Row>, 5>, count_types>;
 
 Sets initial() {
     Sets t;
-    for (Type k : {White, Free}) {
+    for (Type k : {White, Free, Fixed}) {
+        if (k == Fixed && !clear_high) continue;
         Row a;
         a.mark = k == White ? W0 : B0;
         a.name = k == White ? "w" : "b";
-        a.t = k == White ? vertex(2, -8) : vertex(7, 2);
+        a.t = k == White ? vertex(2, -8) : vertex(k == Fixed ? missing : 7, 2);
         a.t.tag = "1";
         t[k][1].push_back(a);
     }
@@ -124,7 +141,7 @@ Row combine_rows(const Row& a, const Row& b, Type l, Type r) {
     Row c;
     c.blocked = (r == White && b.mark != W0);
     Table d = b.t;
-    if (l == Free && r == Many) drop_star(d);
+    if ((l == Free || l == Fixed) && r == black_root) drop_star(d);
     c.t = product(a.t, d);
     auto& f = c.t.f;
     int m = c.residue();
@@ -133,7 +150,10 @@ Row combine_rows(const Row& a, const Row& b, Type l, Type r) {
         if (registry.contains(s)) c.name = s;
         auto it = catalog.find(s);
         if (it != catalog.end()) {
-            for (int k = 0; k < singles; ++k) f[k] = max(f[k], it->second.f[k]);
+            // 根に今後付く白点は局所形からは見えない。型でも根空を課す。
+            bool vacant = clear_high && (l == Fixed || l == First || l == Many);
+            for (int k = 0; k < singles; ++k)
+                f[k] = max(f[k], it->second.f[k | int(vacant)]);
             refresh_sums(c.t);
         }
     }
@@ -186,7 +206,8 @@ Row combine_rows(const Row& a, const Row& b, Type l, Type r) {
     // E と、点数が 2 mod 5 で D が 4 以上の白根部分を一つずつ付ける。
     if (a.mark == BE16 && r == White && b.residue() == 2 && b.t.f[2] >= 4)
         c.path[4] = 4;
-    if (b.mark == E16 && l == One) c.path[4] = max(c.path[4], a.path[3]);
+    if (b.mark == E16 && l == (clear_high ? First : One))
+        c.path[4] = max(c.path[4], a.path[3]);
     if (a.mark == W0 && r == Many && b.path[4] != missing) {
         for (int k : {2, 4, 11, 14, 15}) f[k] = max(f[k], 2 * m);
         f[10] = max(f[10], 10 + 2 * m);
@@ -239,7 +260,7 @@ void verify(const Sets& t) {
     truncate_values = false;
     auto base = initial();
     for (int j = 0; j < count_types; ++j) {
-        cout << array{"White", "Free", "One", "Many"}[j];
+        cout << array{"White", "Free", "One", "Many", "Fixed", "First", "Complete"}[j];
         size_t count = 0;
         array<int, 5> best;
         best.fill(10000);
@@ -257,7 +278,7 @@ void verify(const Sets& t) {
                     assert((x - 2 * mult * i) % 5 == 0);
                 }
                 for (int x : p.path) assert(x == missing || (-160 <= x && x <= 160));
-                if (j == White || j == Many) {
+                if (j == White || j == black_root) {
                     int v = margin(p.t, 0);
                     assert(v >= 2 * i - 5);
                     best[i] = min(best[i], v);
@@ -265,7 +286,7 @@ void verify(const Sets& t) {
             }
         }
         cout << " total " << count;
-        if (j == White || j == Many) {
+        if (j == White || j == black_root) {
             cout << " margins";
             for (int x : best) cout << " " << x;
         }
@@ -290,6 +311,6 @@ int main() {
     }
     check_arm();
     check_forks();
-    make_catalog();
+    make_catalog(clear_high);
     verify(generate());
 }

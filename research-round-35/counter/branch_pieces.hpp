@@ -151,13 +151,18 @@ struct Piece {
         }
     }
 
-    Table offers(const string& s) {
+    Table offers(const string& s, bool clear_high) {
         prepare(s);
+        Mask high = 0;
+        if (clear_high)
+            for (int i = 0; i < n; ++i)
+                if (popcount(adj[i] & ~blackmask) >= 3) high |= bit(i);
         int stable = 0;
         Table out;
         for (int k = 0; k < int(word.size()); ++k) {
             for (Mask p : states[k]) {
                 Mask b = p & blackmask;
+                if (b & high) continue;
                 if (around(b) & p & ~blackmask) continue;
                 int plain = score(popcount(p), popcount(b));
                 if (!b && !(blackmask & root) && n % 5 == 3 && plain >= -4) {
@@ -194,7 +199,7 @@ void collect(const string& s) {
     }
 }
 
-void make_catalog() {
+void make_catalog(bool clear_high) {
     const string h = "w(b(w(b(w(b(w))))))(b(w(b(w(b(w))))))";
     const string g = "w(b(" + h + "))";
     for (auto& s : {arm, arm_left, arm_right, z_left, z_right,
@@ -218,7 +223,7 @@ void make_catalog() {
     }) collect(s);
     for (auto& s : registry) {
         if (s.size() < 7) continue;
-        Table p = Piece{}.offers(s);
+        Table p = Piece{}.offers(s, clear_high);
         if (*max_element(p.f.begin(), p.f.end()) != missing) catalog.emplace(s, p);
     }
     cout << "registered " << registry.size() << " local " << catalog.size()
