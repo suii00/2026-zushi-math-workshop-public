@@ -11,6 +11,9 @@ using namespace interval;
 struct Board {
     Adj g{},pairs{},inside{};
     Mask white=0, flex=0, oncycle=0, required=0;
+#ifdef REMATCH
+    Mask sMask=0, tMask=0;
+#endif
     int pos=0;
     size_t idx=0;
     int parse(const string &s){
@@ -29,6 +32,10 @@ struct Board {
             if(c=='x')flex|=bit(i);
             if(c=='i'||c=='j')oncycle|=bit(i);
             if(c=='i'||c=='g')required|=bit(i);
+#ifdef REMATCH
+            if(c=='g')sMask|=bit(i);
+            if(c=='u')tMask|=bit(i);
+#endif
         }
         while(idx<s.size()&&s[idx]!=')'){
             char r=s[idx++];assert(r>='0'&&r<='4');
@@ -79,6 +86,9 @@ struct Board {
         assert(found==cycles && matched);
         Graph test(g,pairs,white,flex,stats);
         assert(popcount(test.exposed)==exposed);
+#ifdef REMATCH
+        test.restrictEdges(sMask,tMask);
+#endif
         test.verify();
     }
 };

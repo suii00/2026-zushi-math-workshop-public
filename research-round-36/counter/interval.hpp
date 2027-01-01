@@ -101,6 +101,70 @@ struct Graph {
         }
     }
 
+#ifdef REMATCH
+    Mask outside=0, insideWhite=0, insideBlack=0;
+    void restrictEdges(Mask S,Mask T) {
+        assert(!(S&~ordinary) && !(T&~white));
+        outside=S;
+        insideWhite=white&~T;
+        insideBlack=full&~(S|white);
+        assert(popcount(insideBlack)==popcount(insideWhite)+popcount(exposed));
+        for(Mask v=T;v;v-=low(v)) {
+            assert(!(initial[at(v)]&~S));
+            extra[at(v)]&=S;
+        }
+        for(Mask v=full&~S;v;v-=low(v)) extra[at(v)]&=~T;
+    }
+    bool augment(int i,Mask p,Mask &unseen,Adj &owner) const {
+        Mask allowed=g[i]&((bit(i)&p)?~p:full);
+        while(Mask options=allowed&unseen) {
+            int j=at(options);
+            unseen^=bit(j);
+            if(!owner[j] || augment(at(owner[j]),p,unseen,owner)) {
+                owner[j]=bit(i);
+                return true;
+            }
+        }
+        return false;
+    }
+    // Try a different matching of the current mandatory edges. First
+    // cover S, then all white vertices of H. Charge an uncovered black
+    // peg 1, or 2 if hit had already counted it as exchangeable.
+    bool rematch(Mask p,int need,int hit) const {
+        Adj owner{};
+        for(Mask v=outside;v;v-=low(v)) {
+            Mask possible=white&~insideWhite;
+            if(!augment(at(v),p,possible,owner)) return false;
+        }
+        int covered=0;
+        for(Mask group:{p&flex,p&insideBlack&~flex,insideBlack&~p}) {
+            for(Mask v=group;v;v-=low(v)) {
+                Mask possible=insideWhite;
+                if(augment(at(v),p,possible,owner)) ++covered;
+                else if(low(v)&p) {
+                    hit-=1+bool(low(v)&flex);
+                    if(hit<need) return false;
+                }
+            }
+        }
+        if(covered!=popcount(insideWhite)) return false;
+        // Verify the actual assignment independently of the order in
+        // which the augmenting paths were found.
+        Mask used=0;
+        for(Mask w=white;w;w-=low(w)) {
+            Mask b=owner[at(w)];
+            assert(!(low(w)&insideWhite) || b);
+            if(!b) continue;
+            assert(has_single_bit(b) && !(used&b) && (g[at(w)]&b));
+            assert((low(w)&insideWhite)?(b&insideBlack):(b&outside));
+            assert(!(p&b) || !(p&low(w)));
+            used|=b;
+        }
+        assert(!(outside&~used));
+        assert(popcount(p&white)+popcount(p&used&flex)-popcount(p&insideBlack&~used)==hit);
+        return true;
+    }
+#endif
     // If the prefix gives only a conditional certificate, either store
     // one protected black peg with its threats, or a whole endpoint.
     static constexpr int none=n*n;
@@ -114,7 +178,13 @@ struct Graph {
             if(count<fewest) { endpoint=p; fewest=count; chosen=-1; avoid=0; }
         }
         // The matching-based repairs never land on an exposed black vertex.
-        if(hit+1<need || (p&exposed) || (p&mate.near(p))) return false;
+        if(hit+1<need) return false;
+        if((p&exposed) || (p&mate.near(p))) {
+#ifdef REMATCH
+            if(limit && hit>=need && rematch(p,need,hit)) return true;
+#endif
+            return false;
+        }
         if(hit>=need) return true;
         Mask black=p&ordinary;
         if(moves.near(black)&black) return true;
