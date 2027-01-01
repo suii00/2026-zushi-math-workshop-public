@@ -15,7 +15,11 @@ namespace {
 using namespace std;
 using U = uint64_t;
 using Mask = uint64_t;
-#ifdef ZUSHI_ELEVEN
+#if defined(ZUSHI_OPEN)
+static_assert(ZUSHI_OPEN==7 || ZUSHI_OPEN==9 || ZUSHI_OPEN==11);
+constexpr int ports = ZUSHI_OPEN-1;
+constexpr bool limited = true;
+#elif defined(ZUSHI_ELEVEN)
 constexpr int ports = 10;
 constexpr bool limited = true;
 #else
@@ -110,7 +114,7 @@ bool solve(int s, Mask w, int refill, int goal) {
 }
 
 bool from_entry(Mask w, int op, int goal) {
-    if (limited) budget=128;
+    if (limited) budget=(vertices==7 ? 64 : 128);
     if (op==0) return solve(full^1,w,0,goal);
     for (int b=adj[1]; b; b &= b-1)
         if (solve(full^1^low(b),w,op-1,goal)) return true;
@@ -168,7 +172,7 @@ int main() {
             role[j]=(code>>(3*j))&7;
             rest[j]=rest[j+1]+options[role[j]][0].second;
         }
-        if (limited) tries=30;
+        if (limited) tries=(vertices==7 ? 12 : 30);
         if (choose(0,0,0,7)!=7) cout<<"miss "<<code<<'\n';
     }
     cout<<"checked "<<tests<<'\n';
