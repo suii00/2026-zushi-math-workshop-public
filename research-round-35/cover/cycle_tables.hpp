@@ -267,12 +267,12 @@ void build_flip() {
         if (q>=0) flipB[q].push_back({k,a,b,c,d,p});
     }
 }
-void lift(Table& t) {
+[[maybe_unused]] void lift(Table& t) {
     for (int k=0; k<N; ++k) if (t[k]!=missing) t[k]+=k<W?2:4;
     clip(t);
 }
 
-Choice inner(const Choice& l,const Choice& r) {
+[[maybe_unused]] Choice inner(const Choice& l,const Choice& r) {
     Table v=combine(l.y,r.x), s=combine(l.x,r.y);
     for (int j=0; j<N; ++j) s[j]=max(s[j],v[j]);
     Choice z(s,v);
