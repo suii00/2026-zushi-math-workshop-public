@@ -85,7 +85,8 @@ struct Board {
 enum Kind { A,B,Z,F,K,H,I,J,X,Y,V,D,E,P,L,M,N,C,G,O,R,types };
 enum Mode { pending, emptyRoot, complete, fullJ, modes };
 enum Rule { attach, pairEdge, subdivided, closeCycle, blackEdge };
-constexpr int imp=-50, n=24, maxU=3, maxR=2;
+constexpr int imp=-50, n=interval::n, maxU=n==27?4:3, maxR=2;
+static_assert(n==24 || n==27);
 
 struct Value {
     int8_t a[modes][W];
@@ -105,7 +106,7 @@ struct Value {
 Value required(int alpha) {
     Value price;
     for(int w=0;w<W;w++) {
-        int g=4-alpha;
+        int g=n/5-alpha;
         for(char c:words[w]) g+=(c=='U')-(c=='L'||c=='C');
         price.a[complete][w]=g;
         price.a[fullJ][w]=g+1;
@@ -363,7 +364,23 @@ void refine(Node &root,const Value &goal,Stats &s,bool active=true) {
 vector<Row> rows[types][n+1][maxU+1][maxR+1];
 bool fits(int k,int u,int r) {
     int trees=u+(k>=C), cycles=r+(k>=D && k<=N);
-    return cycles<=maxR && trees<=maxU && cycles+trees<=4;
+    return cycles<=maxR && trees<=maxU && cycles+trees<=(n==27?5:4);
+}
+bool wanted(int u,int r) {
+    if(n==27) return (r==1 && (u==2 || u==4)) || (r==2 && u==3);
+    return (r==1 && (u==1 || u==3)) || (r==2 && u==2);
+}
+// With 27 vertices, reserve at least one vertex for each missing
+// critical tree, three for each odd cycle, and the unfinished neighbours.
+bool viable(int kind,int size,int u,int r) {
+    if(n!=27) return true;
+    int trees=u+(kind>=C), cycles=r+(kind>=D && kind<=N);
+    int rest=0;
+    if(kind==P || kind==D || kind==G) rest+=2;
+    if(kind==L || kind==O || (kind>=I && kind<=V)) ++rest;
+    for(auto [a,b]:{pair{2,1},pair{4,1},pair{3,2}})
+        if(trees<=a && cycles<=b && rest+size+a-trees+3*(b-cycles)<=n) return true;
+    return false;
 }
 void put(int k,int size,int u,int r,Row z) {
     assert(k>=0 && k<types && size>0 && size<=n && u>=0 && r>=0 && fits(k,u,r));
@@ -373,7 +390,7 @@ void put(int k,int size,int u,int r,Row z) {
     if(size==n) {
         if(k!=A && k!=B && k!=F && k!=E && k!=N && k!=M && k!=C && k!=R) return;
         int trees=u+(k>=C), cycles=r+(k>=D && k<=N);
-        if(!(cycles==1 && (trees==1 || trees==3)) && !(cycles==2 && trees==2)) return;
+        if(!wanted(trees,cycles)) return;
         auto &s=stats[trees][cycles];
         add_count(s.roots);
         add_count(s.expressions,z.weight);
@@ -418,15 +435,16 @@ void run() {
     // smaller size, whose buckets will never be modified again.
     for(int size=2;size<=n;size++) for(int r=0;r<=maxR;r++) {
         for(int u=0;u<=maxU;u++) {
-            if(u+r>4) continue;
+            if(u+r>(n==27?5:4)) continue;
             auto close=[&](int k,const Row &a,int j) {
+                if(!viable(k,size,u,r)) return;
                 for(auto &b:rows[j][size-1][u][r]) generate(k,size,u,r,a,b,pairEdge);
             };
             close(F,x,I); close(Z,b,I); close(K,b,V); close(B,b,V);
             close(H,w,J); close(A,w,X); close(A,w,Y);
             auto add=[&](int i,int j,int k,Rule mode=attach,int closeU=0) {
                 int rem=r-(mode==closeCycle);
-                if(rem<0 || !fits(k,u,r)) return;
+                if(rem<0 || !fits(k,u,r) || !viable(k,size,u,r)) return;
                 for(int m=1;m<size;m++) for(int v=0;v<=u-closeU;v++) for(int h=0;h<=rem;h++)
                     for(auto &a:rows[i][m][v][h]) for(auto &b:rows[j][size-m][u-v-closeU][rem-h])
                         generate(k,size,u,r,a,b,mode);
@@ -465,7 +483,7 @@ void run() {
         }
     }
     cout<<"generated "<<total<<" opened "<<opened<<" detail "<<detail<<"\n";
-    for(auto [u,r]:{pair{1,1},pair{3,1},pair{2,2}}) {
+    for(auto [u,r]:{pair{1,1},pair{3,1},pair{2,2},pair{2,1},pair{4,1},pair{3,2}}) if(wanted(u,r)) {
         auto &s=stats[u][r];
         assert(s.roots);
         interval::Stats v;

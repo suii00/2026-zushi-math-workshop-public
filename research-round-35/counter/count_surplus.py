@@ -3,7 +3,8 @@
 from collections import Counter
 import sys
 
-ORDER = 26 if sys.argv[1:] == ["26"] else 24
+ORDER = int(sys.argv[1]) if sys.argv[1:] in (["26"], ["27"]) else 24
+TREES = 5 if ORDER == 27 else 4
 
 
 # n vertices, u critical trees, k marked vertices.
@@ -12,7 +13,7 @@ def mul(a, b):
     result = Counter()
     for (i, u, k), x in a.items():
         for (j, v, h), y in b.items():
-            if i+j <= ORDER and u+v <= 4 and k+h <= 4 and k%2+h%2 <= 1:
+            if i+j <= ORDER and u+v <= TREES and k+h <= 4 and k%2+h%2 <= 1:
                 result[i+j, u+v, k+h] += x*y
     return result
 
@@ -72,12 +73,16 @@ def count():
 def main():
     if not __debug__:
         raise RuntimeError("assertions are required")
-    if sys.argv[1:] not in ([], ["26"]):
-        raise SystemExit("expected no argument or 26")
+    if sys.argv[1:] not in ([], ["26"], ["27"]):
+        raise SystemExit("expected no argument, 26, or 27")
     table = count()
     lines = iter(sys.stdin.read().splitlines())
     sums = [0]*9
-    if ORDER == 26:
+    if ORDER == 27:
+        header = "singletons"
+        batches = [(0, ((1, 0), (3, 0), (3, 2), (5, 2), (5, 4))),
+                   (1, ((4, 3),))]
+    elif ORDER == 26:
         header = "singleton-limit"
         batches = [(1, ((2, 0), (3, 1), (4, 2)))]
     else:

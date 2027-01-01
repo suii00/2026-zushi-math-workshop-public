@@ -5,10 +5,10 @@
 namespace {
 enum Kind { A,B,Z,F,K,H,I,J,X,Y,V,D,E,P,L,C,G,O,R,types };
 enum Mode { pending, emptyRoot, complete, modes };
-constexpr int imp=-80, n=interval::n, bound=4;
+constexpr int imp=-80, n=interval::n, bound=n==27?5:4;
 int singles; // Limit (0 or 1). The pairs contribute two marked vertices each.
 int max_trees() { return n==26?4:bound-singles; }
-int max_marked() { return n==26?2:bound-singles; }
+int max_marked() { return n==26?2:4-singles; }
 
 struct Value {
     int8_t a[modes][W];
@@ -250,9 +250,26 @@ bool fits(int kind,int u,int k) {
     return u+(kind>=C)<=max_trees() && k+extra(kind)<=max_marked();
 }
 bool wanted(int u,int k) {
+    if(n==27) return k!=1 && k%2==singles && (u==k+1 || u==k+3);
     if(n==26) return u==k+2 && k<=2;
     if(singles) return u==3 && k==3;
     return (u==2 && k==2) || (u==4 && (k==2 || k==4));
+}
+// Reserve vertices for the missing trees, marked points, and the
+// unfinished pair or subdivided edge in this partial expression.
+bool viable(int kind,int size,int u,int k) {
+    if(n!=27) return true;
+    int trees=u+(kind>=C), marked=k+extra(kind);
+    int left=n-size-2*(kind==G)-(kind==O)-(kind>=I && kind<=V);
+    for(int j=marked;j<=max_marked();j++) for(int v:{j+1,j+3})
+        if(wanted(v,j) && v<=max_trees() && v>=trees && v-trees+j-marked<=left) return true;
+    return false;
+}
+bool admitted(int u,int k,const string &expr) {
+    if(n!=27) return true;
+    int s=count(expr.begin(),expr.end(),'g');
+    int alpha=(n+u-k)/2, tau=n-alpha, t=(k+singles)/2, c=tau-2*t;
+    return s>=13-c-singles && s<=2*c-12;
 }
 void put(int kind,int size,int u,int k,Row z) {
     assert(0<=kind && kind<types && 1<=size && size<=n && u>=0 && k>=0 && fits(kind,u,k));
@@ -270,6 +287,7 @@ void put(int kind,int size,int u,int k,Row z) {
         if(!z.enough(p)) {
             add_count(s.low);
             refine(z,p,[&](const Value &,const string &expr) {
+                if(!admitted(u,k,expr)) return;
                 add_count(s.raw);
                 size_t i=0;
                 string key=canon(expr,i);
@@ -312,13 +330,14 @@ void run() {
     for(int size=2;size<=n;size++) for(int k=0;k<=max_marked();k++) {
         for(int u=0;u<=max_trees();u++) {
             auto close=[&](int out,const Row &a,int j) {
+                if(!viable(out,size,u,k)) return;
                 for(auto &b:rows[j][size-1][u][k]) generate(out,size,u,k,a,b,'1');
             };
             close(F,x,I); close(Z,b,I); close(K,b,V); close(B,b,V);
             close(H,w,J); close(A,w,X); close(A,w,Y);
             auto add=[&](int i,int j,int out,int tree=0,int marked=0,char mark='0') {
                 int rem=k-marked;
-                if(rem<0 || !fits(out,u,k)) return;
+                if(rem<0 || !fits(out,u,k) || !viable(out,size,u,k)) return;
                 for(int h=0;h<=rem;h++) {
                     if(h%2+(rem-h)%2+marked%2>singles) continue;
                     for(int m=1;m<size;m++) for(int v=0;v<=u-tree;v++)
@@ -357,7 +376,9 @@ void run() {
         }
     }
     cout<<(n==26?"singleton-limit ":"singletons ")<<singles<<" generated "<<generated<<" opened "<<opened<<"\n";
-    for(auto [u,k]:{pair{2,0},pair{3,1},pair{2,2},pair{4,2},pair{4,4},pair{3,3}}) if(wanted(u,k)) {
+    for(auto [u,k]:{pair{2,0},pair{3,1},pair{2,2},pair{4,2},pair{4,4},pair{3,3},
+                    pair{1,0},pair{3,0},pair{3,2},pair{5,2},pair{5,4},
+                    pair{4,3}}) if(wanted(u,k)) {
         auto &s=stats[u][k];
         assert(s.roots);
         interval::Stats v;

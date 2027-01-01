@@ -6,7 +6,9 @@
 // 'Q' is an alternating four-cycle rooted at a white vertex.
 namespace {
 namespace interval {
-#ifdef SURPLUS_26
+#ifdef BOARD_27
+constexpr int n=27;
+#elif defined(SURPLUS_26)
 constexpr int n=26;
 #else
 constexpr int n=24;

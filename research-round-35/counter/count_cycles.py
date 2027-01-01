@@ -3,13 +3,16 @@
 from collections import Counter
 import sys
 
+ORDER = 27 if sys.argv[1:] == ["27"] else 24
+TREES = 4 if ORDER == 27 else 3
+
 
 # Exponents count vertices, closed white trees, and closed odd cycles.
 def mul(a, b):
     result = Counter()
     for (i, u, r), x in a.items():
         for (j, v, s), y in b.items():
-            if i+j <= 24 and u+v <= 3 and r+s <= 2 and u+v+r+s <= 4:
+            if i+j <= ORDER and u+v <= TREES and r+s <= 2 and u+v+r+s <= TREES+1:
                 result[i+j, u+v, r+s] += x*y
     return result
 
@@ -29,7 +32,7 @@ def count():
     tree = Counter({(0, 1, 0): 1})
     cycle = Counter({(0, 0, 1): 1})
     prev = (Counter(),)*9
-    for _ in range(28):
+    for _ in range(ORDER+4):
         a, b, z, f, e, m, n, c, r = prev
         heart = mul(cycle, e+n)
         white_cycle = mul(cycle, m)
@@ -69,19 +72,22 @@ def count():
 def main():
     if not __debug__:
         raise RuntimeError("assertions are required")
+    if sys.argv[1:] not in ([], ["27"]):
+        raise SystemExit("expected no argument or 27")
     settings, *lines, end = sys.stdin.read().splitlines()
     assert settings.split()[::2] == ["generated", "opened", "detail"]
     assert all(int(x) > 0 for x in settings.split()[1::2])
     assert end == "verified"
     table = count()
     sums = [0]*11
-    for expect, line in zip(((1, 1), (3, 1), (2, 2)), lines, strict=True):
+    cases = ((2, 1), (4, 1), (3, 2)) if ORDER == 27 else ((1, 1), (3, 1), (2, 2))
+    for expect, line in zip(cases, lines, strict=True):
         u, r, *data, depth = map(int, line.split())
         roots, size, low, tried, weak, raw, distinct, calls, protected, whole, visits = data
-        assert (u, r) == expect and table[24, u, r] == size
+        assert (u, r) == expect and table[ORDER, u, r] == size
         assert 0 <= low <= roots <= size and 0 <= weak <= tried <= size
         assert 0 <= distinct <= raw <= size and distinct <= calls <= visits
-        assert 0 <= protected+whole <= calls-distinct and 0 <= depth <= 253
+        assert 0 <= protected+whole <= calls-distinct and 0 <= depth <= (ORDER-1)*(ORDER-2)//2
         sums = [x+y for x, y in zip(sums, data, strict=True)]
         print(u, r, size)
     print("total", *sums)
