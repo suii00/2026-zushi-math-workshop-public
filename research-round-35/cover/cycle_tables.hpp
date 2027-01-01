@@ -42,9 +42,9 @@ void build_pairs() {
     }
 }
 
-#ifdef ONE_Q
-// Only the one-pair proof tracks an extra occurrence bit in the table.
-// Every binary operation is checked on disjoint pieces with at most one Q.
+#if defined(ONE_Q) || defined(ALL_Q)
+// ONE_Q tracks a single exceptional pair. ALL_Q tracks a mark
+// that may be set on both sides of a binary operation.
 struct Table : array<int,N> {int q_used=0;};
 #else
 using Table = array<int,N>;
@@ -68,8 +68,12 @@ void apply_sum(Table& t, int k, int value) {
 }
 Table add(const Table& x, const Table& y, int bonus) {
     Table z;
-#ifdef ONE_Q
+#if defined(ONE_Q) || defined(ALL_Q)
+#ifdef ALL_Q
+    z.q_used=x.q_used||y.q_used;
+#else
     z.q_used=x.q_used+y.q_used;
+#endif
     assert(z.q_used<=1);
 #endif
     z.fill(missing);
@@ -109,7 +113,7 @@ void clip(Table& z) {
     }
 }
 bool weak(const Table& x, const Table& y) {
-#ifdef ONE_Q
+#if defined(ONE_Q) || defined(ALL_Q)
     if(x.q_used>y.q_used)return false;
 #endif
     for (int k=0; k<N; ++k) if (x[k]>y[k]) return false;

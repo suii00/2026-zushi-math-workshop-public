@@ -3,29 +3,45 @@
 from itertools import product
 from pathlib import Path
 import re
+import sys
 
-# The fourth possible black label (Bbare and Special) is also allowed.
-BLACK = ("br", "bs", "or", "os")
-WHITE = ("bn", "on", "of")
+if __name__ == "__main__" and sys.argv[1:] not in ([], ["--all"]):
+    raise SystemExit("Usage: check_cycle_routes.py [--all]")
+ALL_Q = sys.argv[1:] == ["--all"]
+
+# The new checker verifies that every Bbare is Regular.
+BLACK = ("br", "or", "os") if ALL_Q else ("br", "bs", "or", "os")
+# bn and bm distinguish the two Wbare classes, bn being W0.
+# oh is W1. Each W1 table is checked to be Far by the score program.
+WHITE = ("bn", "bm", "on", "of", "oh") if ALL_Q else ("bn", "on", "of")
 
 
 def vertex(a):
     if a in BLACK:
         labels = {"cb", "Bbare" if a[0] == "b" else "Bother",
                   "Regular" if a[1] == "r" else "Special"}
+        if ALL_Q and a == "br":
+            labels.add("B0")
         if a == "or":
             labels.add("NonBareReg")
     else:
         assert a in WHITE
         labels = {"cw", "Wbare" if a[0] == "b" else "Wother",
-                  "Near" if a[1] == "n" else "Far"}
+                  "Near" if a[1] in "nm" else "Far"}
+        if ALL_Q and a != "bn":
+            labels.add("WnotPlain")
+        if ALL_Q and a in ("bm", "on"):
+            labels.add("NearOther")
+        if ALL_Q and a == "of":
+            labels.add("FarCold")
     return frozenset(labels)
 
 
 def rules():
     # Only the two elementary binary operations on alternating paths.
-    # Tip, the triangle and the cycles with 7 or 9 vertices are separate.
-    source = Path(__file__).with_name("check_odd_cycle_gap.cpp").read_text()
+    # Tip and special cuts are treated separately.
+    name = "check_all.cpp" if ALL_Q else "check_odd_cycle_gap.cpp"
+    source = Path(__file__).with_name(name).read_text()
     result = {"join": [], "connect": []}
     for line in source.splitlines():
         if line.strip().startswith(("join(", "connect(")):
@@ -34,7 +50,11 @@ def rules():
             args = match[2].replace("prev[", "").replace("]", "").split(",")
             assert len(args) == 3 and all(a.isalpha() for a in args)
             result[match[1]].append(tuple(args))
-    assert len(result["join"]) == 32 and len(result["connect"]) == 12
+    assert len(result["join"]) == (44 if ALL_Q else 32)
+    assert len(result["connect"]) == (14 if ALL_Q else 12)
+    if ALL_Q:
+        # A separate rule deals with two arms of the specified pattern.
+        assert "changed|=two_arms(g,enter);" in source
     return result["join"], result["connect"]
 
 
@@ -44,7 +64,22 @@ JOIN, CONNECT = rules()
 def extend(a, suffix):
     if not suffix:
         return vertex(a)
-    return frozenset(t for x, y, t in JOIN if x in vertex(a) and y in suffix)
+    labels = {t for x, y, t in JOIN if x in vertex(a) and y in suffix}
+    if ALL_Q:
+        # Read B0 (W0|W1) (B0 W0)* from the remote end. Arms that
+        # end in black are checked against the generated ColdB type.
+        if "NormalW" in labels:
+            match = (a in ("bn", "oh") and "B0" in suffix
+                     or a == "bn" and "PatternB" in suffix)
+            if match:
+                labels.add("PatternW")
+        if "NormalB" in labels:
+            match = a == "br" and "PatternW" in suffix
+            if match:
+                labels.add("PatternB")
+            assert match == ("ColdB" not in labels)
+            assert ("ColdSafeB" in labels) == ("SafeB" in labels and not match)
+    return frozenset(labels)
 
 
 def ok(left, right, root):
@@ -90,7 +125,9 @@ def interior():
             x = extend(a, free)
             if not free:
                 x |= {"FreeW"}
-            return (ok(extend(a, normal), other, "White")
+            return ((ALL_Q and (normal & {"B0", "PatternB"})
+                     and (other & {"B0", "PatternB"}))
+                    or ok(extend(a, normal), other, "White")
                     or ok(x, turn2, "White"))
         return (ok(extend(a, normal), other, "Black")
                 or (turn and ok(extend(a, turn), free2, "Black")))
@@ -145,9 +182,11 @@ def cuts():
     # Check the two attachment orders used by small() against the
     # undirected cycle with one edge deleted.
     cases = 0
-    for n in (7, 9):
+    positions = [(7, 3), (9, 4)]
+    if ALL_Q:
+        positions += [(3, 1), (5, 3)]
+    for n, mid in positions:
         for cut, first in product(range(n), (1, -1)):
-            mid = n // 2
             seen = {mid}
             used = set()
             for side in (first, -first):
@@ -166,7 +205,43 @@ def cuts():
     return cases
 
 
+def across():
+    # Check the two readings of the same arms against a labelled cycle.
+    # Sample each arm up to length 19; the text proves the recurrence.
+    cases = 0
+    for x in "wh":
+        left, back = "b" + x + "bwb", "wb"
+        for _ in range(8):
+            tip = back + x + "b"
+            options = [("b", tip + "b")]
+            for y in "wh":
+                right, shifted = "b" + y + "b", tip + "b" + y + "b"
+                for _ in range(9):
+                    options.append((right, shifted))
+                    right += "wb"
+                    shifted += "wb"
+            for right, shifted in options:
+                labels = left + "c" + right[::-1]
+                n = len(labels)
+                mid = len(left)
+                # Keep the first black vertex of the left arm separate.
+                single = mid - 1
+                path = (list(range(mid - 2, -1, -1))
+                        + list(range(n - 1, mid, -1)))
+                assert sorted(path + [single, mid]) == list(range(n))
+                assert labels[single] == "b"
+                assert "".join(labels[i] for i in path) == shifted
+                assert all((i - j) % n == 1 for i, j in zip(path, path[1:]))
+                assert path[-1] == mid + 1 and path[0] == single - 1
+                cases += 1
+            left += "wb"
+            back += "wb"
+    return cases
+
+
 if __name__ == "__main__":
     print("interior", *interior())
     print("endpoints", *endpoints())
     print("cuts", cuts())
+    if ALL_Q:
+        print("across samples", across())
